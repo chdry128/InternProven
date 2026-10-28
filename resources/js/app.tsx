@@ -10,6 +10,7 @@ import { MySubmissionsPage } from './pages/student/MySubmissions';
 import { SubmissionDetailAndFeedbackPage } from './pages/student/SubmissionDetailAndFeedback';
 import { CertificatesPage } from './pages/student/Certificates';
 import { NotificationsPage } from './pages/student/Notifications';
+import { MyProfilePage } from './pages/student/MyProfile';
 import '../css/app.css';
 
 const App: React.FC = () => {
@@ -87,6 +88,8 @@ const App: React.FC = () => {
         return <CertificatesPage onNavigate={handleNavigate} />;
       case 'notifications':
         return <NotificationsPage onNavigate={handleNavigate} />;
+      case 'my_profile':
+        return <MyProfilePage onNavigate={handleNavigate} />;
       default:
         return (
           <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-surface-container-lowest rounded-xl border border-outline-variant/30">
