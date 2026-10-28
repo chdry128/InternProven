@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { StudentLayout } from './layouts/student-layout';
 import { DashboardPage } from './pages/student/Dashboard';
+import { ExploreInternshipsPage } from './pages/student/ExploreInternships';
 import '../css/app.css';
 
 const App: React.FC = () => {
@@ -55,6 +56,8 @@ const App: React.FC = () => {
     switch (currentPath) {
       case 'dashboard':
         return <DashboardPage onNavigate={setCurrentPath} />;
+      case 'explore_internships':
+        return <ExploreInternshipsPage onNavigate={setCurrentPath} />;
       default:
         return (
           <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-surface-container-lowest rounded-xl border border-outline-variant/30">

@@ -1,0 +1,120 @@
+import React from 'react';
+import { InternshipProgram } from '../../types/internship';
+
+export interface InternshipCardProps {
+  program: InternshipProgram;
+  onSelect: (slug: string) => void;
+  onContinue?: (slug: string) => void;
+}
+
+export const InternshipCard: React.FC<InternshipCardProps> = ({
+  program,
+  onSelect,
+  onContinue,
+}) => {
+  const getDisciplineIcon = (discipline: string) => {
+    switch (discipline) {
+      case 'Technology & Development':
+        return 'code';
+      case 'Cybersecurity':
+        return 'shield';
+      case 'Business & Strategy':
+        return 'business_center';
+      case 'Commerce & Finance':
+        return 'calculate';
+      case 'Marketing & Content':
+        return 'campaign';
+      case 'AI & Data Science':
+        return 'bar_chart';
+      default:
+        return 'work';
+    }
+  };
+
+  const isEnrolled = program.status === 'enrolled';
+  const isInProgress = program.status === 'in_progress';
+
+  return (
+    <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow border border-outline-variant/30">
+      <div>
+        {/* Top Header: Icon and Status Badge */}
+        <div className="flex items-start justify-between mb-4">
+          <div
+            className={`w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center ${
+              isEnrolled || isInProgress ? 'text-primary' : 'text-secondary'
+            }`}
+          >
+            <span className="material-symbols-outlined text-[24px]">
+              {getDisciplineIcon(program.discipline)}
+            </span>
+          </div>
+
+          {isEnrolled && (
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-on-primary-fixed-variant font-medium">
+              Enrolled
+            </span>
+          )}
+          {isInProgress && (
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-on-primary-fixed-variant font-medium">
+              Continue
+            </span>
+          )}
+          {!isEnrolled && !isInProgress && (
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-secondary font-medium">
+              Open
+            </span>
+          )}
+        </div>
+
+        {/* Discipline & Title */}
+        <span className="text-primary font-label-sm text-label-sm tracking-wide block mb-1 font-semibold">
+          {program.discipline}
+        </span>
+        <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2 tracking-tight line-clamp-1 font-semibold">
+          {program.title}
+        </h3>
+        <p className="font-body-md text-body-md text-on-surface-variant line-clamp-2 mb-4 leading-relaxed">
+          {program.description}
+        </p>
+      </div>
+
+      <div>
+        {/* Metadata Footer */}
+        <div className="flex items-center gap-1.5 text-secondary font-label-sm text-label-sm mb-5">
+          <span>{program.totalTasks} tasks</span>
+          <span>·</span>
+          <span>{program.estimatedDuration}</span>
+          <span>·</span>
+          <span>{program.level}</span>
+        </div>
+
+        {/* Action Button */}
+        {isEnrolled ? (
+          <button
+            type="button"
+            disabled
+            className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-secondary font-label-lg text-label-lg cursor-not-allowed text-center transition-colors font-semibold"
+          >
+            Enrolled
+          </button>
+        ) : isInProgress ? (
+          <button
+            type="button"
+            onClick={() => (onContinue ? onContinue(program.slug) : onSelect(program.slug))}
+            className="w-full py-2.5 px-4 rounded-lg bg-surface-container-lowest text-primary hover:bg-surface-container-low font-label-lg text-label-lg shadow-sm border border-outline-variant/30 transition-colors text-center font-semibold cursor-pointer"
+          >
+            Continue
+          </button>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onSelect(program.slug)}
+            className="w-full py-2.5 px-4 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-lg text-label-lg transition-colors text-center shadow-sm font-semibold cursor-pointer"
+          >
+            View internship
+          </button>
+        )}
+      </div>
+    </div>
+  );
+};
