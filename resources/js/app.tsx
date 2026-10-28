@@ -5,6 +5,7 @@ import { DashboardPage } from './pages/student/Dashboard';
 import { ExploreInternshipsPage } from './pages/student/ExploreInternships';
 import { InternshipDetailPage } from './pages/student/InternshipDetail';
 import { MyInternshipsPage } from './pages/student/MyInternships';
+import { TaskWorkspacePage } from './pages/student/TaskWorkspace';
 import '../css/app.css';
 
 const App: React.FC = () => {
@@ -72,6 +73,8 @@ const App: React.FC = () => {
         return <InternshipDetailPage slug={selectedSlug} onNavigate={handleNavigate} />;
       case 'my_internships':
         return <MyInternshipsPage onNavigate={handleNavigate} />;
+      case 'task_workspace':
+        return <TaskWorkspacePage onNavigate={handleNavigate} />;
       default:
         return (
           <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-surface-container-lowest rounded-xl border border-outline-variant/30">
