@@ -11,6 +11,11 @@ import { SubmissionDetailAndFeedbackPage } from './pages/student/SubmissionDetai
 import { CertificatesPage } from './pages/student/Certificates';
 import { NotificationsPage } from './pages/student/Notifications';
 import { MyProfilePage } from './pages/student/MyProfile';
+import { SignInPage } from './pages/auth/SignIn';
+import { RegistrationPage } from './pages/auth/Registration';
+import { EmailVerificationPage } from './pages/auth/EmailVerification';
+import { PasswordResetRequestPage } from './pages/auth/PasswordResetRequest';
+import { PasswordResetConfirmationPage } from './pages/auth/PasswordResetConfirmation';
 import '../css/app.css';
 
 const App: React.FC = () => {
@@ -23,6 +28,14 @@ const App: React.FC = () => {
       setSelectedSlug(slug);
     }
   };
+
+  const isAuthPath = [
+    'sign_in',
+    'registration',
+    'email_verification',
+    'password_reset_request',
+    'password_reset_confirmation',
+  ].includes(currentPath);
 
   const getBreadcrumbs = (path: string) => {
     switch (path) {
@@ -57,14 +70,25 @@ const App: React.FC = () => {
         return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Notifications' }];
       case 'my_profile':
         return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Profile' }];
-      case 'sign_in':
-      case 'registration':
-      case 'email_verification':
-      case 'password_reset_request':
-      case 'password_reset_confirmation':
-        return [{ label: 'Authentication' }, { label: path.replace(/_/g, ' ') }];
       default:
         return [{ label: 'Student Portal' }, { label: path }];
+    }
+  };
+
+  const renderAuthContent = () => {
+    switch (currentPath) {
+      case 'sign_in':
+        return <SignInPage onNavigate={handleNavigate} />;
+      case 'registration':
+        return <RegistrationPage onNavigate={handleNavigate} />;
+      case 'email_verification':
+        return <EmailVerificationPage onNavigate={handleNavigate} />;
+      case 'password_reset_request':
+        return <PasswordResetRequestPage onNavigate={handleNavigate} />;
+      case 'password_reset_confirmation':
+        return <PasswordResetConfirmationPage onNavigate={handleNavigate} />;
+      default:
+        return <SignInPage onNavigate={handleNavigate} />;
     }
   };
 
@@ -100,8 +124,7 @@ const App: React.FC = () => {
               {currentPath.replace(/_/g, ' ')}
             </h2>
             <p className="text-secondary max-w-md mt-1 mb-6">
-              This screen is queued in Stage 3 of our conversion roadmap. You can return to the
-              Dashboard or select another implemented screen.
+              This screen is queued in our conversion roadmap. You can return to the Dashboard.
             </p>
             <button
               onClick={() => setCurrentPath('dashboard')}
@@ -114,7 +137,12 @@ const App: React.FC = () => {
     }
   };
 
-  // If in auth screen preview, render standalone or within layout
+  // If viewing an authentication screen, render it full page
+  if (isAuthPath) {
+    return renderAuthContent();
+  }
+
+  // Otherwise, render within the Student Portal layout
   return (
     <StudentLayout
       currentPath={currentPath}
