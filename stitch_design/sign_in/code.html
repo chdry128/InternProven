@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pathway - Student Portal Sign In</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Inter Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0F2942',
+              navyDark: '#0A1C2E',
+              emerald: '#1B6B50',
+              emeraldHover: '#155842',
+              bgLight: '#F8F9FA',
+              inputBg: '#F3F4F8',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles -->
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8F9FA] text-slate-800 antialiased selection:bg-[#1B6B50] selection:text-white">
+<!-- BEGIN: MainContent -->
+<main class="min-h-screen w-full flex flex-col lg:flex-row" data-purpose="authentication-container">
+<!-- BEGIN: LeftBrandPanel -->
+<section class="w-full lg:w-[46%] bg-[#0F2942] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-20 min-h-[480px] lg:min-h-screen" data-purpose="brand-hero-panel">
+<!-- Top Brand Header -->
+<header class="flex items-center space-x-3.5" data-purpose="brand-identity">
+<!-- Logo Icon Container -->
+<div aria-hidden="true" class="w-11 h-11 bg-white/10 rounded-xl flex items-end justify-center gap-[3px] p-2.5 backdrop-blur-sm ring-1 ring-white/10">
+<span class="w-1.5 h-3.5 bg-white/80 rounded-full"></span>
+<span class="w-1.5 h-6 bg-white rounded-full"></span>
+<span class="w-1.5 h-4 bg-white/80 rounded-full"></span>
+</div>
+<!-- Logo Text -->
+<div class="flex flex-col">
+<span class="font-bold text-lg leading-tight tracking-tight text-white">Pathway</span>
+<span class="text-[11px] font-semibold tracking-wider text-slate-300 uppercase">STUDENT PORTAL</span>
+</div>
+</header>
+<!-- Center Hero Message & Category Tags -->
+<div class="my-auto py-12 lg:py-0 max-w-xl" data-purpose="brand-statement">
+<h1 class="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.2]">
+          Practical internships for students across Nepal.
+        </h1>
+<p class="mt-4 text-slate-300 text-base sm:text-lg font-normal leading-relaxed">
+          Structured assignments, real feedback, verifiable certificates.
+        </p>
+<!-- Topic Badges/Pills -->
+<div class="mt-8 flex flex-wrap gap-2.5" data-purpose="domain-tags">
+<span class="px-4 py-2 rounded-full border border-white/20 bg-white/5 text-xs sm:text-sm text-slate-200 font-medium tracking-wide hover:bg-white/10 transition-colors cursor-default">
+            Technology
+          </span>
+<span class="px-4 py-2 rounded-full border border-white/20 bg-white/5 text-xs sm:text-sm text-slate-200 font-medium tracking-wide hover:bg-white/10 transition-colors cursor-default">
+            Cybersecurity
+          </span>
+<span class="px-4 py-2 rounded-full border border-white/20 bg-white/5 text-xs sm:text-sm text-slate-200 font-medium tracking-wide hover:bg-white/10 transition-colors cursor-default">
+            Business
+          </span>
+<span class="px-4 py-2 rounded-full border border-white/20 bg-white/5 text-xs sm:text-sm text-slate-200 font-medium tracking-wide hover:bg-white/10 transition-colors cursor-default">
+            Finance
+          </span>
+</div>
+</div>
+<!-- Bottom Copyright Details -->
+<footer class="text-xs sm:text-sm text-slate-400 font-normal pt-6" data-purpose="footer-copyright">
+        © 2026 Pathway · Kathmandu, Nepal
+      </footer>
+</section>
+<!-- END: LeftBrandPanel -->
+<!-- BEGIN: RightAuthPanel -->
+<section class="w-full lg:w-[54%] bg-[#F8F9FA] flex items-center justify-center p-6 sm:p-12 lg:p-16" data-purpose="signin-card-container">
+<!-- White Floating Card -->
+<div class="w-full max-w-[480px] bg-white rounded-3xl p-8 sm:p-12 shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-slate-100" data-purpose="login-card">
+<!-- Card Header -->
+<div class="mb-8" data-purpose="card-header">
+<h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Welcome back
+          </h2>
+<p class="mt-2 text-sm sm:text-base text-slate-500">
+            Sign in to continue your internship.
+          </p>
+</div>
+<!-- Login Form -->
+<form class="space-y-5" data-purpose="authentication-form" onsubmit="event.preventDefault();">
+<!-- Email Input Group -->
+<div class="space-y-1.5" data-purpose="form-group-email">
+<label class="block text-sm font-medium text-slate-700" for="email">
+              Email
+            </label>
+<input class="w-full px-4 py-3.5 rounded-xl bg-[#F3F4F8] border-0 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#1B6B50] focus:bg-white text-sm transition-all duration-150 outline-none" id="email" name="email" placeholder="Enter your email" required="" type="email" value="abhay@example.com"/>
+</div>
+<!-- Password Input Group -->
+<div class="space-y-1.5" data-purpose="form-group-password">
+<label class="block text-sm font-medium text-slate-700" for="password">
+              Password
+            </label>
+<div class="relative">
+<input class="w-full px-4 py-3.5 pr-16 rounded-xl bg-[#F3F4F8] border-0 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#1B6B50] focus:bg-white text-sm tracking-wider transition-all duration-150 outline-none" id="password" name="password" placeholder="Enter your password" required="" type="password" value="secretpassword"/>
+<!-- Password Toggle Button -->
+<button aria-label="Toggle password visibility" class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors select-none focus:outline-none" id="toggle-password" type="button">
+                Show
+              </button>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full py-3.5 px-4 bg-[#1B6B50] hover:bg-[#155842] active:scale-[0.99] text-white font-medium text-base rounded-xl transition-all duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1B6B50]" type="submit">
+              Sign in
+            </button>
+</div>
+<!-- Action Links -->
+<div class="flex items-center justify-between pt-2 text-sm" data-purpose="supplementary-links">
+<a class="font-medium text-[#1B6B50] hover:text-[#155842] transition-colors focus:underline outline-none" href="#">
+              Forgot password?
+            </a>
+<a class="font-medium text-[#1B6B50] hover:text-[#155842] transition-colors focus:underline outline-none" href="#">
+              Create account
+            </a>
+</div>
+</form>
+</div>
+</section>
+<!-- END: RightAuthPanel -->
+</main>
+<!-- END: MainContent -->
+<!-- JavaScript: Password Visibility Toggle -->
+<script data-purpose="toggle-password-visibility">
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleBtn = document.getElementById('toggle-password');
+      const passwordInput = document.getElementById('password');
+
+      if (toggleBtn && passwordInput) {
+        toggleBtn.addEventListener('click', () => {
+          const isPassword = passwordInput.getAttribute('type') === 'password';
+          passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+          toggleBtn.textContent = isPassword ? 'Hide' : 'Show';
+        });
+      }
+    });
+  </script>
+</body></html>

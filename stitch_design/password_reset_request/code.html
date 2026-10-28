@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reset your password - Pathway Student Portal</title>
+<!-- Inter Google Font -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              bg: '#F8F9FF',
+              card: '#FFFFFF',
+              input: '#F4F6F9',
+              teal: '#1A7A61',
+              tealHover: '#14634E',
+            }
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Typography & Body -->
+<style data-purpose="typography">
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#F8F9FB] flex items-center justify-center p-4 antialiased text-gray-900">
+<!-- BEGIN: MainContent -->
+<main class="w-full flex items-center justify-center">
+<!-- BEGIN: ResetPasswordCard -->
+<div class="w-full max-w-[460px] bg-white rounded-2xl shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.01)] border border-gray-100 p-10" data-purpose="password-reset-card">
+<!-- Icon Container -->
+<div class="w-11 h-11 rounded-xl bg-[#EBF3FE] flex items-center justify-center mb-6" data-purpose="icon-container">
+<!-- Key Icon -->
+<svg class="w-5 h-5 text-gray-900" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewbox="0 0 24 24">
+<path d="m15.5 8.5 2 2"></path>
+<path d="m17.5 6.5 2 2"></path>
+<path d="M7 14.5a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"></path>
+<path d="m10.2 11.3 7.8 7.7a1.5 1.5 0 0 0 2.1 0l1.4-1.4a1.5 1.5 0 0 0 0-2.1l-7.8-7.8"></path>
+</svg>
+</div>
+<!-- Header Content -->
+<div class="mb-7">
+<h1 class="text-2xl font-bold tracking-tight text-gray-950 mb-2">
+          Reset your password
+        </h1>
+<p class="text-[14px] text-gray-500 leading-normal">
+          Enter your account email and we will send a reset link.
+        </p>
+</div>
+<!-- Password Reset Form -->
+<form action="#" class="space-y-6" method="POST">
+<!-- Email Input Field -->
+<div>
+<label class="block text-[13px] font-semibold text-gray-900 mb-2" for="email">
+            Email
+          </label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border-0 text-[14px] text-gray-900 placeholder-gray-400 focus:bg-white focus:ring-2 focus:ring-[#1A7A61] transition-all outline-none" id="email" name="email" placeholder="you@example.com" required="" type="email"/>
+</div>
+</div>
+<!-- Submit Button -->
+<div>
+<button class="w-full py-3 px-4 rounded-lg bg-[#1A7A61] hover:bg-[#14634E] text-white font-medium text-[14px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#1A7A61] focus:ring-offset-2 cursor-pointer shadow-sm" type="submit">
+            Send reset link
+          </button>
+</div>
+<!-- Back to Sign In Link -->
+<div class="text-center pt-1">
+<a class="text-[13px] font-medium text-[#1A7A61] hover:text-[#14634E] hover:underline transition-colors" href="#">
+            Back to sign in
+          </a>
+</div>
+</form>
+</div>
+<!-- END: ResetPasswordCard -->
+</main>
+<!-- END: MainContent -->
+</body></html>

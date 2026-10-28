@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pathway - Create Account</title>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Inter -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind Custom Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            brandNavy: '#172B46',
+            brandGreen: {
+              600: '#1D775B',
+              700: '#166049',
+            },
+            inputBg: '#F3F5F9',
+            pageBg: '#F8F9FB',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="base-styling">
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+</head>
+<body class="h-full bg-pageBg text-slate-800 antialiased">
+<!-- BEGIN: MainContainer -->
+<main class="min-h-screen w-full flex flex-col lg:flex-row">
+<!-- BEGIN: LeftHeroSection -->
+<section class="relative flex-1 bg-brandNavy text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 min-h-[420px] lg:min-h-screen">
+<!-- Top Left Branding / Logo -->
+<div class="flex items-center gap-3">
+<!-- Logo Icon -->
+<div class="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center p-2.5">
+<div class="flex items-end justify-center gap-[3px] h-full w-full">
+<span class="w-[3.5px] h-3.5 bg-slate-300 rounded-full"></span>
+<span class="w-[3.5px] h-5 bg-slate-300 rounded-full"></span>
+<span class="w-[3.5px] h-2.5 bg-slate-300 rounded-full"></span>
+</div>
+</div>
+<!-- Logo Text -->
+<div>
+<span class="block font-bold text-base tracking-wide text-white leading-tight">Pathway</span>
+<span class="block text-[10px] font-medium tracking-wider text-slate-400 uppercase">STUDENT PORTAL</span>
+</div>
+</div>
+<!-- Center Hero Headline & Subtitle -->
+<div class="my-auto py-12 lg:py-0 max-w-xl">
+<h1 class="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-tight">
+          Create your student account.
+        </h1>
+<p class="mt-4 text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
+          Free to join. Enroll in programs and earn certificates.
+        </p>
+</div>
+<!-- Bottom Copyright Information -->
+<footer class="text-xs text-slate-400 font-normal">
+        © 2026 Pathway
+      </footer>
+</section>
+<!-- END: LeftHeroSection -->
+<!-- BEGIN: RightFormSection -->
+<section class="flex-1 bg-pageBg flex items-center justify-center p-6 sm:p-10 lg:p-16">
+<!-- Registration Card -->
+<div class="w-full max-w-[490px] bg-white rounded-2xl shadow-sm border border-slate-100 p-8 sm:p-10">
+<!-- Header -->
+<header class="mb-7">
+<h2 class="text-2xl sm:text-[28px] font-bold text-slate-900 tracking-tight">Create account</h2>
+<p class="text-sm text-slate-500 mt-1">Start learning in under a minute.</p>
+</header>
+<!-- Form Elements -->
+<form class="space-y-4" onsubmit="event.preventDefault();">
+<!-- Full Name Field -->
+<div>
+<label class="block text-sm font-medium text-slate-900 mb-1.5" for="fullName">
+              Full name
+            </label>
+<input class="w-full rounded-lg bg-inputBg border-transparent focus:border-brandGreen-600 focus:bg-white focus:ring-0 text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors" id="fullName" name="fullName" placeholder="e.g. Abhay Sharma" type="text"/>
+</div>
+<!-- Email Address Field -->
+<div>
+<label class="block text-sm font-medium text-slate-900 mb-1.5" for="email">
+              Email
+            </label>
+<input class="w-full rounded-lg bg-inputBg border-transparent focus:border-brandGreen-600 focus:bg-white focus:ring-0 text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors" id="email" name="email" placeholder="you@example.com" type="email"/>
+</div>
+<!-- Password & Confirm Password Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-slate-900 mb-1.5" for="password">
+                Password
+              </label>
+<input class="w-full rounded-lg bg-inputBg border-transparent focus:border-brandGreen-600 focus:bg-white focus:ring-0 text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors" id="password" name="password" placeholder="••••••••" type="password"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-900 mb-1.5" for="confirmPassword">
+                Confirm
+              </label>
+<input class="w-full rounded-lg bg-inputBg border-transparent focus:border-brandGreen-600 focus:bg-white focus:ring-0 text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors" id="confirmPassword" name="confirmPassword" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Terms and Privacy Note -->
+<p class="text-xs text-slate-500 pt-1 leading-normal">
+            By continuing you agree to the Terms and Privacy Policy.
+          </p>
+<!-- Submit Button -->
+<div class="pt-2">
+<button class="w-full bg-brandGreen-600 hover:bg-brandGreen-700 text-white font-medium text-sm py-3 px-4 rounded-lg shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brandGreen-600" type="submit">
+              Create account
+            </button>
+</div>
+<!-- Sign-in Link -->
+<div class="text-center pt-2">
+<span class="text-xs sm:text-sm text-slate-600">
+              Already have an account? 
+              <a class="text-brandGreen-600 hover:text-brandGreen-700 font-medium transition-colors" href="#">
+                Sign in
+              </a>
+</span>
+</div>
+</form>
+</div>
+</section>
+<!-- END: RightFormSection -->
+</main>
+<!-- END: MainContainer -->
+</body></html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"on-secondary-container":"#4b637e","inverse-surface":"#213145","on-error":"#ffffff","error-container":"#ffdad6","error":"#ba1a1a","primary-fixed-dim":"#8ad6b5","primary":"#00523a","on-background":"#0b1c30","secondary-fixed":"#d1e4ff","tertiary-fixed":"#ffddb8","on-tertiary-container":"#ffd29e","surface-container":"#e5eeff","on-tertiary-fixed":"#2a1700","surface-tint":"#1b6b50","background":"#f8f9ff","secondary-container":"#c7dfff","primary-fixed":"#a6f2d0","surface-container-highest":"#d3e4fe","primary-container":"#1b6b50","surface-bright":"#f8f9ff","secondary":"#49607c","on-error-container":"#93000a","on-primary-fixed":"#002115","tertiary":"#663f00","surface-variant":"#d3e4fe","secondary-fixed-dim":"#b0c9e8","surface-container-lowest":"#ffffff","inverse-primary":"#8ad6b5","on-primary-container":"#9de9c7","on-secondary-fixed-variant":"#314863","surface-container-high":"#dce9ff","tertiary-container":"#865400","on-primary":"#ffffff","inverse-on-surface":"#eaf1ff","on-secondary-fixed":"#011d35","on-secondary":"#ffffff","outline":"#6f7973","surface-container-low":"#eff4ff","on-surface-variant":"#3f4944","surface-dim":"#cbdbf5","outline-variant":"#bec9c2","on-tertiary":"#ffffff","surface":"#f8f9ff","tertiary-fixed-dim":"#ffb95f","on-surface":"#0b1c30","on-tertiary-fixed-variant":"#653e00","on-primary-fixed-variant":"#00513a"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-sm":"0.5rem","space-xl":"2rem","gutter":"1rem","margin":"1rem","space-xs":"0.25rem","space-lg":"1.5rem","space-md":"1rem"},"fontFamily":{"label-sm":["Inter"],"body-sm":["Inter"],"headline-sm":["Inter"],"body-md":["Inter"],"label-md":["Inter"],"label-lg":["Inter"],"headline-md":["Inter"],"headline-lg":["Inter"],"headline-lg-mobile":["Inter"],"body-lg":["Inter"]},"fontSize":{"label-sm":["11px",{"lineHeight":"14px","fontWeight":"600"}],"body-sm":["12px",{"lineHeight":"16px","fontWeight":"400"}],"headline-sm":["18px",{"lineHeight":"24px","fontWeight":"600"}],"body-md":["14px",{"lineHeight":"20px","fontWeight":"400"}],"label-md":["12px",{"lineHeight":"16px","fontWeight":"500"}],"label-lg":["14px",{"lineHeight":"20px","fontWeight":"600"}],"headline-md":["22px",{"lineHeight":"28px","fontWeight":"600"}],"headline-lg":["32px",{"lineHeight":"40px","fontWeight":"700"}],"headline-lg-mobile":["26px",{"lineHeight":"32px","fontWeight":"700"}],"body-lg":["16px",{"lineHeight":"24px","fontWeight":"400"}]}}}};</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 bottom-0 w-60 z-50 bg-surface-container-lowest border-r border-outline-variant flex flex-col justify-between select-none"><div class="flex flex-col"><div class="h-14 px-space-md flex items-center gap-space-sm border-b border-outline-variant"><div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-headline-sm text-headline-sm"><span class="material-symbols-outlined text-headline-sm">school</span></div><div class="flex flex-col leading-tight"><span class="font-label-lg text-label-lg text-on-surface font-bold tracking-tight">Pathway</span><span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Student Portal</span></div></div><nav class="px-space-sm py-space-md flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-label-lg rounded-lg"><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">grid_view</span><span class="font-label-md text-label-md">Dashboard</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="explore-internships" href="#"><span class="material-symbols-outlined text-[20px]">explore</span><span class="font-label-md text-label-md">Explore Internships</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="my-internships" href="#"><span class="material-symbols-outlined text-[20px]">work</span><span class="font-label-md text-label-md">My Internships</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="my-submissions" href="#"><span class="material-symbols-outlined text-[20px]">task</span><span class="font-label-md text-label-md">My Submissions</span></a><a class="flex items-center justify-between px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="notifications" href="#"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="font-label-md text-label-md">Notifications</span></div><span class="h-5 min-w-[20px] px-1.5 rounded-full bg-error text-on-error font-label-sm text-label-sm flex items-center justify-center font-bold">3</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="certificates" href="#"><span class="material-symbols-outlined text-[20px]">military_tech</span><span class="font-label-md text-label-md">Certificates</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="my-profile" href="#"><span class="material-symbols-outlined text-[20px]">person</span><span class="font-label-md text-label-md">My Profile</span></a><a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span class="font-label-md text-label-md">Settings</span></a></nav></div><div class="p-space-sm border-t border-outline-variant"><div class="p-space-sm rounded-lg bg-surface-container-low flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-inverse-surface text-inverse-on-surface flex items-center justify-center font-label-lg text-label-lg font-bold shrink-0">AS</div><div class="min-w-0 flex-1"><p class="font-label-md text-label-md text-on-surface font-semibold truncate">Abhay Sharma</p><p class="font-body-sm text-body-sm text-on-surface-variant truncate">BBA · TU</p><p class="font-body-sm text-body-sm text-outline truncate">Kathmandu, Nepal</p></div></div></div></aside><div class="pl-60 min-h-screen flex flex-col"><header class="fixed top-0 left-60 right-0 h-14 z-40 bg-surface-container-lowest border-b border-outline-variant flex items-center justify-between px-space-lg"><nav class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md"><a class="text-on-surface-variant hover:text-on-surface transition-colors" data-path="dashboard" href="#">Student Portal</a><span class="material-symbols-outlined text-outline text-[16px]">chevron_right</span><span class="text-on-surface font-semibold">Overview</span></nav><div class="flex items-center gap-space-md"><button class="relative p-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-error ring-2 ring-surface-container-lowest"></span></button><div class="flex items-center gap-space-sm pl-space-sm border-l border-outline-variant"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-label-md text-label-md text-on-surface leading-none">Abhay Sharma</span><span class="font-body-sm text-body-sm text-on-surface-variant leading-none mt-0.5">Student</span></div></div></div></header><main class="w-full pt-14 flex-1 bg-surface"><div class="max-w-7xl mx-auto p-space-lg"><div class="flex flex-col w-full">
+<!-- Sub-Header / Breadcrumb Path -->
+<div class="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md mb-space-md">
+<a class="hover:text-primary transition-colors" href="#">Explore internships</a>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Technology &amp; Development</a>
+<span class="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
+<span class="text-on-surface font-semibold">Frontend Development Internship</span>
+</div>
+<!-- Header Banner Section -->
+<section class="flex flex-col gap-space-sm mb-space-xl">
+<div class="flex flex-wrap items-center gap-space-sm">
+<span class="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm tracking-wide">
+        Technology &amp; Development
+      </span>
+<span class="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+        Beginner
+      </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 ml-1">
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant"></span>
+        8 tasks · ~6 weeks · English / Nepali support
+      </span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1">
+      Frontend Development Internship
+    </h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
+      Build real interfaces from wireframes to deployment. You will practice semantic HTML, modern CSS, responsive design, and basic JavaScript through structured, reviewable assignments.
+    </p>
+</section>
+<!-- Two-Column Layout Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column: Syllabus & Learning Architecture (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Card: What you will practice -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center gap-space-sm mb-space-md">
+<span class="material-symbols-outlined text-primary text-[22px]">code</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">What you will practice</h2>
+</div>
+<div class="flex flex-wrap gap-2.5">
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">HTML &amp; CSS</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">Responsive design</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">JavaScript basics</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">Git &amp; GitHub</span>
+<span class="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md">Accessibility</span>
+</div>
+</section>
+<!-- Card: Program Structure / 8-task Roadmap -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Program structure</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">8 sequential milestones reviewed by technical mentors</p>
+</div>
+<span class="font-label-md text-label-md text-primary font-semibold bg-surface-container px-2.5 py-1 rounded-lg">2 of 8 Completed</span>
+</div>
+<div class="flex flex-col gap-space-sm">
+<!-- Task 1: Portfolio page -->
+<div class="group flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">1. Portfolio page with semantic HTML</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">upload_file</span> File upload
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm">Approved</span>
+</div>
+</div>
+<!-- Task 2: CSS layout -->
+<div class="group flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">2. CSS layout — flexbox &amp; grid</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">link</span> GitHub URL
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm">Approved</span>
+</div>
+</div>
+<!-- Task 3: Responsive landing page (Active / In Progress) -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container shadow-xs">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
+                3
+              </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">3. Responsive landing page</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px] text-outline">link</span> GitHub URL
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> In progress
+              </span>
+</div>
+</div>
+<!-- Task 4: JavaScript interactions (Locked) -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest opacity-75">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+                4
+              </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">4. JavaScript interactions</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px]">code_blocks</span> Code + demo
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">lock</span> Locked
+            </div>
+</div>
+<!-- Task 5: Interactive dashboard widget -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest opacity-75">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+                5
+              </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">5. Interactive dashboard widget</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px]">widgets</span> GitHub repository + preview
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">lock</span> Locked
+            </div>
+</div>
+<!-- Task 6: API consumption & state -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest opacity-75">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+                6
+              </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">6. API consumption &amp; state handling</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px]">api</span> Live deployment
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">lock</span> Locked
+            </div>
+</div>
+<!-- Task 7: Performance & accessibility audit -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest opacity-75">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+                7
+              </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">7. Performance &amp; accessibility audit</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px]">speed</span> Lighthouse audit PDF
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">lock</span> Locked
+            </div>
+</div>
+<!-- Task 8: Capstone deployment -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-lowest opacity-75">
+<div class="flex items-center gap-space-md">
+<div class="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
+                8
+              </div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface">8. Capstone deployment &amp; presentation</span>
+<span class="font-body-sm text-body-sm text-outline flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[15px]">rocket_launch</span> Full project + video walkthrough
+                </span>
+</div>
+</div>
+<div class="flex items-center gap-1 text-outline font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">lock</span> Locked
+            </div>
+</div>
+</div>
+</section>
+<!-- Card: How evaluation works -->
+<section class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-start gap-space-md">
+<div class="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">fact_check</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">How evaluation works</h3>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              An administrator reviews each submission against the published rubric, then approves it or requests revision with written feedback. Complete all required tasks to become eligible for a certificate.
+            </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Enrollment & Meta Card (4 cols) -->
+<div class="lg:col-span-4 sticky top-20">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col gap-space-md">
+<!-- Pricing Banner -->
+<div class="flex flex-col">
+<div class="flex items-baseline justify-between">
+<span class="font-headline-lg text-headline-lg text-on-surface font-bold">Free</span>
+<span class="px-2 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm">Enrolled</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Open enrollment · Self-paced</p>
+</div>
+<!-- Action CTAs -->
+<div class="flex flex-col gap-space-xs mt-1">
+<a class="w-full py-3 px-4 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary transition-colors text-center shadow-sm" data-path="my-submissions" href="#">
+<span>Continue to Task 3</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<button class="w-full py-2.5 px-4 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px] text-outline">download</span>
+<span>Download syllabus</span>
+</button>
+</div>
+<!-- Progress Overview Widget -->
+<div class="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-2 mt-1">
+<div class="flex justify-between items-center text-on-surface font-label-md text-label-md">
+<span>Your Progress</span>
+<span class="font-bold text-primary">25%</span>
+</div>
+<div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+<div class="h-full bg-primary rounded-full transition-all duration-500" style="width: 25%;"></div>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">2 of 8 tasks approved by your mentor</p>
+</div>
+<!-- Key Metadata List -->
+<div class="flex flex-col gap-space-md pt-space-sm mt-1">
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px] mt-0.5">schedule</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Workload</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">4–6 hrs / week</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px] mt-0.5">description</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Submission</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">GitHub URL, files, write-ups</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px] mt-0.5">military_tech</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Certificate</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">On completing all 8 tasks</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px] mt-0.5">psychology</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Prerequisites</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Basic computer skills</span>
+</div>
+</div>
+</div>
+<!-- Mentor Support Callout -->
+<div class="bg-surface-container rounded-lg p-space-sm flex items-center gap-space-sm mt-2">
+<div class="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">support_agent</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-sm text-label-sm text-on-surface font-semibold truncate">Mentor Support Available</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant text-[11px] truncate">English &amp; Nepali languages</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></div></main></div></body></html>
