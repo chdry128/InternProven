@@ -3,10 +3,19 @@ import { createRoot } from 'react-dom/client';
 import { StudentLayout } from './layouts/student-layout';
 import { DashboardPage } from './pages/student/Dashboard';
 import { ExploreInternshipsPage } from './pages/student/ExploreInternships';
+import { InternshipDetailPage } from './pages/student/InternshipDetail';
 import '../css/app.css';
 
 const App: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>('dashboard');
+  const [selectedSlug, setSelectedSlug] = useState<string | undefined>(undefined);
+
+  const handleNavigate = (path: string, slug?: string) => {
+    setCurrentPath(path);
+    if (slug) {
+      setSelectedSlug(slug);
+    }
+  };
 
   const getBreadcrumbs = (path: string) => {
     switch (path) {
@@ -55,9 +64,11 @@ const App: React.FC = () => {
   const renderContent = () => {
     switch (currentPath) {
       case 'dashboard':
-        return <DashboardPage onNavigate={setCurrentPath} />;
+        return <DashboardPage onNavigate={handleNavigate} />;
       case 'explore_internships':
-        return <ExploreInternshipsPage onNavigate={setCurrentPath} />;
+        return <ExploreInternshipsPage onNavigate={handleNavigate} />;
+      case 'internship_detail':
+        return <InternshipDetailPage slug={selectedSlug} onNavigate={handleNavigate} />;
       default:
         return (
           <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-surface-container-lowest rounded-xl border border-outline-variant/30">
@@ -86,7 +97,7 @@ const App: React.FC = () => {
   return (
     <StudentLayout
       currentPath={currentPath}
-      onNavigate={setCurrentPath}
+      onNavigate={handleNavigate}
       breadcrumbs={getBreadcrumbs(currentPath)}
     >
       {renderContent()}
