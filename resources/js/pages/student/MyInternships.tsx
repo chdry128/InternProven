@@ -1,7 +1,8 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 
 export interface MyInternshipsPageProps {
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 type TabFilter = 'all' | 'in-progress' | 'awaiting' | 'completed';
@@ -23,6 +24,7 @@ interface EnrolledProgram {
 }
 
 export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
   const [activeTab, setActiveTab] = useState<TabFilter>('all');
   const [contactMentorNotice, setContactMentorNotice] = useState(false);
 
@@ -221,14 +223,14 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate
                 <>
                   <button
                     type="button"
-                    onClick={() => onNavigate('task_workspace')}
+                    onClick={() => nav('task_workspace')}
                     className="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold"
                   >
                     Continue
                   </button>
                   <button
                     type="button"
-                    onClick={() => onNavigate('internship_detail', prog.slug)}
+                    onClick={() => nav('internship_detail', prog.slug)}
                     className="py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium"
                   >
                     View program
@@ -239,7 +241,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate
               {prog.status === 'awaiting' && (
                 <button
                   type="button"
-                  onClick={() => onNavigate('submission_detail_and_feedback')}
+                  onClick={() => nav('submission_detail_and_feedback')}
                   className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium"
                 >
                   View status
@@ -249,7 +251,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate
               {prog.status === 'completed' && (
                 <button
                   type="button"
-                  onClick={() => onNavigate('certificates')}
+                  onClick={() => nav('certificates')}
                   className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2 cursor-pointer font-medium"
                 >
                   <span className="material-symbols-outlined text-[18px]">download</span>
@@ -281,7 +283,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('explore_internships')}
+            onClick={() => nav('explore_internships')}
             className="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors whitespace-nowrap shadow-sm cursor-pointer font-semibold shrink-0"
           >
             Explore Internships
@@ -332,3 +334,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate
     </div>
   );
 };
+
+export default MyInternshipsPage;
+
+

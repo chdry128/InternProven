@@ -9,12 +9,15 @@ import { RecommendedInternships } from '../../components/dashboard/recommended-i
 import { DashboardStatsGrid } from '../../components/dashboard/stats-grid';
 import { UpcomingDeadlines, DeadlineItem } from '../../components/dashboard/upcoming-deadlines';
 import { RecentActivity } from '../../components/dashboard/recent-activity';
+import { navigateTo } from '../../lib/navigation';
 
 export interface DashboardPageProps {
-  onNavigate: (path: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
+
   // Active featured program: Frontend Development
   const featuredProgram = mockInternships.find((i) => i.featured) || mockInternships[0];
 
@@ -48,16 +51,17 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-            Good morning, {mockCurrentUser.name.split(' ')[0]}
+            Welcome back, {mockCurrentUser.name.split(' ')[0]} 👋
           </h1>
-          <p className="font-body-md text-body-md text-secondary mt-1">
-            Build practical skills, complete real assignments, and track your progress.
+          <p className="font-body-md text-body-md text-on-surface-variant mt-0.5">
+            You are enrolled in 2 active internships. Keep up the consistent progress!
           </p>
         </div>
-        <div className="flex items-center gap-3">
+
+        <div className="flex items-center gap-space-sm shrink-0">
           <button
             type="button"
-            onClick={() => onNavigate('explore_internships')}
+            onClick={() => nav('explore_internships')}
             className="inline-flex items-center gap-2 px-space-md py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-lg text-label-lg transition-all shadow-sm cursor-pointer"
           >
             <span className="material-symbols-outlined text-[18px]">add</span>
@@ -73,21 +77,21 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
           {/* Active Journey Featured Hero Card (Dark Navy) */}
           <DashboardHeroCard
             program={featuredProgram}
-            onContinue={() => onNavigate('task_workspace')}
-            onViewDetails={() => onNavigate('internship_detail')}
+            onContinue={() => nav('task_workspace')}
+            onViewDetails={() => nav('internship_detail')}
           />
 
           {/* Your Next Task Card */}
           <NextTaskCard
             task={nextTask}
-            onStartTask={() => onNavigate('task_workspace')}
+            onStartTask={() => nav('task_workspace')}
           />
 
           {/* Recommended Internships Section */}
           <RecommendedInternships
             programs={recommendedPrograms}
-            onViewAll={() => onNavigate('explore_internships')}
-            onSelectProgram={() => onNavigate('internship_detail')}
+            onViewAll={() => nav('explore_internships')}
+            onSelectProgram={() => nav('internship_detail')}
           />
         </div>
 
@@ -104,17 +108,19 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
           {/* Upcoming Deadlines */}
           <UpcomingDeadlines
             deadlines={deadlines}
-            onSelectDeadline={() => onNavigate('task_workspace')}
+            onSelectDeadline={() => nav('task_workspace')}
           />
 
           {/* Recent Activity Feed */}
           <RecentActivity
             activities={mockNotifications}
-            onViewAll={() => onNavigate('notifications')}
-            onSelectActivity={(link) => onNavigate(link || 'notifications')}
+            onViewAll={() => nav('notifications')}
+            onSelectActivity={(link) => nav(link || 'notifications')}
           />
         </div>
       </div>
     </div>
   );
 };
+
+export default DashboardPage;

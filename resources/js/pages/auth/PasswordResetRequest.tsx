@@ -1,10 +1,12 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 
 interface PasswordResetRequestProps {
-  onNavigate: (path: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
 export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
@@ -26,21 +28,21 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span className="font-medium text-slate-300">Auth Suite:</span>
         <button
-          onClick={() => onNavigate('sign_in')}
+          onClick={() => nav('sign_in')}
           className="text-slate-300 hover:text-white"
         >
           Sign In
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('password_reset_confirmation')}
+          onClick={() => nav('password_reset_confirmation')}
           className="text-slate-300 hover:text-white"
         >
           Reset Confirm
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('dashboard')}
+          onClick={() => nav('dashboard')}
           className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
         >
           Enter Student Portal
@@ -103,7 +105,7 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
               {/* Demo shortcut to next step */}
               <button
                 type="button"
-                onClick={() => onNavigate('password_reset_confirmation')}
+                onClick={() => nav('password_reset_confirmation')}
                 className="w-full py-3 px-4 rounded-lg bg-[#1A7A61] hover:bg-[#14634E] text-white font-medium text-[14px] transition-colors shadow-sm flex items-center justify-center gap-2"
               >
                 <span>Continue to Set New Password</span>
@@ -164,7 +166,7 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
               <div className="text-center pt-1">
                 <button
                   type="button"
-                  onClick={() => onNavigate('sign_in')}
+                  onClick={() => nav('sign_in')}
                   className="text-[13px] font-medium text-[#1A7A61] hover:text-[#14634E] hover:underline transition-colors"
                 >
                   Back to sign in
@@ -177,3 +179,7 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
     </div>
   );
 };
+
+export default PasswordResetRequestPage;
+
+

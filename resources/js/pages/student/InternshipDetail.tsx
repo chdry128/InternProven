@@ -1,15 +1,17 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 import { mockInternships } from '../../data/mock-internships';
 
 export interface InternshipDetailPageProps {
   slug?: string;
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
   slug,
   onNavigate,
 }) => {
+  const nav = onNavigate || navigateTo;
   const [isEnrolledLocal, setIsEnrolledLocal] = useState<boolean>(true);
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
 
@@ -93,7 +95,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
       <div className="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md mb-space-md flex-wrap">
         <button
           type="button"
-          onClick={() => onNavigate('explore_internships')}
+          onClick={() => nav('explore_internships')}
           className="hover:text-primary transition-colors cursor-pointer"
         >
           Explore internships
@@ -187,7 +189,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
                   }`}
                   onClick={() => {
                     if (task.status === 'in_progress' || task.status === 'approved') {
-                      onNavigate('task_workspace');
+                      nav('task_workspace');
                     }
                   }}
                 >
@@ -295,7 +297,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
               {isEnrolledLocal ? (
                 <button
                   type="button"
-                  onClick={() => onNavigate('task_workspace')}
+                  onClick={() => nav('task_workspace')}
                   className="w-full py-3 px-4 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary transition-colors text-center shadow-sm cursor-pointer font-semibold"
                 >
                   <span>Continue to Task 3</span>
@@ -418,3 +420,6 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
     </div>
   );
 };
+
+export default InternshipDetailPage;
+

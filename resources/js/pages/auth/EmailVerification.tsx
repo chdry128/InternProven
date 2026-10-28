@@ -1,14 +1,16 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState, useEffect } from 'react';
 
 interface EmailVerificationProps {
   email?: string;
-  onNavigate: (path: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
 export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
   email = 'abhay@example.com',
   onNavigate,
 }) => {
+  const nav = onNavigate || navigateTo;
   const [secondsLeft, setSecondsLeft] = useState(42);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
 
@@ -36,21 +38,21 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span className="font-medium text-slate-300">Auth Suite:</span>
         <button
-          onClick={() => onNavigate('sign_in')}
+          onClick={() => nav('sign_in')}
           className="text-slate-300 hover:text-white"
         >
           Sign In
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('registration')}
+          onClick={() => nav('registration')}
           className="text-slate-300 hover:text-white"
         >
           Register
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('dashboard')}
+          onClick={() => nav('dashboard')}
           className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
         >
           Enter Student Portal
@@ -126,7 +128,7 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
           {/* Return Navigation */}
           <div className="mt-7 flex flex-col items-center gap-2">
             <button
-              onClick={() => onNavigate('sign_in')}
+              onClick={() => nav('sign_in')}
               className="inline-block text-sm font-medium text-[#1c735b] hover:text-[#135442] hover:underline focus:outline-none transition-colors"
               data-purpose="back-to-signin-link"
             >
@@ -135,7 +137,7 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
 
             {/* Quick simulator helper */}
             <button
-              onClick={() => onNavigate('dashboard')}
+              onClick={() => nav('dashboard')}
               className="mt-3 text-xs text-slate-400 hover:text-slate-600 underline flex items-center gap-1"
             >
               <span className="material-symbols-outlined text-[14px]">verified</span>
@@ -147,3 +149,7 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
     </div>
   );
 };
+
+export default EmailVerificationPage;
+
+

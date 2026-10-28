@@ -43,3 +43,4 @@ class HandleInertiaRequests extends Middleware
         ];
     }
 }
+

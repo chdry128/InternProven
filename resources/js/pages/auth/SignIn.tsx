@@ -1,10 +1,12 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 
 interface SignInProps {
-  onNavigate: (path: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
 export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
   const [email, setEmail] = useState('abhay@example.com');
   const [password, setPassword] = useState('secretpassword');
   const [showPassword, setShowPassword] = useState(false);
@@ -21,7 +23,7 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
       setIsSubmitting(false);
       setFeedbackMessage('Sign in successful! Redirecting to dashboard...');
       setTimeout(() => {
-        onNavigate('dashboard');
+        nav('dashboard');
       }, 700);
     }, 600);
   };
@@ -33,21 +35,21 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span className="font-medium text-slate-300">Auth Suite:</span>
         <button
-          onClick={() => onNavigate('sign_in')}
+          onClick={() => nav('sign_in')}
           className="text-white hover:text-emerald-300 font-semibold underline underline-offset-2"
         >
           Sign In
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('registration')}
+          onClick={() => nav('registration')}
           className="text-slate-300 hover:text-white"
         >
           Register
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('dashboard')}
+          onClick={() => nav('dashboard')}
           className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
         >
           Enter Student Portal
@@ -208,14 +210,14 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
             <div className="flex items-center justify-between pt-2 text-sm" data-purpose="supplementary-links">
               <button
                 type="button"
-                onClick={() => onNavigate('password_reset_request')}
+                onClick={() => nav('password_reset_request')}
                 className="font-medium text-[#1B6B50] hover:text-[#155842] transition-colors focus:underline outline-none"
               >
                 Forgot password?
               </button>
               <button
                 type="button"
-                onClick={() => onNavigate('registration')}
+                onClick={() => nav('registration')}
                 className="font-medium text-[#1B6B50] hover:text-[#155842] transition-colors focus:underline outline-none"
               >
                 Create account
@@ -227,3 +229,7 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
     </main>
   );
 };
+
+export default SignInPage;
+
+

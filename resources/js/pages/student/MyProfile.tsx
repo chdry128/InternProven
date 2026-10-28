@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { mockCurrentUser } from '../../data/mock-user';
 
 export interface MyProfilePageProps {
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
@@ -306,3 +306,7 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
     </div>
   );
 };
+
+export default MyProfilePage;
+
+

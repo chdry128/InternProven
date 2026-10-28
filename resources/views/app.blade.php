@@ -24,3 +24,4 @@
     @inertia
   </body>
 </html>
+

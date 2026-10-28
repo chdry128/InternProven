@@ -1,7 +1,8 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState, useMemo } from 'react';
 
 export interface MySubmissionsPageProps {
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 interface SubmissionRecord {
@@ -20,6 +21,7 @@ interface SubmissionRecord {
 }
 
 export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProgram, setSelectedProgram] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
@@ -327,7 +329,7 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
                       {sub.status === 'draft' ? (
                         <button
                           type="button"
-                          onClick={() => onNavigate('task_workspace')}
+                          onClick={() => nav('task_workspace')}
                           className="font-label-lg text-label-lg text-on-surface font-semibold hover:text-primary transition-colors cursor-pointer"
                         >
                           Continue
@@ -335,7 +337,7 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
                       ) : sub.status === 'revision' ? (
                         <button
                           type="button"
-                          onClick={() => onNavigate('submission_detail_and_feedback')}
+                          onClick={() => nav('submission_detail_and_feedback')}
                           className="font-label-lg text-label-lg text-tertiary hover:text-tertiary-container font-semibold transition-colors cursor-pointer"
                         >
                           View feedback
@@ -444,7 +446,7 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
                   type="button"
                   onClick={() => {
                     setActiveModalItem(null);
-                    onNavigate('submission_detail_and_feedback');
+                    nav('submission_detail_and_feedback');
                   }}
                   className="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md hover:bg-primary transition-colors cursor-pointer font-semibold shadow-sm"
                 >
@@ -458,3 +460,7 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
     </div>
   );
 };
+
+export default MySubmissionsPage;
+
+

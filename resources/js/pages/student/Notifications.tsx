@@ -1,7 +1,8 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 
 export interface NotificationsPageProps {
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 interface NotificationItemData {
@@ -15,6 +16,7 @@ interface NotificationItemData {
 }
 
 export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
   const [items, setItems] = useState<NotificationItemData[]>([
     {
       id: 'n_1',
@@ -71,7 +73,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
     setItems((prev) =>
       prev.map((i) => (i.id === item.id ? { ...i, isUnread: false } : i))
     );
-    onNavigate(item.targetPath);
+    nav(item.targetPath);
   };
 
   const unreadCount = items.filter((i) => i.isUnread).length;
@@ -193,3 +195,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
     </div>
   );
 };
+
+export default NotificationsPage;
+
+

@@ -1,3 +1,4 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 import { mockTasks } from '../../data/mock-tasks';
 import { mockInternships } from '../../data/mock-internships';
@@ -10,13 +11,14 @@ import { SubmissionFormWritten } from '../../components/tasks/submission-form-wr
 
 export interface TaskWorkspacePageProps {
   taskId?: string;
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
   taskId = 'task_fe_06',
   onNavigate,
 }) => {
+  const nav = onNavigate || navigateTo;
   const [selectedTaskId, setSelectedTaskId] = useState<string>(taskId);
   const [runStatus, setRunStatus] = useState<'idle' | 'running' | 'passed'>('idle');
   const [draftNotice, setDraftNotice] = useState<string | null>(null);
@@ -58,7 +60,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
         <nav className="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant flex-wrap">
           <button
             type="button"
-            onClick={() => onNavigate('my_internships')}
+            onClick={() => nav('my_internships')}
             className="hover:text-primary transition-colors cursor-pointer"
           >
             My internships
@@ -66,7 +68,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
           <span>/</span>
           <button
             type="button"
-            onClick={() => onNavigate('internship_detail', activeProgram.slug)}
+            onClick={() => nav('internship_detail', activeProgram.slug)}
             className="hover:text-primary transition-colors cursor-pointer"
           >
             {activeProgram.title}
@@ -152,7 +154,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
           </div>
           <button
             type="button"
-            onClick={() => onNavigate('my_submissions')}
+            onClick={() => nav('my_submissions')}
             className="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface font-label-sm text-label-sm hover:bg-surface-container-low transition-colors font-semibold"
           >
             View in Submissions
@@ -490,3 +492,6 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
     </div>
   );
 };
+
+export default TaskWorkspacePage;
+

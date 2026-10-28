@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { mockCurrentUser } from '../data/mock-user';
 import { mockNotifications } from '../data/mock-notifications';
 import { Avatar } from '../components/ui/avatar';
+import { navigateTo, getBreadcrumbsForPath } from '../lib/navigation';
 
 export interface StudentLayoutProps {
   currentPath: string;
-  onNavigate: (path: string) => void;
+  onNavigate?: (path: string) => void;
   breadcrumbs?: { label: string; path?: string }[];
   children: React.ReactNode;
 }
@@ -13,12 +14,13 @@ export interface StudentLayoutProps {
 export const StudentLayout: React.FC<StudentLayoutProps> = ({
   currentPath,
   onNavigate,
-  breadcrumbs = [{ label: 'Student Portal' }, { label: 'Workspace' }],
+  breadcrumbs,
   children,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
 
+  const activeBreadcrumbs = breadcrumbs || getBreadcrumbsForPath(currentPath);
   const unreadNotificationsCount = mockNotifications.filter((n) => !n.isRead).length;
 
   const navigationItems = [
@@ -38,7 +40,11 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
   ];
 
   const handleNavClick = (path: string) => {
-    onNavigate(path);
+    if (onNavigate) {
+      onNavigate(path);
+    } else {
+      navigateTo(path);
+    }
     setMobileMenuOpen(false);
   };
 
@@ -147,7 +153,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
               );
             })}
 
-            {/* Quick Link to Auth Switcher in Phase 1 Demo */}
+            {/* Quick Link to Auth Switcher */}
             <div className="pt-2 mt-2 border-t border-outline-variant/20">
               <button
                 onClick={() => handleNavClick('sign_in')}
@@ -196,7 +202,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
         <header className="hidden lg:flex fixed top-0 left-60 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/20 z-30 items-center justify-between px-space-lg">
           {/* Breadcrumbs */}
           <div className="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
-            {breadcrumbs.map((crumb, idx) => (
+            {activeBreadcrumbs.map((crumb, idx) => (
               <React.Fragment key={idx}>
                 {idx > 0 && (
                   <span className="material-symbols-outlined text-[16px] text-outline">
@@ -213,7 +219,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
                 ) : (
                   <span
                     className={
-                      idx === breadcrumbs.length - 1
+                      idx === activeBreadcrumbs.length - 1
                         ? 'text-on-surface font-label-md text-label-md font-semibold'
                         : ''
                     }

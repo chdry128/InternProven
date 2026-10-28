@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 export interface CertificatesPageProps {
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const CertificatesPage: React.FC<CertificatesPageProps> = () => {
@@ -354,3 +354,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = () => {
     </div>
   );
 };
+
+export default CertificatesPage;
+
+

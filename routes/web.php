@@ -67,3 +67,4 @@ Route::get('/forgot-password', function () {
 Route::get('/reset-password', function () {
     return Inertia::render('auth/PasswordResetConfirmation');
 })->name('password.reset');
+

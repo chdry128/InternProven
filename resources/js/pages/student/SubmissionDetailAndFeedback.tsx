@@ -1,12 +1,14 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 
 export interface SubmissionDetailAndFeedbackPageProps {
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedbackPageProps> = ({
   onNavigate,
 }) => {
+  const nav = onNavigate || navigateTo;
   const [showResubmitDropzone, setShowResubmitDropzone] = useState(false);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
   const [resubmitSuccessNotice, setResubmitSuccessNotice] = useState<string | null>(null);
@@ -24,7 +26,7 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
         <nav className="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md flex-wrap">
           <button
             type="button"
-            onClick={() => onNavigate('my_submissions')}
+            onClick={() => nav('my_submissions')}
             className="hover:text-on-surface transition-colors cursor-pointer"
           >
             Submissions
@@ -450,3 +452,6 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
     </div>
   );
 };
+
+export default SubmissionDetailAndFeedbackPage;
+

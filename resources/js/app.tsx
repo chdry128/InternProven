@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
+import { createInertiaApp } from '@inertiajs/react';
 import { StudentLayout } from './layouts/student-layout';
 import { DashboardPage } from './pages/student/Dashboard';
 import { ExploreInternshipsPage } from './pages/student/ExploreInternships';
@@ -36,7 +37,10 @@ const allScreens = [
   { id: 'password_reset_confirmation', label: 'Set New Password', group: 'Authentication', icon: 'password' },
 ];
 
-const App: React.FC = () => {
+/**
+ * Standalone Showcase App: used in Vite preview or static mode when not served via Laravel Inertia.
+ */
+const StandaloneShowcaseApp: React.FC = () => {
   const [currentPath, setCurrentPath] = useState<string>('dashboard');
   const [selectedSlug, setSelectedSlug] = useState<string | undefined>(undefined);
   const [switcherOpen, setSwitcherOpen] = useState(false);
@@ -56,44 +60,6 @@ const App: React.FC = () => {
     'password_reset_request',
     'password_reset_confirmation',
   ].includes(currentPath);
-
-  const getBreadcrumbs = (path: string) => {
-    switch (path) {
-      case 'dashboard':
-        return [{ label: 'Student Portal' }, { label: 'Workspace' }];
-      case 'explore_internships':
-        return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Explore Internships' }];
-      case 'internship_detail':
-        return [
-          { label: 'Student Portal', path: 'dashboard' },
-          { label: 'Explore', path: 'explore_internships' },
-          { label: 'Frontend Development Internship' },
-        ];
-      case 'my_internships':
-        return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Internships' }];
-      case 'task_workspace':
-        return [
-          { label: 'My Internships', path: 'my_internships' },
-          { label: 'Frontend Development', path: 'internship_detail' },
-          { label: 'Task 6 — Build a landing page' },
-        ];
-      case 'my_submissions':
-        return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Submissions' }];
-      case 'submission_detail_and_feedback':
-        return [
-          { label: 'My Submissions', path: 'my_submissions' },
-          { label: 'Submission Feedback' },
-        ];
-      case 'certificates':
-        return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Certificates' }];
-      case 'notifications':
-        return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Notifications' }];
-      case 'my_profile':
-        return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Profile' }];
-      default:
-        return [{ label: 'Student Portal' }, { label: path }];
-    }
-  };
 
   const renderAuthContent = () => {
     switch (currentPath) {
@@ -135,25 +101,7 @@ const App: React.FC = () => {
       case 'my_profile':
         return <MyProfilePage onNavigate={handleNavigate} />;
       default:
-        return (
-          <div className="flex flex-col items-center justify-center min-h-[50vh] p-8 text-center bg-surface-container-lowest rounded-xl border border-outline-variant/30">
-            <span className="material-symbols-outlined text-[48px] text-secondary mb-3">
-              pending
-            </span>
-            <h2 className="text-headline-md font-semibold text-on-surface capitalize">
-              {currentPath.replace(/_/g, ' ')}
-            </h2>
-            <p className="text-secondary max-w-md mt-1 mb-6">
-              This screen is queued in our conversion roadmap. You can return to the Dashboard.
-            </p>
-            <button
-              onClick={() => setCurrentPath('dashboard')}
-              className="px-5 py-2.5 rounded-lg bg-primary-container text-on-primary hover:bg-primary font-label-md transition-colors shadow-sm"
-            >
-              Return to Dashboard
-            </button>
-          </div>
-        );
+        return <DashboardPage onNavigate={handleNavigate} />;
     }
   };
 
@@ -269,11 +217,7 @@ const App: React.FC = () => {
       {isAuthPath ? (
         renderAuthContent()
       ) : (
-        <StudentLayout
-          currentPath={currentPath}
-          onNavigate={handleNavigate}
-          breadcrumbs={getBreadcrumbs(currentPath)}
-        >
+        <StudentLayout currentPath={currentPath} onNavigate={handleNavigate}>
           {renderContent()}
         </StudentLayout>
       )}
@@ -281,12 +225,52 @@ const App: React.FC = () => {
   );
 };
 
-const container = document.getElementById('app');
-if (container) {
-  const root = createRoot(container);
+// Check mounting environment
+const appElement = document.getElementById('app');
+
+if (appElement?.hasAttribute('data-page')) {
+  // 1. Initialized by Laravel Inertia
+  createInertiaApp({
+    title: (title) => (title ? `${title} — Pathway` : 'Pathway — Student Portal'),
+    resolve: (name) => {
+      const pages = import.meta.glob<any>('./pages/**/*.tsx', { eager: true });
+      const pageModule = pages[`./pages/${name}.tsx`];
+      if (!pageModule) {
+        throw new Error(`Inertia page not found: ./pages/${name}.tsx`);
+      }
+      const page = pageModule.default || Object.values(pageModule)[0];
+
+      // Auto-wrap student portal pages in StudentLayout if not already wrapped
+      if (name.startsWith('student/') && page.layout === undefined) {
+        const screenId = name
+          .replace('student/', '')
+          .replace(/([A-Z])/g, '_$1')
+          .toLowerCase()
+          .replace(/^_/, '');
+
+        page.layout = (children: React.ReactNode) => (
+          <StudentLayout currentPath={screenId}>
+            {children}
+          </StudentLayout>
+        );
+      }
+
+      return page;
+    },
+    setup({ el, App, props }) {
+      createRoot(el).render(<App {...props} />);
+    },
+    progress: {
+      color: '#187A63',
+      showSpinner: true,
+    },
+  });
+} else if (appElement) {
+  // 2. Fallback standalone showcase mode (for static preview without Laravel backend)
+  const root = createRoot(appElement);
   root.render(
     <React.StrictMode>
-      <App />
+      <StandaloneShowcaseApp />
     </React.StrictMode>
   );
 }

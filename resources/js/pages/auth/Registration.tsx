@@ -1,10 +1,12 @@
+import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 
 interface RegistrationProps {
-  onNavigate: (path: string) => void;
+  onNavigate?: (path: string) => void;
 }
 
 export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -24,7 +26,7 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
     // Frontend UI simulation: navigate to verification screen
     setTimeout(() => {
       setIsSubmitting(false);
-      onNavigate('email_verification');
+      nav('email_verification');
     }, 500);
   };
 
@@ -35,21 +37,21 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         <span className="font-medium text-slate-300">Auth Suite:</span>
         <button
-          onClick={() => onNavigate('sign_in')}
+          onClick={() => nav('sign_in')}
           className="text-slate-300 hover:text-white"
         >
           Sign In
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('registration')}
+          onClick={() => nav('registration')}
           className="text-white hover:text-emerald-300 font-semibold underline underline-offset-2"
         >
           Register
         </button>
         <span className="text-slate-600">·</span>
         <button
-          onClick={() => onNavigate('dashboard')}
+          onClick={() => nav('dashboard')}
           className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
         >
           Enter Student Portal
@@ -217,7 +219,7 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
                 Already have an account?{' '}
                 <button
                   type="button"
-                  onClick={() => onNavigate('sign_in')}
+                  onClick={() => nav('sign_in')}
                   className="text-[#1D775B] hover:text-[#166049] font-medium transition-colors hover:underline"
                 >
                   Sign in
@@ -230,3 +232,7 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
     </main>
   );
 };
+
+export default RegistrationPage;
+
+

@@ -2,12 +2,15 @@ import React, { useState, useMemo } from 'react';
 import { mockInternships } from '../../data/mock-internships';
 import { InternshipCard } from '../../components/internships/internship-card';
 import { ExploreFilters } from '../../components/internships/explore-filters';
+import { navigateTo } from '../../lib/navigation';
 
 export interface ExploreInternshipsPageProps {
-  onNavigate: (path: string, slug?: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ onNavigate }) => {
+  const nav = onNavigate || navigateTo;
+
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDiscipline, setSelectedDiscipline] = useState('All disciplines');
   const [selectedLevel, setSelectedLevel] = useState('All levels');
@@ -48,36 +51,36 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ 
         <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
           Explore internships
         </h1>
-        <p className="font-body-lg text-body-lg text-on-surface-variant mt-1">
-          Find a program that matches your interests and build practical experience through structured
-          assignments.
+        <p className="font-body-md text-body-md text-on-surface-variant mt-1">
+          Structured virtual internships designed for Nepali students across Technology, Business,
+          Finance, and Cybersecurity.
         </p>
       </div>
 
-      {/* Search & Filter Controls */}
+      {/* Filter and Search Bar Section */}
       <ExploreFilters
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
         selectedDiscipline={selectedDiscipline}
-        onDisciplineChange={setSelectedDiscipline}
         selectedLevel={selectedLevel}
-        onLevelChange={setSelectedLevel}
         selectedSort={selectedSort}
-        onSortChange={setSelectedSort}
-        onClearFilters={handleClearFilters}
         totalFilteredCount={filteredPrograms.length}
         totalCount={mockInternships.length}
+        onSearchChange={setSearchQuery}
+        onDisciplineChange={setSelectedDiscipline}
+        onLevelChange={setSelectedLevel}
+        onSortChange={setSelectedSort}
+        onClearFilters={handleClearFilters}
       />
 
-      {/* 3-Column Internship Grid */}
+      {/* Internship Cards Grid */}
       {filteredPrograms.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg pb-space-xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md items-stretch">
           {filteredPrograms.map((program) => (
             <InternshipCard
               key={program.id}
               program={program}
-              onSelect={() => onNavigate('internship_detail', program.slug)}
-              onContinue={() => onNavigate('task_workspace', program.slug)}
+              onSelect={() => nav('internship_detail', program.slug)}
+              onContinue={() => nav('task_workspace', program.slug)}
             />
           ))}
         </div>
@@ -106,3 +109,6 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ 
     </div>
   );
 };
+
+export default ExploreInternshipsPage;
+
