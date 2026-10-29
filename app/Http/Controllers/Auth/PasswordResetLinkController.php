@@ -35,3 +35,4 @@ class PasswordResetLinkController extends Controller
         return back()->with('status', 'A password reset link has been sent to ' . $request->email . '. Please check your inbox.');
     }
 }
+

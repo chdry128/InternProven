@@ -39,3 +39,4 @@ class NewPasswordController extends Controller
         return redirect()->route('login')->with('status', 'Your password has been successfully reset! Please sign in with your new credentials.');
     }
 }
+
