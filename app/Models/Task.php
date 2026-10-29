@@ -53,3 +53,4 @@ class Task extends Model
         return $this->hasMany(Submission::class, 'task_id');
     }
 }
+

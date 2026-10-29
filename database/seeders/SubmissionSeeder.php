@@ -96,3 +96,4 @@ class SubmissionSeeder extends Seeder
         }
     }
 }
+

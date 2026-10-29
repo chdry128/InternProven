@@ -66,3 +66,4 @@ class NotificationSeeder extends Seeder
         }
     }
 }
+

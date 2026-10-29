@@ -91,3 +91,4 @@ class Internship extends Model
         return $this->hasMany(Certificate::class, 'internship_id');
     }
 }
+

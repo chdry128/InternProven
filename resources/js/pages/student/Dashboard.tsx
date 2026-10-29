@@ -3,6 +3,9 @@ import { mockCurrentUser } from '../../data/mock-user';
 import { mockInternships } from '../../data/mock-internships';
 import { mockTasks } from '../../data/mock-tasks';
 import { mockNotifications } from '../../data/mock-notifications';
+import { UserProfile } from '../../types/user';
+import { InternshipProgram } from '../../types/internship';
+import { InternshipTask } from '../../types/task';
 import { DashboardHeroCard } from '../../components/dashboard/hero-card';
 import { NextTaskCard } from '../../components/dashboard/next-task-card';
 import { RecommendedInternships } from '../../components/dashboard/recommended-internships';
@@ -12,23 +15,43 @@ import { RecentActivity } from '../../components/dashboard/recent-activity';
 import { navigateTo } from '../../lib/navigation';
 
 export interface DashboardPageProps {
+  user?: UserProfile;
+  featuredProgram?: InternshipProgram;
+  nextTask?: InternshipTask;
+  recommendedPrograms?: InternshipProgram[];
+  deadlines?: DeadlineItem[];
+  stats?: {
+    activeCount: number;
+    completedCount: number;
+    hoursLearned: number;
+    certificatesCount: number;
+  };
   onNavigate?: (path: string, slug?: string) => void;
 }
 
-export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
+export const DashboardPage: React.FC<DashboardPageProps> = ({
+  user,
+  featuredProgram: propFeaturedProgram,
+  nextTask: propNextTask,
+  recommendedPrograms: propRecommendedPrograms,
+  deadlines: propDeadlines,
+  stats,
+  onNavigate,
+}) => {
   const nav = onNavigate || navigateTo;
+  const currentUser = user || mockCurrentUser;
 
   // Active featured program: Frontend Development
-  const featuredProgram = mockInternships.find((i) => i.featured) || mockInternships[0];
+  const featuredProgram = propFeaturedProgram || mockInternships.find((i) => i.featured) || mockInternships[0];
 
   // Next task: Task 6 (Frontend)
-  const nextTask = mockTasks.find((t) => t.id === 'task_fe_06') || mockTasks[0];
+  const nextTask = propNextTask || mockTasks.find((t) => t.id === 'task_fe_06') || mockTasks[0];
 
   // Recommended programs (Cybersecurity, Accounting, Digital Marketing)
-  const recommendedPrograms = mockInternships.filter((i) => i.recommended);
+  const recommendedPrograms = propRecommendedPrograms || mockInternships.filter((i) => i.recommended);
 
   // Deadlines
-  const deadlines: DeadlineItem[] = [
+  const defaultDeadlines: DeadlineItem[] = [
     {
       id: 'task_fe_06',
       title: 'Landing page build',
@@ -44,6 +67,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
       isUrgent: false,
     },
   ];
+  const deadlines = propDeadlines || defaultDeadlines;
 
   return (
     <div className="flex flex-col w-full gap-space-lg pb-10">
@@ -51,10 +75,10 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight">
-            Welcome back, {mockCurrentUser.name.split(' ')[0]} 👋
+            Welcome back, {currentUser.name.split(' ')[0]} 👋
           </h1>
           <p className="font-body-md text-body-md text-on-surface-variant mt-0.5">
-            You are enrolled in 2 active internships. Keep up the consistent progress!
+            You are enrolled in {stats?.activeCount ?? 2} active internships. Keep up the consistent progress!
           </p>
         </div>
 
@@ -99,23 +123,20 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ onNavigate }) => {
         <div className="lg:col-span-4 flex flex-col gap-space-lg">
           {/* Internship Progress 2x2 Grid */}
           <DashboardStatsGrid
-            activeCount={2}
+            activeCount={stats?.activeCount ?? 2}
             awaitingReviewCount={1}
             needsRevisionCount={1}
-            completedCount={1}
+            completedCount={stats?.completedCount ?? 0}
           />
 
-          {/* Upcoming Deadlines */}
-          <UpcomingDeadlines
-            deadlines={deadlines}
-            onSelectDeadline={() => nav('task_workspace')}
-          />
+          {/* Upcoming Deadlines Widget */}
+          <UpcomingDeadlines deadlines={deadlines} />
 
           {/* Recent Activity Feed */}
           <RecentActivity
             activities={mockNotifications}
             onViewAll={() => nav('notifications')}
-            onSelectActivity={(link) => nav(link || 'notifications')}
+            onSelectActivity={(path) => nav(path || 'notifications')}
           />
         </div>
       </div>

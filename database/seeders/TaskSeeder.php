@@ -253,3 +253,4 @@ class TaskSeeder extends Seeder
         }
     }
 }
+

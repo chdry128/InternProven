@@ -1,11 +1,7 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState, useMemo } from 'react';
 
-export interface MySubmissionsPageProps {
-  onNavigate?: (path: string, slug?: string) => void;
-}
-
-interface SubmissionRecord {
+export interface SubmissionRecord {
   id: string;
   uid: string;
   taskTitle: string;
@@ -20,14 +16,22 @@ interface SubmissionRecord {
   reviewer: string;
 }
 
-export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate }) => {
+export interface MySubmissionsPageProps {
+  submissions?: SubmissionRecord[];
+  onNavigate?: (path: string, slug?: string) => void;
+}
+
+export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({
+  submissions: propSubmissions,
+  onNavigate,
+}) => {
   const nav = onNavigate || navigateTo;
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedProgram, setSelectedProgram] = useState('all');
   const [selectedStatus, setSelectedStatus] = useState('all');
   const [activeModalItem, setActiveModalItem] = useState<SubmissionRecord | null>(null);
 
-  const submissions: SubmissionRecord[] = [
+  const defaultSubmissions: SubmissionRecord[] = [
     {
       id: 'sub_1',
       uid: '#FE-05-92',
@@ -51,32 +55,47 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
       programKey: 'market',
       submittedAt: 'Oct 24 · v2',
       status: 'review',
-      statusLabel: 'Under review',
-      icon: 'query_stats',
+      statusLabel: 'In review',
+      icon: 'bar_chart',
       feedbackNotes:
-        'Your assessment draft is currently in queue with the academic mentor team. Standard turnaround time is 24-48 hours.',
-      evaluation: 'Pending Evaluation',
-      reviewer: 'Mentor Review Queue',
+        'Submission received and dispatched to evaluation panel. Estimated completion within 24 business hours.',
+      evaluation: 'Pending Review',
+      reviewer: 'Dr. Aarav Sharma',
     },
     {
       id: 'sub_3',
-      uid: '#DM-04-18',
+      uid: '#WD-04-18',
       taskTitle: 'Task 4 — SEO audit report',
       program: 'Digital Marketing',
       programKey: 'marketing',
       submittedAt: 'Oct 22 · v2',
       status: 'revision',
       statusLabel: 'Revision requested',
-      icon: 'campaign',
+      icon: 'search',
       feedbackNotes:
-        'Missing canonical tag checklist and the Core Web Vitals assessment section needs metrics for mobile layout shift (CLS). Please re-submit v3 before Friday.',
-      evaluation: 'Needs Revision',
-      reviewer: 'Sarita Thapa (Supervisor)',
+        'Re-inspect meta tag density calculations and expand competitor keyword overlap section. Review rubric guidelines.',
+      evaluation: 'Needs Revision (2/4 Criteria)',
+      reviewer: 'Er. Sandhya Adhikari',
     },
     {
       id: 'sub_4',
-      uid: '#AC-02-05',
-      taskTitle: 'Task 2 — Ledger setup',
+      uid: '#DS-02-09',
+      taskTitle: 'Task 2 — Exploratory pandas',
+      program: 'Data Science',
+      programKey: 'data',
+      submittedAt: 'Oct 20 · v1',
+      status: 'approved',
+      statusLabel: 'Approved',
+      icon: 'data_object',
+      feedbackNotes:
+        'Data cleaning routines are vectorized cleanly without imperative loops. Summary charts have clear axis labels.',
+      evaluation: '98% (Passed)',
+      reviewer: 'Prof. Rajesh Karki',
+    },
+    {
+      id: 'sub_5',
+      uid: '#AC-01-55',
+      taskTitle: 'Task 1 — Ledger double entry',
       program: 'Accounting Basics',
       programKey: 'accounting',
       submittedAt: 'Oct 18 · v1',
@@ -89,6 +108,8 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
       reviewer: 'Local Work-in-Progress',
     },
   ];
+
+  const submissions = propSubmissions || defaultSubmissions;
 
   const filteredSubmissions = useMemo(() => {
     return submissions.filter((sub) => {
@@ -106,40 +127,40 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
 
       return matchesSearch && matchesProgram && matchesStatus;
     });
-  }, [searchQuery, selectedProgram, selectedStatus]);
+  }, [submissions, searchQuery, selectedProgram, selectedStatus]);
 
   const approvedCount = submissions.filter((s) => s.status === 'approved').length;
   const reviewCount = submissions.filter((s) => s.status === 'review').length;
   const revisionCount = submissions.filter((s) => s.status === 'revision').length;
-  const draftCount = submissions.filter((s) => s.status === 'draft').length;
 
-  const getStatusBadge = (status: string, label: string) => {
+  const getStatusBadge = (status: SubmissionRecord['status'], label: string) => {
     switch (status) {
       case 'approved':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-fixed text-primary font-label-sm text-label-sm font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-primary" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+            <span className="material-symbols-outlined text-[14px]">check_circle</span>
             {label}
           </span>
         );
       case 'review':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-fixed text-secondary font-label-sm text-label-sm font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+            <span className="material-symbols-outlined text-[14px]">schedule</span>
             {label}
           </span>
         );
       case 'revision':
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-tertiary" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-semibold">
+            <span className="material-symbols-outlined text-[14px]">error</span>
             {label}
           </span>
         );
+      case 'draft':
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm font-semibold">
-            <span className="w-1.5 h-1.5 rounded-full bg-outline" />
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-outline font-label-sm text-label-sm font-semibold">
+            <span className="material-symbols-outlined text-[14px]">edit_note</span>
             {label}
           </span>
         );
@@ -147,256 +168,224 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
   };
 
   return (
-    <div className="flex flex-col w-full gap-space-lg pb-12">
-      {/* Header Title & Filters */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-        <div>
-          <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
-            My submissions
-          </h1>
-          <p className="font-body-md text-body-md text-on-surface-variant mt-1">
-            History, status and reviewer feedback for every task.
-          </p>
+    <div className="flex flex-col w-full pb-12">
+      {/* Top Header */}
+      <div className="flex flex-col gap-1 mb-space-lg">
+        <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
+          My submissions
+        </h1>
+        <p className="font-body-md text-body-md text-on-surface-variant">
+          Complete audit trail of all assignment uploads, evaluator remarks, and active revision requests.
+        </p>
+      </div>
+
+      {/* KPI Overview Strip */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-space-md mb-space-lg">
+        <div className="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1 shadow-sm">
+          <span className="font-label-sm text-label-sm text-outline uppercase font-semibold">
+            Total Submissions
+          </span>
+          <span className="font-headline-md text-headline-md text-on-surface font-bold">
+            {submissions.length}
+          </span>
         </div>
 
-        {/* Filter & Search Controls */}
-        <div className="flex flex-wrap items-center gap-space-sm">
-          {/* Search Input */}
-          <div className="relative w-72 md:w-80">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">
-              search
-            </span>
-            <input
-              type="text"
-              id="submissionSearch"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search task or program..."
-              className="w-full h-10 pl-9 pr-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline font-body-sm text-body-sm shadow-sm outline-none border border-outline-variant/30 focus:bg-surface-container-low transition-all"
-            />
-          </div>
+        <div className="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1 shadow-sm">
+          <span className="font-label-sm text-label-sm text-primary uppercase font-semibold">
+            Approved & Passed
+          </span>
+          <span className="font-headline-md text-headline-md text-primary font-bold">
+            {approvedCount}
+          </span>
+        </div>
 
-          {/* Program Dropdown */}
-          <div className="relative">
+        <div className="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1 shadow-sm">
+          <span className="font-label-sm text-label-sm text-secondary uppercase font-semibold">
+            Under Evaluation
+          </span>
+          <span className="font-headline-md text-headline-md text-secondary font-bold">
+            {reviewCount}
+          </span>
+        </div>
+
+        <div className="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant/30 flex flex-col gap-1 shadow-sm">
+          <span className="font-label-sm text-label-sm text-tertiary uppercase font-semibold">
+            Action Required
+          </span>
+          <span className="font-headline-md text-headline-md text-tertiary font-bold">
+            {revisionCount}
+          </span>
+        </div>
+      </div>
+
+      {/* Filter and Search Bar Section */}
+      <div className="bg-surface-container-lowest p-space-md rounded-xl border border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-space-md mb-space-md shadow-sm">
+        {/* Search input */}
+        <div className="relative w-full md:w-80">
+          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">
+            search
+          </span>
+          <input
+            type="text"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            placeholder="Search tasks, ID or keywords..."
+            className="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant/40 rounded-lg text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary/40 focus:border-primary transition-all font-body-md"
+          />
+        </div>
+
+        {/* Filter dropdowns */}
+        <div className="flex items-center gap-space-sm w-full md:w-auto flex-wrap">
+          {/* Program filter */}
+          <div className="relative flex-1 md:flex-initial">
             <select
-              id="programFilter"
               value={selectedProgram}
               onChange={(e) => setSelectedProgram(e.target.value)}
-              className="appearance-none h-10 pl-3.5 pr-8 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm outline-none cursor-pointer border border-outline-variant/30 focus:bg-surface-container-low transition-all"
+              className="w-full md:w-auto appearance-none bg-surface-container-low border border-outline-variant/40 rounded-lg pl-3 pr-8 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
             >
-              <option value="all">All programs</option>
+              <option value="all">All Programs</option>
               <option value="frontend">Frontend Development</option>
               <option value="market">Market Research</option>
               <option value="marketing">Digital Marketing</option>
+              <option value="data">Data Science</option>
               <option value="accounting">Accounting Basics</option>
             </select>
-            <span className="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+            <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">
               expand_more
             </span>
           </div>
 
-          {/* Status Dropdown */}
-          <div className="relative">
+          {/* Status filter */}
+          <div className="relative flex-1 md:flex-initial">
             <select
-              id="statusFilter"
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="appearance-none h-10 pl-3.5 pr-8 rounded-lg bg-surface-container-lowest text-on-surface font-label-md text-label-md shadow-sm outline-none cursor-pointer border border-outline-variant/30 focus:bg-surface-container-low transition-all"
+              className="w-full md:w-auto appearance-none bg-surface-container-low border border-outline-variant/40 rounded-lg pl-3 pr-8 py-2 font-label-md text-label-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/40 cursor-pointer"
             >
-              <option value="all">All statuses</option>
+              <option value="all">All Statuses</option>
               <option value="approved">Approved</option>
-              <option value="review">Under review</option>
-              <option value="revision">Revision requested</option>
-              <option value="draft">Draft</option>
+              <option value="review">In Review</option>
+              <option value="revision">Revision Requested</option>
+              <option value="draft">Drafts</option>
             </select>
-            <span className="material-symbols-outlined pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[18px]">
+            <span className="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-outline text-[16px] pointer-events-none">
               expand_more
             </span>
           </div>
         </div>
       </div>
 
-      {/* Key Metric Overview Chips */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-space-md">
-        <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-outline-variant/30 flex items-center gap-space-md">
-          <div className="w-10 h-10 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
-            <span className="material-symbols-outlined text-[20px]">task_alt</span>
-          </div>
-          <div>
-            <p className="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">
-              Approved
-            </p>
-            <p className="font-headline-sm text-headline-sm text-on-surface font-bold">
-              {approvedCount}
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-outline-variant/30 flex items-center gap-space-md">
-          <div className="w-10 h-10 rounded-lg bg-secondary-fixed flex items-center justify-center text-secondary">
-            <span className="material-symbols-outlined text-[20px]">hourglass_top</span>
-          </div>
-          <div>
-            <p className="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">
-              Under Review
-            </p>
-            <p className="font-headline-sm text-headline-sm text-on-surface font-bold">{reviewCount}</p>
-          </div>
-        </div>
-
-        <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-outline-variant/30 flex items-center gap-space-md">
-          <div className="w-10 h-10 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
-            <span className="material-symbols-outlined text-[20px]">rate_review</span>
-          </div>
-          <div>
-            <p className="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">
-              Revisions
-            </p>
-            <p className="font-headline-sm text-headline-sm text-on-surface font-bold">
-              {revisionCount}
-            </p>
-          </div>
-        </div>
-
-        <div className="bg-surface-container-lowest rounded-xl p-space-md shadow-sm border border-outline-variant/30 flex items-center gap-space-md">
-          <div className="w-10 h-10 rounded-lg bg-surface-container-high flex items-center justify-center text-on-surface-variant">
-            <span className="material-symbols-outlined text-[20px]">edit_note</span>
-          </div>
-          <div>
-            <p className="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">
-              Drafts
-            </p>
-            <p className="font-headline-sm text-headline-sm text-on-surface font-bold">{draftCount}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Main Submissions Table Card */}
-      <div className="bg-surface-container-lowest rounded-2xl shadow-sm border border-outline-variant/30 overflow-hidden flex flex-col">
+      {/* Submissions Table Canvas */}
+      <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-left" id="submissionsTable">
+          <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm uppercase tracking-wider">
-                <th className="py-3.5 px-6 font-semibold">Task</th>
-                <th className="py-3.5 px-6 font-semibold">Program</th>
-                <th className="py-3.5 px-6 font-semibold">Submitted</th>
-                <th className="py-3.5 px-6 font-semibold">Status</th>
-                <th className="py-3.5 px-6 font-semibold text-right">Action</th>
+              <tr className="border-b border-outline-variant/20 bg-surface-container-low/50">
+                <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold">
+                  Identifier
+                </th>
+                <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold">
+                  Task Milestone
+                </th>
+                <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold">
+                  Internship
+                </th>
+                <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold">
+                  Submitted
+                </th>
+                <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold">
+                  Status
+                </th>
+                <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold">
+                  Evaluation
+                </th>
+                <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold text-right">
+                  Action
+                </th>
               </tr>
             </thead>
-            <tbody className="font-body-md text-body-md text-on-surface divide-y divide-outline-variant/20">
+            <tbody className="divide-y divide-outline-variant/20 text-on-surface font-body-sm text-body-sm">
               {filteredSubmissions.length > 0 ? (
                 filteredSubmissions.map((sub) => (
                   <tr
                     key={sub.id}
-                    className="transition-colors hover:bg-surface-container-low"
+                    className="hover:bg-surface-container-low/60 transition-colors group"
                   >
-                    <td className="py-4 px-6">
-                      <div className="flex items-center gap-space-sm">
-                        <div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${
-                            sub.status === 'approved'
-                              ? 'bg-primary-fixed text-primary'
-                              : sub.status === 'review'
-                              ? 'bg-secondary-fixed text-secondary'
-                              : sub.status === 'revision'
-                              ? 'bg-tertiary-fixed text-tertiary'
-                              : 'bg-surface-container-high text-on-surface-variant'
-                          }`}
-                        >
-                          <span className="material-symbols-outlined text-[18px]">
-                            {sub.icon}
-                          </span>
+                    <td className="py-3.5 px-space-md font-mono text-outline font-medium text-[13px]">
+                      {sub.uid}
+                    </td>
+
+                    <td className="py-3.5 px-space-md">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-7 h-7 rounded-lg bg-surface-container flex items-center justify-center text-outline group-hover:text-primary transition-colors">
+                          <span className="material-symbols-outlined text-[16px]">{sub.icon}</span>
                         </div>
-                        <div className="min-w-0">
-                          <span className="font-label-lg text-label-lg text-on-surface font-semibold block truncate">
-                            {sub.taskTitle}
-                          </span>
-                          <span className="font-body-sm text-body-sm text-outline">
-                            UID: {sub.uid}
-                          </span>
-                        </div>
+                        <span className="font-label-md text-label-md text-on-surface font-semibold">
+                          {sub.taskTitle}
+                        </span>
                       </div>
                     </td>
-                    <td className="py-4 px-6 text-on-surface-variant font-medium">
+
+                    <td className="py-3.5 px-space-md text-outline font-medium">
                       {sub.program}
                     </td>
-                    <td className="py-4 px-6 text-outline whitespace-nowrap">{sub.submittedAt}</td>
-                    <td className="py-4 px-6 whitespace-nowrap">
+
+                    <td className="py-3.5 px-space-md text-outline">
+                      {sub.submittedAt}
+                    </td>
+
+                    <td className="py-3.5 px-space-md">
                       {getStatusBadge(sub.status, sub.statusLabel)}
                     </td>
-                    <td className="py-4 px-6 text-right whitespace-nowrap">
-                      {sub.status === 'draft' ? (
-                        <button
-                          type="button"
-                          onClick={() => nav('task_workspace')}
-                          className="font-label-lg text-label-lg text-on-surface font-semibold hover:text-primary transition-colors cursor-pointer"
-                        >
-                          Continue
-                        </button>
-                      ) : sub.status === 'revision' ? (
-                        <button
-                          type="button"
-                          onClick={() => nav('submission_detail_and_feedback')}
-                          className="font-label-lg text-label-lg text-tertiary hover:text-tertiary-container font-semibold transition-colors cursor-pointer"
-                        >
-                          View feedback
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          onClick={() => setActiveModalItem(sub)}
-                          className={`font-label-lg text-label-lg font-semibold transition-colors cursor-pointer ${
-                            sub.status === 'approved'
-                              ? 'text-primary hover:text-primary-container'
-                              : 'text-secondary hover:text-on-secondary-container'
-                          }`}
-                        >
-                          View
-                        </button>
-                      )}
+
+                    <td className="py-3.5 px-space-md font-medium">
+                      <span
+                        className={
+                          sub.status === 'approved'
+                            ? 'text-primary'
+                            : sub.status === 'revision'
+                            ? 'text-tertiary'
+                            : 'text-outline'
+                        }
+                      >
+                        {sub.evaluation}
+                      </span>
+                    </td>
+
+                    <td className="py-3.5 px-space-md text-right">
+                      <button
+                        type="button"
+                        onClick={() => setActiveModalItem(sub)}
+                        className="px-3 py-1.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container font-label-sm text-label-sm text-on-surface transition-colors cursor-pointer"
+                      >
+                        Details
+                      </button>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={5} className="py-8 text-center text-secondary">
-                    No submissions found matching your filters.
+                  <td colSpan={7} className="py-12 text-center text-outline">
+                    <div className="flex flex-col items-center gap-2">
+                      <span className="material-symbols-outlined text-[32px] text-outline">
+                        inbox
+                      </span>
+                      <span className="font-label-md text-label-md">
+                        No submissions match the selected filters.
+                      </span>
+                    </div>
                   </td>
                 </tr>
               )}
             </tbody>
           </table>
         </div>
-
-        {/* Table Footer */}
-        <div className="py-3 px-6 bg-surface-container-lowest border-t border-outline-variant/20 flex items-center justify-between font-body-sm text-body-sm text-outline">
-          <span>
-            Showing <strong className="text-on-surface font-semibold">{filteredSubmissions.length}</strong> of{' '}
-            {submissions.length} total submissions
-          </span>
-          <div className="flex items-center gap-space-xs">
-            <button
-              disabled
-              className="p-1 rounded text-outline opacity-40 cursor-not-allowed"
-            >
-              <span className="material-symbols-outlined text-[18px]">chevron_left</span>
-            </button>
-            <span className="px-2 font-label-sm text-label-sm text-on-surface font-bold">1</span>
-            <button
-              disabled
-              className="p-1 rounded text-outline opacity-40 cursor-not-allowed"
-            >
-              <span className="material-symbols-outlined text-[18px]">chevron_right</span>
-            </button>
-          </div>
-        </div>
       </div>
 
-      {/* Reviewer Feedback Modal */}
+      {/* Review Modal Dialog */}
       {activeModalItem && (
-        <div className="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs flex items-center justify-center p-space-md transition-opacity duration-200">
-          <div className="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-lg p-space-lg flex flex-col gap-space-md border border-outline-variant/30">
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-surface-container-lowest max-w-lg w-full rounded-2xl shadow-xl border border-outline-variant/30 p-space-lg flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-150">
             <div className="flex items-start justify-between">
               <div>
                 <span className="mb-2 block">
@@ -462,5 +451,3 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({ onNavigate
 };
 
 export default MySubmissionsPage;
-
-

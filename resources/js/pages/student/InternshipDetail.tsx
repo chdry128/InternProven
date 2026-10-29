@@ -1,36 +1,61 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
+import { router } from '@inertiajs/react';
 import { mockInternships } from '../../data/mock-internships';
+import { InternshipProgram } from '../../types/internship';
+
+export interface TaskItem {
+  number: number;
+  title: string;
+  submissionType: string;
+  icon: string;
+  status: string;
+}
 
 export interface InternshipDetailPageProps {
   slug?: string;
+  program?: InternshipProgram;
+  tasks?: TaskItem[];
+  isEnrolled?: boolean;
   onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
   slug,
+  program: propProgram,
+  tasks: propTasks,
+  isEnrolled = true,
   onNavigate,
 }) => {
   const nav = onNavigate || navigateTo;
-  const [isEnrolledLocal, setIsEnrolledLocal] = useState<boolean>(true);
+  const [isEnrolledLocal, setIsEnrolledLocal] = useState<boolean>(isEnrolled);
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
 
   // Find program by slug or fallback to Frontend Development
   const program =
+    propProgram ||
     mockInternships.find((p) => p.slug === slug) ||
     mockInternships.find((p) => p.slug === 'frontend-development-internship') ||
     mockInternships[0];
 
   const handleDownloadSyllabus = () => {
-    setDownloadNotice('Syllabus PDF download initiated (mock action).');
+    setDownloadNotice('Syllabus PDF download initiated.');
     setTimeout(() => setDownloadNotice(null), 3500);
   };
 
   const handleEnrollToggle = () => {
-    setIsEnrolledLocal(!isEnrolledLocal);
+    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+    if (isInertia && !isEnrolledLocal) {
+      router.post(`/internships/${program.id}/enroll`, {}, {
+        preserveScroll: true,
+        onSuccess: () => setIsEnrolledLocal(true),
+      });
+    } else {
+      setIsEnrolledLocal(!isEnrolledLocal);
+    }
   };
 
-  const tasksList = [
+  const defaultTasks: TaskItem[] = [
     {
       number: 1,
       title: 'Portfolio page with semantic HTML',
@@ -88,6 +113,8 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
       status: 'locked',
     },
   ];
+
+  const tasksList = propTasks || defaultTasks;
 
   return (
     <div className="flex flex-col w-full pb-12">
@@ -278,95 +305,79 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
                   Free
                 </span>
                 {isEnrolledLocal ? (
-                  <span className="px-2.5 py-0.5 rounded bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold">
+                  <span className="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
+                    <span className="material-symbols-outlined text-[14px]">check_circle</span>
                     Enrolled
                   </span>
                 ) : (
-                  <span className="px-2.5 py-0.5 rounded bg-surface-container text-secondary font-label-sm text-label-sm font-semibold">
-                    Open
+                  <span className="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
+                    Open for Nepali Students
                   </span>
                 )}
               </div>
-              <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                Open enrollment · Self-paced practical curriculum
-              </p>
+              <span className="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Funded by partner academic initiatives.
+              </span>
             </div>
 
-            {/* Action CTAs */}
-            <div className="flex flex-col gap-space-xs mt-1">
+            {/* Main Action Buttons */}
+            <div className="flex flex-col gap-space-sm pt-2">
               {isEnrolledLocal ? (
                 <button
                   type="button"
                   onClick={() => nav('task_workspace')}
-                  className="w-full py-3 px-4 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary transition-colors text-center shadow-sm cursor-pointer font-semibold"
+                  className="w-full py-3 px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
                 >
-                  <span>Continue to Task 3</span>
+                  <span>Continue to Task Workspace</span>
                   <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
                 </button>
               ) : (
                 <button
                   type="button"
                   onClick={handleEnrollToggle}
-                  className="w-full py-3 px-4 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold"
+                  className="w-full py-3 px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
                 >
                   <span>Enroll in Program</span>
-                  <span className="material-symbols-outlined text-[18px]">add_circle</span>
+                  <span className="material-symbols-outlined text-[18px]">school</span>
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={handleDownloadSyllabus}
-                className="w-full py-2.5 px-4 rounded-xl bg-surface-container-low text-on-surface font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-surface-container transition-colors cursor-pointer font-medium"
+                className="w-full py-2.5 px-space-md rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px] text-outline">download</span>
-                <span>Download syllabus</span>
+                <span>Download syllabus (PDF)</span>
               </button>
             </div>
 
-            {/* Progress Overview Widget */}
-            <div className="bg-surface-container-low p-space-md rounded-xl flex flex-col gap-2 mt-1">
-              <div className="flex justify-between items-center text-on-surface font-label-md text-label-md font-semibold">
-                <span>Your Progress</span>
-                <span className="font-bold text-primary">25%</span>
-              </div>
-              <div className="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
-                <div
-                  className="h-full bg-primary rounded-full transition-all duration-500"
-                  style={{ width: '25%' }}
-                />
-              </div>
-              <p className="font-body-sm text-body-sm text-on-surface-variant">
-                2 of {program.totalTasks} tasks approved by your mentor
-              </p>
-            </div>
-
-            {/* Key Metadata List */}
-            <div className="flex flex-col gap-space-md pt-space-sm mt-1">
+            {/* Quick Meta Stats List */}
+            <div className="flex flex-col gap-space-sm pt-space-sm border-t border-outline-variant/30 text-on-surface">
               <div className="flex items-start gap-space-sm">
                 <span className="material-symbols-outlined text-outline text-[20px] mt-0.5">
                   schedule
                 </span>
                 <div className="flex flex-col">
                   <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    Workload
+                    Duration & effort
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    {program.weeklyEffort}
+                    {program.estimatedDuration} · {program.weeklyEffort}
                   </span>
                 </div>
               </div>
 
               <div className="flex items-start gap-space-sm">
                 <span className="material-symbols-outlined text-outline text-[20px] mt-0.5">
-                  description
+                  terminal
                 </span>
                 <div className="flex flex-col">
                   <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    Submission
+                    Format
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    GitHub URL, files, write-ups
+                    100% self-paced virtual internship
                   </span>
                 </div>
               </div>
@@ -422,4 +433,3 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
 };
 
 export default InternshipDetailPage;
-

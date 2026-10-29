@@ -1,15 +1,21 @@
 import React, { useState, useMemo } from 'react';
 import { mockInternships } from '../../data/mock-internships';
+import { InternshipProgram } from '../../types/internship';
 import { InternshipCard } from '../../components/internships/internship-card';
 import { ExploreFilters } from '../../components/internships/explore-filters';
 import { navigateTo } from '../../lib/navigation';
 
 export interface ExploreInternshipsPageProps {
+  programs?: InternshipProgram[];
   onNavigate?: (path: string, slug?: string) => void;
 }
 
-export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ onNavigate }) => {
+export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({
+  programs: propPrograms,
+  onNavigate,
+}) => {
   const nav = onNavigate || navigateTo;
+  const allPrograms = propPrograms || mockInternships;
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDiscipline, setSelectedDiscipline] = useState('All disciplines');
@@ -17,7 +23,7 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ 
   const [selectedSort, setSelectedSort] = useState('Popular');
 
   const filteredPrograms = useMemo(() => {
-    return mockInternships.filter((program) => {
+    return allPrograms.filter((program) => {
       // Search filter
       const matchesSearch =
         searchQuery.trim() === '' ||
@@ -35,7 +41,7 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ 
 
       return matchesSearch && matchesDiscipline && matchesLevel;
     });
-  }, [searchQuery, selectedDiscipline, selectedLevel]);
+  }, [allPrograms, searchQuery, selectedDiscipline, selectedLevel]);
 
   const handleClearFilters = () => {
     setSearchQuery('');
@@ -64,7 +70,7 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ 
         selectedLevel={selectedLevel}
         selectedSort={selectedSort}
         totalFilteredCount={filteredPrograms.length}
-        totalCount={mockInternships.length}
+        totalCount={allPrograms.length}
         onSearchChange={setSearchQuery}
         onDisciplineChange={setSelectedDiscipline}
         onLevelChange={setSelectedLevel}
@@ -74,35 +80,34 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ 
 
       {/* Internship Cards Grid */}
       {filteredPrograms.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-md items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg mt-space-lg">
           {filteredPrograms.map((program) => (
             <InternshipCard
               key={program.id}
               program={program}
               onSelect={() => nav('internship_detail', program.slug)}
-              onContinue={() => nav('task_workspace', program.slug)}
             />
           ))}
         </div>
       ) : (
         /* Empty State */
-        <div className="flex flex-col items-center justify-center p-12 bg-surface-container-lowest rounded-xl border border-outline-variant/30 text-center my-4">
-          <div className="w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center text-secondary mb-4">
-            <span className="material-symbols-outlined text-[28px]">search_off</span>
+        <div className="flex flex-col items-center justify-center p-space-2xl bg-surface-container-lowest rounded-xl border border-outline-variant/30 text-center mt-space-lg">
+          <div className="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant mb-space-sm">
+            <span className="material-symbols-outlined text-[24px]">search_off</span>
           </div>
-          <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold mb-1">
+          <h3 className="font-title-md text-title-md text-on-surface mb-1">
             No internships found
           </h3>
-          <p className="font-body-md text-body-md text-secondary max-w-md mb-6">
-            We couldn't find any programs matching your current filter criteria. Try adjusting your
-            search keywords or clearing the filters.
+          <p className="font-body-sm text-body-sm text-on-surface-variant max-w-sm mb-space-md">
+            We couldn't find any programs matching your current filters. Try adjusting your search term
+            or discipline.
           </p>
           <button
             type="button"
             onClick={handleClearFilters}
-            className="px-5 py-2.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-label-md text-label-md transition-colors shadow-sm cursor-pointer font-semibold"
+            className="px-space-md py-2 text-primary font-label-md text-label-md hover:underline cursor-pointer"
           >
-            Clear all filters
+            Reset all filters
           </button>
         </div>
       )}
@@ -111,4 +116,3 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({ 
 };
 
 export default ExploreInternshipsPage;
-

@@ -165,3 +165,4 @@ class InternshipSeeder extends Seeder
         }
     }
 }
+

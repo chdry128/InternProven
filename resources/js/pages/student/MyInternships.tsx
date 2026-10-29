@@ -1,13 +1,7 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
 
-export interface MyInternshipsPageProps {
-  onNavigate?: (path: string, slug?: string) => void;
-}
-
-type TabFilter = 'all' | 'in-progress' | 'awaiting' | 'completed';
-
-interface EnrolledProgram {
+export interface EnrolledProgram {
   id: string;
   slug: string;
   discipline: string;
@@ -23,12 +17,22 @@ interface EnrolledProgram {
   isCertificateIssued?: boolean;
 }
 
-export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate }) => {
+export interface MyInternshipsPageProps {
+  enrolledPrograms?: EnrolledProgram[];
+  onNavigate?: (path: string, slug?: string) => void;
+}
+
+type TabFilter = 'all' | 'in-progress' | 'awaiting' | 'completed';
+
+export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
+  enrolledPrograms,
+  onNavigate,
+}) => {
   const nav = onNavigate || navigateTo;
   const [activeTab, setActiveTab] = useState<TabFilter>('all');
   const [contactMentorNotice, setContactMentorNotice] = useState(false);
 
-  const programs: EnrolledProgram[] = [
+  const defaultPrograms: EnrolledProgram[] = [
     {
       id: 'enr_1',
       slug: 'frontend-development-internship',
@@ -73,6 +77,8 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate
       isCertificateIssued: true,
     },
   ];
+
+  const programs: EnrolledProgram[] = enrolledPrograms || defaultPrograms;
 
   const filteredPrograms = programs.filter((p) => {
     if (activeTab === 'all') return true;
@@ -336,5 +342,3 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({ onNavigate
 };
 
 export default MyInternshipsPage;
-
-

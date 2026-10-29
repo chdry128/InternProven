@@ -6,8 +6,14 @@ use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Student\CertificateController;
+use App\Http\Controllers\Student\DashboardController;
+use App\Http\Controllers\Student\InternshipController;
+use App\Http\Controllers\Student\NotificationController;
+use App\Http\Controllers\Student\ProfileController;
+use App\Http\Controllers\Student\SubmissionController;
+use App\Http\Controllers\Student\TaskWorkspaceController;
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 /*
 |--------------------------------------------------------------------------
@@ -16,49 +22,33 @@ use Inertia\Inertia;
 */
 
 // Home & Student Portal routes
-Route::get('/', function () {
-    return Inertia::render('student/Dashboard');
-})->name('home');
+Route::get('/', [DashboardController::class, 'index'])->name('home');
+Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-Route::get('/dashboard', function () {
-    return Inertia::render('student/Dashboard');
-})->name('dashboard');
+// Internships
+Route::get('/explore', [InternshipController::class, 'explore'])->name('internships.explore');
+Route::get('/internships/{slug?}', [InternshipController::class, 'show'])->name('internships.show');
+Route::post('/internships/{id}/enroll', [InternshipController::class, 'enroll'])->name('internships.enroll');
+Route::get('/my-internships', [InternshipController::class, 'myInternships'])->name('internships.my');
 
-Route::get('/explore', function () {
-    return Inertia::render('student/ExploreInternships');
-})->name('internships.explore');
+// Tasks & Submissions
+Route::get('/tasks/{id?}', [TaskWorkspaceController::class, 'show'])->name('tasks.workspace');
+Route::post('/tasks/{id}/submit', [TaskWorkspaceController::class, 'submit'])->name('tasks.submit');
+Route::get('/submissions', [SubmissionController::class, 'index'])->name('submissions.index');
+Route::get('/submissions/{id}', [SubmissionController::class, 'show'])->name('submissions.show');
 
-Route::get('/internships/{slug?}', function ($slug = 'frontend-development-internship') {
-    return Inertia::render('student/InternshipDetail', ['slug' => $slug]);
-})->name('internships.show');
+// Certificates
+Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
+Route::get('/verify/{credentialId}', [CertificateController::class, 'verify'])->name('certificates.verify');
 
-Route::get('/my-internships', function () {
-    return Inertia::render('student/MyInternships');
-})->name('internships.my');
+// Notifications
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
 
-Route::get('/tasks/{id?}', function ($id = 'task_fe_06') {
-    return Inertia::render('student/TaskWorkspace', ['taskId' => $id]);
-})->name('tasks.workspace');
-
-Route::get('/submissions', function () {
-    return Inertia::render('student/MySubmissions');
-})->name('submissions.index');
-
-Route::get('/submissions/{id}', function ($id = 'sub_1') {
-    return Inertia::render('student/SubmissionDetailAndFeedback', ['id' => $id]);
-})->name('submissions.show');
-
-Route::get('/certificates', function () {
-    return Inertia::render('student/Certificates');
-})->name('certificates.index');
-
-Route::get('/notifications', function () {
-    return Inertia::render('student/Notifications');
-})->name('notifications.index');
-
-Route::get('/profile', function () {
-    return Inertia::render('student/MyProfile');
-})->name('profile.edit');
+// Profile & Settings
+Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
 // Authentication routes
 Route::middleware('guest')->group(function () {
