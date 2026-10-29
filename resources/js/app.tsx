@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
 import { StudentLayout } from './layouts/student-layout';
+import { AdminLayout } from './layouts/admin-layout';
 import { DashboardPage } from './pages/student/Dashboard';
 import { ExploreInternshipsPage } from './pages/student/ExploreInternships';
 import { InternshipDetailPage } from './pages/student/InternshipDetail';
@@ -17,6 +18,13 @@ import { RegistrationPage } from './pages/auth/Registration';
 import { EmailVerificationPage } from './pages/auth/EmailVerification';
 import { PasswordResetRequestPage } from './pages/auth/PasswordResetRequest';
 import { PasswordResetConfirmationPage } from './pages/auth/PasswordResetConfirmation';
+
+// Admin Portal Pages
+import { ProgramsListPage } from './pages/admin/ProgramsList';
+import { ReviewQueuePage } from './pages/admin/ReviewQueue';
+import { ReviewDetailPage } from './pages/admin/ReviewDetail';
+import { CertificatesLedgerPage } from './pages/admin/CertificatesLedger';
+
 import '../css/app.css';
 
 const allScreens = [
@@ -30,6 +38,10 @@ const allScreens = [
   { id: 'certificates', label: 'Certificates', group: 'Student Portal', icon: 'workspace_premium' },
   { id: 'notifications', label: 'Notifications', group: 'Student Portal', icon: 'notifications' },
   { id: 'my_profile', label: 'My Profile & Settings', group: 'Student Portal', icon: 'person' },
+  { id: 'admin_programs', label: 'Programs Management', group: 'Admin Portal', icon: 'layers' },
+  { id: 'admin_review_queue', label: 'Submission Review Queue', group: 'Admin Portal', icon: 'rate_review' },
+  { id: 'admin_review_detail', label: 'Evaluation Console', group: 'Admin Portal', icon: 'grade' },
+  { id: 'admin_certificates', label: 'Certificates Ledger', group: 'Admin Portal', icon: 'workspace_premium' },
   { id: 'sign_in', label: 'Sign In', group: 'Authentication', icon: 'login' },
   { id: 'registration', label: 'Create Account', group: 'Authentication', icon: 'person_add' },
   { id: 'email_verification', label: 'Email Verification', group: 'Authentication', icon: 'mark_email_read' },
@@ -61,6 +73,13 @@ const StandaloneShowcaseApp: React.FC = () => {
     'password_reset_confirmation',
   ].includes(currentPath);
 
+  const isAdminPath = [
+    'admin_programs',
+    'admin_review_queue',
+    'admin_review_detail',
+    'admin_certificates',
+  ].includes(currentPath);
+
   const renderAuthContent = () => {
     switch (currentPath) {
       case 'sign_in':
@@ -75,6 +94,66 @@ const StandaloneShowcaseApp: React.FC = () => {
         return <PasswordResetConfirmationPage onNavigate={handleNavigate} />;
       default:
         return <SignInPage onNavigate={handleNavigate} />;
+    }
+  };
+
+  const renderAdminContent = () => {
+    switch (currentPath) {
+      case 'admin_programs':
+        return <ProgramsListPage />;
+      case 'admin_review_queue':
+        return <ReviewQueuePage />;
+      case 'admin_review_detail':
+        return (
+          <ReviewDetailPage
+            submission={{
+              id: 'sub_mock_01',
+              status: 'under_review',
+              submissionType: 'file_upload',
+              submissionPayload: { fileName: 'seo-audit-report.pdf', fileSize: '2.4 MB' },
+              submittedAt: 'Today at 09:30 AM',
+              reviewerName: 'Dr. Aruna Shakya',
+              reviewerRole: 'Academic Supervisor',
+              revisionRequired: false,
+              rubricScores: [
+                { criterion: 'Requirements & Completeness', score: 4, maxScore: 5 },
+                { criterion: 'Technical Execution & Accuracy', score: 4, maxScore: 5 },
+                { criterion: 'Documentation & Structure', score: 4, maxScore: 5 },
+              ],
+              student: {
+                id: 1,
+                name: 'Abhay Sharma',
+                email: 'abhay.sharma@example.com',
+                institution: 'Tribhuvan University',
+                degree: 'BBA - 7th Semester',
+              },
+              task: {
+                id: 'task_fe_04',
+                taskNumber: 4,
+                title: 'Technical SEO & Content Strategy Audit',
+                shortDescription: 'Conduct comprehensive on-page and keyword gap analysis.',
+                instructions: 'Audit the target eCommerce platform for crawling errors and keyword opportunities.',
+                submissionType: 'file_upload',
+                deliverables: ['Detailed SEO Audit Report (PDF)', 'Top 10 Keywords Matrix'],
+                rubric: [
+                  { criterion: 'Requirements & Completeness', points: 5 },
+                  { criterion: 'Technical Execution & Accuracy', points: 5 },
+                  { criterion: 'Documentation & Structure', points: 5 },
+                ],
+              },
+              internship: {
+                id: 'int_fe_04',
+                title: 'Digital Marketing & Growth Strategy',
+                discipline: 'Marketing & Digital Media',
+                totalTasks: 4,
+              },
+            }}
+          />
+        );
+      case 'admin_certificates':
+        return <CertificatesLedgerPage />;
+      default:
+        return <ProgramsListPage />;
     }
   };
 
@@ -107,7 +186,7 @@ const StandaloneShowcaseApp: React.FC = () => {
 
   return (
     <>
-      {/* Floating 15-Screen Quick Switcher Pill (Dev / Review Helper) */}
+      {/* Floating Quick Switcher Pill */}
       <div className="fixed bottom-4 right-4 z-[999]">
         <button
           onClick={() => setSwitcherOpen(!switcherOpen)}
@@ -115,8 +194,8 @@ const StandaloneShowcaseApp: React.FC = () => {
           title="Jump to any screen"
         >
           <span className="material-symbols-outlined text-[16px] text-[#187A63]">grid_view</span>
-          <span>15 Screens Switcher</span>
-          <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full">15/15</span>
+          <span>Screen Switcher</span>
+          <span className="text-[10px] bg-white/20 px-1.5 py-0.5 rounded-full">{allScreens.length}</span>
         </button>
 
         {switcherOpen && (
@@ -125,28 +204,28 @@ const StandaloneShowcaseApp: React.FC = () => {
               className="fixed inset-0 bg-black/40 backdrop-blur-xs z-[998]"
               onClick={() => setSwitcherOpen(false)}
             />
-            <div className="absolute bottom-12 right-0 w-[360px] sm:w-[420px] max-h-[80vh] overflow-y-auto bg-white rounded-2xl shadow-2xl border border-slate-200 p-5 z-[999] text-slate-900">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-100 mb-3">
+            <div className="absolute bottom-12 right-0 w-80 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 p-4 z-[999] max-h-[75vh] flex flex-col">
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div className="flex items-center gap-2">
-                  <span className="material-symbols-outlined text-[#187A63] text-[20px]">
-                    widgets
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#187A63]" />
+                  <span className="font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-200">
+                    Pathway Navigator
                   </span>
-                  <h3 className="font-bold text-sm text-[#142B4A]">Pathway Screens Showcase</h3>
                 </div>
                 <button
                   onClick={() => setSwitcherOpen(false)}
-                  className="text-slate-400 hover:text-slate-700"
+                  className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
                 >
                   <span className="material-symbols-outlined text-[18px]">close</span>
                 </button>
               </div>
 
-              {/* Student Portal Group */}
-              <div className="mb-4">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                  Student Portal (10 Screens)
-                </span>
-                <div className="grid grid-cols-2 gap-1.5">
+              <div className="overflow-y-auto flex-1 divide-y divide-slate-100 dark:divide-slate-800/60 pr-1 mt-2">
+                {/* Student Portal Group */}
+                <div className="py-2">
+                  <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-2 pb-1.5">
+                    Student Portal
+                  </div>
                   {allScreens
                     .filter((s) => s.group === 'Student Portal')
                     .map((screen) => {
@@ -155,10 +234,10 @@ const StandaloneShowcaseApp: React.FC = () => {
                         <button
                           key={screen.id}
                           onClick={() => handleNavigate(screen.id)}
-                          className={`flex items-center gap-2 text-left p-2 rounded-lg text-xs font-medium transition-colors ${
+                          className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-left ${
                             isActive
-                              ? 'bg-emerald-50 text-emerald-800 font-semibold ring-1 ring-emerald-300'
-                              : 'hover:bg-slate-50 text-slate-700'
+                              ? 'bg-[#187A63]/10 text-[#187A63] font-bold'
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           <span
@@ -173,14 +252,44 @@ const StandaloneShowcaseApp: React.FC = () => {
                       );
                     })}
                 </div>
-              </div>
 
-              {/* Authentication Suite Group */}
-              <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">
-                  Authentication Suite (5 Screens)
-                </span>
-                <div className="grid grid-cols-2 gap-1.5">
+                {/* Admin Portal Group */}
+                <div className="py-2">
+                  <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-2 pb-1.5">
+                    Admin Portal
+                  </div>
+                  {allScreens
+                    .filter((s) => s.group === 'Admin Portal')
+                    .map((screen) => {
+                      const isActive = currentPath === screen.id;
+                      return (
+                        <button
+                          key={screen.id}
+                          onClick={() => handleNavigate(screen.id)}
+                          className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-left ${
+                            isActive
+                              ? 'bg-primary/10 text-primary font-bold'
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
+                          }`}
+                        >
+                          <span
+                            className={`material-symbols-outlined text-[16px] ${
+                              isActive ? 'text-primary' : 'text-slate-400'
+                            }`}
+                          >
+                            {screen.icon}
+                          </span>
+                          <span className="truncate">{screen.label}</span>
+                        </button>
+                      );
+                    })}
+                </div>
+
+                {/* Authentication Group */}
+                <div className="py-2">
+                  <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider px-2 pb-1.5">
+                    Authentication
+                  </div>
                   {allScreens
                     .filter((s) => s.group === 'Authentication')
                     .map((screen) => {
@@ -189,10 +298,10 @@ const StandaloneShowcaseApp: React.FC = () => {
                         <button
                           key={screen.id}
                           onClick={() => handleNavigate(screen.id)}
-                          className={`flex items-center gap-2 text-left p-2 rounded-lg text-xs font-medium transition-colors ${
+                          className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-all text-left ${
                             isActive
-                              ? 'bg-emerald-50 text-emerald-800 font-semibold ring-1 ring-emerald-300'
-                              : 'hover:bg-slate-50 text-slate-700'
+                              ? 'bg-[#187A63]/10 text-[#187A63] font-bold'
+                              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800'
                           }`}
                         >
                           <span
@@ -216,6 +325,10 @@ const StandaloneShowcaseApp: React.FC = () => {
       {/* Main View Router */}
       {isAuthPath ? (
         renderAuthContent()
+      ) : isAdminPath ? (
+        <AdminLayout currentPath={currentPath.replace('admin_', '')}>
+          {renderAdminContent()}
+        </AdminLayout>
       ) : (
         <StudentLayout currentPath={currentPath} onNavigate={handleNavigate}>
           {renderContent()}
@@ -231,7 +344,7 @@ const appElement = document.getElementById('app');
 if (appElement?.hasAttribute('data-page')) {
   // 1. Initialized by Laravel Inertia
   createInertiaApp({
-    title: (title) => (title ? `${title} — Pathway` : 'Pathway — Student Portal'),
+    title: (title) => (title ? `${title} — Pathway` : 'Pathway — Virtual Internship Platform'),
     resolve: (name) => {
       const pages = import.meta.glob<any>('./pages/**/*.tsx', { eager: true });
       const pageModule = pages[`./pages/${name}.tsx`];

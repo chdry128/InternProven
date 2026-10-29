@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Controllers\Admin\CertificateWorkflowController;
+use App\Http\Controllers\Admin\ProgramManagementController;
+use App\Http\Controllers\Admin\SubmissionReviewController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
@@ -68,3 +71,26 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
 Route::get('/verify-email', EmailVerificationPromptController::class)->name('verification.notice');
 Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->name('verification.send');
+
+// Admin Portal routes
+Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function () {
+    // Program & Curriculum Management
+    Route::get('/', [ProgramManagementController::class, 'index'])->name('dashboard');
+    Route::get('/programs', [ProgramManagementController::class, 'index'])->name('programs.index');
+    Route::post('/programs', [ProgramManagementController::class, 'store'])->name('programs.store');
+    Route::get('/programs/{id}', [ProgramManagementController::class, 'show'])->name('programs.show');
+    Route::patch('/programs/{id}', [ProgramManagementController::class, 'update'])->name('programs.update');
+    Route::post('/programs/{id}/tasks', [ProgramManagementController::class, 'storeTask'])->name('programs.tasks.store');
+    Route::patch('/tasks/{taskId}', [ProgramManagementController::class, 'updateTask'])->name('tasks.update');
+
+    // Submission Review Queue & Interactive Evaluation
+    Route::get('/submissions', [SubmissionReviewController::class, 'index'])->name('submissions.index');
+    Route::get('/submissions/{id}', [SubmissionReviewController::class, 'show'])->name('submissions.show');
+    Route::post('/submissions/{id}/evaluate', [SubmissionReviewController::class, 'evaluate'])->name('submissions.evaluate');
+
+    // Certificate Management
+    Route::get('/certificates', [CertificateWorkflowController::class, 'index'])->name('certificates.index');
+    Route::post('/certificates/issue', [CertificateWorkflowController::class, 'issue'])->name('certificates.issue');
+    Route::delete('/certificates/{id}', [CertificateWorkflowController::class, 'destroy'])->name('certificates.destroy');
+});
+

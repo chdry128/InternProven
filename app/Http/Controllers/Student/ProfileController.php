@@ -64,3 +64,4 @@ class ProfileController extends Controller
         return back()->with('status', 'Profile details updated successfully in database!');
     }
 }
+

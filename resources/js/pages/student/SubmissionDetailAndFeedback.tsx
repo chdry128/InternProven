@@ -3,10 +3,13 @@ import React, { useState } from 'react';
 
 export interface SubmissionDetailAndFeedbackPageProps {
   onNavigate?: (path: string, slug?: string) => void;
+  id?: string;
+  submission?: any;
 }
 
 export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedbackPageProps> = ({
   onNavigate,
+  submission,
 }) => {
   const nav = onNavigate || navigateTo;
   const [showResubmitDropzone, setShowResubmitDropzone] = useState(false);
@@ -14,8 +17,45 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
   const [resubmitSuccessNotice, setResubmitSuccessNotice] = useState<string | null>(null);
   const [mentorSyncNotice, setMentorSyncNotice] = useState(false);
 
+  const sub = submission || {
+    id: 'SUB-2024-184',
+    taskId: 'task_fe_04',
+    taskNumber: 4,
+    taskTitle: 'SEO audit report',
+    programTitle: 'Digital Marketing Internship',
+    discipline: 'Marketing & Digital Media',
+    submittedAt: 'Oct 22, 4:32 PM · Attempt 2',
+    status: 'revision_requested',
+    submissionType: 'file_upload',
+    submissionPayload: { fileName: 'seo-audit-report.pdf', fileSize: '2.4 MB' },
+    feedback: {
+      reviewerName: 'Ramesh M.',
+      reviewerRole: 'Mentor',
+      generalNotes: 'Good structure overall. Please add keyword difficulty scores for your top 10 keywords and fix the missing meta descriptions on pages 4–6. See rubric scores below.',
+      rubricScores: [
+        { criterion: 'Keyword research & competitive gap', score: 3, maxScore: 5 },
+        { criterion: 'On-page technical & tag audit', score: 4, maxScore: 5 },
+        { criterion: 'Action plan & prioritized recommendations', score: 2, maxScore: 5 },
+      ],
+      revisionRequired: true,
+      revisionInstructions: 'Add keyword difficulty scores and meta description audit table.',
+    },
+  };
+
+  const rubricItems = sub.feedback?.rubricScores || [
+    { criterion: 'Keyword research & competitive gap', score: 3, maxScore: 5 },
+    { criterion: 'On-page technical & tag audit', score: 4, maxScore: 5 },
+    { criterion: 'Action plan & prioritized recommendations', score: 2, maxScore: 5 },
+  ];
+
+  const totalScore = rubricItems.reduce((acc: number, curr: any) => acc + (Number(curr.score) || 0), 0);
+  const maxScore = rubricItems.reduce((acc: number, curr: any) => acc + (Number(curr.maxScore) || 5), 0);
+
+  const isApproved = sub.status === 'approved';
+  const isRevisionRequested = sub.status === 'revision_requested';
+
   const handleMockResubmit = () => {
-    setResubmitSuccessNotice('Revision v3 successfully submitted! Your mentor has been notified.');
+    setResubmitSuccessNotice('Revision successfully submitted! Your mentor has been notified.');
     setShowResubmitDropzone(false);
   };
 
@@ -32,24 +72,32 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
             Submissions
           </button>
           <span className="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
-          <span className="text-on-surface-variant">SUB-2024-184</span>
+          <span className="text-on-surface-variant">{sub.id}</span>
           <span className="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
-          <span className="text-on-surface font-semibold">Task 4</span>
+          <span className="text-on-surface font-semibold">Task {sub.taskNumber}</span>
         </nav>
 
         {/* Main Title with Status Pill */}
         <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
           <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
-            Task 4 — SEO audit report
+            Task {sub.taskNumber} — {sub.taskTitle}
           </h1>
-          <span className="inline-flex items-center px-3 py-1 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-semibold tracking-wide">
-            Revision requested
+          <span
+            className={`inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold tracking-wide ${
+              isApproved
+                ? 'bg-primary-fixed text-primary'
+                : isRevisionRequested
+                ? 'bg-tertiary-fixed text-tertiary'
+                : 'bg-surface-container text-on-surface-variant'
+            }`}
+          >
+            {isApproved ? 'Approved' : isRevisionRequested ? 'Revision requested' : 'Under Review'}
           </span>
         </div>
 
         {/* Metadata Details */}
         <p className="font-body-md text-body-md text-on-surface-variant">
-          Digital Marketing Internship · <span className="text-on-surface font-medium">SUB-2024-184</span> · Submitted Oct 22, 4:32 PM · Attempt 2
+          {sub.programTitle} · <span className="text-on-surface font-medium">{sub.id}</span> · Submitted {sub.submittedAt}
         </p>
       </div>
 
@@ -80,7 +128,7 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
                 What you submitted
               </h2>
               <span className="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider font-semibold">
-                Attempt #2
+                Format: {sub.submissionType.replace('_', ' ')}
               </span>
             </div>
 
@@ -92,10 +140,10 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
                 </div>
                 <div className="flex flex-col min-w-0">
                   <span className="font-label-lg text-label-lg text-on-surface font-semibold truncate">
-                    seo-audit-report.pdf
+                    {sub.submissionPayload?.fileName || sub.submissionPayload?.repoUrl || `${sub.taskTitle}_deliverable`}
                   </span>
                   <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    2.4 MB · Uploaded Oct 22, 4:32 PM
+                    {sub.submissionPayload?.fileSize || 'Standard deliverable'} · Submitted {sub.submittedAt}
                   </span>
                 </div>
               </div>
@@ -108,135 +156,120 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
                 <span>Preview</span>
               </button>
             </div>
-
-            {/* Repository Box */}
-            <div className="p-space-md bg-surface-container-low rounded-lg flex items-center gap-3 text-on-surface-variant border border-outline-variant/20">
-              <span className="material-symbols-outlined text-[20px] text-outline">code</span>
-              <span className="font-body-md text-body-md">
-                <strong className="text-on-surface font-medium">Repository:</strong> — (file task, no repository link required)
-              </span>
-            </div>
           </section>
 
           {/* Card: Reviewer feedback */}
-          <section className="relative bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col gap-space-md overflow-hidden">
-            {/* Left Accent Strip */}
-            <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary-container" />
+          {sub.feedback ? (
+            <section className="relative bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col gap-space-md overflow-hidden">
+              <div
+                className={`absolute left-0 top-0 bottom-0 w-1.5 ${
+                  isApproved ? 'bg-primary' : 'bg-tertiary-container'
+                }`}
+              />
 
-            <div className="flex items-center justify-between pl-1">
-              <div className="flex items-center gap-2 text-on-surface">
-                <span className="material-symbols-outlined text-tertiary text-[22px]">rate_review</span>
-                <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                  Reviewer feedback
-                </h2>
-              </div>
-              <div className="flex items-center gap-2">
-                <div className="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm font-bold">
-                  RM
+              <div className="flex items-center justify-between pl-1">
+                <div className="flex items-center gap-2 text-on-surface">
+                  <span
+                    className={`material-symbols-outlined text-[22px] ${
+                      isApproved ? 'text-primary' : 'text-tertiary'
+                    }`}
+                  >
+                    rate_review
+                  </span>
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                    Reviewer feedback
+                  </h2>
                 </div>
-                <span className="font-label-md text-label-md text-on-surface-variant font-medium">
-                  Ramesh M. (Mentor)
-                </span>
-              </div>
-            </div>
-
-            {/* Feedback commentary */}
-            <div className="pl-1 text-on-surface font-body-lg text-body-lg leading-relaxed bg-surface-container-lowest py-1 font-medium">
-              "Good structure overall. Please add keyword difficulty scores for your top 10 keywords and fix the missing meta descriptions on pages 4–6. See rubric scores below."
-            </div>
-
-            {/* Rubric assessment breakdown */}
-            <div className="mt-space-xs pl-1 flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-lg border border-outline-variant/20">
-              <div className="flex items-center justify-between pb-space-xs">
-                <span className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">
-                  Evaluation Rubric
-                </span>
-                <span className="font-label-sm text-label-sm text-outline font-medium">
-                  Threshold: 12 / 15
-                </span>
-              </div>
-
-              {/* Metric 1 */}
-              <div className="flex flex-col gap-1.5 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20">
-                <div className="flex items-center justify-between text-on-surface font-label-md text-label-md">
-                  <span className="font-medium">Keyword research & competitive gap</span>
-                  <span className="font-bold text-on-surface">3 / 5</span>
-                </div>
-                <div className="w-full bg-surface-container rounded-full h-2 overflow-hidden">
-                  <div className="bg-tertiary-container h-2 rounded-full" style={{ width: '60%' }} />
-                </div>
-              </div>
-
-              {/* Metric 2 */}
-              <div className="flex flex-col gap-1.5 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20">
-                <div className="flex items-center justify-between text-on-surface font-label-md text-label-md">
-                  <span className="font-medium">On-page technical & tag audit</span>
-                  <span className="font-bold text-primary">4 / 5</span>
-                </div>
-                <div className="w-full bg-surface-container rounded-full h-2 overflow-hidden">
-                  <div className="bg-primary-container h-2 rounded-full" style={{ width: '80%' }} />
-                </div>
-              </div>
-
-              {/* Metric 3 */}
-              <div className="flex flex-col gap-1.5 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20">
-                <div className="flex items-center justify-between text-on-surface font-label-md text-label-md">
-                  <span className="font-medium">Action plan & prioritized recommendations</span>
-                  <span className="font-bold text-error">2 / 5</span>
-                </div>
-                <div className="w-full bg-surface-container rounded-full h-2 overflow-hidden">
-                  <div className="bg-error h-2 rounded-full" style={{ width: '40%' }} />
-                </div>
-              </div>
-
-              {/* Total Score Summary Banner */}
-              <div className="flex items-center justify-between pt-space-xs px-2">
                 <div className="flex items-center gap-2">
-                  <span className="font-label-lg text-label-lg text-on-surface font-bold">
-                    Total Score
-                  </span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    (Needs +3 to pass)
+                  <div className="w-7 h-7 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-sm text-label-sm font-bold">
+                    {(sub.feedback.reviewerName || 'RM').slice(0, 2).toUpperCase()}
+                  </div>
+                  <span className="font-label-md text-label-md text-on-surface-variant font-medium">
+                    {sub.feedback.reviewerName} ({sub.feedback.reviewerRole || 'Mentor'})
                   </span>
                 </div>
-                <span className="font-headline-sm text-headline-sm text-tertiary font-bold">
-                  9 / 15
-                </span>
               </div>
-            </div>
 
-            {/* Instructor Advice Tip */}
-            <div className="pl-1 pt-1 flex items-start gap-2.5 text-on-surface-variant font-body-sm text-body-sm">
-              <span className="material-symbols-outlined text-[18px] text-tertiary-container mt-0.5 shrink-0">
-                lightbulb
-              </span>
-              <p>
-                Tip: Review the Task 4 SEO benchmark rubric from Module 3 for exact competitive analysis templates.
+              {/* Feedback commentary */}
+              <div className="pl-1 text-on-surface font-body-lg text-body-lg leading-relaxed bg-surface-container-lowest py-1 font-medium">
+                "{sub.feedback.generalNotes}"
+              </div>
+
+              {/* Revision Instructions box if applicable */}
+              {isRevisionRequested && sub.feedback.revisionInstructions && (
+                <div className="p-3.5 bg-tertiary-fixed/20 rounded-xl border border-tertiary/30 text-body-sm text-on-surface flex flex-col gap-1">
+                  <strong className="text-on-tertiary-fixed font-bold flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[18px]">build</span>
+                    <span>Action Required:</span>
+                  </strong>
+                  <span>{sub.feedback.revisionInstructions}</span>
+                </div>
+              )}
+
+              {/* Rubric assessment breakdown */}
+              <div className="mt-space-xs pl-1 flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-lg border border-outline-variant/20">
+                <div className="flex items-center justify-between pb-space-xs">
+                  <span className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider font-semibold">
+                    Evaluation Rubric
+                  </span>
+                  <span className="font-label-sm text-label-sm text-outline font-medium">
+                    Passing Threshold: 80%
+                  </span>
+                </div>
+
+                {rubricItems.map((item: any, idx: number) => {
+                  const itemScore = Number(item.score) || 0;
+                  const itemMax = Number(item.maxScore) || 5;
+                  const pct = Math.round((itemScore / itemMax) * 100);
+                  return (
+                    <div
+                      key={idx}
+                      className="flex flex-col gap-1.5 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20"
+                    >
+                      <div className="flex items-center justify-between text-on-surface font-label-md text-label-md">
+                        <span className="font-medium">{item.criterion}</span>
+                        <span className="font-bold text-on-surface">
+                          {itemScore} / {itemMax}
+                        </span>
+                      </div>
+                      <div className="w-full bg-surface-container rounded-full h-2 overflow-hidden">
+                        <div
+                          className={`h-2 rounded-full ${
+                            pct >= 80 ? 'bg-primary-container' : pct >= 60 ? 'bg-tertiary-container' : 'bg-error'
+                          }`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+
+                {/* Total Score Summary Banner */}
+                <div className="flex items-center justify-between pt-space-xs px-2">
+                  <span className="font-label-lg text-label-lg text-on-surface font-bold">
+                    Total Rubric Score
+                  </span>
+                  <span
+                    className={`font-headline-sm text-headline-sm font-bold ${
+                      isApproved ? 'text-primary' : 'text-tertiary'
+                    }`}
+                  >
+                    {totalScore} / {maxScore}
+                  </span>
+                </div>
+              </div>
+            </section>
+          ) : (
+            <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col items-center justify-center py-10 gap-2 text-center text-on-surface-variant">
+              <span className="material-symbols-outlined text-[36px] text-outline">hourglass_empty</span>
+              <p className="font-label-lg text-label-lg font-semibold text-on-surface">
+                Evaluation In Progress
               </p>
-            </div>
-          </section>
-
-          {/* Previous Submission Preview / Quick Compare Toggle */}
-          <section className="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between border border-outline-variant/20">
-            <div className="flex items-center gap-space-sm">
-              <span className="material-symbols-outlined text-secondary text-[22px]">history_edu</span>
-              <div>
-                <p className="font-label-md text-label-md text-on-surface font-semibold">
-                  Comparing against Attempt #1?
-                </p>
-                <p className="font-body-sm text-body-sm text-on-surface-variant">
-                  Original submission made on Oct 19 was evaluated with 7/15 score.
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={() => alert('Diff viewer: Comparison between v1 and v2 loaded locally.')}
-              className="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-label-sm text-label-sm font-semibold transition-colors shadow-sm cursor-pointer border border-outline-variant/30"
-            >
-              View Diff
-            </button>
-          </section>
+              <p className="text-body-sm max-w-md">
+                Your deliverable is currently in the reviewer queue. You will receive an automated notification as soon as the mentor scorecard is published.
+              </p>
+            </section>
+          )}
         </div>
 
         {/* Right Column: Next Steps & Action History (4 cols) */}
@@ -246,139 +279,79 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
             <div className="flex items-center gap-2">
               <span className="material-symbols-outlined text-primary text-[22px]">checklist</span>
               <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                Next steps
+                {isApproved ? 'Task Completed' : isRevisionRequested ? 'Next Steps' : 'Evaluation Status'}
               </h2>
             </div>
 
-            {/* Numbered Checklist */}
-            <ol className="flex flex-col gap-space-sm pl-1">
-              <li className="flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  1
-                </span>
-                <span className="font-body-md text-body-md text-on-surface">
-                  Address the feedback noted by your mentor above.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  2
-                </span>
-                <span className="font-body-md text-body-md text-on-surface">
-                  Upload a revised file{' '}
-                  <code className="px-1.5 py-0.5 bg-surface-container-low rounded text-on-surface font-mono text-[12px] font-semibold">
-                    (v3)
-                  </code>.
-                </span>
-              </li>
-              <li className="flex items-start gap-3">
-                <span className="w-6 h-6 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
-                  3
-                </span>
-                <span className="font-body-md text-body-md text-on-surface">
-                  Resubmit for evaluation before cutoff.
-                </span>
-              </li>
-            </ol>
-
-            {/* Primary Action Button */}
-            <div className="pt-space-xs">
-              <button
-                type="button"
-                onClick={() => setShowResubmitDropzone(!showResubmitDropzone)}
-                className="w-full py-3 px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg font-bold rounded-xl shadow-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[20px]">
-                  {showResubmitDropzone ? 'close' : 'cloud_upload'}
-                </span>
-                <span>{showResubmitDropzone ? 'Cancel revision' : 'Revise and resubmit'}</span>
-              </button>
-              <p className="font-body-sm text-body-sm text-outline text-center mt-2.5 leading-snug">
-                No fixed review time — you will be notified via email when evaluation is complete.
-              </p>
-            </div>
-
-            {/* Quick Resubmit Dropzone */}
-            {showResubmitDropzone && (
-              <div className="flex flex-col gap-3 p-3.5 bg-surface-container-low rounded-lg transition-all border border-primary/20">
-                <span className="font-label-sm text-label-sm font-semibold text-on-surface">
-                  Select v3 Revision File:
-                </span>
-                <div
-                  onClick={handleMockResubmit}
-                  className="flex flex-col items-center justify-center p-4 bg-surface-container-lowest rounded-lg cursor-pointer hover:bg-surface-container transition-colors border border-dashed border-outline-variant/60 text-center"
-                >
-                  <span className="material-symbols-outlined text-primary text-[28px]">file_upload</span>
-                  <span className="font-label-md text-label-md text-on-surface font-medium mt-1">
-                    Click to browse or drop PDF here
-                  </span>
-                  <span className="font-body-sm text-body-sm text-outline text-[11px]">
-                    Maximum file size: 25MB (.pdf, .docx)
-                  </span>
+            {isApproved ? (
+              <div className="flex flex-col gap-3">
+                <div className="p-3 bg-primary-fixed/20 rounded-xl border border-primary/20 text-body-sm text-on-surface leading-relaxed">
+                  Congratulations! This task milestone has been approved and recorded in your program transcript.
                 </div>
                 <button
                   type="button"
-                  onClick={handleMockResubmit}
-                  className="w-full py-2 bg-primary text-on-primary rounded-lg text-label-md font-semibold hover:bg-primary-hover shadow-sm"
+                  onClick={() => nav('dashboard')}
+                  className="w-full py-2.5 bg-primary text-on-primary font-label-md text-label-md font-bold rounded-xl shadow-xs hover:bg-primary/90 transition-all cursor-pointer"
                 >
-                  Confirm & Upload v3
+                  Return to Dashboard
                 </button>
               </div>
+            ) : isRevisionRequested ? (
+              <div className="flex flex-col gap-3">
+                <ol className="flex flex-col gap-space-sm pl-1">
+                  <li className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      1
+                    </span>
+                    <span className="font-body-md text-body-md text-on-surface">
+                      Address the feedback noted by your mentor above.
+                    </span>
+                  </li>
+                  <li className="flex items-start gap-3">
+                    <span className="w-6 h-6 rounded-full bg-surface-container text-on-surface font-label-sm text-label-sm font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      2
+                    </span>
+                    <span className="font-body-md text-body-md text-on-surface">
+                      Upload or push your revised deliverable.
+                    </span>
+                  </li>
+                </ol>
+
+                <div className="pt-space-xs">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (sub.taskId && typeof window !== 'undefined' && window.location.pathname.startsWith('/submissions')) {
+                        window.location.href = `/tasks/${sub.taskId}`;
+                      } else {
+                        setShowResubmitDropzone(!showResubmitDropzone);
+                      }
+                    }}
+                    className="w-full py-3 px-space-md bg-primary-container text-on-primary font-label-lg text-label-lg font-bold rounded-xl shadow-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[20px]">cloud_upload</span>
+                    <span>Revise and Resubmit</span>
+                  </button>
+
+                  {showResubmitDropzone && (
+                    <div className="mt-3 p-3 bg-surface-container-low rounded-xl border border-primary/20 flex flex-col gap-2">
+                      <span className="text-label-sm font-semibold text-on-surface">Upload Revised Deliverable:</span>
+                      <button
+                        type="button"
+                        onClick={handleMockResubmit}
+                        className="py-2 px-3 bg-primary text-on-primary rounded-lg text-label-sm font-semibold hover:bg-primary/90 transition-colors cursor-pointer"
+                      >
+                        Confirm Revision Upload
+                      </button>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <p className="text-body-sm text-on-surface-variant">
+                Your submission is currently in the evaluation queue. No action is required from you at this time.
+              </p>
             )}
-          </section>
-
-          {/* Card: Version history */}
-          <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col gap-space-md">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-secondary text-[22px]">schedule</span>
-                <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                  Version history
-                </h2>
-              </div>
-              <span className="font-label-sm text-label-sm text-on-surface-variant font-medium">
-                2 attempts
-              </span>
-            </div>
-
-            {/* Timeline Items */}
-            <div className="flex flex-col gap-space-sm">
-              {/* Version 2 */}
-              <div className="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg transition-colors hover:bg-surface-container border border-outline-variant/20">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-tertiary-container" />
-                  <div className="flex flex-col">
-                    <span className="font-label-md text-label-md text-on-surface font-semibold">
-                      v2 — Oct 22, 4:32 PM
-                    </span>
-                    <span className="font-body-sm text-body-sm text-on-surface-variant">
-                      Score: 9/15 · Evaluated
-                    </span>
-                  </div>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-medium">
-                  Revision requested
-                </span>
-              </div>
-
-              {/* Version 1 */}
-              <div className="flex items-center justify-between p-space-sm bg-surface-container-low rounded-lg opacity-85 hover:opacity-100 transition-opacity border border-outline-variant/20">
-                <div className="flex items-center gap-2.5">
-                  <span className="w-2.5 h-2.5 rounded-full bg-outline" />
-                  <div className="flex flex-col">
-                    <span className="font-label-md text-label-md text-on-surface font-semibold">
-                      v1 — Oct 19, 11:15 AM
-                    </span>
-                    <span className="font-body-sm text-body-sm text-on-surface-variant">
-                      Score: 7/15 · Evaluated
-                    </span>
-                  </div>
-                </div>
-                <span className="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-tertiary font-label-sm text-label-sm font-medium">
-                  Revision requested
-                </span>
-              </div>
-            </div>
           </section>
 
           {/* Guidance / Support Card */}
@@ -390,7 +363,7 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
               </span>
             </div>
             <p className="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
-              You can request a 15-minute 1-on-1 office hour sync with mentor Ramesh to clarify technical keyword difficulty criteria.
+              You can request a 15-minute 1-on-1 office hour sync with your evaluator to clarify technical rubric criteria.
             </p>
             <div className="pt-1">
               <button
@@ -418,7 +391,7 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
             <div className="flex items-center justify-between border-b border-outline-variant/20 pb-3">
               <div className="flex items-center gap-2 font-semibold text-headline-sm">
                 <span className="material-symbols-outlined text-primary">description</span>
-                <span>seo-audit-report.pdf (Attempt #2)</span>
+                <span>{sub.taskTitle} Deliverable Preview</span>
               </div>
               <button
                 type="button"
@@ -429,19 +402,18 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
               </button>
             </div>
             <div className="bg-slate-900 text-slate-100 p-6 rounded-xl font-mono text-xs leading-relaxed">
-              <p className="text-primary-fixed font-bold mb-2">--- PDF DOCUMENT PREVIEW ---</p>
-              <p className="text-white font-bold text-sm mb-1">Himalayan Handicrafts — Technical SEO Audit Report</p>
-              <p className="text-slate-400 mb-4">Author: Abhay Sharma | Date: Oct 22, 2026</p>
-              <p className="mb-2">1. CRAWLABILITY ISSUES: Detected 42 duplicate product URLs.</p>
-              <p className="mb-2">2. CORE WEB VITALS: LCP is currently 4.2s (target: &lt;2.5s).</p>
-              <p className="mb-2">3. KEYWORDS: Identified 10 primary targets across Nepal eCommerce.</p>
-              <p className="text-tertiary-fixed font-semibold mt-4">[Mentor Annotation on Page 4]: Missing search volume and keyword difficulty metrics. Please revise.</p>
+              <p className="text-primary-fixed font-bold mb-2">--- DELIVERABLE ARTIFACT DETAILS ---</p>
+              <p className="text-white font-bold text-sm mb-1">{sub.taskTitle}</p>
+              <p className="text-slate-400 mb-4">Program: {sub.programTitle} | Format: {sub.submissionType}</p>
+              <pre className="text-slate-200 whitespace-pre-wrap">
+                {JSON.stringify(sub.submissionPayload, null, 2)}
+              </pre>
             </div>
             <div className="flex justify-end">
               <button
                 type="button"
                 onClick={() => setPreviewModalOpen(false)}
-                className="px-4 py-2 bg-primary text-on-primary rounded-lg font-semibold text-label-md"
+                className="px-4 py-2 bg-primary text-on-primary rounded-lg font-semibold text-label-md cursor-pointer"
               >
                 Close Preview
               </button>
@@ -454,4 +426,3 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
 };
 
 export default SubmissionDetailAndFeedbackPage;
-
