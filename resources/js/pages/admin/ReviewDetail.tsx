@@ -106,38 +106,58 @@ export const ReviewDetailPage: React.FC<ReviewDetailProps> = ({ submission }) =>
           <div className="flex flex-col gap-2">
             <div className="flex items-center justify-between text-label-sm font-semibold text-on-surface-variant bg-surface-container-high px-4 py-2 rounded-t-lg">
               <span>Language: {payload.language || 'typescript'}</span>
-              <span>{payload.code ? `${payload.code.split('\n').length} lines` : 'Artifact'}</span>
+              <span>{payload.code ? `${payload.code.split('\n').length} lines` : '0 lines'}</span>
             </div>
-            <pre className="p-4 bg-slate-900 text-slate-100 rounded-b-lg font-mono text-body-sm overflow-x-auto leading-relaxed border border-outline-variant/30">
-              <code>{payload.code || '// Sample submission implementation\nexport function calculatePortfolioRisk() {\n  return 0.042;\n}'}</code>
-            </pre>
+            {payload.code ? (
+              <pre className="p-4 bg-slate-900 text-slate-100 rounded-b-lg font-mono text-body-sm overflow-x-auto leading-relaxed border border-outline-variant/30">
+                <code>{payload.code}</code>
+              </pre>
+            ) : (
+              <div className="p-4 bg-surface-container-low text-on-surface-variant text-body-sm rounded-b-lg border border-outline-variant/30 italic">
+                No code content submitted.
+              </div>
+            )}
+            {payload.notes && (
+              <div className="p-3 bg-surface-container-low rounded-lg text-body-sm text-on-surface">
+                <strong>Student notes:</strong> {payload.notes}
+              </div>
+            )}
           </div>
         );
 
       case 'github_url':
         return (
-          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
-                <span className="material-symbols-outlined text-[24px]">code</span>
+          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary shrink-0">
+                  <span className="material-symbols-outlined text-[24px]">code</span>
+                </div>
+                <div className="flex flex-col min-w-0">
+                  <span className="font-semibold text-on-surface truncate">
+                    {payload.repoUrl || 'No repository URL provided'}
+                  </span>
+                  <span className="text-[12px] text-on-surface-variant">
+                    Branch: {payload.branch || 'main'}
+                  </span>
+                </div>
               </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-semibold text-on-surface truncate">
-                  {payload.repoUrl || 'https://github.com/abhaysharma/nepal-market-analysis'}
-                </span>
-                <span className="text-[12px] text-on-surface-variant">
-                  Branch: {payload.branch || 'main'} · Commit: {payload.commitMessage || 'Final milestone push'}
-                </span>
-              </div>
+              {payload.repoUrl && (
+                <a
+                  href={payload.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary/90 transition-colors shrink-0"
+                >
+                  Open GitHub
+                </a>
+              )}
             </div>
-            <a
-              href={payload.repoUrl || 'https://github.com'}
-              target="_blank"
-              rel="noreferrer"
-              className="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-semibold hover:bg-primary/90 transition-colors shrink-0"
-            >
-              Open GitHub
-            </a>
+            {(payload.commitNotes || payload.explanation) && (
+              <div className="p-3 bg-surface-container-lowest rounded-lg border border-outline-variant/20 text-body-sm text-on-surface">
+                <strong>Commit / Implementation notes:</strong> {payload.commitNotes || payload.explanation}
+              </div>
+            )}
           </div>
         );
 
@@ -148,16 +168,18 @@ export const ReviewDetailPage: React.FC<ReviewDetailProps> = ({ submission }) =>
               <span className="material-symbols-outlined text-primary text-[28px]">table_chart</span>
               <div>
                 <h4 className="font-semibold text-on-surface">
-                  {payload.fileName || 'Financial_Valuation_Model_v2.xlsx'}
+                  {payload.fileName || 'Financial_Valuation_Model.xlsx'}
                 </h4>
                 <p className="text-[12px] text-on-surface-variant">
-                  Includes DCF calculation, WACC assumptions, and 3-scenario sensitivity table.
+                  {payload.fileSize || 'Financial Spreadsheet Deliverable'}
                 </p>
               </div>
             </div>
-            <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20 text-body-sm text-on-surface leading-relaxed">
-              <strong>Executive Summary:</strong> {payload.summary || 'DCF model yielded an estimated intrinsic enterprise value of NPR 1.48B with an implied 14.2% IRR over the projected 5-year investment horizon.'}
-            </div>
+            {(payload.summary || payload.notes) && (
+              <div className="bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20 text-body-sm text-on-surface leading-relaxed">
+                <strong>Executive Summary:</strong> {payload.summary || payload.notes}
+              </div>
+            )}
           </div>
         );
 
@@ -167,53 +189,80 @@ export const ReviewDetailPage: React.FC<ReviewDetailProps> = ({ submission }) =>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-primary font-semibold">
                 <span className="material-symbols-outlined text-[22px]">security</span>
-                <span>Vulnerability Assessment Ledger</span>
+                <span>{payload.reportFileName || 'Vulnerability Assessment Report'}</span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container text-[11px] font-bold">
-                Severity: High
+              <span className="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold">
+                Security Audit
               </span>
             </div>
-            <p className="text-body-sm text-on-surface-variant">
-              {payload.executiveSummary || 'Comprehensive audit conducted on target web APIs identified 2 high-severity broken object level authorizations (BOLA) and missing rate limits on authentication endpoints.'}
-            </p>
+            {(payload.executiveSummary || payload.notes) ? (
+              <p className="text-body-sm text-on-surface leading-relaxed bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/20">
+                {payload.executiveSummary || payload.notes}
+              </p>
+            ) : (
+              <p className="text-body-sm text-on-surface-variant italic">
+                No executive summary notes provided.
+              </p>
+            )}
           </div>
         );
 
       case 'written_answer':
+        const answer = payload.content || payload.answerText;
         return (
           <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
-              Executive Brief Answer
-            </span>
-            <div className="text-body-sm text-on-surface leading-relaxed whitespace-pre-wrap">
-              {payload.answerText || 'Market entry strategy focuses on tier-2 enterprise clients across Pokhara and Biratnagar with high customer retention incentives.'}
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">
+                Executive Written Answer
+              </span>
+              {payload.wordCount && (
+                <span className="text-[11px] text-secondary font-medium">
+                  {payload.wordCount} words
+                </span>
+              )}
             </div>
+            {answer ? (
+              <div className="text-body-sm text-on-surface leading-relaxed whitespace-pre-wrap bg-surface-container-lowest p-3.5 rounded-lg border border-outline-variant/20">
+                {answer}
+              </div>
+            ) : (
+              <p className="text-body-sm text-on-surface-variant italic">
+                No written response provided.
+              </p>
+            )}
           </div>
         );
 
       default:
         return (
-          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
-                <span className="material-symbols-outlined text-[24px]">description</span>
+          <div className="p-4 rounded-xl bg-surface-container-low border border-outline-variant/30 flex flex-col gap-3">
+            <div className="flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center text-primary">
+                  <span className="material-symbols-outlined text-[24px]">description</span>
+                </div>
+                <div>
+                  <span className="font-semibold text-on-surface">
+                    {payload.fileName || 'deliverable-document.pdf'}
+                  </span>
+                  <p className="text-[12px] text-on-surface-variant">
+                    {payload.fileSize || 'Standard file'} · Uploaded deliverable document
+                  </p>
+                </div>
               </div>
-              <div>
-                <span className="font-semibold text-on-surface">
-                  {payload.fileName || 'seo-audit-report.pdf'}
-                </span>
-                <p className="text-[12px] text-on-surface-variant">
-                  {payload.fileSize || '2.4 MB'} · Uploaded deliverable document
-                </p>
-              </div>
+              <button
+                type="button"
+                onClick={() => alert(`Deliverable document: ${payload.fileName || 'file'}`)}
+                className="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold border border-outline-variant/30 transition-colors cursor-pointer"
+              >
+                Inspect
+              </button>
             </div>
-            <button
-              type="button"
-              onClick={() => alert('Deliverable document preview modal loaded.')}
-              className="px-3.5 py-1.5 rounded-lg bg-surface-container-lowest hover:bg-surface-container text-on-surface font-label-sm text-label-sm font-semibold border border-outline-variant/30 transition-colors cursor-pointer"
-            >
-              Preview File
-            </button>
+            {payload.notes && (
+              <div className="p-3 bg-surface-container-lowest rounded-lg border border-outline-variant/20 text-body-sm text-on-surface">
+                <strong>Student notes:</strong> {payload.notes}
+              </div>
+            )}
           </div>
         );
     }

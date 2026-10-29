@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\Notification;
-use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
@@ -17,26 +16,21 @@ class NotificationController extends Controller
      */
     public function index(Request $request): Response
     {
-        $user = $request->user() ?: User::where('role', 'student')->first();
+        $user = $request->user();
 
-        $notifications = Notification::where('user_id', $user?->id)
-            ->latest()
+        $notifications = Notification::where('user_id', $user->id)
+            ->orderBy('created_at', 'desc')
             ->get()
-            ->map(function ($n) {
+            ->map(function ($notif) {
                 return [
-                    'id' => $n->id,
-                    'title' => $n->title,
-                    'description' => $n->message,
-                    'timestamp' => $n->created_at?->diffForHumans() ?? 'Recently',
-                    'isUnread' => !$n->is_read,
-                    'icon' => match ($n->type) {
-                        'submission_approved' => 'check_circle',
-                        'revision_requested' => 'chat_bubble',
-                        'certificate_issued' => 'workspace_premium',
-                        'deadline_reminder' => 'timer',
-                        default => 'notifications',
-                    },
-                    'targetPath' => $n->link_path ?? 'dashboard',
+                    'id' => $notif->id,
+                    'type' => $notif->type,
+                    'title' => $notif->title,
+                    'message' => $notif->message,
+                    'timestamp' => $notif->created_at->diffForHumans(),
+                    'isRead' => (bool) $notif->is_read,
+                    'linkPath' => $notif->link_path,
+                    'actionText' => $notif->action_text,
                 ];
             });
 
@@ -46,25 +40,32 @@ class NotificationController extends Controller
     }
 
     /**
-     * Mark single notification as read.
+     * Mark a single notification as read with ownership check.
      */
     public function markAsRead(Request $request, string $id): RedirectResponse
     {
-        $user = $request->user() ?: User::where('role', 'student')->first();
-        Notification::where('user_id', $user->id)->where('id', $id)->update(['is_read' => true]);
+        $user = $request->user();
+
+        $notification = Notification::where('id', $id)
+            ->where('user_id', $user->id)
+            ->firstOrFail();
+
+        $notification->update(['is_read' => true]);
 
         return back();
     }
 
     /**
-     * Mark all notifications as read.
+     * Mark all notifications as read for authenticated user.
      */
     public function markAllAsRead(Request $request): RedirectResponse
     {
-        $user = $request->user() ?: User::where('role', 'student')->first();
-        Notification::where('user_id', $user->id)->update(['is_read' => true]);
+        $user = $request->user();
+
+        Notification::where('user_id', $user->id)
+            ->where('is_read', false)
+            ->update(['is_read' => true]);
 
         return back();
     }
 }
-

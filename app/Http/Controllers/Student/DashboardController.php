@@ -9,7 +9,6 @@ use App\Models\Internship;
 use App\Models\Notification;
 use App\Models\Submission;
 use App\Models\Task;
-use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -21,11 +20,11 @@ class DashboardController extends Controller
      */
     public function index(Request $request): Response
     {
-        $user = $request->user() ?: User::where('role', 'student')->first();
+        $user = $request->user();
 
-        // 1. Enrolled programs
-        $enrollments = Enrollment::with('internship')
-            ->where('user_id', $user?->id)
+        // 1. Enrolled programs for this authenticated user
+        $enrollments = Enrollment::with(['internship.tasks'])
+            ->where('user_id', $user->id)
             ->get();
 
         $enrolledPrograms = $enrollments->map(function ($enrollment) {
@@ -57,35 +56,55 @@ class DashboardController extends Controller
             ];
         });
 
-        // 2. Active Featured program (e.g. Frontend Development)
-        $featuredProgram = $enrolledPrograms->firstWhere('featured', true)
+        // 2. Active Featured program (only from student's actual enrollments)
+        $featuredProgram = $enrolledPrograms->firstWhere('status', 'in_progress')
             ?? $enrolledPrograms->first()
             ?? null;
 
-        // 3. Next priority task
-        $nextTaskModel = Task::with('internship')->where('id', 'task_fe_06')->first()
-            ?? Task::with('internship')->first();
+        // 3. Next priority task (scoped to student's enrolled programs)
+        $nextTask = null;
+        if ($enrollments->isNotEmpty()) {
+            $enrolledInternshipIds = $enrollments->pluck('internship_id')->toArray();
+            $approvedTaskIds = Submission::where('user_id', $user->id)
+                ->where('status', 'approved')
+                ->pluck('task_id')
+                ->toArray();
 
-        $nextTask = $nextTaskModel ? [
-            'id' => $nextTaskModel->id,
-            'programId' => $nextTaskModel->internship_id,
-            'taskNumber' => $nextTaskModel->task_number,
-            'title' => $nextTaskModel->title,
-            'shortDescription' => $nextTaskModel->short_description,
-            'instructions' => $nextTaskModel->instructions,
-            'backgroundContext' => $nextTaskModel->background_context,
-            'estimatedHours' => $nextTaskModel->estimated_hours,
-            'dueInDays' => $nextTaskModel->due_in_days,
-            'dueDate' => $nextTaskModel->due_date?->format('M j, Y') ?? 'Nov 2, 2026',
-            'submissionType' => $nextTaskModel->submission_type,
-            'submissionConfig' => $nextTaskModel->submission_config ?? [],
-            'deliverables' => $nextTaskModel->deliverables ?? [],
-            'rubric' => $nextTaskModel->rubric ?? [],
-            'status' => 'in_progress',
-        ] : null;
+            $nextTaskModel = Task::with('internship')
+                ->whereIn('internship_id', $enrolledInternshipIds)
+                ->whereNotIn('id', $approvedTaskIds)
+                ->orderBy('task_number', 'asc')
+                ->first();
 
-        // 4. Recommended programs
+            if ($nextTaskModel) {
+                $userSub = Submission::where('user_id', $user->id)
+                    ->where('task_id', $nextTaskModel->id)
+                    ->first();
+
+                $nextTask = [
+                    'id' => $nextTaskModel->id,
+                    'programId' => $nextTaskModel->internship_id,
+                    'taskNumber' => $nextTaskModel->task_number,
+                    'title' => $nextTaskModel->title,
+                    'shortDescription' => $nextTaskModel->short_description,
+                    'instructions' => $nextTaskModel->instructions,
+                    'backgroundContext' => $nextTaskModel->background_context,
+                    'estimatedHours' => $nextTaskModel->estimated_hours,
+                    'dueInDays' => $nextTaskModel->due_in_days,
+                    'dueDate' => $nextTaskModel->due_date?->format('M j, Y') ?? 'Nov 2, 2026',
+                    'submissionType' => $nextTaskModel->submission_type,
+                    'submissionConfig' => $nextTaskModel->submission_config ?? [],
+                    'deliverables' => $nextTaskModel->deliverables ?? [],
+                    'rubric' => $nextTaskModel->rubric ?? [],
+                    'status' => $userSub ? $userSub->status : 'in_progress',
+                ];
+            }
+        }
+
+        // 4. Recommended programs (filtered to un-enrolled programs where possible)
+        $enrolledIds = $enrollments->pluck('internship_id')->toArray();
         $recommendedPrograms = Internship::where('recommended', true)
+            ->whereNotIn('id', $enrolledIds)
             ->take(3)
             ->get()
             ->map(function ($p) {
@@ -114,34 +133,73 @@ class DashboardController extends Controller
                 ];
             });
 
-        // 5. Deadlines
-        $deadlines = [
-            [
-                'id' => 'task_fe_06',
-                'title' => 'Landing page build',
-                'dueDate' => 'Due Nov 2',
-                'daysLeftText' => '4 days left',
-                'isUrgent' => true,
-            ],
-            [
-                'id' => 'task_acc_02',
-                'title' => 'Market research report',
-                'dueDate' => 'Due Nov 10',
-                'daysLeftText' => 'No rush',
-                'isUrgent' => false,
-            ],
-        ];
+        // 5. Upcoming deadlines (derived from student's enrolled incomplete tasks)
+        $deadlines = [];
+        if ($enrollments->isNotEmpty()) {
+            $enrolledInternshipIds = $enrollments->pluck('internship_id')->toArray();
+            $approvedTaskIds = Submission::where('user_id', $user->id)
+                ->where('status', 'approved')
+                ->pluck('task_id')
+                ->toArray();
 
-        // 6. User stats
+            $deadlines = Task::whereIn('internship_id', $enrolledInternshipIds)
+                ->whereNotIn('id', $approvedTaskIds)
+                ->orderBy('task_number', 'asc')
+                ->take(3)
+                ->get()
+                ->map(function ($t) {
+                    return [
+                        'id' => $t->id,
+                        'title' => $t->title,
+                        'dueDate' => $t->due_date ? 'Due ' . $t->due_date->format('M j') : 'Due in ' . ($t->due_in_days ?? 4) . ' days',
+                        'daysLeftText' => ($t->due_in_days ?? 4) . ' days left',
+                        'isUrgent' => ($t->due_in_days ?? 4) <= 3,
+                    ];
+                })
+                ->toArray();
+        }
+
+        // 6. User metrics & progress stats
+        $awaitingReviewCount = Submission::where('user_id', $user->id)
+            ->whereIn('status', ['submitted', 'under_review'])
+            ->count();
+
+        $needsRevisionCount = Submission::where('user_id', $user->id)
+            ->where('status', 'revision_requested')
+            ->count();
+
+        $totalCompletedTasks = $enrollments->sum('completed_tasks');
+        $hoursLearned = $totalCompletedTasks * 6; // Dynamic: 6 hours per completed task milestone
+
         $stats = [
             'activeCount' => $enrollments->where('status', 'in_progress')->count() + $enrollments->where('status', 'enrolled')->count(),
             'completedCount' => $enrollments->where('status', 'completed')->count(),
-            'hoursLearned' => 48,
-            'certificatesCount' => Certificate::where('user_id', $user?->id)->count(),
+            'awaitingReviewCount' => $awaitingReviewCount,
+            'needsRevisionCount' => $needsRevisionCount,
+            'hoursLearned' => $hoursLearned,
+            'certificatesCount' => Certificate::where('user_id', $user->id)->count(),
         ];
 
-        // 7. User Profile
-        $userProfile = $user ? [
+        // 7. Recent notifications / activity
+        $recentNotifications = Notification::where('user_id', $user->id)
+            ->latest('created_at')
+            ->take(5)
+            ->get()
+            ->map(function ($n) {
+                return [
+                    'id' => $n->id,
+                    'type' => $n->type,
+                    'title' => $n->title,
+                    'message' => $n->message,
+                    'timestamp' => $n->created_at->diffForHumans(),
+                    'isRead' => (bool) $n->is_read,
+                    'linkPath' => $n->link_path,
+                    'actionText' => $n->action_text,
+                ];
+            });
+
+        // 8. User Profile
+        $userProfile = [
             'id' => (string) $user->id,
             'name' => $user->name,
             'email' => $user->email,
@@ -156,7 +214,7 @@ class DashboardController extends Controller
             'contactNumber' => $user->contact_number,
             'githubUsername' => $user->github_username,
             'linkedinUrl' => $user->linkedin_url,
-        ] : null;
+        ];
 
         return Inertia::render('student/Dashboard', [
             'user' => $userProfile,
@@ -165,7 +223,8 @@ class DashboardController extends Controller
             'recommendedPrograms' => $recommendedPrograms,
             'deadlines' => $deadlines,
             'stats' => $stats,
+            'notifications' => $recentNotifications,
+            'isAdminViewing' => $user->role === 'admin',
         ]);
     }
 }
-

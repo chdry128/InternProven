@@ -15,7 +15,8 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({
   onNavigate,
 }) => {
   const nav = onNavigate || navigateTo;
-  const allPrograms = propPrograms || mockInternships;
+  const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+  const allPrograms = propPrograms !== undefined ? propPrograms : (isInertia ? [] : mockInternships);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedDiscipline, setSelectedDiscipline] = useState('All disciplines');

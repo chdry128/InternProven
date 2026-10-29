@@ -10,7 +10,6 @@ interface RegistrationProps {
 export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNavigate }) => {
   const nav = onNavigate || navigateTo;
   const [clientError, setClientError] = useState<string | null>(null);
-  const [isSimulating, setIsSimulating] = useState(false);
 
   const { data, setData, post, processing, errors, reset } = useForm({
     name: '',
@@ -19,7 +18,7 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
     password_confirmation: '',
   });
 
-  const isSubmitting = processing || isSimulating;
+  const isSubmitting = processing;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -29,50 +28,13 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
     }
     setClientError(null);
 
-    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
-
-    if (isInertia) {
-      post('/register', {
-        onFinish: () => reset('password', 'password_confirmation'),
-      });
-    } else {
-      setIsSimulating(true);
-      // Frontend UI simulation: navigate to verification screen
-      setTimeout(() => {
-        setIsSimulating(false);
-        nav('email_verification');
-      }, 500);
-    }
+    post('/register', {
+      onFinish: () => reset('password', 'password_confirmation'),
+    });
   };
 
   return (
     <main className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F9FB] text-slate-800 antialiased selection:bg-[#1D775B] selection:text-white">
-      {/* Top demo switcher bar */}
-      <div className="fixed top-3 right-3 z-50 flex items-center gap-2 bg-slate-900/90 backdrop-blur-md text-white text-xs px-3.5 py-2 rounded-full shadow-lg border border-white/10">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span className="font-medium text-slate-300">Auth Suite:</span>
-        <button
-          onClick={() => nav('sign_in')}
-          className="text-slate-300 hover:text-white"
-        >
-          Sign In
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('registration')}
-          className="text-white hover:text-emerald-300 font-semibold underline underline-offset-2"
-        >
-          Register
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('dashboard')}
-          className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
-        >
-          Enter Student Portal
-          <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </button>
-      </div>
 
       {/* Left Hero Section */}
       <section className="relative flex-1 bg-[#172B46] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 min-h-[420px] lg:min-h-screen">

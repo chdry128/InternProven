@@ -14,9 +14,7 @@ class EmailVerificationPromptController extends Controller
      */
     public function __invoke(Request $request): Response
     {
-        $email = $request->user()?->email 
-            ?? $request->session()->get('user')['email'] 
-            ?? 'abhay@example.com';
+        $email = $request->user()?->email ?? '';
 
         return Inertia::render('auth/EmailVerification', [
             'email' => $email,

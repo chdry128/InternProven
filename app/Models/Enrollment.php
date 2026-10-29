@@ -30,6 +30,16 @@ class Enrollment extends Model
         ];
     }
 
+    public function getCompletedTasksCountAttribute(): int
+    {
+        return (int) $this->completed_tasks;
+    }
+
+    public function getProgressPercentageAttribute(): float
+    {
+        return (float) $this->progress_percent;
+    }
+
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);

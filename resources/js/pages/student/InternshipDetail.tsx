@@ -24,7 +24,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
   slug,
   program: propProgram,
   tasks: propTasks,
-  isEnrolled = true,
+  isEnrolled = false,
   onNavigate,
 }) => {
   const nav = onNavigate || navigateTo;

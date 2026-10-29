@@ -31,32 +31,21 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255'],
+            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        try {
-            $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => Hash::make($request->password),
-            ]);
+        $user = User::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'password' => Hash::make($request->password),
+            'role' => 'student',
+        ]);
 
-            Auth::login($user);
-        } catch (\Throwable $e) {
-            // Fallback for pre-migration state: create demo session
-            $user = [
-                'id' => rand(100, 999),
-                'name' => $request->name,
-                'email' => $request->email,
-                'university' => 'Tribhuvan University',
-                'degree' => 'Student Intern',
-                'location' => 'Kathmandu, Nepal',
-            ];
-            $request->session()->put('user', $user);
-        }
+        Auth::login($user);
+        $request->session()->regenerate();
 
-        return redirect()->route('verification.notice');
+        return redirect()->route('dashboard');
     }
 }
 

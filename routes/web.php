@@ -16,6 +16,7 @@ use App\Http\Controllers\Student\NotificationController;
 use App\Http\Controllers\Student\ProfileController;
 use App\Http\Controllers\Student\SubmissionController;
 use App\Http\Controllers\Student\TaskWorkspaceController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,36 +25,20 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-// Home & Student Portal routes
-Route::get('/', [DashboardController::class, 'index'])->name('home');
-Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+// Root URL entry point
+Route::get('/', function (Request $request) {
+    if ($user = $request->user()) {
+        return $user->role === 'admin'
+            ? redirect()->route('admin.programs.index')
+            : redirect()->route('dashboard');
+    }
+    return redirect()->route('login');
+})->name('home');
 
-// Internships
-Route::get('/explore', [InternshipController::class, 'explore'])->name('internships.explore');
-Route::get('/internships/{slug?}', [InternshipController::class, 'show'])->name('internships.show');
-Route::post('/internships/{id}/enroll', [InternshipController::class, 'enroll'])->name('internships.enroll');
-Route::get('/my-internships', [InternshipController::class, 'myInternships'])->name('internships.my');
-
-// Tasks & Submissions
-Route::get('/tasks/{id?}', [TaskWorkspaceController::class, 'show'])->name('tasks.workspace');
-Route::post('/tasks/{id}/submit', [TaskWorkspaceController::class, 'submit'])->name('tasks.submit');
-Route::get('/submissions', [SubmissionController::class, 'index'])->name('submissions.index');
-Route::get('/submissions/{id}', [SubmissionController::class, 'show'])->name('submissions.show');
-
-// Certificates
-Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
+// Public Verifiable Credential Endpoint (Read-Only)
 Route::get('/verify/{credentialId}', [CertificateController::class, 'verify'])->name('certificates.verify');
 
-// Notifications
-Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
-Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
-Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
-
-// Profile & Settings
-Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-
-// Authentication routes
+// Guest Authentication routes
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('/login', [AuthenticatedSessionController::class, 'store']);
@@ -68,12 +53,47 @@ Route::middleware('guest')->group(function () {
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
 });
 
-Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-Route::get('/verify-email', EmailVerificationPromptController::class)->name('verification.notice');
-Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->name('verification.send');
+// Authenticated Session Actions
+Route::middleware('auth')->group(function () {
+    Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
+    Route::get('/verify-email', EmailVerificationPromptController::class)->name('verification.notice');
+    Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->name('verification.send');
 
-// Admin Portal routes
-Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function () {
+    // Student Portal Protected Routes
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Internships & Catalog
+    Route::get('/explore', [InternshipController::class, 'explore'])->name('internships.explore');
+    Route::get('/internships/{slug?}', [InternshipController::class, 'show'])->name('internships.show');
+    Route::post('/internships/{id}/enroll', [InternshipController::class, 'enroll'])
+        ->middleware('student')
+        ->name('internships.enroll');
+    Route::get('/my-internships', [InternshipController::class, 'myInternships'])->name('internships.my');
+
+    // Tasks & Submissions
+    Route::get('/tasks/{id?}', [TaskWorkspaceController::class, 'show'])->name('tasks.workspace');
+    Route::post('/tasks/{id}/submit', [TaskWorkspaceController::class, 'submit'])
+        ->middleware('student')
+        ->name('tasks.submit');
+    Route::get('/submissions', [SubmissionController::class, 'index'])->name('submissions.index');
+    Route::get('/submissions/{id}', [SubmissionController::class, 'show'])->name('submissions.show');
+    Route::get('/submissions/{id}/download', [SubmissionController::class, 'download'])->name('submissions.download');
+
+    // Certificates
+    Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
+
+    // Notifications
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead'])->name('notifications.read');
+    Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.mark-all-read');
+
+    // Profile & Settings
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
+
+// Admin Portal Routes (Strict Server-Side Auth & Admin Role Required)
+Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(function () {
     // Program & Curriculum Management
     Route::get('/', [ProgramManagementController::class, 'index'])->name('dashboard');
     Route::get('/programs', [ProgramManagementController::class, 'index'])->name('programs.index');
@@ -93,4 +113,3 @@ Route::prefix('admin')->name('admin.')->middleware(['admin'])->group(function ()
     Route::post('/certificates/issue', [CertificateWorkflowController::class, 'issue'])->name('certificates.issue');
     Route::delete('/certificates/{id}', [CertificateWorkflowController::class, 'destroy'])->name('certificates.destroy');
 });
-

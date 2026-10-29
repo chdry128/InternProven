@@ -8,6 +8,8 @@ dist/
 /storage/framework/sessions/*
 /storage/framework/views/*
 /storage/logs/*
+/storage/app/backups/*
+*.sql
 !/storage/framework/cache/data/.gitignore
 !/storage/framework/sessions/.gitignore
 !/storage/framework/views/.gitignore

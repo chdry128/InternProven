@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\Certificate;
-use App\Models\User;
+use App\Models\Enrollment;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -12,62 +12,79 @@ use Inertia\Response;
 class CertificateController extends Controller
 {
     /**
-     * Display certificates earned by student.
+     * Display student earned certificates.
      */
     public function index(Request $request): Response
     {
-        $user = $request->user() ?: User::where('role', 'student')->first();
+        $user = $request->user();
 
         $certificates = Certificate::with('internship')
-            ->where('user_id', $user?->id)
+            ->where('user_id', $user->id)
             ->get()
-            ->map(function ($c) {
+            ->map(function ($cert) use ($user) {
                 return [
-                    'id' => $c->id,
-                    'credentialId' => $c->credential_id,
-                    'programId' => $c->internship_id,
-                    'programTitle' => $c->program_title,
-                    'discipline' => $c->discipline,
-                    'studentName' => $c->student_name,
-                    'issuedDate' => $c->issued_date?->format('F d, Y') ?? 'October 24, 2026',
-                    'totalHoursCompleted' => $c->total_hours_completed,
-                    'skillsDemonstrated' => $c->skills_demonstrated ?? [],
-                    'instructorName' => $c->instructor_name,
-                    'instructorTitle' => $c->instructor_title,
-                    'verificationUrl' => $c->verification_url,
+                    'id' => $cert->id,
+                    'credentialId' => $cert->credential_id,
+                    'studentName' => $cert->student_name ?? $user->name,
+                    'programTitle' => $cert->program_title,
+                    'discipline' => $cert->discipline,
+                    'issuedDate' => $cert->issued_date?->format('M d, Y') ?? 'Recently',
+                    'totalHours' => $cert->total_hours_completed,
+                    'skills' => $cert->skills_demonstrated ?? [],
+                    'instructorName' => $cert->instructor_name,
+                    'instructorTitle' => $cert->instructor_title,
+                    'verificationUrl' => $cert->verification_url,
+                ];
+            });
+
+        $enrollments = Enrollment::with('internship.tasks')
+            ->where('user_id', $user->id)
+            ->get()
+            ->map(function ($enr) {
+                $totalTasks = $enr->internship ? $enr->internship->tasks->count() : 0;
+                return [
+                    'id' => $enr->id,
+                    'internshipTitle' => $enr->internship?->title ?? 'Internship Program',
+                    'discipline' => $enr->internship?->discipline ?? 'Professional Program',
+                    'progressPercentage' => (int) $enr->progress_percentage,
+                    'completedTasks' => (int) $enr->completed_tasks_count,
+                    'totalTasks' => $totalTasks > 0 ? $totalTasks : 4,
+                    'status' => $enr->status,
                 ];
             });
 
         return Inertia::render('student/Certificates', [
-            'certificate' => $certificates->first(),
             'certificates' => $certificates,
+            'enrollments' => $enrollments,
+            'studentName' => $user->name,
         ]);
     }
 
     /**
-     * Public verification check for credential ID.
+     * Public verification endpoint for a certificate credential ID (Accessible by anyone).
      */
-    public function verify(Request $request, string $credentialId): Response
+    public function verify(string $credentialId): Response
     {
-        $certificate = Certificate::where('credential_id', $credentialId)->firstOrFail();
+        $cert = Certificate::where('credential_id', $credentialId)->first();
 
         return Inertia::render('student/Certificates', [
-            'certificate' => [
-                'id' => $certificate->id,
-                'credentialId' => $certificate->credential_id,
-                'programId' => $certificate->internship_id,
-                'programTitle' => $certificate->program_title,
-                'discipline' => $certificate->discipline,
-                'studentName' => $certificate->student_name,
-                'issuedDate' => $certificate->issued_date?->format('F d, Y'),
-                'totalHoursCompleted' => $certificate->total_hours_completed,
-                'skillsDemonstrated' => $certificate->skills_demonstrated ?? [],
-                'instructorName' => $certificate->instructor_name,
-                'instructorTitle' => $certificate->instructor_title,
-                'verificationUrl' => $certificate->verification_url,
+            'verificationMode' => true,
+            'verifiedCertificate' => $cert ? [
+                'isValid' => true,
+                'credentialId' => $cert->credential_id,
+                'studentName' => $cert->student_name,
+                'programTitle' => $cert->program_title,
+                'discipline' => $cert->discipline,
+                'issuedDate' => $cert->issued_date?->format('M d, Y'),
+                'totalHours' => $cert->total_hours_completed,
+                'skills' => $cert->skills_demonstrated ?? [],
+                'instructorName' => $cert->instructor_name,
+                'instructorTitle' => $cert->instructor_title,
+            ] : [
+                'isValid' => false,
+                'credentialId' => $credentialId,
+                'message' => 'Credential ID not found in the official Pathway Registry.',
             ],
-            'isVerified' => true,
         ]);
     }
 }
-

@@ -109,7 +109,8 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({
     },
   ];
 
-  const submissions = propSubmissions || defaultSubmissions;
+  const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+  const submissions = propSubmissions !== undefined ? propSubmissions : (isInertia ? [] : defaultSubmissions);
 
   const filteredSubmissions = useMemo(() => {
     return submissions.filter((sub) => {

@@ -1,79 +1,85 @@
 import { navigateTo } from '../../lib/navigation';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { router } from '@inertiajs/react';
+
+export interface NotificationItemData {
+  id: string;
+  type?: string;
+  title: string;
+  message?: string;
+  description?: string;
+  timestamp: string;
+  isRead?: boolean;
+  isUnread?: boolean;
+  icon?: string;
+  linkPath?: string;
+  targetPath?: string;
+  actionText?: string;
+}
 
 export interface NotificationsPageProps {
+  notifications?: NotificationItemData[];
   onNavigate?: (path: string, slug?: string) => void;
 }
 
-interface NotificationItemData {
-  id: string;
-  title: string;
-  description: string;
-  timestamp: string;
-  isUnread: boolean;
-  icon: string;
-  targetPath: string;
-}
-
-export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate }) => {
+export const NotificationsPage: React.FC<NotificationsPageProps> = ({
+  notifications: propNotifications,
+  onNavigate,
+}) => {
   const nav = onNavigate || navigateTo;
-  const [items, setItems] = useState<NotificationItemData[]>([
-    {
-      id: 'n_1',
-      title: 'Revision requested — SEO audit report',
-      description: 'Please add keyword difficulty scores and fix meta descriptions.',
-      timestamp: '2 hours ago',
-      isUnread: true,
-      icon: 'chat_bubble',
-      targetPath: 'submission_detail_and_feedback',
-    },
-    {
-      id: 'n_2',
-      title: 'Submission approved — Flexbox gallery',
-      description: 'Task 5 approved. Your progress has been updated.',
-      timestamp: 'Yesterday',
-      isUnread: true,
-      icon: 'check_circle',
-      targetPath: 'my_submissions',
-    },
-    {
-      id: 'n_3',
-      title: 'Certificate issued — Excel for Business Basics',
-      description: 'Your certificate is ready to view and download.',
-      timestamp: '3 days ago',
-      isUnread: true,
-      icon: 'military_tech',
-      targetPath: 'certificates',
-    },
-    {
-      id: 'n_4',
-      title: 'Upcoming deadline — Landing page build due Nov 2',
-      description: '4 days remaining. Keep going.',
-      timestamp: '4 days ago',
-      isUnread: false,
-      icon: 'schedule',
-      targetPath: 'task_workspace',
-    },
-    {
-      id: 'n_5',
-      title: 'Submission received — Competitor map',
-      description: 'Task 3 is now under review. We will notify you.',
-      timestamp: '5 days ago',
-      isUnread: false,
-      icon: 'inbox',
-      targetPath: 'my_submissions',
-    },
-  ]);
+
+  const normalizeItem = (item: NotificationItemData) => ({
+    id: item.id,
+    type: item.type,
+    title: item.title,
+    description: item.description || item.message || '',
+    timestamp: item.timestamp,
+    isUnread: item.isUnread !== undefined ? item.isUnread : !item.isRead,
+    icon:
+      item.icon ||
+      (item.type === 'submission_approved'
+        ? 'check_circle'
+        : item.type === 'revision_requested'
+        ? 'chat_bubble'
+        : item.type === 'certificate_issued'
+        ? 'military_tech'
+        : item.type === 'deadline_reminder'
+        ? 'schedule'
+        : 'notifications'),
+    targetPath: item.targetPath || item.linkPath || '/dashboard',
+    actionText: item.actionText,
+  });
+
+  const [items, setItems] = useState<ReturnType<typeof normalizeItem>[]>(
+    (propNotifications || []).map(normalizeItem)
+  );
+
+  useEffect(() => {
+    if (propNotifications) {
+      setItems(propNotifications.map(normalizeItem));
+    }
+  }, [propNotifications]);
 
   const handleMarkAllRead = () => {
     setItems((prev) => prev.map((item) => ({ ...item, isUnread: false })));
+    router.post('/notifications/read-all', {}, { preserveScroll: true });
   };
 
-  const handleItemClick = (item: NotificationItemData) => {
+  const handleItemClick = (item: ReturnType<typeof normalizeItem>) => {
     setItems((prev) =>
       prev.map((i) => (i.id === item.id ? { ...i, isUnread: false } : i))
     );
-    nav(item.targetPath);
+
+    router.post(`/notifications/${item.id}/read`, {}, {
+      preserveScroll: true,
+      onFinish: () => {
+        if (item.targetPath.startsWith('/')) {
+          router.visit(item.targetPath);
+        } else {
+          nav(item.targetPath);
+        }
+      },
+    });
   };
 
   const unreadCount = items.filter((i) => i.isUnread).length;
@@ -111,85 +117,73 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
 
         {/* Notification Container Card */}
         <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden flex flex-col">
-          {items.map((item, idx) => (
-            <React.Fragment key={item.id}>
-              {idx > 0 && <div className="h-[1px] bg-surface-container mx-space-md" />}
-              <div
-                onClick={() => handleItemClick(item)}
-                className="group relative flex items-start gap-space-md p-space-md hover:bg-surface-container-low transition-colors cursor-pointer"
-              >
+          {items.length > 0 ? (
+            items.map((item, idx) => (
+              <React.Fragment key={item.id}>
+                {idx > 0 && <div className="h-[1px] bg-surface-container mx-space-md" />}
                 <div
-                  className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 mt-0.5 ${
-                    item.isUnread
-                      ? 'bg-primary-fixed text-primary'
-                      : 'bg-surface-container text-on-surface-variant'
-                  }`}
+                  onClick={() => handleItemClick(item)}
+                  className="group relative flex items-start gap-space-md p-space-md hover:bg-surface-container-low transition-colors cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
-                </div>
-
-                <div className="flex-1 min-w-0 pr-space-md">
-                  <div className="flex items-center gap-2">
-                    <span className="font-label-lg text-label-lg text-on-surface font-semibold">
-                      {item.title}
-                    </span>
-                    {item.isUnread && (
-                      <span className="w-2 h-2 rounded-full bg-primary shrink-0 animate-pulse" />
-                    )}
+                  {/* Read/Unread indicator pip */}
+                  <div className="pt-2 shrink-0">
+                    <div
+                      className={`w-2 h-2 rounded-full transition-colors ${
+                        item.isUnread ? 'bg-primary' : 'bg-transparent'
+                      }`}
+                    />
                   </div>
-                  <p className="font-body-md text-body-md text-on-surface-variant mt-0.5">
-                    {item.description}
-                  </p>
-                </div>
 
-                <div className="flex flex-col items-end shrink-0 pl-2">
-                  <span className="font-body-sm text-body-sm text-outline">{item.timestamp}</span>
-                  <span className="font-label-md text-label-md text-primary font-semibold mt-1 group-hover:underline">
-                    View
-                  </span>
+                  {/* Icon Frame */}
+                  <div
+                    className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                      item.isUnread
+                        ? 'bg-primary/10 text-primary'
+                        : 'bg-surface-container text-on-surface-variant'
+                    }`}
+                  >
+                    <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                  </div>
+
+                  {/* Notification Content */}
+                  <div className="flex-1 flex flex-col gap-0.5 min-w-0">
+                    <div className="flex items-center justify-between gap-space-sm">
+                      <h3
+                        className={`font-label-lg text-label-lg text-on-surface truncate ${
+                          item.isUnread ? 'font-bold' : 'font-medium'
+                        }`}
+                      >
+                        {item.title}
+                      </h3>
+                      <span className="font-label-sm text-label-sm text-secondary shrink-0">
+                        {item.timestamp}
+                      </span>
+                    </div>
+                    <p className="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                      {item.description}
+                    </p>
+                  </div>
+
+                  {/* Forward Arrow */}
+                  <div className="pt-2 text-outline group-hover:text-primary transition-colors shrink-0">
+                    <span className="material-symbols-outlined text-[18px]">chevron_right</span>
+                  </div>
                 </div>
+              </React.Fragment>
+            ))
+          ) : (
+            <div className="p-12 text-center flex flex-col items-center justify-center gap-3">
+              <div className="w-14 h-14 rounded-full bg-surface-container-low flex items-center justify-center text-outline">
+                <span className="material-symbols-outlined text-[28px]">notifications_paused</span>
               </div>
-            </React.Fragment>
-          ))}
-        </div>
-
-        {/* Supplementary Insights Card Row */}
-        <div className="mt-space-lg grid grid-cols-1 md:grid-cols-3 gap-space-md">
-          <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex items-center gap-space-md">
-            <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary shrink-0">
-              <span className="material-symbols-outlined text-[22px]">assignment_turned_in</span>
+              <h4 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                You're all caught up
+              </h4>
+              <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
+                No notifications right now. When mentors evaluate your deliverables or announce deadlines, you'll see them here.
+              </p>
             </div>
-            <div>
-              <span className="font-body-sm text-body-sm text-on-surface-variant font-medium">
-                Completed Reviews
-              </span>
-              <p className="font-headline-sm text-headline-sm text-on-surface font-bold">14 Tasks</p>
-            </div>
-          </div>
-
-          <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex items-center gap-space-md">
-            <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-secondary shrink-0">
-              <span className="material-symbols-outlined text-[22px]">history_toggle_off</span>
-            </div>
-            <div>
-              <span className="font-body-sm text-body-sm text-on-surface-variant font-medium">
-                Average Turnaround
-              </span>
-              <p className="font-headline-sm text-headline-sm text-on-surface font-bold">18 Hours</p>
-            </div>
-          </div>
-
-          <div className="bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex items-center gap-space-md">
-            <div className="w-10 h-10 rounded-lg bg-surface-container flex items-center justify-center text-primary-container shrink-0">
-              <span className="material-symbols-outlined text-[22px]">verified</span>
-            </div>
-            <div>
-              <span className="font-body-sm text-body-sm text-on-surface-variant font-medium">
-                Credentials Earned
-              </span>
-              <p className="font-headline-sm text-headline-sm text-on-surface font-bold">3 Certified</p>
-            </div>
-          </div>
+          )}
         </div>
       </div>
     </div>
@@ -197,5 +191,3 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({ onNavigate
 };
 
 export default NotificationsPage;
-
-

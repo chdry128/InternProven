@@ -220,7 +220,7 @@ class ProgramManagementController extends Controller
             'short_description' => 'required|string',
             'instructions' => 'required|string',
             'submission_type' => 'required|string',
-            'estimated_hours' => 'nullable|string',
+            'estimated_hours' => 'nullable',
             'rubric' => 'nullable|array',
             'deliverables' => 'nullable|array',
         ]);
@@ -236,7 +236,7 @@ class ProgramManagementController extends Controller
             'short_description' => $validated['short_description'],
             'instructions' => $validated['instructions'],
             'submission_type' => $validated['submission_type'],
-            'estimated_hours' => $validated['estimated_hours'] ?? '4-6 hours',
+            'estimated_hours' => isset($validated['estimated_hours']) ? (is_numeric($validated['estimated_hours']) ? $validated['estimated_hours'] . ' hours' : (string) $validated['estimated_hours']) : '4-6 hours',
             'rubric' => $validated['rubric'] ?? [
                 ['criterion' => 'Requirements & Completeness', 'points' => 5],
                 ['criterion' => 'Technical Execution & Accuracy', 'points' => 5],
@@ -262,7 +262,7 @@ class ProgramManagementController extends Controller
             'short_description' => 'required|string',
             'instructions' => 'required|string',
             'submission_type' => 'required|string',
-            'estimated_hours' => 'nullable|string',
+            'estimated_hours' => 'nullable',
             'rubric' => 'nullable|array',
             'deliverables' => 'nullable|array',
         ]);
@@ -272,3 +272,4 @@ class ProgramManagementController extends Controller
         return redirect()->back()->with('success', "Task '{$task->title}' updated successfully.");
     }
 }
+

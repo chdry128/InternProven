@@ -17,8 +17,8 @@ class NewPasswordController extends Controller
     public function create(Request $request): Response
     {
         return Inertia::render('auth/PasswordResetConfirmation', [
-            'email' => $request->email ?? 'abhay@example.com',
-            'token' => $request->route('token') ?? 'reset_token_demo',
+            'email' => $request->email ?? '',
+            'token' => $request->route('token') ?? '',
             'status' => session('status'),
         ]);
     }

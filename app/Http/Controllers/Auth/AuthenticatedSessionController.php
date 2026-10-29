@@ -32,27 +32,13 @@ class AuthenticatedSessionController extends Controller
             'password' => ['required', 'string'],
         ]);
 
-        try {
-            if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
-                $request->session()->regenerate();
-                return redirect()->intended(route('dashboard'));
-            }
-        } catch (\Throwable $e) {
-            // If database table is not yet migrated, verify with fallback student credentials
-        }
-
-        // Fallback demo credentials for Phase 2 transitional workflow
-        if ($request->email === 'abhay@example.com' || str_ends_with($request->email, '@pathway.edu.np')) {
-            $user = [
-                'id' => 1,
-                'name' => 'Abhay Sharma',
-                'email' => $request->email,
-                'university' => 'Tribhuvan University',
-                'degree' => 'BBA · 6th Semester',
-                'location' => 'Kathmandu, Nepal',
-            ];
-            $request->session()->put('user', $user);
+        if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             $request->session()->regenerate();
+
+            $user = Auth::user();
+            if ($user->role === 'admin') {
+                return redirect()->intended(route('admin.programs.index'));
+            }
 
             return redirect()->intended(route('dashboard'));
         }

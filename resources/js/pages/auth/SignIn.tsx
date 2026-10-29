@@ -10,68 +10,22 @@ interface SignInProps {
 export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
   const nav = onNavigate || navigateTo;
   const [showPassword, setShowPassword] = useState(false);
-  const [isSimulating, setIsSimulating] = useState(false);
-  const [simulatedMessage, setSimulatedMessage] = useState<string | null>(null);
 
   const { data, setData, post, processing, errors, reset } = useForm({
-    email: 'abhay@example.com',
-    password: 'secretpassword',
+    email: '',
+    password: '',
     remember: false,
   });
 
-  const isSubmitting = processing || isSimulating;
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
-
-    if (isInertia) {
-      post('/login', {
-        onFinish: () => reset('password'),
-      });
-    } else {
-      setIsSimulating(true);
-      setSimulatedMessage(null);
-
-      // Standalone preview simulation
-      setTimeout(() => {
-        setIsSimulating(false);
-        setSimulatedMessage('Sign in successful! Redirecting to dashboard...');
-        setTimeout(() => {
-          nav('dashboard');
-        }, 700);
-      }, 600);
-    }
+    post('/login', {
+      onFinish: () => reset('password'),
+    });
   };
 
   return (
     <main className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F9FA] text-slate-800 antialiased selection:bg-[#1B6B50] selection:text-white">
-      {/* Top demo switcher bar */}
-      <div className="fixed top-3 right-3 z-50 flex items-center gap-2 bg-slate-900/90 backdrop-blur-md text-white text-xs px-3.5 py-2 rounded-full shadow-lg border border-white/10">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span className="font-medium text-slate-300">Auth Suite:</span>
-        <button
-          onClick={() => nav('sign_in')}
-          className="text-white hover:text-emerald-300 font-semibold underline underline-offset-2"
-        >
-          Sign In
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('registration')}
-          className="text-slate-300 hover:text-white"
-        >
-          Register
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('dashboard')}
-          className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
-        >
-          Enter Student Portal
-          <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </button>
-      </div>
 
       {/* Left Brand Panel */}
       <section
@@ -157,14 +111,6 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
             </div>
           )}
 
-          {/* Standalone preview feedback message */}
-          {simulatedMessage && (
-            <div className="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium flex items-center gap-2">
-              <span className="material-symbols-outlined text-[18px] text-emerald-600">check_circle</span>
-              {simulatedMessage}
-            </div>
-          )}
-
           {/* Login Form */}
           <form className="space-y-5" data-purpose="authentication-form" onSubmit={handleSubmit}>
             {/* Email Input Group */}
@@ -245,9 +191,9 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
               <button
                 className="w-full py-3.5 px-4 bg-[#1B6B50] hover:bg-[#155842] active:scale-[0.99] text-white font-medium text-base rounded-xl transition-all duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1B6B50] flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
                 type="submit"
-                disabled={isSubmitting}
+                disabled={processing}
               >
-                {isSubmitting ? (
+                {processing ? (
                   <>
                     <span className="material-symbols-outlined animate-spin text-[18px]">progress_activity</span>
                     Signing in...
@@ -258,7 +204,7 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
               </button>
             </div>
 
-            {/* Action Links */}
+            {/* Supplementary Links */}
             <div className="flex items-center justify-between pt-2 text-sm" data-purpose="supplementary-links">
               <button
                 type="button"
@@ -274,6 +220,43 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
               >
                 Create account
               </button>
+            </div>
+
+            {/* Quick Fill Credentials for Testing */}
+            <div className="mt-6 pt-5 border-t border-slate-100 flex flex-col gap-2.5">
+              <span className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                Beta Test Credentials
+              </span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setData({
+                      ...data,
+                      email: 'abhay@example.com',
+                      password: 'secretpassword',
+                    });
+                  }}
+                  className="px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left transition-colors text-xs text-slate-700 flex flex-col"
+                >
+                  <span className="font-semibold text-slate-900">Student Account</span>
+                  <span className="text-slate-500 font-mono text-[10px]">abhay@example.com</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setData({
+                      ...data,
+                      email: 'admin@pathway.edu.np',
+                      password: 'secretpassword',
+                    });
+                  }}
+                  className="px-3 py-2 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-left transition-colors text-xs text-slate-700 flex flex-col"
+                >
+                  <span className="font-semibold text-slate-900">Admin Account</span>
+                  <span className="text-slate-500 font-mono text-[10px]">admin@pathway.edu.np</span>
+                </button>
+              </div>
             </div>
           </form>
         </div>

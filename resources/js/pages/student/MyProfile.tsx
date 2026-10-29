@@ -1,22 +1,50 @@
-import React, { useState } from 'react';
-import { mockCurrentUser } from '../../data/mock-user';
+import React from 'react';
+import { useForm, usePage } from '@inertiajs/react';
+
+export interface UserProfileData {
+  id: string;
+  name: string;
+  email: string;
+  role?: string;
+  institution?: string;
+  degree?: string;
+  location?: string;
+  bio?: string;
+  skills?: string[];
+  contactNumber?: string;
+  githubUsername?: string;
+  linkedinUrl?: string;
+  avatarInitials?: string;
+}
 
 export interface MyProfilePageProps {
+  user?: UserProfileData;
   onNavigate?: (path: string, slug?: string) => void;
 }
 
-export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
-  const [fullName, setFullName] = useState(mockCurrentUser.name);
-  const [institution, setInstitution] = useState(mockCurrentUser.institution);
-  const [degreeLevel, setDegreeLevel] = useState(mockCurrentUser.degree);
-  const [githubUrl, setGithubUrl] = useState('github.com/abhaysharma-tu');
-  const [linkedinUrl, setLinkedinUrl] = useState('linkedin.com/in/abhaysharma-nepal');
-  const [selectedCategories, setSelectedCategories] = useState<string[]>([
-    'Technology',
-    'Business',
-    'Finance',
-  ]);
-  const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
+export const MyProfilePage: React.FC<MyProfilePageProps> = ({ user: propUser }) => {
+  const pageProps = usePage().props as any;
+  const currentUser: UserProfileData = propUser || pageProps?.user || pageProps?.auth?.user || {
+    id: '1',
+    name: 'Student',
+    email: 'student@pathway.edu.np',
+    institution: 'Tribhuvan University',
+    degree: 'Student Intern',
+    location: 'Kathmandu, Nepal',
+    skills: ['Technology', 'Business'],
+    avatarInitials: 'ST',
+  };
+
+  const { data, setData, patch, processing, recentlySuccessful, errors } = useForm({
+    name: currentUser.name || '',
+    institution: currentUser.institution || '',
+    degree: currentUser.degree || '',
+    location: currentUser.location || 'Kathmandu, Nepal',
+    bio: currentUser.bio || '',
+    github_username: currentUser.githubUsername || '',
+    linkedin_url: currentUser.linkedinUrl || '',
+    skills: currentUser.skills || ['Technology', 'Business', 'Finance'],
+  });
 
   const categories = [
     'Technology',
@@ -29,21 +57,28 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
   ];
 
   const toggleCategory = (cat: string) => {
-    if (selectedCategories.includes(cat)) {
-      setSelectedCategories(selectedCategories.filter((c) => c !== cat));
+    if (data.skills.includes(cat)) {
+      setData('skills', data.skills.filter((c) => c !== cat));
     } else {
-      setSelectedCategories([...selectedCategories, cat]);
+      setData('skills', [...data.skills, cat]);
     }
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    setSaveStatus('saving');
-    setTimeout(() => {
-      setSaveStatus('saved');
-      setTimeout(() => setSaveStatus('idle'), 3500);
-    }, 600);
+    patch('/profile', {
+      preserveScroll: true,
+    });
   };
+
+  const avatarInitials = currentUser.avatarInitials ||
+    data.name
+      .split(' ')
+      .map((n) => n[0])
+      .slice(0, 2)
+      .join('')
+      .toUpperCase() ||
+    'ST';
 
   return (
     <div className="flex flex-col w-full pb-12">
@@ -54,7 +89,7 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
             My profile
           </h1>
           <p className="font-body-md text-body-md text-on-surface-variant">
-            This information helps us recommend the right programs. Private by default.
+            This information personalizes your internship workspace and official completion certificates.
           </p>
         </div>
 
@@ -63,45 +98,31 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
           <div className="flex items-center gap-space-md">
             {/* Avatar Badge */}
             <div className="w-16 h-16 rounded-full bg-inverse-surface text-inverse-on-surface flex items-center justify-center font-headline-md text-headline-md tracking-tight font-bold shrink-0 shadow-inner">
-              {mockCurrentUser.avatarInitials}
+              {avatarInitials}
             </div>
 
             {/* Info Content */}
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-space-sm flex-wrap">
                 <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                  {fullName}
+                  {data.name}
                 </h2>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-sm text-label-sm font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">
                   <span className="material-symbols-outlined text-[14px]">check_circle</span>
-                  Verified email
+                  Verified student
                 </span>
               </div>
               <p className="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 flex-wrap">
-                <span>{mockCurrentUser.email}</span>
+                <span>{currentUser.email}</span>
                 <span className="text-outline">·</span>
-                <span>{mockCurrentUser.location}</span>
+                <span>{data.location}</span>
               </p>
             </div>
           </div>
-
-          {/* Action Button */}
-          <div className="flex sm:justify-end shrink-0">
-            <button
-              type="button"
-              onClick={() => alert('Photo upload dialog placeholder (local demo).')}
-              className="inline-flex items-center justify-center gap-1.5 px-space-md py-2.5 rounded-lg bg-surface-container-low hover:bg-surface-container text-on-surface font-label-lg text-label-lg transition-colors shadow-sm active:scale-[0.98] cursor-pointer border border-outline-variant/30 font-medium"
-            >
-              <span className="material-symbols-outlined text-[18px] text-on-surface-variant">
-                photo_camera
-              </span>
-              <span>Change photo</span>
-            </button>
-          </div>
         </section>
 
-        {/* Two-Column Grid: Education & Interests/Skills */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+        {/* Form Container */}
+        <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
           {/* Left Column: Education */}
           <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col gap-space-lg">
             <div className="flex items-center justify-between">
@@ -116,7 +137,7 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
               </span>
             </div>
 
-            <form onSubmit={handleSave} className="flex flex-col gap-space-md">
+            <div className="flex flex-col gap-space-md">
               {/* Full Name */}
               <div className="flex flex-col gap-1.5">
                 <label
@@ -128,10 +149,12 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                 <input
                   id="fullName"
                   type="text"
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
+                  value={data.name}
+                  onChange={(e) => setData('name', e.target.value)}
                   className="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md transition-colors focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm border border-outline-variant/30"
+                  required
                 />
+                {errors.name && <p className="text-error text-xs">{errors.name}</p>}
               </div>
 
               {/* Institution */}
@@ -145,10 +168,11 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                 <input
                   id="institution"
                   type="text"
-                  value={institution}
-                  onChange={(e) => setInstitution(e.target.value)}
+                  value={data.institution}
+                  onChange={(e) => setData('institution', e.target.value)}
                   className="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md transition-colors focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm border border-outline-variant/30"
                 />
+                {errors.institution && <p className="text-error text-xs">{errors.institution}</p>}
               </div>
 
               {/* Degree / Level */}
@@ -162,10 +186,11 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                 <input
                   id="degreeLevel"
                   type="text"
-                  value={degreeLevel}
-                  onChange={(e) => setDegreeLevel(e.target.value)}
+                  value={data.degree}
+                  onChange={(e) => setData('degree', e.target.value)}
                   className="w-full h-11 px-3.5 rounded-lg bg-surface-container-low text-on-surface font-body-md transition-colors focus:bg-surface-container-lowest focus:outline-none focus:ring-2 focus:ring-primary shadow-sm border border-outline-variant/30"
                 />
+                {errors.degree && <p className="text-error text-xs">{errors.degree}</p>}
               </div>
 
               {/* University Verification Card Insight */}
@@ -175,14 +200,14 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                 </span>
                 <div className="flex flex-col gap-0.5">
                   <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    Institutional Enrollment Active
+                    Institutional Profile Active
                   </span>
                   <p className="font-body-sm text-body-sm text-on-surface-variant">
-                    Verified via Nepal Higher Education Council registry for academic year 2024–2026.
+                    Credentials and completion records will be linked to your verified student profile.
                   </p>
                 </div>
               </div>
-            </form>
+            </div>
           </section>
 
           {/* Right Column: Interests & Skills */}
@@ -207,7 +232,7 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {categories.map((cat) => {
-                    const isSelected = selectedCategories.includes(cat);
+                    const isSelected = data.skills.includes(cat);
                     return (
                       <button
                         key={cat}
@@ -246,9 +271,9 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                     </span>
                     <input
                       type="text"
-                      value={githubUrl}
-                      onChange={(e) => setGithubUrl(e.target.value)}
-                      placeholder="github.com/username"
+                      value={data.github_username}
+                      onChange={(e) => setData('github_username', e.target.value)}
+                      placeholder="github.com/username or handle"
                       className="w-full bg-transparent text-on-surface font-body-md focus:outline-none"
                     />
                   </div>
@@ -260,8 +285,8 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                     </span>
                     <input
                       type="text"
-                      value={linkedinUrl}
-                      onChange={(e) => setLinkedinUrl(e.target.value)}
+                      value={data.linkedin_url}
+                      onChange={(e) => setData('linkedin_url', e.target.value)}
                       placeholder="linkedin.com/in/username"
                       className="w-full bg-transparent text-on-surface font-body-md focus:outline-none"
                     />
@@ -272,12 +297,11 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
               {/* Save Changes Button */}
               <div className="pt-2">
                 <button
-                  type="button"
-                  onClick={handleSave}
-                  disabled={saveStatus === 'saving'}
+                  type="submit"
+                  disabled={processing}
                   className="w-full h-11 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label-lg text-label-lg font-semibold shadow-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  {saveStatus === 'saving' ? (
+                  {processing ? (
                     <>
                       <span className="material-symbols-outlined text-[18px] animate-spin">
                         progress_activity
@@ -292,8 +316,8 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
                   )}
                 </button>
 
-                {saveStatus === 'saved' && (
-                  <div className="mt-2 p-2 rounded-lg bg-primary-fixed text-on-primary-fixed-variant text-center font-label-md text-label-md flex items-center justify-center gap-1.5 animate-fadeIn">
+                {recentlySuccessful && (
+                  <div className="mt-2 p-2 rounded-lg bg-primary/10 text-primary text-center font-label-md text-label-md flex items-center justify-center gap-1.5 animate-fadeIn font-semibold">
                     <span className="material-symbols-outlined text-[16px]">task_alt</span>
                     <span>Profile changes saved successfully!</span>
                   </div>
@@ -301,12 +325,10 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = () => {
               </div>
             </div>
           </section>
-        </div>
+        </form>
       </div>
     </div>
   );
 };
 
 export default MyProfilePage;
-
-

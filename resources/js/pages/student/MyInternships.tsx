@@ -78,7 +78,12 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
     },
   ];
 
-  const programs: EnrolledProgram[] = enrolledPrograms || defaultPrograms;
+  const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+  const programs: EnrolledProgram[] = enrolledPrograms !== undefined ? enrolledPrograms : (isInertia ? [] : defaultPrograms);
+
+  const avgProgress = programs.length > 0
+    ? Math.round(programs.reduce((acc, p) => acc + (p.progressPercent || 0), 0) / programs.length)
+    : 0;
 
   const filteredPrograms = programs.filter((p) => {
     if (activeTab === 'all') return true;
@@ -113,7 +118,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
                 Overall Progress
               </span>
               <span className="font-label-lg text-label-lg text-on-surface font-semibold">
-                78% Completed
+                {avgProgress}% Completed
               </span>
             </div>
           </div>
@@ -169,7 +174,8 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
       </div>
 
       {/* Internships Cards Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg w-full">
+      {filteredPrograms.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg w-full">
         {filteredPrograms.map((prog) => (
           <div
             key={prog.id}
@@ -267,7 +273,30 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
             </div>
           </div>
         ))}
-      </div>
+        </div>
+      ) : (
+        <div className="bg-surface-container-lowest rounded-2xl p-12 text-center border border-outline-variant/30 flex flex-col items-center justify-center gap-4">
+          <div className="w-16 h-16 rounded-2xl bg-surface-container-low flex items-center justify-center text-outline">
+            <span className="material-symbols-outlined text-[36px]">school</span>
+          </div>
+          <div className="max-w-md">
+            <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">
+              No Internships Found
+            </h3>
+            <p className="font-body-md text-body-md text-secondary mt-2">
+              You do not have any enrollments matching this filter. Explore available programs to get started.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => nav('explore_internships')}
+            className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-semibold hover:bg-primary-hover transition-colors shadow-sm cursor-pointer"
+          >
+            <span>Explore Programs</span>
+            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </button>
+        </div>
+      )}
 
       {/* Weekly Digest and Quick Support Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-space-lg mt-4">

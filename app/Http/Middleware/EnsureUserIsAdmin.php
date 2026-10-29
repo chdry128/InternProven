@@ -2,10 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureUserIsAdmin
@@ -17,15 +15,8 @@ class EnsureUserIsAdmin
     {
         $user = $request->user();
 
-        // If not authenticated, in local development auto-login or fallback to admin
         if (! $user) {
-            $adminUser = User::where('role', 'admin')->first();
-            if ($adminUser) {
-                Auth::login($adminUser);
-                $user = $adminUser;
-            } else {
-                return redirect()->route('login')->with('error', 'Administrator access required.');
-            }
+            return redirect()->route('login')->with('error', 'Administrator authentication required.');
         }
 
         if ($user->role !== 'admin') {

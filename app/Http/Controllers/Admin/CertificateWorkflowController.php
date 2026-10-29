@@ -127,3 +127,4 @@ class CertificateWorkflowController extends Controller
         return redirect()->back()->with('success', "Certificate {$credentialId} has been revoked.");
     }
 }
+

@@ -1,6 +1,5 @@
-import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
-import { router } from '@inertiajs/react';
+import { router, Link } from '@inertiajs/react';
 import { mockTasks } from '../../data/mock-tasks';
 import { mockInternships } from '../../data/mock-internships';
 import { InternshipTask } from '../../types/task';
@@ -9,40 +8,42 @@ import { SubmissionFormCode } from '../../components/tasks/submission-form-code'
 import { SubmissionFormCyber } from '../../components/tasks/submission-form-cyber';
 import { SubmissionFormSpreadsheet } from '../../components/tasks/submission-form-spreadsheet';
 import { SubmissionFormWritten } from '../../components/tasks/submission-form-written';
+import { SubmissionFormFile } from '../../components/tasks/submission-form-file';
+import { navigateTo } from '../../lib/navigation';
 
 export interface TaskWorkspacePageProps {
-  taskId?: string;
-  task?: InternshipTask;
-  program?: { id: string; slug: string; title: string; discipline: string };
-  allTasks?: Array<Partial<InternshipTask>>;
-  existingSubmission?: { id: string; status: string; payload: any; submittedAt: string } | null;
+  activeTask?: InternshipTask;
+  activeProgram?: { id: string; slug: string; title: string; discipline: string; totalTasks?: number };
+  programTasks?: Array<any>;
+  existingSubmission?: { id: string; status: string; payload: any; submittedAt: string; generalNotes?: string; revisionInstructions?: string } | null;
+  isReadOnlyPreview?: boolean;
   onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
-  taskId = 'task_fe_06',
-  task: propTask,
-  program: propProgram,
+  activeTask: propActiveTask,
+  activeProgram: propActiveProgram,
+  programTasks: propProgramTasks,
   existingSubmission,
+  isReadOnlyPreview = false,
   onNavigate,
 }) => {
   const nav = onNavigate || navigateTo;
-  const [selectedTaskId, setSelectedTaskId] = useState<string>(propTask?.id || taskId);
   const [draftNotice, setDraftNotice] = useState<string | null>(null);
   const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
 
+  const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+
   // Active task object
-  const activeTask: InternshipTask =
-    (selectedTaskId === propTask?.id ? propTask : null) ||
-    mockTasks.find((t) => t.id === selectedTaskId) ||
-    propTask ||
-    mockTasks[0];
+  const activeTask: InternshipTask = propActiveTask || mockTasks[0];
 
   // Associated program
   const activeProgram =
-    propProgram ||
+    propActiveProgram ||
     mockInternships.find((p) => p.id === activeTask.programId) ||
     mockInternships[0];
+
+  const programTasks = propProgramTasks || [];
 
   const handleSaveDraft = () => {
     setDraftNotice('Draft saved locally at ' + new Date().toLocaleTimeString());
@@ -50,14 +51,17 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
   };
 
   const handleSubmit = (data: any) => {
-    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+    if (isReadOnlyPreview) {
+      alert('Administrator Preview Mode: submissions are disabled.');
+      return;
+    }
 
     if (isInertia) {
       router.post(`/tasks/${activeTask.id}/submit`, { payload: data } as any, {
         preserveScroll: true,
         onSuccess: () => {
           setSubmittedNotice(
-            `Task submitted successfully! Your submission has been saved to the database and queued for mentor review.`
+            `Task submitted successfully! Your deliverable has been saved and queued for mentor review.`
           );
         },
       });
@@ -70,6 +74,24 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
 
   return (
     <div className="flex flex-col w-full gap-space-lg pb-12">
+      {/* Read-Only Admin Notice */}
+      {isReadOnlyPreview && (
+        <div className="p-4 bg-tertiary-fixed/30 border border-tertiary/40 rounded-xl flex items-center justify-between text-on-tertiary-fixed">
+          <div className="flex items-center gap-2.5">
+            <span className="material-symbols-outlined text-[22px]">visibility</span>
+            <span className="font-semibold text-label-md">
+              Administrator Preview Mode: Viewing task as an evaluator. Submission actions are disabled.
+            </span>
+          </div>
+          <Link
+            href="/admin/programs"
+            className="text-xs font-bold underline hover:text-on-surface"
+          >
+            Back to Programs
+          </Link>
+        </div>
+      )}
+
       {/* Top Breadcrumb & Task Header */}
       <div className="flex flex-col gap-2">
         <nav className="flex items-center gap-1.5 font-label-md text-label-md text-on-surface-variant flex-wrap">
@@ -99,34 +121,46 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
             <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
               {activeTask.title}
             </h1>
-            <span className="inline-flex items-center px-3 py-1 rounded-full bg-secondary-container text-on-secondary-fixed-variant font-label-sm text-label-sm font-semibold">
-              {existingSubmission ? `Status: ${existingSubmission.status}` : 'In progress'}
+            <span
+              className={`inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold ${
+                existingSubmission?.status === 'approved'
+                  ? 'bg-primary-fixed text-primary'
+                  : existingSubmission?.status === 'revision_requested'
+                  ? 'bg-tertiary-fixed text-tertiary'
+                  : existingSubmission
+                  ? 'bg-surface-container text-on-surface-variant'
+                  : 'bg-secondary-container text-on-secondary-fixed-variant'
+              }`}
+            >
+              {existingSubmission ? `Status: ${existingSubmission.status.replace('_', ' ')}` : 'In progress'}
             </span>
           </div>
 
-          {/* Discipline Task Switcher (Phase 1 interactive showcase) */}
-          <div className="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/30">
-            <span className="material-symbols-outlined text-secondary text-[18px]">tune</span>
-            <label htmlFor="taskSwitcher" className="text-label-sm text-secondary font-medium">
-              Demo Discipline:
-            </label>
-            <select
-              id="taskSwitcher"
-              value={selectedTaskId}
-              onChange={(e) => {
-                setSelectedTaskId(e.target.value);
-                setSubmittedNotice(null);
-                setDraftNotice(null);
-              }}
-              className="bg-transparent text-label-sm text-on-surface font-semibold focus:outline-none cursor-pointer"
-            >
-              <option value="task_fe_06">Web Dev: Landing Page (GitHub URL)</option>
-              <option value="task_data_01">Data Science: Pandas Cleaning (Code)</option>
-              <option value="task_cyber_01">Cybersecurity: Port Scan (Report)</option>
-              <option value="task_acc_02">Finance: 3-Statement Model (Excel)</option>
-              <option value="task_mkt_02">Marketing: SEO Keyword Audit (Written)</option>
-            </select>
-          </div>
+          {/* Program Tasks Switcher (Real tasks in this enrolled internship) */}
+          {programTasks.length > 1 && (
+            <div className="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/30">
+              <span className="material-symbols-outlined text-secondary text-[18px]">format_list_numbered</span>
+              <label htmlFor="taskSwitcher" className="text-label-sm text-secondary font-medium">
+                Milestone:
+              </label>
+              <select
+                id="taskSwitcher"
+                value={activeTask.id}
+                onChange={(e) => {
+                  if (isInertia) {
+                    window.location.href = `/tasks/${e.target.value}`;
+                  }
+                }}
+                className="bg-transparent text-label-sm text-on-surface font-semibold focus:outline-none cursor-pointer"
+              >
+                {programTasks.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    Task {t.taskNumber}: {t.title} ({t.status})
+                  </option>
+                ))}
+              </select>
+            </div>
+          )}
         </div>
       </div>
 
@@ -139,74 +173,101 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
           </div>
           <button
             type="button"
-            onClick={() => nav('my_submissions')}
-            className="text-primary hover:underline font-label-sm text-label-sm font-bold"
+            onClick={() => setSubmittedNotice(null)}
+            className="text-on-primary-fixed-variant hover:opacity-75"
           >
-            View in Submissions →
+            <span className="material-symbols-outlined text-[18px]">close</span>
           </button>
         </div>
       )}
 
       {draftNotice && (
-        <div className="p-3.5 rounded-xl bg-surface-container border border-outline-variant/30 text-on-surface flex items-center gap-2">
-          <span className="material-symbols-outlined text-[18px] text-secondary">save</span>
-          <span className="text-body-sm font-medium">{draftNotice}</span>
+        <div className="p-3 rounded-lg bg-surface-container-low text-on-surface border border-outline-variant/40 text-body-sm font-medium flex items-center gap-2">
+          <span className="material-symbols-outlined text-[18px] text-primary">save</span>
+          <span>{draftNotice}</span>
         </div>
       )}
 
-      {/* Main Two-Column Layout Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
-        {/* Left Column: Task Brief, Instructions, Rubric (7 cols) */}
+      {/* Revision Notice Banner if revision was requested */}
+      {existingSubmission?.status === 'revision_requested' && existingSubmission.revisionInstructions && (
+        <div className="p-4 rounded-xl bg-tertiary-fixed/30 border border-tertiary/40 flex flex-col gap-1.5 text-on-surface">
+          <div className="flex items-center gap-2 text-on-tertiary-fixed font-bold text-label-md">
+            <span className="material-symbols-outlined text-[20px]">warning</span>
+            <span>Revision Requested by Mentor:</span>
+          </div>
+          <p className="text-body-sm leading-relaxed pl-7">
+            {existingSubmission.revisionInstructions}
+          </p>
+        </div>
+      )}
+
+      {/* 2-Column Responsive Workspace Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+        {/* Left Column: Brief, Background & Deliverables (7 cols) */}
         <div className="lg:col-span-7 flex flex-col gap-space-lg">
-          {/* Card 1: Task Instructions */}
-          <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-4">
+          {/* Card 1: Context & Instructions */}
+          <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-5">
             <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
-              <span className="font-label-md text-label-md text-primary uppercase font-bold tracking-wider">
-                Assignment Instructions
+              <span className="font-label-sm text-label-sm text-secondary uppercase font-semibold">
+                Assignment Brief
               </span>
-              <span className="font-label-sm text-label-sm text-secondary flex items-center gap-1">
-                <span className="material-symbols-outlined text-[16px]">schedule</span>
-                Est. {activeTask.estimatedHours}
+              <span className="font-label-sm text-label-sm text-secondary">
+                Est. Duration: {activeTask.estimatedHours}
               </span>
             </div>
 
-            <p className="font-body-md text-body-md text-on-surface leading-relaxed">
-              {activeTask.instructions}
-            </p>
-
+            {/* Background Context */}
             {activeTask.backgroundContext && (
-              <div className="bg-surface-container-low rounded-xl p-4 text-on-surface-variant font-body-sm text-body-sm border-l-4 border-primary">
-                <strong className="block text-on-surface font-semibold mb-1">
-                  Why this assignment matters:
-                </strong>
-                {activeTask.backgroundContext}
+              <div className="flex flex-col gap-2">
+                <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                  Background Context
+                </h2>
+                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                  {activeTask.backgroundContext}
+                </p>
               </div>
             )}
 
-            {/* Deliverables Checklist */}
-            <div className="flex flex-col gap-2 pt-2">
-              <span className="font-label-md text-label-md text-on-surface font-semibold">
-                Required Deliverables:
-              </span>
-              <div className="flex flex-col gap-2">
-                {activeTask.deliverables.map((del) => (
-                  <div
-                    key={del.id}
-                    className="flex items-start gap-3 p-3 rounded-xl bg-surface-container-low border border-outline-variant/20"
-                  >
-                    <span className="material-symbols-outlined text-primary text-[20px] mt-0.5">
-                      {del.required ? 'check_circle' : 'radio_button_unchecked'}
-                    </span>
-                    <div className="flex flex-col">
-                      <span className="font-label-md text-label-md text-on-surface font-semibold">
-                        {del.title} {del.required && <span className="text-error">*</span>}
+            {/* Detailed Instructions */}
+            <div className="flex flex-col gap-2">
+              <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                Instructions
+              </h2>
+              <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed whitespace-pre-line">
+                {activeTask.instructions}
+              </div>
+            </div>
+
+            {/* Expected Deliverables */}
+            <div className="flex flex-col gap-3 pt-2">
+              <h3 className="font-label-lg text-label-lg text-on-surface font-semibold">
+                Expected Deliverables
+              </h3>
+              <div className="flex flex-col gap-2.5">
+                {(activeTask.deliverables || ['Completed practical deliverable according to instructions']).map((del: any, idx: number) => {
+                  const title = typeof del === 'string' ? del : del.title;
+                  const desc = typeof del === 'string' ? '' : del.description;
+                  return (
+                    <div
+                      key={idx}
+                      className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/20 flex items-start gap-3"
+                    >
+                      <span className="material-symbols-outlined text-primary text-[20px] mt-0.5 shrink-0">
+                        check_circle
                       </span>
-                      <span className="font-body-sm text-body-sm text-on-surface-variant">
-                        {del.description}
-                      </span>
+                      <div className="flex flex-col">
+                        <span className="font-label-md text-label-md text-on-surface font-semibold">
+                          {title}
+                        </span>
+                        {desc && (
+                          <span className="font-body-sm text-body-sm text-on-surface-variant">
+                            {desc}
+                          </span>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -221,29 +282,39 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
                 </span>
               </div>
               <span className="font-label-sm text-label-sm text-secondary">
-                Total: 100 Points
+                Evaluator Standard
               </span>
             </div>
 
             <div className="flex flex-col gap-3">
-              {activeTask.rubric.map((crit) => (
-                <div
-                  key={crit.id}
-                  className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/20 gap-2"
-                >
-                  <div className="flex flex-col">
-                    <span className="font-label-md text-label-md text-on-surface font-semibold">
-                      {crit.title}
-                    </span>
-                    <span className="font-body-sm text-body-sm text-on-surface-variant">
-                      {crit.description}
+              {(activeTask.rubric || [
+                { id: '1', title: 'Requirements & Completeness', description: 'Meets all core criteria', maxScore: 5 },
+                { id: '2', title: 'Technical Execution & Accuracy', description: 'Correct syntax and methodologies', maxScore: 5 },
+                { id: '3', title: 'Documentation & Structure', description: 'Clean presentation and clarity', maxScore: 5 },
+              ]).map((crit: any, idx: number) => {
+                const title = crit.title || crit.criterion;
+                const score = crit.maxScore || crit.points || 5;
+                return (
+                  <div
+                    key={idx}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/20 gap-2"
+                  >
+                    <div className="flex flex-col">
+                      <span className="font-label-md text-label-md text-on-surface font-semibold">
+                        {title}
+                      </span>
+                      {crit.description && (
+                        <span className="font-body-sm text-body-sm text-on-surface-variant">
+                          {crit.description}
+                        </span>
+                      )}
+                    </div>
+                    <span className="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md font-bold self-start sm:self-center shrink-0">
+                      {score} pts
                     </span>
                   </div>
-                  <span className="px-3 py-1 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md font-bold self-start sm:self-center shrink-0">
-                    {crit.maxScore} pts
-                  </span>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
@@ -267,7 +338,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
             {activeTask.submissionType === 'github_url' && (
               <SubmissionFormGithub
                 initialRepoUrl="https://github.com/username/pathway-project"
-                onSubmit={handleSubmit}
+                onSubmit={(data) => handleSubmit({ ...data, repoUrl: data.repoUrl, commitNotes: data.explanation })}
                 onSaveDraft={handleSaveDraft}
               />
             )}
@@ -275,7 +346,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
             {activeTask.submissionType === 'code' && (
               <SubmissionFormCode
                 language="python"
-                onSubmit={handleSubmit}
+                onSubmit={(data) => handleSubmit({ ...data, code: data.notes, language: data.language || 'python' })}
                 onSaveDraft={handleSaveDraft}
               />
             )}
@@ -289,7 +360,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
                   'CVE cross-references included',
                   'Remediation steps drafted',
                 ]}
-                onSubmit={handleSubmit}
+                onSubmit={(data) => handleSubmit({ ...data, reportFileName: data.reportFileName, executiveSummary: data.notes, notes: data.notes })}
                 onSaveDraft={handleSaveDraft}
               />
             )}
@@ -297,41 +368,28 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
             {activeTask.submissionType === 'spreadsheet' && (
               <SubmissionFormSpreadsheet
                 requiredSheets={['Assumptions', 'Income Statement', 'Balance Sheet', 'Cash Flow', 'Ratios']}
-                onSubmit={handleSubmit}
+                onSubmit={(data) => handleSubmit({ ...data, fileName: data.fileName, summary: data.notes, notes: data.notes })}
                 onSaveDraft={handleSaveDraft}
               />
             )}
 
             {activeTask.submissionType === 'written_answer' && (
               <SubmissionFormWritten
-                minWords={500}
+                minWords={200}
                 maxWords={1500}
-                onSubmit={handleSubmit}
+                onSubmit={(data) => handleSubmit({ ...data, content: data.writtenContent, answerText: data.writtenContent, wordCount: data.writtenContent.split(/\s+/).filter(Boolean).length })}
                 onSaveDraft={handleSaveDraft}
               />
             )}
 
-            {/* Autosave Tracker Footer */}
-            <div className="flex items-center justify-center gap-1.5 text-center text-on-surface-variant font-label-sm text-label-sm pt-1">
-              <span className="material-symbols-outlined text-[14px] text-primary">history</span>
-              <span>Draft autosaved 10 min ago · v3</span>
-            </div>
-          </div>
-
-          {/* Quick Mentor Tip Card */}
-          <div className="bg-surface-container-low rounded-xl p-4 flex items-start gap-3 border border-outline-variant/20">
-            <div className="w-8 h-8 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-fixed-variant shrink-0 mt-0.5">
-              <span className="material-symbols-outlined text-[18px]">lightbulb</span>
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="font-label-md text-label-md text-on-surface font-semibold">
-                Pro tip from Academic Advisor
-              </span>
-              <span className="font-body-sm text-body-sm text-on-surface-variant">
-                Reviewers check for horizontal scrollbars on iPhone SE screens (375px width). Verify meta
-                viewport tags and test all touch targets.
-              </span>
-            </div>
+            {activeTask.submissionType === 'file_upload' && (
+              <SubmissionFormFile
+                allowedFormats={['.pdf', '.docx', '.xlsx', '.zip']}
+                maxSizeMB={15}
+                onSubmit={(data) => handleSubmit({ ...data, fileName: data.fileName, fileSize: data.fileSize, notes: data.notes })}
+                onSaveDraft={handleSaveDraft}
+              />
+            )}
           </div>
         </div>
       </div>
