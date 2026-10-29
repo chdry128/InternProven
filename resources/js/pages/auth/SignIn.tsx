@@ -1,31 +1,47 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
+import { useForm } from '@inertiajs/react';
 
 interface SignInProps {
+  status?: string;
   onNavigate?: (path: string) => void;
 }
 
-export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
+export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
   const nav = onNavigate || navigateTo;
-  const [email, setEmail] = useState('abhay@example.com');
-  const [password, setPassword] = useState('secretpassword');
   const [showPassword, setShowPassword] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
+  const [isSimulating, setIsSimulating] = useState(false);
+  const [simulatedMessage, setSimulatedMessage] = useState<string | null>(null);
+
+  const { data, setData, post, processing, errors, reset } = useForm({
+    email: 'abhay@example.com',
+    password: 'secretpassword',
+    remember: false,
+  });
+
+  const isSubmitting = processing || isSimulating;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setFeedbackMessage(null);
+    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
 
-    // Frontend UI simulation
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setFeedbackMessage('Sign in successful! Redirecting to dashboard...');
+    if (isInertia) {
+      post('/login', {
+        onFinish: () => reset('password'),
+      });
+    } else {
+      setIsSimulating(true);
+      setSimulatedMessage(null);
+
+      // Standalone preview simulation
       setTimeout(() => {
-        nav('dashboard');
-      }, 700);
-    }, 600);
+        setIsSimulating(false);
+        setSimulatedMessage('Sign in successful! Redirecting to dashboard...');
+        setTimeout(() => {
+          nav('dashboard');
+        }, 700);
+      }, 600);
+    }
   };
 
   return (
@@ -133,10 +149,19 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          {feedbackMessage && (
+          {/* Session Flash Status from Laravel backend */}
+          {status && (
             <div className="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium flex items-center gap-2">
               <span className="material-symbols-outlined text-[18px] text-emerald-600">check_circle</span>
-              {feedbackMessage}
+              {status}
+            </div>
+          )}
+
+          {/* Standalone preview feedback message */}
+          {simulatedMessage && (
+            <div className="mb-5 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-medium flex items-center gap-2">
+              <span className="material-symbols-outlined text-[18px] text-emerald-600">check_circle</span>
+              {simulatedMessage}
             </div>
           )}
 
@@ -148,15 +173,22 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
                 Email
               </label>
               <input
-                className="w-full px-4 py-3.5 rounded-xl bg-[#F3F4F8] border-0 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#1B6B50] focus:bg-white text-sm transition-all duration-150 outline-none"
+                className={`w-full px-4 py-3.5 rounded-xl bg-[#F3F4F8] border text-slate-900 placeholder-slate-400 focus:bg-white text-sm transition-all duration-150 outline-none ${
+                  errors.email
+                    ? 'border-red-400 focus:ring-2 focus:ring-red-400'
+                    : 'border-transparent focus:ring-2 focus:ring-[#1B6B50]'
+                }`}
                 id="email"
                 name="email"
                 placeholder="Enter your email"
                 required
                 type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={data.email}
+                onChange={(e) => setData('email', e.target.value)}
               />
+              {errors.email && (
+                <p className="text-red-500 text-xs mt-1 font-medium">{errors.email}</p>
+              )}
             </div>
 
             {/* Password Input Group */}
@@ -166,14 +198,18 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
               </label>
               <div className="relative">
                 <input
-                  className="w-full px-4 py-3.5 pr-16 rounded-xl bg-[#F3F4F8] border-0 text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-[#1B6B50] focus:bg-white text-sm tracking-wider transition-all duration-150 outline-none"
+                  className={`w-full px-4 py-3.5 pr-16 rounded-xl bg-[#F3F4F8] border text-slate-900 placeholder-slate-400 focus:bg-white text-sm tracking-wider transition-all duration-150 outline-none ${
+                    errors.password
+                      ? 'border-red-400 focus:ring-2 focus:ring-red-400'
+                      : 'border-transparent focus:ring-2 focus:ring-[#1B6B50]'
+                  }`}
                   id="password"
                   name="password"
                   placeholder="Enter your password"
                   required
                   type={showPassword ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  value={data.password}
+                  onChange={(e) => setData('password', e.target.value)}
                 />
                 {/* Password Toggle Button */}
                 <button
@@ -186,12 +222,28 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
                   {showPassword ? 'Hide' : 'Show'}
                 </button>
               </div>
+              {errors.password && (
+                <p className="text-red-500 text-xs mt-1 font-medium">{errors.password}</p>
+              )}
+            </div>
+
+            {/* Remember Me Checkbox */}
+            <div className="flex items-center justify-between text-xs sm:text-sm">
+              <label className="flex items-center gap-2 cursor-pointer text-slate-600 select-none">
+                <input
+                  type="checkbox"
+                  checked={data.remember}
+                  onChange={(e) => setData('remember', e.target.checked)}
+                  className="rounded border-slate-300 text-[#1B6B50] focus:ring-[#1B6B50] h-4 w-4"
+                />
+                Remember me on this device
+              </label>
             </div>
 
             {/* Submit Button */}
             <div className="pt-2">
               <button
-                className="w-full py-3.5 px-4 bg-[#1B6B50] hover:bg-[#155842] active:scale-[0.99] text-white font-medium text-base rounded-xl transition-all duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1B6B50] flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 bg-[#1B6B50] hover:bg-[#155842] active:scale-[0.99] text-white font-medium text-base rounded-xl transition-all duration-150 shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1B6B50] flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
                 type="submit"
                 disabled={isSubmitting}
               >
@@ -231,5 +283,3 @@ export const SignInPage: React.FC<SignInProps> = ({ onNavigate }) => {
 };
 
 export default SignInPage;
-
-

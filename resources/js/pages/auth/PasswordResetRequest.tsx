@@ -1,25 +1,44 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
+import { useForm } from '@inertiajs/react';
 
 interface PasswordResetRequestProps {
+  status?: string;
   onNavigate?: (path: string) => void;
 }
 
-export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ onNavigate }) => {
+export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({
+  status,
+  onNavigate,
+}) => {
   const nav = onNavigate || navigateTo;
-  const [email, setEmail] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSimulating, setIsSimulating] = useState(false);
   const [isSent, setIsSent] = useState(false);
+
+  const { data, setData, post, processing, errors } = useForm({
+    email: '',
+  });
+
+  const isSubmitting = processing || isSimulating;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSent(true);
-    }, 600);
+    if (isInertia) {
+      post('/forgot-password', {
+        onSuccess: () => setIsSent(true),
+      });
+    } else {
+      setIsSimulating(true);
+      setTimeout(() => {
+        setIsSimulating(false);
+        setIsSent(true);
+      }, 600);
+    }
   };
+
+  const showSuccess = isSent || Boolean(status);
 
   return (
     <div className="min-h-screen bg-[#F8F9FB] flex flex-col items-center justify-center p-4 antialiased text-gray-900 relative">
@@ -88,7 +107,7 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
             </p>
           </div>
 
-          {isSent ? (
+          {showSuccess ? (
             <div className="space-y-5">
               <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm">
                 <div className="flex items-center gap-2 font-semibold mb-1">
@@ -98,7 +117,7 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
                   Reset link sent
                 </div>
                 <p className="text-emerald-700 text-xs">
-                  We have sent instructions to <strong>{email || 'your email'}</strong>. Please check your inbox and follow the link to create a new password.
+                  {status || `We have sent instructions to ${data.email || 'your email'}. Please check your inbox and follow the link to create a new password.`}
                 </p>
               </div>
 
@@ -132,22 +151,29 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
                 </label>
                 <div className="relative">
                   <input
-                    className="w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border-0 text-[14px] text-gray-900 placeholder-gray-400 focus:bg-white focus:ring-2 focus:ring-[#1A7A61] transition-all outline-none"
+                    className={`w-full px-4 py-3 rounded-lg bg-[#F4F6F9] border text-[14px] text-gray-900 placeholder-gray-400 focus:bg-white transition-all outline-none ${
+                      errors.email
+                        ? 'border-red-400 focus:ring-2 focus:ring-red-400'
+                        : 'border-transparent focus:ring-2 focus:ring-[#1A7A61]'
+                    }`}
                     id="email"
                     name="email"
                     placeholder="you@example.com"
                     required
                     type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={data.email}
+                    onChange={(e) => setData('email', e.target.value)}
                   />
                 </div>
+                {errors.email && (
+                  <p className="text-red-500 text-xs mt-1 font-medium">{errors.email}</p>
+                )}
               </div>
 
               {/* Submit Button */}
               <div>
                 <button
-                  className="w-full py-3 px-4 rounded-lg bg-[#1A7A61] hover:bg-[#14634E] text-white font-medium text-[14px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#1A7A61] focus:ring-offset-2 cursor-pointer shadow-sm flex items-center justify-center gap-2"
+                  className="w-full py-3 px-4 rounded-lg bg-[#1A7A61] hover:bg-[#14634E] text-white font-medium text-[14px] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-[#1A7A61] focus:ring-offset-2 cursor-pointer shadow-sm flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
                   type="submit"
                   disabled={isSubmitting}
                 >
@@ -181,5 +207,3 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({ 
 };
 
 export default PasswordResetRequestPage;
-
-

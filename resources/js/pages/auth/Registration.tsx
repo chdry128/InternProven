@@ -1,33 +1,48 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
+import { useForm } from '@inertiajs/react';
 
 interface RegistrationProps {
+  status?: string;
   onNavigate?: (path: string) => void;
 }
 
-export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) => {
+export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNavigate }) => {
   const nav = onNavigate || navigateTo;
-  const [fullName, setFullName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [clientError, setClientError] = useState<string | null>(null);
+  const [isSimulating, setIsSimulating] = useState(false);
+
+  const { data, setData, post, processing, errors, reset } = useForm({
+    name: '',
+    email: '',
+    password: '',
+    password_confirmation: '',
+  });
+
+  const isSubmitting = processing || isSimulating;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password && confirmPassword && password !== confirmPassword) {
-      setError('Passwords do not match.');
+    if (data.password && data.password_confirmation && data.password !== data.password_confirmation) {
+      setClientError('Passwords do not match.');
       return;
     }
-    setError(null);
-    setIsSubmitting(true);
+    setClientError(null);
 
-    // Frontend UI simulation: navigate to verification screen
-    setTimeout(() => {
-      setIsSubmitting(false);
-      nav('email_verification');
-    }, 500);
+    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+
+    if (isInertia) {
+      post('/register', {
+        onFinish: () => reset('password', 'password_confirmation'),
+      });
+    } else {
+      setIsSimulating(true);
+      // Frontend UI simulation: navigate to verification screen
+      setTimeout(() => {
+        setIsSimulating(false);
+        nav('email_verification');
+      }, 500);
+    }
   };
 
   return (
@@ -110,10 +125,17 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
             <p className="text-sm text-slate-500 mt-1">Start learning in under a minute.</p>
           </header>
 
-          {error && (
+          {status && (
+            <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center gap-2">
+              <span className="material-symbols-outlined text-[16px]">check_circle</span>
+              {status}
+            </div>
+          )}
+
+          {clientError && (
             <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
               <span className="material-symbols-outlined text-[16px]">error</span>
-              {error}
+              {clientError}
             </div>
           )}
 
@@ -125,15 +147,22 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
                 Full name
               </label>
               <input
-                className="w-full rounded-lg bg-[#F3F5F9] border-0 focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B] text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none"
+                className={`w-full rounded-lg bg-[#F3F5F9] border text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none ${
+                  errors.name
+                    ? 'border-red-400 focus:bg-white focus:ring-2 focus:ring-red-400'
+                    : 'border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B]'
+                }`}
                 id="fullName"
-                name="fullName"
+                name="name"
                 placeholder="e.g. Abhay Sharma"
                 required
                 type="text"
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
+                value={data.name}
+                onChange={(e) => setData('name', e.target.value)}
               />
+              {errors.name && (
+                <p className="text-red-500 text-xs mt-1 font-medium">{errors.name}</p>
+              )}
             </div>
 
             {/* Email Address Field */}
@@ -142,15 +171,22 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
                 Email
               </label>
               <input
-                className="w-full rounded-lg bg-[#F3F5F9] border-0 focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B] text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none"
+                className={`w-full rounded-lg bg-[#F3F5F9] border text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none ${
+                  errors.email
+                    ? 'border-red-400 focus:bg-white focus:ring-2 focus:ring-red-400'
+                    : 'border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B]'
+                }`}
                 id="email"
                 name="email"
                 placeholder="you@example.com"
                 required
                 type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                value={data.email}
+                onChange={(e) => setData('email', e.target.value)}
               />
+              {errors.email && (
+                <p className="text-red-500 text-xs mt-1 font-medium">{errors.email}</p>
+              )}
             </div>
 
             {/* Password & Confirm Password Grid */}
@@ -160,32 +196,39 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
                   Password
                 </label>
                 <input
-                  className="w-full rounded-lg bg-[#F3F5F9] border-0 focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B] text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none"
+                  className={`w-full rounded-lg bg-[#F3F5F9] border text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none ${
+                    errors.password
+                      ? 'border-red-400 focus:bg-white focus:ring-2 focus:ring-red-400'
+                      : 'border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B]'
+                  }`}
                   id="password"
                   name="password"
                   placeholder="••••••••"
                   required
                   type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  value={data.password}
+                  onChange={(e) => setData('password', e.target.value)}
                 />
+                {errors.password && (
+                  <p className="text-red-500 text-xs mt-1 font-medium">{errors.password}</p>
+                )}
               </div>
               <div>
                 <label
                   className="block text-sm font-medium text-slate-900 mb-1.5"
-                  htmlFor="confirmPassword"
+                  htmlFor="password_confirmation"
                 >
                   Confirm
                 </label>
                 <input
-                  className="w-full rounded-lg bg-[#F3F5F9] border-0 focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B] text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none"
-                  id="confirmPassword"
-                  name="confirmPassword"
+                  className="w-full rounded-lg bg-[#F3F5F9] border border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B] text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none"
+                  id="password_confirmation"
+                  name="password_confirmation"
                   placeholder="••••••••"
                   required
                   type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  value={data.password_confirmation}
+                  onChange={(e) => setData('password_confirmation', e.target.value)}
                 />
               </div>
             </div>
@@ -198,7 +241,7 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
             {/* Submit Button */}
             <div className="pt-2">
               <button
-                className="w-full bg-[#1D775B] hover:bg-[#166049] text-white font-medium text-sm py-3 px-4 rounded-lg shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1D775B] flex items-center justify-center gap-2"
+                className="w-full bg-[#1D775B] hover:bg-[#166049] text-white font-medium text-sm py-3 px-4 rounded-lg shadow-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1D775B] flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
                 type="submit"
                 disabled={isSubmitting}
               >
@@ -234,5 +277,3 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ onNavigate }) =>
 };
 
 export default RegistrationPage;
-
-

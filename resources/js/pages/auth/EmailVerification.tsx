@@ -1,18 +1,23 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState, useEffect } from 'react';
+import { useForm } from '@inertiajs/react';
 
 interface EmailVerificationProps {
   email?: string;
+  status?: string;
   onNavigate?: (path: string) => void;
 }
 
 export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
   email = 'abhay@example.com',
+  status,
   onNavigate,
 }) => {
   const nav = onNavigate || navigateTo;
   const [secondsLeft, setSecondsLeft] = useState(42);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
+
+  const { post, processing } = useForm({});
 
   useEffect(() => {
     if (secondsLeft <= 0) return;
@@ -23,12 +28,24 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
   }, [secondsLeft]);
 
   const handleResend = () => {
-    if (secondsLeft > 0) return;
-    setResendStatus('Verification email resent! Please check your spam folder if not received.');
-    setSecondsLeft(60);
-    setTimeout(() => {
-      setResendStatus(null);
-    }, 4000);
+    if (secondsLeft > 0 || processing) return;
+
+    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+
+    if (isInertia) {
+      post('/email/verification-notification', {
+        onSuccess: () => {
+          setResendStatus('A new verification link has been sent to your email address.');
+          setSecondsLeft(60);
+        },
+      });
+    } else {
+      setResendStatus('Verification email resent! Please check your spam folder if not received.');
+      setSecondsLeft(60);
+      setTimeout(() => {
+        setResendStatus(null);
+      }, 4000);
+    }
   };
 
   return (
@@ -96,8 +113,17 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
             <br className="hidden sm:inline" /> Click the link to activate your account.
           </p>
 
+          {/* Server flash status */}
+          {status === 'verification-link-sent' && (
+            <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-center gap-2">
+              <span className="material-symbols-outlined text-[16px]">check_circle</span>
+              A fresh verification link has been sent to your email address.
+            </div>
+          )}
+
           {resendStatus && (
-            <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+            <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-center gap-2">
+              <span className="material-symbols-outlined text-[16px]">check_circle</span>
               {resendStatus}
             </div>
           )}
@@ -114,14 +140,18 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
 
             <button
               className={`w-full inline-flex items-center justify-center py-3.5 px-6 rounded-lg border border-slate-200 text-slate-800 font-medium text-[0.95rem] transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-slate-300 focus:ring-offset-1 ${
-                secondsLeft > 0 ? 'bg-slate-50 cursor-not-allowed opacity-80' : 'bg-white hover:bg-slate-50 cursor-pointer'
+                secondsLeft > 0 || processing ? 'bg-slate-50 cursor-not-allowed opacity-80' : 'bg-white hover:bg-slate-50 cursor-pointer'
               }`}
               data-purpose="resend-link-button"
               type="button"
-              disabled={secondsLeft > 0}
+              disabled={secondsLeft > 0 || processing}
               onClick={handleResend}
             >
-              {secondsLeft > 0 ? `Resend link (0:${secondsLeft < 10 ? '0' : ''}${secondsLeft})` : 'Resend link now'}
+              {processing
+                ? 'Sending fresh link...'
+                : secondsLeft > 0
+                ? `Resend link (0:${secondsLeft < 10 ? '0' : ''}${secondsLeft})`
+                : 'Resend link now'}
             </button>
           </div>
 
@@ -151,5 +181,3 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
 };
 
 export default EmailVerificationPage;
-
-

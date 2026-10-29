@@ -1,33 +1,56 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
+import { useForm } from '@inertiajs/react';
 
 interface PasswordResetConfirmationProps {
+  email?: string;
+  token?: string;
+  status?: string;
   onNavigate?: (path: string) => void;
 }
 
 export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationProps> = ({
+  email = 'abhay@example.com',
+  token = 'reset_token_demo',
+  status,
   onNavigate,
 }) => {
   const nav = onNavigate || navigateTo;
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [clientError, setClientError] = useState<string | null>(null);
+  const [isSimulating, setIsSimulating] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+
+  const { data, setData, post, processing, errors, reset } = useForm({
+    token,
+    email,
+    password: '',
+    password_confirmation: '',
+  });
+
+  const isSubmitting = processing || isSimulating;
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newPassword && confirmPassword && newPassword !== confirmPassword) {
-      setError('Passwords do not match.');
+    if (data.password && data.password_confirmation && data.password !== data.password_confirmation) {
+      setClientError('Passwords do not match.');
       return;
     }
-    setError(null);
-    setIsSubmitting(true);
+    setClientError(null);
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 600);
+    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+
+    if (isInertia) {
+      post('/reset-password', {
+        onSuccess: () => setIsSuccess(true),
+        onFinish: () => reset('password', 'password_confirmation'),
+      });
+    } else {
+      setIsSimulating(true);
+      setTimeout(() => {
+        setIsSimulating(false);
+        setIsSuccess(true);
+      }, 600);
+    }
   };
 
   return (
@@ -90,9 +113,15 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
               Set a new password
             </h1>
             <p className="text-sm text-gray-500 leading-normal">
-              Choose a strong password you have not used before.
+              Choose a strong password you have not used before for <span className="text-slate-700 font-medium">{email}</span>.
             </p>
           </header>
+
+          {status && (
+            <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium">
+              {status}
+            </div>
+          )}
 
           {isSuccess ? (
             <div className="space-y-5">
@@ -120,10 +149,10 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
           ) : (
             /* Password Reset Form */
             <form className="space-y-5" data-purpose="password-form" onSubmit={handleSubmit}>
-              {error && (
+              {clientError && (
                 <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
                   <span className="material-symbols-outlined text-[16px]">error</span>
-                  {error}
+                  {clientError}
                 </div>
               )}
 
@@ -133,15 +162,22 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
                   New password
                 </label>
                 <input
-                  className="w-full px-4 py-3 bg-[#F4F5F9] border-0 rounded-lg text-sm text-gray-800 tracking-wider placeholder-gray-400 focus:bg-white focus:ring-2 focus:ring-[#1B735A] focus:outline-none transition-all duration-150"
+                  className={`w-full px-4 py-3 bg-[#F4F5F9] border rounded-lg text-sm text-gray-800 tracking-wider placeholder-gray-400 focus:bg-white focus:outline-none transition-all duration-150 ${
+                    errors.password
+                      ? 'border-red-400 focus:ring-2 focus:ring-red-400'
+                      : 'border-transparent focus:ring-2 focus:ring-[#1B735A]'
+                  }`}
                   id="new-password"
-                  name="new-password"
+                  name="password"
                   placeholder="••••••••••"
                   required
                   type="password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
+                  value={data.password}
+                  onChange={(e) => setData('password', e.target.value)}
                 />
+                {errors.password && (
+                  <p className="text-red-500 text-xs mt-1 font-medium">{errors.password}</p>
+                )}
               </div>
 
               {/* Confirm New Password Field */}
@@ -153,21 +189,21 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
                   Confirm new password
                 </label>
                 <input
-                  className="w-full px-4 py-3 bg-[#F4F5F9] border-0 rounded-lg text-sm text-gray-800 tracking-wider placeholder-gray-400 focus:bg-white focus:ring-2 focus:ring-[#1B735A] focus:outline-none transition-all duration-150"
+                  className="w-full px-4 py-3 bg-[#F4F5F9] border border-transparent rounded-lg text-sm text-gray-800 tracking-wider placeholder-gray-400 focus:bg-white focus:ring-2 focus:ring-[#1B735A] focus:outline-none transition-all duration-150"
                   id="confirm-password"
-                  name="confirm-password"
+                  name="password_confirmation"
                   placeholder="••••••••••"
                   required
                   type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  value={data.password_confirmation}
+                  onChange={(e) => setData('password_confirmation', e.target.value)}
                 />
               </div>
 
               {/* Submit Button */}
               <div className="pt-2">
                 <button
-                  className="w-full bg-[#1B735A] hover:bg-[#16604B] active:bg-[#124f3e] text-white font-semibold py-3.5 px-4 rounded-lg text-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1B735A] flex items-center justify-center gap-2"
+                  className="w-full bg-[#1B735A] hover:bg-[#16604B] active:bg-[#124f3e] text-white font-semibold py-3.5 px-4 rounded-lg text-sm transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#1B735A] flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
                   data-purpose="submit-button"
                   type="submit"
                   disabled={isSubmitting}
@@ -201,5 +237,3 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
 };
 
 export default PasswordResetConfirmationPage;
-
-

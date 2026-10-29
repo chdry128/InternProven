@@ -70,3 +70,4 @@ export const getBreadcrumbsForPath = (path: string) => {
       return [{ label: 'Student Portal' }, { label: path }];
   }
 };
+
