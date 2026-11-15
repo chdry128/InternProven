@@ -36,7 +36,38 @@ export interface InternshipProgram {
     organization: string;
   };
   featured?: boolean;
+  is_featured?: boolean;
+  short_description?: string;
+  shortDescription?: string;
   recommended?: boolean;
   nextTaskTitle?: string;
   nextTaskId?: string;
+  enrollment_fee?: number | string;
+  enrollmentFee?: number | string;
+  currency?: string;
+  isFree?: boolean;
+  is_free?: boolean;
+}
+
+export interface PublicInternship {
+  id: string;
+  slug: string;
+  title: string;
+  discipline: string;
+  level: InternshipLevel;
+  total_tasks: number;
+  estimated_duration?: string;
+  weekly_effort?: string;
+  description: string;
+  short_description?: string | null;
+  is_featured: boolean;
+  instructor_name?: string;
+  instructor_title?: string;
+  instructor_organization?: string;
+  created_at?: string;
+  enrollment_fee?: number | string;
+  enrollmentFee?: number | string;
+  currency?: string;
+  is_free?: boolean;
+  isFree?: boolean;
 }

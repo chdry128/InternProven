@@ -17,43 +17,96 @@ class SubmissionController extends Controller
     public function index(Request $request): Response
     {
         $user = $request->user();
+        $initialProgramSlug = $request->query('internship') ?? $request->query('program');
 
-        $submissions = Submission::with(['task', 'internship'])
+        // Fetch user's enrollments with internship & tasks
+        $enrollments = \App\Models\Enrollment::with(['internship.tasks' => function ($q) {
+            $q->orderBy('task_number', 'asc');
+        }])
+            ->where('user_id', $user->id)
+            ->get();
+
+        $allUserSubmissions = Submission::with(['task', 'internship'])
             ->where('user_id', $user->id)
             ->orderBy('submitted_at', 'desc')
-            ->get()
-            ->map(function ($sub) {
-                $statusKey = match ($sub->status) {
-                    'approved' => 'approved',
-                    'under_review' => 'review',
-                    'revision_requested' => 'revision',
-                    default => 'draft',
-                };
+            ->get();
 
-                return [
-                    'id' => $sub->id,
-                    'uid' => '#' . strtoupper(substr($sub->task_id, 0, 2)) . '-' . str_pad($sub->task->task_number, 2, '0', STR_PAD_LEFT) . '-' . substr($sub->id, -2),
-                    'taskTitle' => "Task {$sub->task->task_number} — {$sub->task->title}",
-                    'program' => $sub->internship->title,
-                    'programKey' => strtolower(explode(' ', $sub->internship->title)[0]),
-                    'submittedAt' => $sub->submitted_at?->format('M d') ?? 'Recently',
-                    'status' => $statusKey,
-                    'statusLabel' => ucfirst(str_replace('_', ' ', $sub->status)),
-                    'icon' => match ($sub->submission_type) {
-                        'github_url' => 'code',
-                        'spreadsheet' => 'table_chart',
-                        'written_answer' => 'edit_note',
-                        'cybersecurity_report' => 'security',
-                        default => 'upload_file',
-                    },
-                    'feedbackNotes' => $sub->general_notes ?? 'In queue for mentor evaluation.',
-                    'evaluation' => $sub->status === 'approved' ? '100% (Passed)' : ($sub->status === 'revision_requested' ? 'Action needed' : 'Pending review'),
-                    'reviewer' => $sub->reviewer_name ?? 'Review Committee',
-                ];
-            });
+        $enrolledPrograms = $enrollments->map(function ($enrollment) use ($allUserSubmissions) {
+            $program = $enrollment->internship;
+            if (! $program) {
+                return null;
+            }
+
+            $subs = $allUserSubmissions->where('internship_id', $program->id);
+
+            return [
+                'id' => $program->id,
+                'slug' => $program->slug,
+                'title' => $program->title,
+                'discipline' => $program->discipline,
+                'firstTaskId' => $program->tasks->first()?->id,
+                'totalTasks' => $program->tasks->count() > 0 ? $program->tasks->count() : $program->total_tasks,
+                'totalSubmissions' => $subs->count(),
+                'approvedCount' => $subs->where('status', 'approved')->count(),
+                'awaitingReviewCount' => $subs->whereIn('status', ['submitted', 'under_review'])->count(),
+                'revisionRequestedCount' => $subs->where('status', 'revision_requested')->count(),
+            ];
+        })->filter()->values();
+
+        $submissions = $allUserSubmissions->map(function ($sub) {
+            $statusKey = match ($sub->status) {
+                'approved' => 'approved',
+                'under_review', 'submitted' => 'review',
+                'revision_requested' => 'revision',
+                default => 'draft',
+            };
+
+            $payload = $sub->submission_payload ?? [];
+            $deliverableName = $payload['fileName'] ?? ($payload['githubUrl'] ?? ($payload['repositoryUrl'] ?? ($payload['liveUrl'] ?? null)));
+            $downloadUrl = ! empty($payload['filePath']) ? route('submissions.download', $sub->id) : null;
+            $githubUrl = $payload['githubUrl'] ?? ($payload['repositoryUrl'] ?? null);
+
+            return [
+                'id' => $sub->id,
+                'uid' => '#' . strtoupper(substr($sub->task_id, 0, 2)) . '-' . str_pad($sub->task?->task_number ?? 1, 2, '0', STR_PAD_LEFT) . '-' . substr($sub->id, -2),
+                'taskId' => $sub->task_id,
+                'taskNumber' => $sub->task?->task_number ?? 1,
+                'taskTitle' => $sub->task ? "Task {$sub->task->task_number} — {$sub->task->title}" : "Task {$sub->task_id}",
+                'programId' => $sub->internship_id,
+                'programSlug' => $sub->internship?->slug,
+                'program' => $sub->internship?->title ?? 'Internship',
+                'programKey' => $sub->internship?->slug ?? '',
+                'submittedAt' => $sub->submitted_at?->format('M d, Y') ?? 'Recently',
+                'status' => $statusKey,
+                'statusRaw' => $sub->status,
+                'statusLabel' => match ($statusKey) {
+                    'approved' => 'Approved',
+                    'review' => 'In review',
+                    'revision' => 'Revision requested',
+                    default => 'Draft',
+                },
+                'submissionType' => $sub->submission_type,
+                'icon' => match ($sub->submission_type) {
+                    'github_url' => 'code',
+                    'spreadsheet' => 'table_chart',
+                    'written_answer' => 'edit_note',
+                    'cybersecurity_report' => 'security',
+                    default => 'upload_file',
+                },
+                'deliverableName' => $deliverableName,
+                'downloadUrl' => $downloadUrl,
+                'githubUrl' => $githubUrl,
+                'feedbackNotes' => $sub->general_notes,
+                'revisionInstructions' => $sub->revision_instructions,
+                'evaluation' => $sub->status === 'approved' ? '100% (Passed)' : ($sub->status === 'revision_requested' ? 'Action needed' : 'Pending review'),
+                'reviewer' => $sub->reviewer_name ?? 'Review Committee',
+            ];
+        });
 
         return Inertia::render('student/MySubmissions', [
+            'enrolledPrograms' => $enrolledPrograms,
             'submissions' => $submissions,
+            'initialProgramSlug' => $initialProgramSlug,
         ]);
     }
 

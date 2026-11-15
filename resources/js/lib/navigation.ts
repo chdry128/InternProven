@@ -9,6 +9,16 @@ export const routeMap: Record<string, string> = {
   my_submissions: '/submissions',
   submission_detail_and_feedback: '/submissions',
   certificates: '/certificates',
+  skill_passport: '/skill-passport/editor',
+  skill_passport_editor: '/skill-passport/editor',
+  resume: '/resume',
+  resume_list: '/resume',
+  resume_create: '/resume/create',
+  resume_editor: '/resume',
+  resume_locked: '/resume/locked',
+  payments: '/payments',
+  payment_history: '/payments',
+  payment_checkout: '/payments/checkout',
   notifications: '/notifications',
   my_profile: '/profile',
   sign_in: '/login',
@@ -37,15 +47,14 @@ export const getBreadcrumbsForPath = (path: string) => {
       return [
         { label: 'Student Portal', path: 'dashboard' },
         { label: 'Explore', path: 'explore_internships' },
-        { label: 'Frontend Development Internship' },
+        { label: 'Internship Syllabus' },
       ];
     case 'my_internships':
       return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Internships' }];
     case 'task_workspace':
       return [
         { label: 'My Internships', path: 'my_internships' },
-        { label: 'Frontend Development', path: 'internship_detail' },
-        { label: 'Task 6 — Build a landing page' },
+        { label: 'Task Workspace' },
       ];
     case 'my_submissions':
       return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Submissions' }];
@@ -56,6 +65,27 @@ export const getBreadcrumbsForPath = (path: string) => {
       ];
     case 'certificates':
       return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Certificates' }];
+    case 'skill_passport':
+    case 'skill_passport_editor':
+      return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Skill Passport' }];
+    case 'resume':
+    case 'resume_list':
+      return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Resume Builder' }];
+    case 'resume_create':
+      return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Resume Builder', path: 'resume' }, { label: 'Create' }];
+    case 'resume_editor':
+      return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Resume Builder', path: 'resume' }, { label: 'Editor' }];
+    case 'resume_locked':
+      return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Resume Builder (Locked)' }];
+    case 'payments':
+    case 'payment_history':
+      return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Payments' }];
+    case 'payment_checkout':
+      return [
+        { label: 'Student Portal', path: 'dashboard' },
+        { label: 'Explore Internships', path: 'explore_internships' },
+        { label: 'Payment Checkout' },
+      ];
     case 'notifications':
       return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Notifications' }];
     case 'my_profile':

@@ -1,29 +1,40 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createInertiaApp } from '@inertiajs/react';
+import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { StudentLayout } from './layouts/student-layout';
 import { AdminLayout } from './layouts/admin-layout';
-import { DashboardPage } from './pages/student/Dashboard';
-import { ExploreInternshipsPage } from './pages/student/ExploreInternships';
-import { InternshipDetailPage } from './pages/student/InternshipDetail';
-import { MyInternshipsPage } from './pages/student/MyInternships';
-import { TaskWorkspacePage } from './pages/student/TaskWorkspace';
-import { MySubmissionsPage } from './pages/student/MySubmissions';
-import { SubmissionDetailAndFeedbackPage } from './pages/student/SubmissionDetailAndFeedback';
-import { CertificatesPage } from './pages/student/Certificates';
-import { NotificationsPage } from './pages/student/Notifications';
-import { MyProfilePage } from './pages/student/MyProfile';
-import { SignInPage } from './pages/auth/SignIn';
-import { RegistrationPage } from './pages/auth/Registration';
-import { EmailVerificationPage } from './pages/auth/EmailVerification';
-import { PasswordResetRequestPage } from './pages/auth/PasswordResetRequest';
-import { PasswordResetConfirmationPage } from './pages/auth/PasswordResetConfirmation';
+
+// Page Loader with accessible centered spinner (non-intrusive)
+export const PageLoader: React.FC = () => (
+  <div className="flex items-center justify-center min-h-[40vh] p-8" role="status" aria-label="Loading page">
+    <div className="w-8 h-8 border-3 border-[#187A63]/20 border-t-[#187A63] rounded-full animate-spin" />
+    <span className="sr-only">Loading...</span>
+  </div>
+);
+
+// Code-split route components for Standalone showcase fallback
+const DashboardPage = lazy(() => import('./pages/student/Dashboard').then(m => ({ default: m.DashboardPage || m.default })));
+const ExploreInternshipsPage = lazy(() => import('./pages/student/ExploreInternships').then(m => ({ default: m.ExploreInternshipsPage || m.default })));
+const InternshipDetailPage = lazy(() => import('./pages/student/InternshipDetail').then(m => ({ default: m.InternshipDetailPage || m.default })));
+const MyInternshipsPage = lazy(() => import('./pages/student/MyInternships').then(m => ({ default: m.MyInternshipsPage || m.default })));
+const TaskWorkspacePage = lazy(() => import('./pages/student/TaskWorkspace').then(m => ({ default: m.TaskWorkspacePage || m.default })));
+const MySubmissionsPage = lazy(() => import('./pages/student/MySubmissions').then(m => ({ default: m.MySubmissionsPage || m.default })));
+const SubmissionDetailAndFeedbackPage = lazy(() => import('./pages/student/SubmissionDetailAndFeedback').then(m => ({ default: m.SubmissionDetailAndFeedbackPage || m.default })));
+const CertificatesPage = lazy(() => import('./pages/student/Certificates').then(m => ({ default: m.CertificatesPage || m.default })));
+const NotificationsPage = lazy(() => import('./pages/student/Notifications').then(m => ({ default: m.NotificationsPage || m.default })));
+const MyProfilePage = lazy(() => import('./pages/student/MyProfile').then(m => ({ default: m.MyProfilePage || m.default })));
+const SignInPage = lazy(() => import('./pages/auth/SignIn').then(m => ({ default: m.SignInPage || m.default })));
+const RegistrationPage = lazy(() => import('./pages/auth/Registration').then(m => ({ default: m.RegistrationPage || m.default })));
+const EmailVerificationPage = lazy(() => import('./pages/auth/EmailVerification').then(m => ({ default: m.EmailVerificationPage || m.default })));
+const PasswordResetRequestPage = lazy(() => import('./pages/auth/PasswordResetRequest').then(m => ({ default: m.PasswordResetRequestPage || m.default })));
+const PasswordResetConfirmationPage = lazy(() => import('./pages/auth/PasswordResetConfirmation').then(m => ({ default: m.PasswordResetConfirmationPage || m.default })));
 
 // Admin Portal Pages
-import { ProgramsListPage } from './pages/admin/ProgramsList';
-import { ReviewQueuePage } from './pages/admin/ReviewQueue';
-import { ReviewDetailPage } from './pages/admin/ReviewDetail';
-import { CertificatesLedgerPage } from './pages/admin/CertificatesLedger';
+const ProgramsListPage = lazy(() => import('./pages/admin/ProgramsList').then(m => ({ default: m.ProgramsListPage || m.default })));
+const ReviewQueuePage = lazy(() => import('./pages/admin/ReviewQueue').then(m => ({ default: m.ReviewQueuePage || m.default })));
+const ReviewDetailPage = lazy(() => import('./pages/admin/ReviewDetail').then(m => ({ default: m.ReviewDetailPage || m.default })));
+const CertificatesLedgerPage = lazy(() => import('./pages/admin/CertificatesLedger').then(m => ({ default: m.CertificatesLedgerPage || m.default })));
 
 import '../css/app.css';
 
@@ -322,18 +333,20 @@ const StandaloneShowcaseApp: React.FC = () => {
         )}
       </div>
 
-      {/* Main View Router */}
-      {isAuthPath ? (
-        renderAuthContent()
-      ) : isAdminPath ? (
-        <AdminLayout currentPath={currentPath.replace('admin_', '')}>
-          {renderAdminContent()}
-        </AdminLayout>
-      ) : (
-        <StudentLayout currentPath={currentPath} onNavigate={handleNavigate}>
-          {renderContent()}
-        </StudentLayout>
-      )}
+      {/* Main View Router wrapped in Suspense for lazy routes */}
+      <Suspense fallback={<PageLoader />}>
+        {isAuthPath ? (
+          renderAuthContent()
+        ) : isAdminPath ? (
+          <AdminLayout currentPath={currentPath.replace('admin_', '')}>
+            {renderAdminContent()}
+          </AdminLayout>
+        ) : (
+          <StudentLayout currentPath={currentPath} onNavigate={handleNavigate}>
+            {renderContent()}
+          </StudentLayout>
+        )}
+      </Suspense>
     </>
   );
 };
@@ -342,36 +355,39 @@ const StandaloneShowcaseApp: React.FC = () => {
 const appElement = document.getElementById('app');
 
 if (appElement?.hasAttribute('data-page')) {
-  // 1. Initialized by Laravel Inertia
+  // 1. Initialized by Laravel Inertia with code-splitting and Suspense
   createInertiaApp({
     title: (title) => (title ? `${title} — Pathway` : 'Pathway — Virtual Internship Platform'),
-    resolve: (name) => {
-      const pages = import.meta.glob<any>('./pages/**/*.tsx', { eager: true });
-      const pageModule = pages[`./pages/${name}.tsx`];
-      if (!pageModule) {
-        throw new Error(`Inertia page not found: ./pages/${name}.tsx`);
-      }
-      const page = pageModule.default || Object.values(pageModule)[0];
+    resolve: async (name) => {
+      const page = await resolvePageComponent(
+        `./pages/${name}.tsx`,
+        import.meta.glob<any>('./pages/**/*.tsx')
+      );
+      const pageComponent = page.default || page;
 
       // Auto-wrap student portal pages in StudentLayout if not already wrapped
-      if (name.startsWith('student/') && page.layout === undefined) {
+      if (name.startsWith('student/') && pageComponent.layout === undefined) {
         const screenId = name
           .replace('student/', '')
           .replace(/([A-Z])/g, '_$1')
           .toLowerCase()
           .replace(/^_/, '');
 
-        page.layout = (children: React.ReactNode) => (
+        pageComponent.layout = (children: React.ReactNode) => (
           <StudentLayout currentPath={screenId}>
             {children}
           </StudentLayout>
         );
       }
 
-      return page;
+      return pageComponent;
     },
     setup({ el, App, props }) {
-      createRoot(el).render(<App {...props} />);
+      createRoot(el).render(
+        <Suspense fallback={<PageLoader />}>
+          <App {...props} />
+        </Suspense>
+      );
     },
     progress: {
       color: '#187A63',

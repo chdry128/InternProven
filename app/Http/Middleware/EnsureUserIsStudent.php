@@ -26,3 +26,4 @@ class EnsureUserIsStudent
         return $next($request);
     }
 }
+

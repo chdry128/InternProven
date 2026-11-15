@@ -1,4 +1,5 @@
 import { navigateTo } from '../../lib/navigation';
+import { trackEvent } from '../../lib/analytics';
 import React, { useState } from 'react';
 import { useForm } from '@inertiajs/react';
 
@@ -14,6 +15,11 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
   const { data, setData, post, processing, errors, reset } = useForm({
     name: '',
     email: '',
+    institution: '',
+    degree: '',
+    contact_number: '',
+    github_username: '',
+    linkedin_url: '',
     password: '',
     password_confirmation: '',
   });
@@ -29,6 +35,9 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
     setClientError(null);
 
     post('/register', {
+      onSuccess: () => {
+        trackEvent('signup');
+      },
       onFinish: () => reset('password', 'password_confirmation'),
     });
   };
@@ -149,6 +158,102 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
               {errors.email && (
                 <p className="text-red-500 text-xs mt-1 font-medium">{errors.email}</p>
               )}
+            </div>
+
+            {/* Academic Information Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-900 mb-1.5" htmlFor="institution">
+                  College / University <span className="text-red-500">*</span>
+                </label>
+                <input
+                  className={`w-full rounded-lg bg-[#F3F5F9] border text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none ${
+                    errors.institution
+                      ? 'border-red-400 focus:bg-white focus:ring-2 focus:ring-red-400'
+                      : 'border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B]'
+                  }`}
+                  id="institution"
+                  name="institution"
+                  placeholder="e.g. Tribhuvan University"
+                  required
+                  type="text"
+                  value={data.institution}
+                  onChange={(e) => setData('institution', e.target.value)}
+                />
+                {errors.institution && (
+                  <p className="text-red-500 text-xs mt-1 font-medium">{errors.institution}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-900 mb-1.5" htmlFor="degree">
+                  Degree / Major <span className="text-red-500">*</span>
+                </label>
+                <input
+                  className={`w-full rounded-lg bg-[#F3F5F9] border text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none ${
+                    errors.degree
+                      ? 'border-red-400 focus:bg-white focus:ring-2 focus:ring-red-400'
+                      : 'border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B]'
+                  }`}
+                  id="degree"
+                  name="degree"
+                  placeholder="e.g. B.Sc. CSIT / Computer Eng"
+                  required
+                  type="text"
+                  value={data.degree}
+                  onChange={(e) => setData('degree', e.target.value)}
+                />
+                {errors.degree && (
+                  <p className="text-red-500 text-xs mt-1 font-medium">{errors.degree}</p>
+                )}
+              </div>
+            </div>
+
+            {/* Contact & GitHub Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-sm font-medium text-slate-900 mb-1.5" htmlFor="contact_number">
+                  Phone number
+                </label>
+                <input
+                  className={`w-full rounded-lg bg-[#F3F5F9] border text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none ${
+                    errors.contact_number
+                      ? 'border-red-400 focus:bg-white focus:ring-2 focus:ring-red-400'
+                      : 'border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B]'
+                  }`}
+                  id="contact_number"
+                  name="contact_number"
+                  placeholder="+977 9800000000"
+                  type="tel"
+                  value={data.contact_number}
+                  onChange={(e) => setData('contact_number', e.target.value)}
+                />
+                {errors.contact_number && (
+                  <p className="text-red-500 text-xs mt-1 font-medium">{errors.contact_number}</p>
+                )}
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-slate-900 mb-1.5" htmlFor="github_username">
+                  GitHub username
+                </label>
+                <input
+                  className={`w-full rounded-lg bg-[#F3F5F9] border text-slate-900 placeholder:text-slate-400 text-sm px-4 py-3 transition-colors outline-none ${
+                    errors.github_username
+                      ? 'border-red-400 focus:bg-white focus:ring-2 focus:ring-red-400'
+                      : 'border-transparent focus:border-[#1D775B] focus:bg-white focus:ring-2 focus:ring-[#1D775B]'
+                  }`}
+                  id="github_username"
+                  name="github_username"
+                  placeholder="e.g. dev-username"
+                  type="text"
+                  value={data.github_username}
+                  onChange={(e) => setData('github_username', e.target.value)}
+                />
+                {errors.github_username && (
+                  <p className="text-red-500 text-xs mt-1 font-medium">{errors.github_username}</p>
+                )}
+              </div>
             </div>
 
             {/* Password & Confirm Password Grid */}

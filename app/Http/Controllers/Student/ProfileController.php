@@ -50,12 +50,28 @@ class ProfileController extends Controller
             'institution' => 'nullable|string|max:255',
             'degree' => 'nullable|string|max:255',
             'location' => 'nullable|string|max:255',
-            'bio' => 'nullable|string',
+            'bio' => 'nullable|string|max:2000',
             'contact_number' => 'nullable|string|max:30',
             'github_username' => 'nullable|string|max:100',
-            'linkedin_url' => 'nullable|string|max:255',
+            'linkedin_url' => ['nullable', 'url', 'max:255', 'regex:/^https:\/\//'],
             'skills' => 'nullable|array',
         ]);
+
+        if (isset($validated['name'])) {
+            $validated['name'] = strip_tags($validated['name']);
+        }
+        if (isset($validated['bio'])) {
+            $validated['bio'] = strip_tags($validated['bio']);
+        }
+        if (isset($validated['institution'])) {
+            $validated['institution'] = strip_tags($validated['institution']);
+        }
+        if (isset($validated['degree'])) {
+            $validated['degree'] = strip_tags($validated['degree']);
+        }
+        if (isset($validated['location'])) {
+            $validated['location'] = strip_tags($validated['location']);
+        }
 
         $user->update($validated);
 

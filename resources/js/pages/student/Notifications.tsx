@@ -62,7 +62,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
 
   const handleMarkAllRead = () => {
     setItems((prev) => prev.map((item) => ({ ...item, isUnread: false })));
-    router.post('/notifications/read-all', {}, { preserveScroll: true });
+    router.post('/notifications/mark-all-read', {}, { preserveScroll: true });
   };
 
   const handleItemClick = (item: ReturnType<typeof normalizeItem>) => {

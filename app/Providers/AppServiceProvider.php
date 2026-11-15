@@ -2,6 +2,19 @@
 
 namespace App\Providers;
 
+use App\Models\Certificate;
+use App\Models\Notification;
+use App\Models\Resume;
+use App\Models\Submission;
+use App\Policies\CertificatePolicy;
+use App\Policies\NotificationPolicy;
+use App\Policies\ResumePolicy;
+use App\Policies\SubmissionPolicy;
+use App\Services\SkillPassportService;
+use App\Services\ResumeAutoFillService;
+use App\Services\ResumePdfService;
+use App\Services\PaymentService;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +24,21 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->singleton(SkillPassportService::class, function ($app) {
+            return new SkillPassportService();
+        });
+
+        $this->app->singleton(ResumeAutoFillService::class, function ($app) {
+            return new ResumeAutoFillService();
+        });
+
+        $this->app->singleton(ResumePdfService::class, function ($app) {
+            return new ResumePdfService();
+        });
+
+        $this->app->singleton(PaymentService::class, function ($app) {
+            return new PaymentService();
+        });
     }
 
     /**
@@ -19,7 +46,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        Gate::policy(Resume::class, ResumePolicy::class);
+        Gate::policy(Submission::class, SubmissionPolicy::class);
+        Gate::policy(Notification::class, NotificationPolicy::class);
+        Gate::policy(Certificate::class, CertificatePolicy::class);
     }
 }
 

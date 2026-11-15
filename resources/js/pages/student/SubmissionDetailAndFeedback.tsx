@@ -387,7 +387,12 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
       {/* Preview Modal */}
       {previewModalOpen && (
         <div className="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-2xl p-6 flex flex-col gap-4 border border-outline-variant/30 max-h-[85vh] overflow-y-auto">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Deliverable Preview"
+            className="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-2xl p-6 flex flex-col gap-4 border border-outline-variant/30 max-h-[85vh] overflow-y-auto"
+          >
             <div className="flex items-center justify-between border-b border-outline-variant/20 pb-3">
               <div className="flex items-center gap-2 font-semibold text-headline-sm">
                 <span className="material-symbols-outlined text-primary">description</span>

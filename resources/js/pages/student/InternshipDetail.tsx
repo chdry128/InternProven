@@ -1,435 +1,852 @@
-import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
-import { router } from '@inertiajs/react';
-import { mockInternships } from '../../data/mock-internships';
-import { InternshipProgram } from '../../types/internship';
+import { Head, Link, router } from '@inertiajs/react';
+import PublicLayout from '../../layouts/PublicLayout';
+import { StudentLayout } from '../../layouts/student-layout';
+import {
+  CheckCircle2,
+  Clock,
+  Lock,
+  ArrowRight,
+  ShieldCheck,
+  FileText,
+  GraduationCap,
+  Check,
+  ExternalLink,
+  AlertCircle,
+  School,
+  ChevronRight,
+  Download,
+  BookOpen,
+} from 'lucide-react';
+import type { InternshipProgram } from '../../types/internship';
+import { trackEvent } from '../../lib/analytics';
 
 export interface TaskItem {
+  id: string;
   number: number;
+  taskNumber?: number;
   title: string;
+  brief_description?: string;
+  short_description?: string;
+  shortDescription?: string;
+  estimatedHours?: string;
+  estimated_hours?: string;
   submissionType: string;
-  icon: string;
+  icon?: string;
   status: string;
+  isLocked?: boolean;
 }
 
 export interface InternshipDetailPageProps {
   slug?: string;
-  program?: InternshipProgram;
+  program?: InternshipProgram | any;
+  internship?: any;
   tasks?: TaskItem[];
+  taskTitles?: TaskItem[];
+  fullTasks?: any[] | null;
+  userSubmissions?: Record<string, any> | null;
+  userState?: 'guest' | 'student_not_enrolled' | 'student_enrolled';
+  enrollment?: any;
+  enrollmentStatus?: string;
   isEnrolled?: boolean;
+  enrollmentFee?: number | string;
+  currency?: string;
+  isFree?: boolean;
+  studentPayment?: {
+    reference: string;
+    status: 'pending' | 'under_review' | 'approved' | 'rejected';
+    amount: number;
+    currency: string;
+    transactionId?: string | null;
+    adminNote?: string | null;
+  } | null;
+  seo?: {
+    title: string;
+    description: string;
+    ogTitle: string;
+    ogDescription: string;
+    ogType: string;
+    ogUrl: string;
+    ogImage?: string;
+    canonical: string;
+    twitterCard?: string;
+    twitterTitle?: string;
+    twitterDescription?: string;
+    twitterImage?: string;
+  };
   onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
-  slug,
+  slug: _slug,
   program: propProgram,
+  internship: propInternship,
   tasks: propTasks,
-  isEnrolled = false,
-  onNavigate,
+  taskTitles = [],
+  userState = 'guest',
+  isEnrolled: _isEnrolled = false,
+  enrollmentFee: propFee,
+  currency: propCurrency = 'NPR',
+  isFree: propIsFree,
+  studentPayment,
+  seo,
 }) => {
-  const nav = onNavigate || navigateTo;
-  const [isEnrolledLocal, setIsEnrolledLocal] = useState<boolean>(isEnrolled);
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
+  const [enrolling, setEnrolling] = useState<boolean>(false);
+  const [enrollError, setEnrollError] = useState<string | null>(null);
 
-  // Find program by slug or fallback to Frontend Development
-  const program =
-    propProgram ||
-    mockInternships.find((p) => p.slug === slug) ||
-    mockInternships.find((p) => p.slug === 'frontend-development-internship') ||
-    mockInternships[0];
+  // Normalise program metadata
+  const program = propProgram || propInternship;
+  const enrollmentFee = propFee !== undefined ? Number(propFee) : Number(program?.enrollment_fee || program?.enrollmentFee || 0);
+  const currency = propCurrency || program?.currency || 'NPR';
+  const isFree = propIsFree !== undefined ? propIsFree : enrollmentFee <= 0;
+
+  // Use full tasks if enrolled, otherwise safe task titles
+  const effectiveTasks: TaskItem[] =
+    userState === 'student_enrolled' && propTasks && propTasks.length > 0
+      ? propTasks
+      : taskTitles && taskTitles.length > 0
+      ? taskTitles
+      : propTasks || [];
 
   const handleDownloadSyllabus = () => {
     setDownloadNotice('Syllabus PDF download initiated.');
     setTimeout(() => setDownloadNotice(null), 3500);
   };
 
-  const handleEnrollToggle = () => {
-    const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
-    if (isInertia && !isEnrolledLocal) {
-      router.post(`/internships/${program.id}/enroll`, {}, {
-        preserveScroll: true,
-        onSuccess: () => setIsEnrolledLocal(true),
-      });
-    } else {
-      setIsEnrolledLocal(!isEnrolledLocal);
+  const handleEnroll = () => {
+    if (userState === 'guest') {
+      router.visit('/register');
+      return;
+    }
+    if (studentPayment && studentPayment.status !== 'approved') {
+      router.visit(`/payments/checkout/${studentPayment.reference}`);
+      return;
+    }
+    if (program?.id) {
+      setEnrolling(true);
+      setEnrollError(null);
+      router.post(
+        `/internships/${program.id}/enroll`,
+        {},
+        {
+          preserveScroll: true,
+          onSuccess: () => {
+            setEnrolling(false);
+            trackEvent('enroll', { programId: program.id, title: program.title });
+          },
+          onError: () => {
+            setEnrolling(false);
+            setEnrollError('Failed to enroll. Please try again.');
+          },
+        }
+      );
     }
   };
 
-  const defaultTasks: TaskItem[] = [
-    {
-      number: 1,
-      title: 'Portfolio page with semantic HTML',
-      submissionType: 'File upload',
-      icon: 'upload_file',
-      status: 'approved',
-    },
-    {
-      number: 2,
-      title: 'CSS layout — flexbox & grid',
-      submissionType: 'GitHub URL',
-      icon: 'link',
-      status: 'approved',
-    },
-    {
-      number: 3,
-      title: 'Responsive landing page',
-      submissionType: 'GitHub URL',
-      icon: 'link',
-      status: 'in_progress',
-    },
-    {
-      number: 4,
-      title: 'JavaScript interactions',
-      submissionType: 'Code + demo',
-      icon: 'code_blocks',
-      status: 'locked',
-    },
-    {
-      number: 5,
-      title: 'Interactive dashboard widget',
-      submissionType: 'GitHub repository + preview',
-      icon: 'widgets',
-      status: 'locked',
-    },
-    {
-      number: 6,
-      title: 'API consumption & state handling',
-      submissionType: 'Live deployment',
-      icon: 'api',
-      status: 'locked',
-    },
-    {
-      number: 7,
-      title: 'Performance & accessibility audit',
-      submissionType: 'Lighthouse audit PDF',
-      icon: 'speed',
-      status: 'locked',
-    },
-    {
-      number: 8,
-      title: 'Capstone deployment & presentation',
-      submissionType: 'Full project + video walkthrough',
-      icon: 'rocket_launch',
-      status: 'locked',
-    },
-  ];
+  const handleContinueTask = () => {
+    if (program?.nextTaskId) {
+      router.visit(`/tasks/${program.nextTaskId}`);
+    } else if (program?.slug) {
+      router.visit(`/tasks?internship=${program.slug}`);
+    } else {
+      router.visit('/tasks');
+    }
+  };
 
-  const tasksList = propTasks || defaultTasks;
-
-  return (
-    <div className="flex flex-col w-full pb-12">
-      {/* Sub-Header / Breadcrumb Path */}
-      <div className="flex items-center gap-space-xs text-on-surface-variant font-label-md text-label-md mb-space-md flex-wrap">
-        <button
-          type="button"
-          onClick={() => nav('explore_internships')}
-          className="hover:text-primary transition-colors cursor-pointer"
-        >
-          Explore internships
-        </button>
-        <span className="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
-        <span className="text-secondary">{program.discipline}</span>
-        <span className="material-symbols-outlined text-outline text-[14px]">chevron_right</span>
-        <span className="text-on-surface font-semibold truncate max-w-xs">{program.title}</span>
-      </div>
-
-      {/* Header Banner Section */}
-      <section className="flex flex-col gap-space-sm mb-space-xl">
-        <div className="flex flex-wrap items-center gap-space-sm">
-          <span className="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm tracking-wide font-medium">
-            {program.discipline}
-          </span>
-          <span className="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm font-medium">
-            {program.level}
-          </span>
-          <span className="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 ml-1">
-            <span className="inline-block w-1.5 h-1.5 rounded-full bg-outline-variant" />
-            {program.totalTasks} tasks · {program.estimatedDuration} · English / Nepali support
-          </span>
+  if (!program) {
+    const notFoundContent = (
+      <div className="flex flex-col items-center justify-center py-20 px-4 text-center max-w-lg mx-auto">
+        <div className="w-16 h-16 rounded-2xl bg-slate-100 flex items-center justify-center text-slate-400 mb-4">
+          <BookOpen className="w-8 h-8" />
         </div>
-        <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight mt-1 font-bold">
-          {program.title}
-        </h1>
-        <p className="font-body-lg text-body-lg text-on-surface-variant max-w-3xl leading-relaxed">
-          {program.description}
+        <h1 className="text-2xl font-extrabold text-[#142B4A]">Program Not Found</h1>
+        <p className="text-sm text-slate-600 mt-2 mb-6">
+          The requested internship could not be found or has not been published yet.
         </p>
-      </section>
+        <Link
+          href="/#catalog"
+          className="px-6 py-2.5 rounded-xl bg-[#187A63] text-white font-semibold hover:bg-[#13614F] transition-all shadow-xs"
+        >
+          Browse All Internships
+        </Link>
+      </div>
+    );
+
+    return userState === 'guest' ? (
+      <PublicLayout>{notFoundContent}</PublicLayout>
+    ) : (
+      <StudentLayout currentPath="explore_internships">{notFoundContent}</StudentLayout>
+    );
+  }
+
+  // SEO & Course Structured Data
+  const jsonLdData = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: program.title,
+    description: program.short_description || program.description,
+    provider: {
+      '@type': 'EducationalOrganization',
+      name: 'Pathway',
+      url: typeof window !== 'undefined' ? window.location.origin : 'https://pathway.edu.np',
+    },
+  };
+
+  const pageContent = (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
+      <Head>
+        <title>{seo?.title || `${program.title} — Pathway Internship`}</title>
+        <meta
+          name="description"
+          content={seo?.description || program.short_description || program.description}
+        />
+        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/internships/${program.slug}`)} />
+        <meta property="og:title" content={seo?.ogTitle || program.title} />
+        <meta
+          property="og:description"
+          content={seo?.ogDescription || program.short_description || program.description}
+        />
+        <meta property="og:type" content={seo?.ogType || 'article'} />
+        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/internships/${program.slug}`)} />
+        <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
+        <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
+        <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || program.title} />
+        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || program.short_description || program.description} />
+        <meta name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
+        <script type="application/ld+json">{JSON.stringify(jsonLdData)}</script>
+      </Head>
+
+      {/* Task 1.6: Breadcrumb Navigation */}
+      <nav
+        aria-label="Breadcrumb"
+        className="flex items-center gap-2 text-xs sm:text-sm text-slate-500 mb-6 sm:mb-8 flex-wrap"
+      >
+        <Link href="/" className="hover:text-[#187A63] transition-colors font-medium">
+          Home
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+        <Link
+          href="/#catalog"
+          className="hover:text-[#187A63] transition-colors font-medium text-slate-600"
+        >
+          {program.discipline}
+        </Link>
+        <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+        <span className="font-semibold text-slate-900 truncate max-w-xs sm:max-w-md">
+          {program.title}
+        </span>
+      </nav>
 
       {/* Feedback Alert if Action Triggered */}
       {downloadNotice && (
-        <div className="mb-6 p-4 rounded-xl bg-surface-container-high border border-primary/20 text-on-surface flex items-center gap-3">
-          <span className="material-symbols-outlined text-primary">info</span>
-          <span className="text-body-md font-medium">{downloadNotice}</span>
+        <div className="mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-center gap-3">
+          <CheckCircle2 className="w-5 h-5 text-[#187A63] shrink-0" />
+          <span className="text-sm font-medium">{downloadNotice}</span>
         </div>
       )}
 
-      {/* Two-Column Layout Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-        {/* Left Column: Syllabus & Learning Architecture (8 cols) */}
-        <div className="lg:col-span-8 flex flex-col gap-space-lg">
-          {/* Card: What you will practice */}
-          <section className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant/30">
-            <div className="flex items-center gap-space-sm mb-space-md">
-              <span className="material-symbols-outlined text-primary text-[22px]">code</span>
-              <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                What you will practice
-              </h2>
-            </div>
-            <div className="flex flex-wrap gap-2.5">
-              {program.learningOutcomes.map((item, idx) => (
-                <span
-                  key={idx}
-                  className="px-3.5 py-1.5 rounded-full bg-surface-container-low text-on-surface font-label-md text-label-md font-medium"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
-          </section>
-
-          {/* Card: Program Structure / 8-task Roadmap */}
-          <section className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant/30">
-            <div className="flex items-center justify-between mb-space-lg flex-wrap gap-2">
-              <div>
-                <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                  Program structure
-                </h2>
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
-                  {program.totalTasks} sequential milestones reviewed by technical mentors
-                </p>
-              </div>
-              <span className="font-label-md text-label-md text-primary font-semibold bg-surface-container px-2.5 py-1 rounded-lg">
-                2 of {program.totalTasks} Completed
-              </span>
-            </div>
-
-            <div className="flex flex-col gap-space-sm">
-              {tasksList.map((task) => (
-                <div
-                  key={task.number}
-                  className={`flex items-center justify-between p-space-md rounded-xl transition-colors ${
-                    task.status === 'approved'
-                      ? 'bg-surface-container-lowest hover:bg-surface-container-low border border-outline-variant/20'
-                      : task.status === 'in_progress'
-                      ? 'bg-surface-container shadow-xs border border-primary/20 cursor-pointer'
-                      : 'bg-surface-container-lowest opacity-75 border border-outline-variant/20'
-                  }`}
-                  onClick={() => {
-                    if (task.status === 'in_progress' || task.status === 'approved') {
-                      nav('task_workspace');
-                    }
-                  }}
-                >
-                  <div className="flex items-center gap-space-md">
-                    {task.status === 'approved' ? (
-                      <div className="w-9 h-9 rounded-full bg-primary-fixed text-on-primary-fixed flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
-                        <span className="material-symbols-outlined text-[20px]">check</span>
-                      </div>
-                    ) : task.status === 'in_progress' ? (
-                      <div className="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md text-label-md font-bold shrink-0">
-                        {task.number}
-                      </div>
-                    ) : (
-                      <div className="w-9 h-9 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center font-label-md text-label-md shrink-0">
-                        {task.number}
-                      </div>
-                    )}
-
-                    <div className="flex flex-col">
-                      <span
-                        className={`font-label-lg text-label-lg text-on-surface font-semibold ${
-                          task.status === 'locked' ? 'opacity-70' : ''
-                        }`}
-                      >
-                        {task.number}. {task.title}
-                      </span>
-                      <span className="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
-                        <span className="material-symbols-outlined text-[15px] text-outline">
-                          {task.icon}
-                        </span>{' '}
-                        {task.submissionType}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-space-sm">
-                    {task.status === 'approved' && (
-                      <span className="px-2.5 py-1 rounded-full bg-primary-fixed-dim text-on-primary-fixed font-label-sm text-label-sm font-medium">
-                        Approved
-                      </span>
-                    )}
-                    {task.status === 'in_progress' && (
-                      <span className="px-2.5 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm flex items-center gap-1 font-medium">
-                        <span className="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse" /> In
-                        progress
-                      </span>
-                    )}
-                    {task.status === 'locked' && (
-                      <div className="flex items-center gap-1 text-outline font-label-sm text-label-sm">
-                        <span className="material-symbols-outlined text-[16px]">lock</span> Locked
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </section>
-
-          {/* Card: How evaluation works */}
-          <section className="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border border-outline-variant/30">
-            <div className="flex items-start gap-space-md">
-              <div className="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
-                <span className="material-symbols-outlined text-[24px]">fact_check</span>
-              </div>
-              <div className="flex flex-col gap-1">
-                <h3 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                  How evaluation works
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
-                  An administrator reviews each submission against the published rubric, then
-                  approves it or requests revision with written feedback. Complete all required
-                  tasks to become eligible for a verified certificate of completion.
-                </p>
-              </div>
-            </div>
-          </section>
+      {enrollError && (
+        <div className="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+          <span className="text-sm font-medium">{enrollError}</span>
         </div>
+      )}
 
-        {/* Right Column: Sticky Enrollment & Meta Card (4 cols) */}
-        <div className="lg:col-span-4 lg:sticky lg:top-20">
-          <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-md border border-outline-variant/30 flex flex-col gap-space-md">
-            {/* Pricing Banner */}
-            <div className="flex flex-col">
-              <div className="flex items-baseline justify-between">
-                <span className="font-headline-lg text-headline-lg text-on-surface font-bold">
-                  Free
-                </span>
-                {isEnrolledLocal ? (
-                  <span className="px-3 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-semibold flex items-center gap-1">
-                    <span className="material-symbols-outlined text-[14px]">check_circle</span>
-                    Enrolled
-                  </span>
-                ) : (
-                  <span className="px-3 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-sm text-label-sm">
-                    Open for Nepali Students
-                  </span>
-                )}
-              </div>
-              <span className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                Funded by partner academic initiatives.
+      {/* Hero Section */}
+      <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-8 sm:mb-12">
+        <div className="max-w-4xl space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-xs font-semibold">
+              {program.discipline}
+            </span>
+            <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">
+              {program.level}
+            </span>
+            {isFree ? (
+              <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
+                Free Program
               </span>
-            </div>
+            ) : (
+              <span className="px-3 py-1 rounded-full bg-indigo-50 text-indigo-800 text-xs font-bold border border-indigo-200">
+                {currency} {enrollmentFee.toLocaleString()}
+              </span>
+            )}
+            <span className="text-xs text-slate-500 font-medium flex items-center gap-1.5 ml-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
+              {program.totalTasks} milestone tasks · {program.estimatedDuration} · English &amp; Nepali
+            </span>
+          </div>
 
-            {/* Main Action Buttons */}
-            <div className="flex flex-col gap-space-sm pt-2">
-              {isEnrolledLocal ? (
-                <button
-                  type="button"
-                  onClick={() => nav('task_workspace')}
-                  className="w-full py-3 px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#142B4A] tracking-tight leading-tight">
+            {program.title}
+          </h1>
+
+          {program.short_description && (
+            <p className="text-base sm:text-lg font-medium text-[#187A63] leading-relaxed">
+              {program.short_description}
+            </p>
+          )}
+
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-3xl">
+            {program.description}
+          </p>
+
+          {/* Hero CTAs varying by user state */}
+          <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            {userState === 'guest' ? (
+              <Link
+                href="/register"
+                className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-[#187A63] hover:bg-[#13614F] rounded-xl shadow-xs hover:shadow-sm transition-all flex items-center justify-center gap-2 text-center"
+              >
+                <span>Sign up to start</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
+            ) : userState === 'student_not_enrolled' ? (
+              studentPayment && studentPayment.status === 'under_review' ? (
+                <Link
+                  href={`/payments/checkout/${studentPayment.reference}`}
+                  className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
                 >
-                  <span>Continue to Task Workspace</span>
-                  <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
-                </button>
+                  <Clock className="w-4 h-4" />
+                  <span>Payment Under Review</span>
+                </Link>
+              ) : studentPayment && studentPayment.status === 'rejected' ? (
+                <Link
+                  href={`/payments/checkout/${studentPayment.reference}`}
+                  className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
+                >
+                  <AlertCircle className="w-4 h-4" />
+                  <span>Resubmit Payment Proof</span>
+                </Link>
+              ) : studentPayment && studentPayment.status === 'pending' ? (
+                <Link
+                  href={`/payments/checkout/${studentPayment.reference}`}
+                  className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
+                >
+                  <Clock className="w-4 h-4" />
+                  <span>Complete Payment Proof</span>
+                </Link>
               ) : (
                 <button
                   type="button"
-                  onClick={handleEnrollToggle}
-                  className="w-full py-3 px-space-md rounded-lg bg-primary hover:bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 transition-all shadow-sm cursor-pointer"
+                  onClick={handleEnroll}
+                  disabled={enrolling}
+                  className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-[#187A63] hover:bg-[#13614F] rounded-xl shadow-xs hover:shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                 >
-                  <span>Enroll in Program</span>
-                  <span className="material-symbols-outlined text-[18px]">school</span>
+                  <School className="w-4 h-4" />
+                  <span>
+                    {enrolling
+                      ? 'Processing...'
+                      : isFree
+                      ? 'Enroll now'
+                      : `Enroll & Pay ${currency} ${enrollmentFee.toLocaleString()}`}
+                  </span>
+                </button>
+              )
+            ) : (
+              <button
+                type="button"
+                onClick={handleContinueTask}
+                className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-[#142B4A] hover:bg-[#0F2038] rounded-xl shadow-xs hover:shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>Continue to next task</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
+
+            <button
+              type="button"
+              onClick={handleDownloadSyllabus}
+              className="px-5 py-3 text-sm font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Download className="w-4 h-4 text-slate-500" />
+              <span>Download syllabus (PDF)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Main Two-Column Responsive Layout Grid (70% main / 30% sticky sidebar) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        {/* Left Column: Overview & Tasks (8 cols desktop) */}
+        <div className="lg:col-span-8 space-y-8 sm:space-y-10">
+          {/* Section: Learning Outcomes */}
+          {program.learningOutcomes && program.learningOutcomes.length > 0 && (
+            <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#187A63] flex items-center justify-center">
+                  <Check className="w-5 h-5 stroke-[2.5]" />
+                </div>
+                <h2 className="text-lg sm:text-xl font-bold text-[#142B4A] tracking-tight">
+                  What you will practice &amp; master
+                </h2>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+                {program.learningOutcomes.map((item: string, idx: number) => (
+                  <div
+                    key={idx}
+                    className="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200/60"
+                  >
+                    <CheckCircle2 className="w-4 h-4 text-[#187A63] shrink-0 mt-0.5" />
+                    <span className="text-xs sm:text-sm font-medium text-slate-700 leading-snug">
+                      {item}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Section: Prerequisites / Competencies */}
+          {program.prerequisites && program.prerequisites.length > 0 && (
+            <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-3">
+              <h2 className="text-base sm:text-lg font-bold text-[#142B4A] tracking-tight">
+                Recommended Prerequisites
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {program.prerequisites.map((prereq: string, idx: number) => (
+                  <span
+                    key={idx}
+                    className="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold border border-slate-200"
+                  >
+                    {prereq}
+                  </span>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Section: Milestone Tasks */}
+          <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold text-[#142B4A] tracking-tight">
+                  Milestone Tasks ({program.totalTasks})
+                </h2>
+                <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
+                  Sequential industry tasks reviewed against rigorous rubric standards
+                </p>
+              </div>
+
+              {userState === 'student_enrolled' && (
+                <span className="text-xs font-bold text-[#187A63] bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full w-fit">
+                  {program.completedTasks || 0} of {program.totalTasks} Completed
+                </span>
+              )}
+            </div>
+
+            {/* Task Cards List */}
+            {effectiveTasks.length === 0 ? (
+              <div className="p-8 text-center bg-slate-50 rounded-2xl text-slate-500 text-sm border border-slate-200">
+                Tasks coming soon. Curriculum milestones are being finalized by technical supervisors.
+              </div>
+            ) : (
+              <div className="space-y-3.5">
+                {effectiveTasks.map((task, idx) => {
+                  const taskNum = task.taskNumber || task.number || idx + 1;
+                  const brief =
+                    task.brief_description ||
+                    task.short_description ||
+                    task.shortDescription ||
+                    'Practical deliverable project evaluated against standard rubrics.';
+                  const estTime = task.estimatedHours || task.estimated_hours || '4-6 hours';
+                  const isUnlocked = userState === 'student_enrolled' && !task.isLocked;
+
+                  return (
+                    <div
+                      key={task.id || taskNum}
+                      className={`p-4 sm:p-5 rounded-2xl border transition-all duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                        task.status === 'approved'
+                          ? 'bg-emerald-50/40 border-emerald-200'
+                          : task.status === 'revision_requested'
+                          ? 'bg-amber-50/50 border-amber-300'
+                          : task.status === 'in_progress'
+                          ? 'bg-slate-50 border-slate-300 shadow-2xs'
+                          : 'bg-white border-slate-200/80 hover:border-slate-300'
+                      }`}
+                    >
+                      {/* Left: Number + Title + Brief */}
+                      <div className="flex items-start gap-3.5 min-w-0">
+                        <div
+                          className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${
+                            task.status === 'approved'
+                              ? 'bg-emerald-600 text-white'
+                              : task.status === 'revision_requested'
+                              ? 'bg-amber-500 text-white'
+                              : isUnlocked
+                              ? 'bg-[#142B4A] text-white'
+                              : 'bg-slate-100 text-slate-500 border border-slate-200'
+                          }`}
+                        >
+                          {task.status === 'approved' ? (
+                            <Check className="w-4 h-4 stroke-[3]" />
+                          ) : (
+                            taskNum
+                          )}
+                        </div>
+
+                        <div className="space-y-1 min-w-0">
+                          <h3 className="text-sm sm:text-base font-bold text-[#142B4A] leading-snug">
+                            {taskNum}. {task.title}
+                          </h3>
+
+                          {/* Brief description safe for public & enrolled */}
+                          <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+                            {brief}
+                          </p>
+
+                          <div className="flex items-center gap-3 text-[11px] text-slate-500 pt-0.5">
+                            <span className="flex items-center gap-1 font-medium text-slate-700">
+                              <FileText className="w-3.5 h-3.5 text-slate-400" />
+                              {task.submissionType}
+                            </span>
+                            <span>·</span>
+                            <span className="flex items-center gap-1">
+                              <Clock className="w-3.5 h-3.5 text-slate-400" />
+                              {estTime}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Right: State-Specific Action Button */}
+                      <div className="shrink-0 flex items-center justify-end sm:pl-3">
+                        {userState === 'student_enrolled' ? (
+                          task.status === 'approved' ? (
+                            <span className="px-3 py-1.5 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1.5">
+                              <CheckCircle2 className="w-4 h-4 text-emerald-700" />
+                              <span>Completed ✓</span>
+                            </span>
+                          ) : task.status === 'revision_requested' ? (
+                            <Link
+                              href={`/tasks/${task.id}`}
+                              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all"
+                            >
+                              <span>Revise &amp; resubmit</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          ) : task.status === 'under_review' || task.status === 'submitted' ? (
+                            <span className="px-3 py-1.5 rounded-xl bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold flex items-center gap-1.5">
+                              <Clock className="w-4 h-4 text-blue-600" />
+                              <span>Under review</span>
+                            </span>
+                          ) : isUnlocked ? (
+                            <Link
+                              href={`/tasks/${task.id}`}
+                              className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs ${
+                                task.status === 'in_progress'
+                                  ? 'bg-[#142B4A] hover:bg-[#0F2038] text-white'
+                                  : 'bg-[#187A63] hover:bg-[#13614F] text-white'
+                              }`}
+                            >
+                              <span>{task.status === 'in_progress' ? 'Continue' : 'Start task'}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </Link>
+                          ) : (
+                            <span className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-semibold flex items-center gap-1.5">
+                              <Lock className="w-3.5 h-3.5" />
+                              <span>Locked</span>
+                            </span>
+                          )
+                        ) : (
+                          /* Locked state for guest or non-enrolled */
+                          <span
+                            className="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-400 text-xs font-semibold flex items-center gap-1.5"
+                            title="Enroll in this program to view task rubrics and instructions"
+                          >
+                            <Lock className="w-3.5 h-3.5" />
+                            <span>Locked</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* Notice at bottom for non-enrolled / guests */}
+            {userState === 'guest' && (
+              <div className="p-5 sm:p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center space-y-3">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 text-[#187A63] flex items-center justify-center mx-auto">
+                  <Lock className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-[#142B4A]">
+                    Sign up to view full task details and start working
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-1">
+                    Free forever for Nepali students. Submit milestone deliverables, receive expert rubric feedback, and earn verified credentials.
+                  </p>
+                </div>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#187A63] text-white text-xs sm:text-sm font-bold hover:bg-[#13614F] transition-all shadow-xs"
+                >
+                  <span>Sign up free</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
+
+            {userState === 'student_not_enrolled' && (
+              <div className="p-5 sm:p-6 rounded-2xl bg-emerald-50/60 border border-emerald-200 text-center space-y-3">
+                <div className="w-10 h-10 rounded-full bg-emerald-100 text-[#187A63] flex items-center justify-center mx-auto">
+                  <School className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-[#142B4A]">
+                    Enroll in this program to start working on tasks
+                  </h3>
+                  <p className="text-xs text-slate-600 mt-1">
+                    {isFree
+                      ? 'You are logged in! Click below to enroll with one click and unlock Task 1 immediately.'
+                      : `Complete the one-time enrollment fee of ${currency} ${enrollmentFee.toLocaleString()} via QR payment to unlock this internship.`}
+                  </p>
+                </div>
+                {studentPayment && studentPayment.status !== 'approved' ? (
+                  <Link
+                    href={`/payments/checkout/${studentPayment.reference}`}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#187A63] text-white text-xs sm:text-sm font-bold hover:bg-[#13614F] transition-all shadow-xs"
+                  >
+                    <span>
+                      {studentPayment.status === 'under_review'
+                        ? 'View Payment Verification Status'
+                        : 'Complete QR Payment'}
+                    </span>
+                    <ArrowRight className="w-4 h-4" />
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleEnroll}
+                    disabled={enrolling}
+                    className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#187A63] text-white text-xs sm:text-sm font-bold hover:bg-[#13614F] transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                  >
+                    <School className="w-4 h-4" />
+                    <span>
+                      {enrolling
+                        ? 'Processing...'
+                        : isFree
+                        ? 'Enroll now'
+                        : `Enroll & Pay ${currency} ${enrollmentFee.toLocaleString()}`}
+                    </span>
+                  </button>
+                )}
+              </div>
+            )}
+          </section>
+
+          {/* Card: Evaluation Policy */}
+          <section className="bg-slate-50 rounded-2xl border border-slate-200/80 p-6 sm:p-7 space-y-2">
+            <h3 className="text-sm font-bold text-[#142B4A] flex items-center gap-2">
+              <ShieldCheck className="w-4 h-4 text-[#187A63]" />
+              <span>How Evaluation &amp; Certification Work</span>
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Every deliverable is evaluated against our 5-criteria rubric by technical supervisors.
+              If improvements are required, you receive concrete reviewer feedback and can resubmit.
+              On completing all {program.totalTasks} tasks, your cryptographically signed verifiable certificate is issued with a public verification URL.
+            </p>
+          </section>
+        </div>
+
+        {/* Right Column: Sticky Sidebar (4 cols desktop, stacks below on mobile) */}
+        <aside className="lg:col-span-4 lg:sticky lg:top-24 space-y-6">
+          {/* Main Action & Pricing Card */}
+          <div className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-5">
+            <div className="flex items-baseline justify-between border-b border-slate-100 pb-4">
+              <div>
+                {isFree ? (
+                  <>
+                    <span className="text-3xl font-extrabold text-[#142B4A]">Free</span>
+                    <span className="text-xs text-slate-500 block">Open for Nepali Students</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-3xl font-extrabold text-[#142B4A]">
+                      {currency} {enrollmentFee.toLocaleString()}
+                    </span>
+                    <span className="text-xs text-slate-500 block">One-time Enrollment Fee</span>
+                  </>
+                )}
+              </div>
+              <span
+                className={`px-3 py-1 rounded-full text-xs font-bold ${
+                  userState === 'student_enrolled'
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-slate-100 text-slate-700'
+                }`}
+              >
+                {userState === 'student_enrolled'
+                  ? 'Enrolled'
+                  : userState === 'student_not_enrolled'
+                  ? 'Ready to Enroll'
+                  : 'Public Syllabus'}
+              </span>
+            </div>
+
+            {/* Progress Bar if Enrolled */}
+            {userState === 'student_enrolled' && (
+              <div className="space-y-2 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-slate-700">Internship Progress</span>
+                  <span className="font-bold text-[#187A63]">{program.progressPercent}%</span>
+                </div>
+                <div className="w-full bg-slate-200 rounded-full h-2 overflow-hidden">
+                  <div
+                    className="bg-[#187A63] h-2 rounded-full transition-all duration-300"
+                    style={{ width: `${Math.min(100, Math.max(0, program.progressPercent))}%` }}
+                  />
+                </div>
+                <span className="text-[11px] text-slate-500 block text-right">
+                  {program.completedTasks || 0} of {program.totalTasks} milestones approved
+                </span>
+              </div>
+            )}
+
+            {/* Action Buttons */}
+            <div className="space-y-3">
+              {userState === 'guest' ? (
+                <Link
+                  href="/register"
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#187A63] hover:bg-[#13614F] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all text-center"
+                >
+                  <span>Sign up to start</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
+              ) : userState === 'student_not_enrolled' ? (
+                studentPayment && studentPayment.status === 'under_review' ? (
+                  <Link
+                    href={`/payments/checkout/${studentPayment.reference}`}
+                    className="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all text-center"
+                  >
+                    <Clock className="w-4 h-4" />
+                    <span>Payment Under Review</span>
+                  </Link>
+                ) : studentPayment && studentPayment.status === 'rejected' ? (
+                  <Link
+                    href={`/payments/checkout/${studentPayment.reference}`}
+                    className="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all text-center"
+                  >
+                    <AlertCircle className="w-4 h-4" />
+                    <span>Resubmit Payment Proof</span>
+                  </Link>
+                ) : studentPayment && studentPayment.status === 'pending' ? (
+                  <Link
+                    href={`/payments/checkout/${studentPayment.reference}`}
+                    className="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all text-center"
+                  >
+                    <Clock className="w-4 h-4" />
+                    <span>Complete Payment Proof</span>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handleEnroll}
+                    disabled={enrolling}
+                    className="w-full py-3.5 px-4 rounded-xl bg-[#187A63] hover:bg-[#13614F] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                  >
+                    <School className="w-4 h-4" />
+                    <span>
+                      {enrolling
+                        ? 'Processing...'
+                        : isFree
+                        ? 'Enroll now'
+                        : `Enroll & Pay ${currency} ${enrollmentFee.toLocaleString()}`}
+                    </span>
+                  </button>
+                )
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleContinueTask}
+                  className="w-full py-3.5 px-4 rounded-xl bg-[#142B4A] hover:bg-[#0F2038] text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all cursor-pointer"
+                >
+                  <span>Continue to Task Workspace</span>
+                  <ArrowRight className="w-4 h-4" />
                 </button>
               )}
 
               <button
                 type="button"
                 onClick={handleDownloadSyllabus}
-                className="w-full py-2.5 px-space-md rounded-lg border border-outline-variant text-on-surface hover:bg-surface-container font-label-md text-label-md flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[18px] text-outline">download</span>
+                <Download className="w-3.5 h-3.5 text-slate-500" />
                 <span>Download syllabus (PDF)</span>
               </button>
             </div>
 
-            {/* Quick Meta Stats List */}
-            <div className="flex flex-col gap-space-sm pt-space-sm border-t border-outline-variant/30 text-on-surface">
-              <div className="flex items-start gap-space-sm">
-                <span className="material-symbols-outlined text-outline text-[20px] mt-0.5">
-                  schedule
-                </span>
-                <div className="flex flex-col">
-                  <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    Duration & effort
-                  </span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    {program.estimatedDuration} · {program.weeklyEffort}
-                  </span>
-                </div>
+            {/* Program Specs List */}
+            <div className="space-y-3 pt-3 border-t border-slate-100 text-xs text-slate-600">
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Duration</span>
+                <span className="font-semibold text-slate-800">{program.estimatedDuration}</span>
               </div>
-
-              <div className="flex items-start gap-space-sm">
-                <span className="material-symbols-outlined text-outline text-[20px] mt-0.5">
-                  terminal
-                </span>
-                <div className="flex flex-col">
-                  <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    Format
-                  </span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    100% self-paced virtual internship
-                  </span>
-                </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Commitment</span>
+                <span className="font-semibold text-slate-800">{program.weeklyEffort}</span>
               </div>
-
-              <div className="flex items-start gap-space-sm">
-                <span className="material-symbols-outlined text-outline text-[20px] mt-0.5">
-                  military_tech
-                </span>
-                <div className="flex flex-col">
-                  <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    Certificate
-                  </span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    On completing all {program.totalTasks} tasks
-                  </span>
-                </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Learning Model</span>
+                <span className="font-semibold text-slate-800">100% Remote simulation</span>
               </div>
-
-              <div className="flex items-start gap-space-sm">
-                <span className="material-symbols-outlined text-outline text-[20px] mt-0.5">
-                  psychology
-                </span>
-                <div className="flex flex-col">
-                  <span className="font-label-md text-label-md text-on-surface font-semibold">
-                    Prerequisites
-                  </span>
-                  <span className="font-body-sm text-body-sm text-on-surface-variant">
-                    {program.prerequisites.join(', ')}
-                  </span>
-                </div>
+              <div className="flex items-center justify-between">
+                <span className="text-slate-500">Verifiable Credential</span>
+                <span className="font-semibold text-[#187A63]">Included on completion</span>
               </div>
             </div>
 
-            {/* Mentor Support Callout */}
-            <div className="bg-surface-container rounded-lg p-space-sm flex items-center gap-space-sm mt-2">
-              <div className="w-8 h-8 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0">
-                <span className="material-symbols-outlined text-[16px]">support_agent</span>
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-label-sm text-label-sm text-on-surface font-semibold truncate">
-                  Mentor Support Available
-                </span>
-                <span className="font-body-sm text-body-sm text-on-surface-variant text-[11px] truncate">
-                  Lead: {program.instructor.name} ({program.instructor.title})
-                </span>
-              </div>
+            {/* Certificate Verification Link */}
+            <div className="pt-2 border-t border-slate-100">
+              <Link
+                href="/#verify"
+                className="text-xs font-semibold text-[#187A63] hover:underline flex items-center gap-1.5"
+              >
+                <ShieldCheck className="w-4 h-4 text-[#187A63]" />
+                <span>Verify credentials earned in this program</span>
+                <ExternalLink className="w-3 h-3 ml-auto text-slate-400" />
+              </Link>
             </div>
           </div>
-        </div>
+
+          {/* Instructor & Supervision Card */}
+          {program.instructor && (
+            <div className="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-xs space-y-3">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 block">
+                Academic Supervision
+              </span>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-[#142B4A] text-white font-bold flex items-center justify-center shadow-xs">
+                  <GraduationCap className="w-5 h-5 text-emerald-400" />
+                </div>
+                <div className="min-w-0">
+                  <h4 className="text-sm font-bold text-[#142B4A] truncate">
+                    {program.instructor.name}
+                  </h4>
+                  <p className="text-xs text-slate-500 truncate">
+                    {program.instructor.title} · {program.instructor.organization}
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+        </aside>
       </div>
     </div>
   );
+
+  // Wrap conditionally based on user authentication state
+  return userState === 'guest' ? (
+    <PublicLayout>{pageContent}</PublicLayout>
+  ) : (
+    <StudentLayout currentPath="internship_detail">{pageContent}</StudentLayout>
+  );
 };
+
+// Set layout to identity function so app.tsx does NOT auto-wrap with StudentLayout for guests
+(InternshipDetailPage as any).layout = (page: React.ReactNode) => page;
 
 export default InternshipDetailPage;

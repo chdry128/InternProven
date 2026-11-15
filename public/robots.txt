@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /my-internships
+Disallow: /tasks
+Disallow: /submissions
+Disallow: /notifications
+Disallow: /profile
+Disallow: /skill-passport/editor
+Disallow: /resume
+
+Sitemap: https://pathway.edu.np/sitemap.xml
+

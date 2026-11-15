@@ -1,4 +1,5 @@
 import React from 'react';
+import { router } from '@inertiajs/react';
 import { InternshipProgram } from '../../types/internship';
 import { InternshipTask } from '../../types/task';
 import { UserProfile } from '../../types/user';
@@ -17,6 +18,8 @@ import { navigateTo } from '../../lib/navigation';
 export interface DashboardPageProps {
   user?: UserProfile;
   featuredProgram?: InternshipProgram | null;
+  enrolledPrograms?: InternshipProgram[];
+  selectedProgramSlug?: string;
   nextTask?: InternshipTask | null;
   recommendedPrograms?: InternshipProgram[];
   deadlines?: DeadlineItem[];
@@ -36,6 +39,7 @@ export interface DashboardPageProps {
 export const DashboardPage: React.FC<DashboardPageProps> = ({
   user,
   featuredProgram: propFeaturedProgram,
+  enrolledPrograms,
   nextTask: propNextTask,
   recommendedPrograms: propRecommendedPrograms,
   deadlines: propDeadlines,
@@ -82,6 +86,31 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
 
   const deadlines = propDeadlines !== undefined ? propDeadlines : defaultDeadlines;
   const activityList = notifications !== undefined ? notifications : mockNotifications;
+  const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
+
+  const handleContinue = () => {
+    if (nextTask?.id) {
+      if (isInertia) {
+        router.visit(`/tasks/${nextTask.id}`);
+      } else {
+        nav('task_workspace', nextTask.id);
+      }
+    } else if (featuredProgram?.nextTaskId) {
+      if (isInertia) {
+        router.visit(`/tasks/${featuredProgram.nextTaskId}`);
+      } else {
+        nav('task_workspace', featuredProgram.nextTaskId);
+      }
+    } else if (featuredProgram?.slug) {
+      if (isInertia) {
+        router.visit(`/tasks?internship=${featuredProgram.slug}`);
+      } else {
+        nav('task_workspace');
+      }
+    } else {
+      nav('task_workspace');
+    }
+  };
 
   return (
     <div className="flex flex-col gap-space-lg w-full pb-12">
@@ -120,17 +149,58 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
           {/* Active Journey Featured Hero Card or Onboarding Empty State */}
           {featuredProgram ? (
             <>
+              {enrolledPrograms && enrolledPrograms.length > 1 && (
+                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                  <span className="text-xs font-semibold text-secondary uppercase tracking-wider shrink-0">
+                    Switch Program:
+                  </span>
+                  {enrolledPrograms.map((prog) => {
+                    const isSelected = prog.slug === featuredProgram?.slug;
+                    return (
+                      <button
+                        key={prog.id}
+                        type="button"
+                        onClick={() => {
+                          if (isInertia) {
+                            router.visit(`/dashboard?program=${prog.slug}`, { preserveScroll: true });
+                          }
+                        }}
+                        className={`px-3 py-1 rounded-full text-xs font-semibold transition-all shrink-0 cursor-pointer ${
+                          isSelected
+                            ? 'bg-primary text-on-primary shadow-xs'
+                            : 'bg-surface-container text-on-surface hover:bg-surface-container-high'
+                        }`}
+                      >
+                        {prog.title}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
               <DashboardHeroCard
                 program={featuredProgram}
-                onContinue={() => nav('task_workspace')}
-                onViewDetails={() => nav('internship_detail', featuredProgram.slug)}
+                onContinue={handleContinue}
+                onViewDetails={() => {
+                  if (isInertia) {
+                    router.visit(`/internships/${featuredProgram.slug}`);
+                  } else {
+                    nav('internship_detail', featuredProgram.slug);
+                  }
+                }}
               />
 
               {/* Your Next Task Card */}
               {nextTask && (
                 <NextTaskCard
                   task={nextTask}
-                  onStartTask={() => nav('task_workspace', nextTask.id)}
+                  onStartTask={() => {
+                    if (isInertia) {
+                      router.visit(`/tasks/${nextTask.id}`);
+                    } else {
+                      nav('task_workspace', nextTask.id);
+                    }
+                  }}
                 />
               )}
             </>

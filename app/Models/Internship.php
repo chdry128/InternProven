@@ -23,6 +23,8 @@ class Internship extends Model
         'title',
         'discipline',
         'level',
+        'enrollment_fee',
+        'currency',
         'total_tasks',
         'estimated_duration',
         'weekly_effort',
@@ -33,6 +35,8 @@ class Internship extends Model
         'instructor_title',
         'instructor_organization',
         'featured',
+        'is_featured',
+        'short_description',
         'recommended',
         'next_task_title',
         'next_task_id',
@@ -44,9 +48,39 @@ class Internship extends Model
             'learning_outcomes' => 'array',
             'prerequisites' => 'array',
             'featured' => 'boolean',
+            'is_featured' => 'boolean',
             'recommended' => 'boolean',
             'total_tasks' => 'integer',
+            'enrollment_fee' => 'float',
         ];
+    }
+
+    public function isFree(): bool
+    {
+        return (float) ($this->enrollment_fee ?? 0.00) <= 0.00;
+    }
+
+    public function isPaid(): bool
+    {
+        return (float) ($this->enrollment_fee ?? 0.00) > 0.00;
+    }
+
+    /**
+     * Cache invalidation hooks on model lifecycle.
+     */
+    protected static function booted(): void
+    {
+        $clearCache = function ($internship) {
+            \Illuminate\Support\Facades\Cache::forget('featured_internships');
+            \Illuminate\Support\Facades\Cache::forget('homepage_catalog_all');
+            \Illuminate\Support\Facades\Cache::forget('internship_categories');
+            if ($internship && $internship->discipline) {
+                \Illuminate\Support\Facades\Cache::forget("homepage_catalog_{$internship->discipline}");
+            }
+        };
+
+        static::saved($clearCache);
+        static::deleted($clearCache);
     }
 
     /**
@@ -55,6 +89,14 @@ class Internship extends Model
     public function tasks(): HasMany
     {
         return $this->hasMany(Task::class, 'internship_id')->orderBy('task_number');
+    }
+
+    /**
+     * Payments submitted for this program.
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class, 'internship_id');
     }
 
     /**

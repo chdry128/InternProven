@@ -92,4 +92,5 @@ export interface InternshipTask {
   deliverables: TaskDeliverable[];
   rubric: RubricCriterion[];
   status: TaskStatus;
+  isLocked?: boolean;
 }

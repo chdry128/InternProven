@@ -59,11 +59,13 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
   const activeCert = certificates.length > 0 ? certificates[selectedCertIndex] : null;
 
   const handleDownload = () => {
+    if (!activeCert) return;
     setDownloadStatus('preparing');
+    window.location.href = `/certificates/${activeCert.id}/download`;
     setTimeout(() => {
       setDownloadStatus('downloaded');
       setTimeout(() => setDownloadStatus('idle'), 3000);
-    }, 1200);
+    }, 1500);
   };
 
   // If in public verification mode (/verify/{credentialId})
@@ -422,7 +424,12 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
       {/* Verification Modal */}
       {verificationModalOpen && activeCert && (
         <div className="fixed inset-0 z-50 bg-inverse-surface/40 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-md p-6 flex flex-col gap-4 border border-outline-variant/30">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Verified Credential Details"
+            className="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-md p-6 flex flex-col gap-4 border border-outline-variant/30"
+          >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2 text-primary font-bold text-headline-sm">
                 <span className="material-symbols-outlined text-[24px]">verified</span>

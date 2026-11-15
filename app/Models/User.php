@@ -5,8 +5,10 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Route;
 
 class User extends Authenticatable
 {
@@ -91,10 +93,85 @@ class User extends Authenticatable
     }
 
     /**
+     * User resumes.
+     */
+    public function resumes(): HasMany
+    {
+        return $this->hasMany(Resume::class);
+    }
+
+    /**
+     * User payment submissions.
+     */
+    public function payments(): HasMany
+    {
+        return $this->hasMany(Payment::class);
+    }
+
+    /**
+     * Check if user has at least one active enrollment.
+     * Used for resume builder gating.
+     */
+    public function hasAnyEnrollment(): bool
+    {
+        return $this->enrollments()
+            ->whereIn('status', ['enrolled', 'in_progress', 'completed'])
+            ->exists();
+    }
+
+    /**
+     * Check if user has unlocked the resume builder.
+     * (Requires at least one enrollment.)
+     */
+    public function hasUnlockedResumeBuilder(): bool
+    {
+        return $this->hasAnyEnrollment();
+    }
+
+    /**
      * User notifications.
      */
     public function notifications(): HasMany
     {
         return $this->hasMany(Notification::class);
+    }
+
+    /**
+     * Skill passport settings for the user.
+     */
+    public function skillPassportSetting(): HasOne
+    {
+        return $this->hasOne(SkillPassportSetting::class);
+    }
+
+    /**
+     * Convenience accessor: get settings, creating a default record if none exists.
+     */
+    public function getSkillPassportSetting(): SkillPassportSetting
+    {
+        return $this->skillPassportSetting()->firstOrCreate([]);
+    }
+
+    /**
+     * Does this user have a public Skill Passport enabled?
+     */
+    public function hasPublicSkillPassport(): bool
+    {
+        $setting = $this->skillPassportSetting;
+        return (bool) ($setting && $setting->public_profile_enabled && $setting->public_slug);
+    }
+
+    /**
+     * Get the public URL of the user's Skill Passport, or null if disabled.
+     */
+    public function getSkillPassportUrl(): ?string
+    {
+        if (!$this->hasPublicSkillPassport()) {
+            return null;
+        }
+        if (!Route::has('skill_passport.public')) {
+            return null; // Route doesn't exist yet (Section 2B will add it)
+        }
+        return route('skill_passport.public', $this->skillPassportSetting->public_slug);
     }
 }

@@ -16,6 +16,8 @@ interface ProgramItem {
   instructorTitle: string;
   featured: boolean;
   recommended: boolean;
+  enrollmentFee?: number | string;
+  currency?: string;
   enrollmentsCount: number;
   completedCount: number;
 }
@@ -51,6 +53,10 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
     discipline: disciplines[0] || 'Technology & Development',
     level: 'Beginner',
     description: '',
+    short_description: '',
+    is_featured: false,
+    enrollment_fee: 0,
+    currency: 'NPR',
     estimated_duration: '4-6 weeks',
     weekly_effort: '6-8 hrs/week',
     instructor_name: 'Dr. Aruna Shakya',
@@ -228,7 +234,12 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
       {/* Create Program Modal */}
       {showCreateModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-xl max-w-xl w-full p-6 flex flex-col gap-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Create New Program"
+            className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-xl max-w-xl w-full p-6 flex flex-col gap-4"
+          >
             <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
               <h2 className="font-headline-sm text-headline-sm font-bold text-on-surface">
                 Create New Program
@@ -303,6 +314,71 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
                   onChange={(e) => setData('description', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface focus:border-primary focus:outline-none"
                 />
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="block text-label-md font-semibold text-on-surface">
+                    Short Description (max 120 chars, shown on homepage cards)
+                  </label>
+                  <span className="text-[11px] text-on-surface-variant">
+                    {data.short_description.length}/120
+                  </span>
+                </div>
+                <input
+                  type="text"
+                  maxLength={120}
+                  placeholder="e.g., Build responsive frontends and APIs with modern web standards."
+                  value={data.short_description}
+                  onChange={(e) => setData('short_description', e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface focus:border-primary focus:outline-none text-sm"
+                />
+              </div>
+
+              <div className="p-3 rounded-xl bg-surface-container-low/60 border border-outline-variant/30 flex items-start gap-3">
+                <input
+                  type="checkbox"
+                  id="create_is_featured_checkbox"
+                  checked={data.is_featured}
+                  onChange={(e) => setData('is_featured', e.target.checked)}
+                  className="mt-1 h-4 w-4 rounded text-primary focus:ring-primary border-outline-variant cursor-pointer"
+                />
+                <label htmlFor="create_is_featured_checkbox" className="text-body-sm text-on-surface cursor-pointer select-none">
+                  <span className="font-semibold block text-on-surface">Feature this internship on the homepage</span>
+                  <span className="text-[12px] text-on-surface-variant">
+                    Display in the top curated showcase on the public homepage.
+                  </span>
+                </label>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-label-md font-semibold text-on-surface mb-1">
+                    Enrollment Fee (NPR)
+                  </label>
+                  <input
+                    type="number"
+                    min="0"
+                    step="50"
+                    value={data.enrollment_fee}
+                    onChange={(e) => setData('enrollment_fee', parseFloat(e.target.value) || 0)}
+                    placeholder="0.00 for Free"
+                    className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface focus:border-primary focus:outline-none"
+                  />
+                  <span className="text-[11px] text-on-surface-variant">0.00 = Instant free enrollment</span>
+                </div>
+                <div>
+                  <label className="block text-label-md font-semibold text-on-surface mb-1">
+                    Currency
+                  </label>
+                  <input
+                    type="text"
+                    value={data.currency}
+                    disabled
+                    className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface-variant font-mono"
+                  />
+                  <span className="text-[11px] text-on-surface-variant">Fixed to NPR</span>
+                </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">

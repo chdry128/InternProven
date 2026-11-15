@@ -3,11 +3,14 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Enrollment;
 use App\Models\Internship;
+use App\Models\Submission;
 use App\Models\Task;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -51,9 +54,14 @@ class ProgramManagementController extends Controller
                 'estimatedDuration' => $program->estimated_duration,
                 'weeklyEffort' => $program->weekly_effort,
                 'description' => $program->description,
+                'shortDescription' => $program->short_description ?? '',
                 'instructorName' => $program->instructor_name,
                 'instructorTitle' => $program->instructor_title,
+                'enrollmentFee' => (float) ($program->enrollment_fee ?? 0.00),
+                'currency' => $program->currency ?? 'NPR',
+                'isFree' => (float) ($program->enrollment_fee ?? 0.00) <= 0.00,
                 'featured' => (bool) $program->featured,
+                'isFeatured' => (bool) $program->is_featured,
                 'recommended' => (bool) $program->recommended,
                 'enrollmentsCount' => $program->enrollments_count,
                 'completedCount' => $completedEnrollments,
@@ -126,6 +134,11 @@ class ProgramManagementController extends Controller
                 'estimatedDuration' => $program->estimated_duration,
                 'weeklyEffort' => $program->weekly_effort,
                 'description' => $program->description,
+                'shortDescription' => $program->short_description ?? '',
+                'isFeatured' => (bool) $program->is_featured,
+                'enrollmentFee' => (float) ($program->enrollment_fee ?? 0.00),
+                'currency' => $program->currency ?? 'NPR',
+                'isFree' => (float) ($program->enrollment_fee ?? 0.00) <= 0.00,
                 'learningOutcomes' => $program->learning_outcomes ?? [],
                 'prerequisites' => $program->prerequisites ?? [],
                 'instructorName' => $program->instructor_name,
@@ -147,6 +160,10 @@ class ProgramManagementController extends Controller
             'discipline' => 'required|string|max:100',
             'level' => 'required|in:Beginner,Intermediate,Advanced',
             'description' => 'required|string',
+            'short_description' => 'nullable|string|max:120',
+            'enrollment_fee' => 'nullable|numeric|min:0|max:999999.99',
+            'currency' => 'nullable|string|in:NPR',
+            'is_featured' => 'nullable|boolean',
             'estimated_duration' => 'nullable|string',
             'weekly_effort' => 'nullable|string',
             'instructor_name' => 'nullable|string',
@@ -163,16 +180,20 @@ class ProgramManagementController extends Controller
 
         $id = 'int_' . strtolower(Str::random(8));
 
-        Internship::create([
+        $internship = Internship::create([
             'id' => $id,
             'slug' => $slug,
             'title' => $validated['title'],
             'discipline' => $validated['discipline'],
             'level' => $validated['level'],
+            'enrollment_fee' => (float) ($validated['enrollment_fee'] ?? 0.00),
+            'currency' => $validated['currency'] ?? 'NPR',
             'total_tasks' => 0,
             'estimated_duration' => $validated['estimated_duration'] ?? '4-6 weeks',
             'weekly_effort' => $validated['weekly_effort'] ?? '6-8 hrs/week',
             'description' => $validated['description'],
+            'short_description' => $validated['short_description'] ?? null,
+            'is_featured' => $request->boolean('is_featured'),
             'learning_outcomes' => $validated['learning_outcomes'] ?? [],
             'prerequisites' => $validated['prerequisites'] ?? [],
             'instructor_name' => $validated['instructor_name'] ?? 'Academic Board',
@@ -180,6 +201,11 @@ class ProgramManagementController extends Controller
             'instructor_organization' => $validated['instructor_organization'] ?? 'Pathway Academic Network',
             'featured' => false,
             'recommended' => false,
+        ]);
+
+        AuditLog::log('program.created', 'program', $internship->id, [
+            'title' => $internship->title,
+            'slug' => $internship->slug,
         ]);
 
         return redirect()->back()->with('success', "Program '{$validated['title']}' created successfully.");
@@ -197,13 +223,36 @@ class ProgramManagementController extends Controller
             'discipline' => 'required|string|max:100',
             'level' => 'required|in:Beginner,Intermediate,Advanced',
             'description' => 'required|string',
+            'short_description' => 'nullable|string|max:120',
+            'enrollment_fee' => 'nullable|numeric|min:0|max:999999.99',
+            'currency' => 'nullable|string|in:NPR',
+            'is_featured' => 'nullable|boolean',
             'estimated_duration' => 'nullable|string',
             'weekly_effort' => 'nullable|string',
             'learning_outcomes' => 'nullable|array',
             'prerequisites' => 'nullable|array',
         ]);
 
+        if ($request->has('is_featured')) {
+            $validated['is_featured'] = $request->boolean('is_featured');
+        }
+
+        if ($request->has('enrollment_fee')) {
+            $validated['enrollment_fee'] = (float) $request->input('enrollment_fee');
+        }
+
+        if ($request->has('currency')) {
+            $validated['currency'] = $request->input('currency');
+        }
+
+        $feeChanged = $program->isDirty('enrollment_fee');
         $program->update($validated);
+
+        AuditLog::log('program.updated', 'program', $program->id, [
+            'title' => $program->title,
+            'enrollment_fee' => $program->enrollment_fee,
+            'currency' => $program->currency,
+        ]);
 
         return redirect()->back()->with('success', "Program '{$program->title}' updated successfully.");
     }
@@ -228,7 +277,7 @@ class ProgramManagementController extends Controller
         $nextNumber = ($program->tasks()->max('task_number') ?? 0) + 1;
         $taskId = 'task_' . strtolower(Str::random(8));
 
-        Task::create([
+        $task = Task::create([
             'id' => $taskId,
             'internship_id' => $program->id,
             'task_number' => $nextNumber,
@@ -246,6 +295,11 @@ class ProgramManagementController extends Controller
         ]);
 
         $program->increment('total_tasks');
+
+        AuditLog::log('task.created', 'task', $task->id, [
+            'internship_id' => $program->id,
+            'title' => $task->title,
+        ]);
 
         return redirect()->back()->with('success', "Task '{$validated['title']}' added to program.");
     }
@@ -267,9 +321,76 @@ class ProgramManagementController extends Controller
             'deliverables' => 'nullable|array',
         ]);
 
+        if (isset($validated['estimated_hours'])) {
+            $validated['estimated_hours'] = is_numeric($validated['estimated_hours'])
+                ? $validated['estimated_hours'] . ' hours'
+                : (string) $validated['estimated_hours'];
+        }
+
         $task->update($validated);
 
+        AuditLog::log('task.updated', 'task', $task->id, [
+            'title' => $task->title,
+        ]);
+
         return redirect()->back()->with('success', "Task '{$task->title}' updated successfully.");
+    }
+
+    /**
+     * Delete a milestone task and re-synchronize curriculum and enrollment stats.
+     */
+    public function destroyTask(Request $request, string $taskId): RedirectResponse
+    {
+        $task = Task::with('internship')->findOrFail($taskId);
+        $internship = $task->internship;
+        $taskTitle = $task->title;
+
+        AuditLog::log('task.deleted', 'task', $task->id, [
+            'title' => $taskTitle,
+            'internship_id' => $internship->id,
+        ]);
+
+        DB::transaction(function () use ($task, $internship) {
+            // Delete any submissions for this task
+            Submission::where('task_id', $task->id)->delete();
+
+            // Delete the task itself
+            $task->delete();
+
+            // Re-order remaining tasks sequentially
+            $remainingTasks = Task::where('internship_id', $internship->id)
+                ->orderBy('task_number', 'asc')
+                ->get();
+
+            foreach ($remainingTasks as $index => $t) {
+                if ($t->task_number !== ($index + 1)) {
+                    $t->task_number = $index + 1;
+                    $t->save();
+                }
+            }
+
+            // Update total_tasks count on internship
+            $internship->update([
+                'total_tasks' => $remainingTasks->count(),
+            ]);
+
+            // Re-calculate enrollment progress for enrolled students
+            $enrollments = Enrollment::where('internship_id', $internship->id)->get();
+            $totalCount = max(1, $remainingTasks->count());
+            foreach ($enrollments as $enrollment) {
+                $approvedCount = Submission::where('user_id', $enrollment->user_id)
+                    ->where('internship_id', $internship->id)
+                    ->where('status', 'approved')
+                    ->distinct('task_id')
+                    ->count('task_id');
+
+                $enrollment->completed_tasks = $approvedCount;
+                $enrollment->progress_percent = min(100.0, round(($approvedCount / $totalCount) * 100, 2));
+                $enrollment->save();
+            }
+        });
+
+        return redirect()->back()->with('success', "Milestone Task '{$taskTitle}' was deleted successfully.");
     }
 }
 

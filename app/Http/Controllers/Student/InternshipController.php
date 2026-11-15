@@ -5,10 +5,13 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Models\Enrollment;
 use App\Models\Internship;
+use App\Models\Payment;
 use App\Models\Submission;
+use App\Services\PaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -58,6 +61,9 @@ class InternshipController extends Controller
                 'featured' => (bool) $p->featured,
                 'recommended' => (bool) $p->recommended,
                 'description' => $p->description,
+                'enrollmentFee' => (float) ($p->enrollment_fee ?? 0.00),
+                'currency' => $p->currency ?? 'NPR',
+                'isFree' => (float) ($p->enrollment_fee ?? 0.00) <= 0.00,
                 'learningOutcomes' => $p->learning_outcomes ?? [],
                 'prerequisites' => $p->prerequisites ?? [],
                 'instructor' => [
@@ -84,74 +90,45 @@ class InternshipController extends Controller
     /**
      * Display detailed syllabus and milestones for a specific program.
      */
-    public function show(Request $request, string $slug = 'frontend-development-internship'): Response
+    public function show(Request $request, ?string $slug = null): Response|RedirectResponse
     {
         $user = $request->user();
+
+        if (! $slug) {
+            return $user ? redirect()->route('internships.my') : redirect()->route('home');
+        }
+
         $programModel = Internship::with(['tasks' => function ($q) {
             $q->orderBy('task_number', 'asc');
         }])->where('slug', $slug)->first()
             ?? Internship::with(['tasks' => function ($q) {
                 $q->orderBy('task_number', 'asc');
-            }])->where('id', $slug)->firstOrFail();
+            }])->where('id', $slug)->first();
 
-        $enrollment = Enrollment::where('user_id', $user->id)
-            ->where('internship_id', $programModel->id)
-            ->first();
+        if (! $programModel) {
+            abort(404, 'Internship program not found.');
+        }
 
-        $isEnrolled = $enrollment !== null;
+        // State 4: Admin → redirect to admin portal
+        if ($user && $user->role === 'admin') {
+            return redirect()->route('admin.programs.show', $programModel->id);
+        }
 
-        // Fetch user's submissions for tasks in this program to compute real status
-        $userSubmissions = Submission::where('user_id', $user->id)
-            ->where('internship_id', $programModel->id)
-            ->get()
-            ->keyBy('task_id');
-
-        $program = [
-            'id' => $programModel->id,
-            'slug' => $programModel->slug,
-            'title' => $programModel->title,
-            'discipline' => $programModel->discipline,
-            'level' => $programModel->level,
-            'totalTasks' => $programModel->total_tasks,
-            'completedTasks' => $enrollment?->completed_tasks ?? 0,
-            'estimatedDuration' => $programModel->estimated_duration,
-            'weeklyEffort' => $programModel->weekly_effort,
-            'status' => $enrollment?->status ?? 'available',
-            'progressPercent' => (float) ($enrollment?->progress_percent ?? 0),
-            'featured' => (bool) $programModel->featured,
-            'recommended' => (bool) $programModel->recommended,
-            'nextTaskTitle' => $programModel->next_task_title,
-            'nextTaskId' => $programModel->next_task_id,
-            'description' => $programModel->description,
-            'learningOutcomes' => $programModel->learning_outcomes ?? [],
-            'prerequisites' => $programModel->prerequisites ?? [],
-            'instructor' => [
-                'name' => $programModel->instructor_name,
-                'title' => $programModel->instructor_title,
-                'organization' => $programModel->instructor_organization,
-            ],
-        ];
-
-        // DYNAMIC STATUS COMPUTATION: Eliminates Bug A completely
-        $tasks = $programModel->tasks->map(function ($task) use ($userSubmissions, $isEnrolled) {
-            $sub = $userSubmissions->get($task->id);
-
-            $status = 'locked';
-            if ($sub) {
-                $status = match ($sub->status) {
-                    'approved' => 'approved',
-                    'revision_requested' => 'revision_requested',
-                    'under_review', 'submitted' => 'in_progress',
-                    default => 'in_progress',
-                };
-            } elseif ($isEnrolled) {
-                $status = 'available';
-            }
-
+        // State 1 & 2: Public Task Titles & Briefs (NO rubrics, instructions, or starter templates exposed)
+        $taskTitles = $programModel->tasks->map(function ($task) {
+            $briefDesc = $task->short_description ?? Str::limit(strip_tags($task->instructions ?? ''), 150);
             return [
                 'id' => $task->id,
                 'number' => $task->task_number,
+                'taskNumber' => $task->task_number,
                 'title' => $task->title,
+                'brief_description' => $briefDesc,
+                'short_description' => $briefDesc,
+                'shortDescription' => $briefDesc,
+                'estimated_hours' => $task->estimated_hours ?? '4-6 hours',
+                'estimatedHours' => $task->estimated_hours ?? '4-6 hours',
+                'estimated_minutes' => 60,
+                'difficulty' => 'Intermediate',
                 'submissionType' => match ($task->submission_type) {
                     'github_url' => 'GitHub URL',
                     'code' => 'Code submission',
@@ -168,22 +145,191 @@ class InternshipController extends Controller
                     'written_answer' => 'edit_note',
                     default => 'upload_file',
                 },
-                'status' => $status,
+                'status' => 'locked',
+                'isLocked' => true,
             ];
-        });
+        })->values();
+
+        $userState = 'guest';
+        $enrollment = null;
+        $fullTasks = null;
+        $userSubmissions = null;
+        $tasks = $taskTitles;
+        $isEnrolled = false;
+        $nextTaskId = null;
+
+        if ($user) {
+            $enrollment = Enrollment::where('user_id', $user->id)
+                ->where('internship_id', $programModel->id)
+                ->first();
+
+            if ($enrollment && in_array($enrollment->status, ['enrolled', 'in_progress', 'completed', 'active'])) {
+                // State 3: Logged-in enrolled student — full task data with rubrics and submissions
+                $userState = 'student_enrolled';
+                $isEnrolled = true;
+                $fullTasks = $programModel->tasks;
+
+                $userSubmissions = Submission::where('user_id', $user->id)
+                    ->where('internship_id', $programModel->id)
+                    ->get()
+                    ->keyBy('task_id');
+
+                $approvedTaskIds = $userSubmissions->where('status', 'approved')->pluck('task_id')->toArray();
+                $revisionSub = $userSubmissions->where('status', 'revision_requested')->first();
+                if ($revisionSub) {
+                    $nextTaskId = $revisionSub->task_id;
+                } else {
+                    $nextTask = $programModel->tasks->whereNotIn('id', $approvedTaskIds)->first();
+                    $nextTaskId = $nextTask?->id ?? $programModel->tasks->first()?->id;
+                }
+
+                // Dynamic task timeline with unlocked/submission status (in-memory evaluation avoids N+1 queries)
+                $tasks = $programModel->tasks->map(function ($task) use ($programModel, $userSubmissions, $approvedTaskIds) {
+                    $sub = $userSubmissions->get($task->id);
+                    $priorTasks = $programModel->tasks->where('task_number', '<', $task->task_number);
+                    $isUnlocked = $priorTasks->isEmpty() || $priorTasks->every(fn ($pt) => in_array($pt->id, $approvedTaskIds));
+
+                    if (! $isUnlocked) {
+                        $status = 'locked';
+                    } elseif ($sub) {
+                        $status = match ($sub->status) {
+                            'approved' => 'approved',
+                            'revision_requested' => 'revision_requested',
+                            'under_review' => 'under_review',
+                            'submitted' => 'submitted',
+                            default => 'in_progress',
+                        };
+                    } else {
+                        $status = 'available';
+                    }
+
+                    $briefDesc = $task->short_description ?? Str::limit(strip_tags($task->instructions ?? ''), 150);
+
+                    return [
+                        'id' => $task->id,
+                        'number' => $task->task_number,
+                        'taskNumber' => $task->task_number,
+                        'title' => $task->title,
+                        'brief_description' => $briefDesc,
+                        'short_description' => $briefDesc,
+                        'shortDescription' => $briefDesc,
+                        'estimatedHours' => $task->estimated_hours ?? '4-6 hours',
+                        'estimated_hours' => $task->estimated_hours ?? '4-6 hours',
+                        'submissionType' => match ($task->submission_type) {
+                            'github_url' => 'GitHub URL',
+                            'code' => 'Code submission',
+                            'spreadsheet' => 'Spreadsheet (.xlsx)',
+                            'cybersecurity_report' => 'Security report',
+                            'written_answer' => 'Executive brief',
+                            default => 'File upload',
+                        },
+                        'icon' => match ($task->submission_type) {
+                            'github_url' => 'link',
+                            'code' => 'code',
+                            'spreadsheet' => 'table_chart',
+                            'cybersecurity_report' => 'security',
+                            'written_answer' => 'edit_note',
+                            default => 'upload_file',
+                        },
+                        'status' => $status,
+                        'isLocked' => ! $isUnlocked,
+                        'instructions' => $task->instructions,
+                        'rubric' => $task->rubric ?? [],
+                        'deliverables' => $task->deliverables ?? [],
+                    ];
+                })->values();
+            } else {
+                // State 2: Logged-in but not enrolled
+                $userState = 'student_not_enrolled';
+            }
+        }
+
+        $studentPayment = $user && !$isEnrolled ? Payment::where('user_id', $user->id)
+            ->where('internship_id', $programModel->id)
+            ->whereIn('status', [Payment::STATUS_PENDING, Payment::STATUS_UNDER_REVIEW, Payment::STATUS_REJECTED])
+            ->latest()
+            ->first() : null;
+
+        $program = [
+            'id' => $programModel->id,
+            'slug' => $programModel->slug,
+            'title' => $programModel->title,
+            'discipline' => $programModel->discipline,
+            'level' => $programModel->level,
+            'enrollmentFee' => (float) ($programModel->enrollment_fee ?? 0.00),
+            'currency' => $programModel->currency ?? 'NPR',
+            'isFree' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,
+            'totalTasks' => $programModel->tasks->count() > 0 ? $programModel->tasks->count() : $programModel->total_tasks,
+            'completedTasks' => $enrollment?->completed_tasks ?? 0,
+            'estimatedDuration' => $programModel->estimated_duration,
+            'weeklyEffort' => $programModel->weekly_effort,
+            'status' => $enrollment?->status ?? 'available',
+            'progressPercent' => (float) ($enrollment?->progress_percent ?? 0),
+            'featured' => (bool) ($programModel->is_featured ?? $programModel->featured),
+            'is_featured' => (bool) ($programModel->is_featured ?? $programModel->featured),
+            'short_description' => $programModel->short_description,
+            'shortDescription' => $programModel->short_description,
+            'recommended' => (bool) $programModel->recommended,
+            'nextTaskTitle' => $programModel->next_task_title,
+            'nextTaskId' => $nextTaskId,
+            'description' => $programModel->description,
+            'learningOutcomes' => $programModel->learning_outcomes ?? [],
+            'prerequisites' => $programModel->prerequisites ?? [],
+            'instructor' => [
+                'name' => $programModel->instructor_name,
+                'title' => $programModel->instructor_title,
+                'organization' => $programModel->instructor_organization,
+            ],
+        ];
+
+        // SEO metadata (dynamic per internship)
+        $seoDesc = $programModel->short_description ?? Str::limit(strip_tags($programModel->description), 160);
+        $seoUrl = route('internships.show', $programModel->slug);
+        $seo = [
+            'title' => $programModel->title . ' — Pathway Internship',
+            'description' => $seoDesc,
+            'canonical' => $seoUrl,
+            'ogTitle' => $programModel->title,
+            'ogDescription' => $seoDesc,
+            'ogType' => 'article',
+            'ogUrl' => $seoUrl,
+            'ogImage' => url('/og-image.png'),
+            'twitterCard' => 'summary_large_image',
+            'twitterTitle' => $programModel->title,
+            'twitterDescription' => $seoDesc,
+            'twitterImage' => url('/og-image.png'),
+        ];
 
         return Inertia::render('student/InternshipDetail', [
-            'slug' => $slug,
+            'slug' => $programModel->slug,
+            'internship' => $programModel,
             'program' => $program,
             'tasks' => $tasks,
+            'taskTitles' => $taskTitles,
+            'fullTasks' => $fullTasks,
+            'userSubmissions' => $userSubmissions,
+            'userState' => $userState,
+            'enrollment' => $enrollment,
+            'enrollmentStatus' => $enrollment?->status,
             'isEnrolled' => $isEnrolled,
+            'studentPayment' => $studentPayment ? [
+                'id' => $studentPayment->id,
+                'paymentReference' => $studentPayment->payment_reference,
+                'status' => $studentPayment->status,
+                'amount' => (float) $studentPayment->amount,
+                'currency' => $studentPayment->currency,
+                'transactionId' => $studentPayment->transaction_id,
+                'submittedAt' => $studentPayment->submitted_at?->format('M d, Y h:i A'),
+                'adminNote' => $studentPayment->admin_note,
+            ] : null,
+            'seo' => $seo,
         ]);
     }
 
     /**
      * Enroll authenticated user in an internship with transactional integrity.
      */
-    public function enroll(Request $request, string $id): RedirectResponse
+    public function enroll(Request $request, string $id, PaymentService $paymentService): RedirectResponse
     {
         $user = $request->user();
 
@@ -193,22 +339,40 @@ class InternshipController extends Controller
 
         $internship = Internship::findOrFail($id);
 
-        DB::transaction(function () use ($user, $internship) {
-            Enrollment::firstOrCreate(
-                [
-                    'user_id' => $user->id,
-                    'internship_id' => $internship->id,
-                ],
-                [
-                    'status' => 'in_progress',
-                    'progress_percent' => 0.0,
-                    'completed_tasks' => 0,
-                    'enrolled_at' => now(),
-                ]
-            );
-        });
+        // 1. If student is already enrolled (or grandfathered), redirect back
+        $existingEnrollment = Enrollment::where('user_id', $user->id)
+            ->where('internship_id', $internship->id)
+            ->first();
 
-        return redirect()->route('internships.my')->with('success', "Enrolled in {$internship->title} successfully!");
+        if ($existingEnrollment) {
+            return redirect()->route('internships.show', $internship->slug)
+                ->with('info', "You are already enrolled in {$internship->title}.");
+        }
+
+        // 2. Free internship: instant enrollment
+        if ($internship->isFree()) {
+            DB::transaction(function () use ($user, $internship) {
+                Enrollment::firstOrCreate(
+                    [
+                        'user_id' => $user->id,
+                        'internship_id' => $internship->id,
+                    ],
+                    [
+                        'status' => 'in_progress',
+                        'progress_percent' => 0.0,
+                        'completed_tasks' => 0,
+                        'enrolled_at' => now(),
+                    ]
+                );
+            });
+
+            return redirect()->route('internships.show', $internship->slug)->with('success', "Enrolled in {$internship->title} successfully!");
+        }
+
+        // 3. Paid internship: create/retrieve pending payment and redirect to QR checkout
+        $payment = $paymentService->getOrCreatePendingPayment($user, $internship);
+
+        return redirect()->route('payments.checkout', $payment->payment_reference);
     }
 
     /**
@@ -218,38 +382,84 @@ class InternshipController extends Controller
     {
         $user = $request->user();
 
-        $enrollments = Enrollment::with('internship.tasks')
+        $enrollments = Enrollment::with(['internship.tasks' => function ($q) {
+            $q->orderBy('task_number', 'asc');
+        }])
             ->where('user_id', $user->id)
             ->get();
 
-        $enrolledPrograms = $enrollments->map(function ($enrollment) {
+        $userSubmissions = Submission::where('user_id', $user->id)->get();
+
+        $enrolledPrograms = $enrollments->map(function ($enrollment) use ($userSubmissions) {
             $program = $enrollment->internship;
+            if (! $program) {
+                return null;
+            }
+
+            $subs = $userSubmissions->where('internship_id', $program->id);
+            $approvedTaskIds = $subs->where('status', 'approved')->pluck('task_id')->toArray();
+            $revisionSub = $subs->where('status', 'revision_requested')->first();
+            $underReviewSub = $subs->whereIn('status', ['submitted', 'under_review'])->first();
+
+            $nextTaskId = null;
+            $nextNote = 'Continue program';
+
+            if ($revisionSub) {
+                $revTask = $program->tasks->firstWhere('id', $revisionSub->task_id);
+                $nextTaskId = $revTask?->id;
+                $nextNote = $revTask ? "Action required: Revise Task {$revTask->task_number}" : 'Action required: Task revision';
+            } elseif ($underReviewSub) {
+                $revTask = $program->tasks->firstWhere('id', $underReviewSub->task_id);
+                $nextTaskId = $revTask?->id;
+                $nextNote = $revTask ? "Task {$revTask->task_number} under review" : 'Deliverable under review';
+            } else {
+                $nextTask = $program->tasks->whereNotIn('id', $approvedTaskIds)->first();
+                if ($nextTask) {
+                    $nextTaskId = $nextTask->id;
+                    $nextNote = "Next: Task {$nextTask->task_number} — {$nextTask->title}";
+                } else {
+                    $nextNote = $program->tasks->isEmpty() ? 'Curriculum in preparation' : 'All tasks completed';
+                }
+            }
+
+            $statusKey = $enrollment->status === 'completed'
+                ? 'completed'
+                : ($underReviewSub ? 'awaiting' : 'in-progress');
+
             return [
                 'id' => $program->id,
                 'slug' => $program->slug,
                 'title' => $program->title,
                 'discipline' => $program->discipline,
+                'subtitle' => $program->description,
+                'description' => $program->description,
                 'level' => $program->level,
-                'totalTasks' => $program->total_tasks,
-                'completedTasks' => $enrollment->completed_tasks,
+                'totalTasks' => $program->tasks->count() > 0 ? $program->tasks->count() : $program->total_tasks,
+                'completedTasks' => (int) $enrollment->completed_tasks,
                 'estimatedDuration' => $program->estimated_duration,
                 'weeklyEffort' => $program->weekly_effort,
-                'status' => $enrollment->status,
+                'status' => $statusKey,
+                'statusLabel' => match ($statusKey) {
+                    'completed' => 'Completed',
+                    'awaiting' => 'Awaiting review',
+                    default => 'In progress',
+                },
+                'statusColorClass' => match ($statusKey) {
+                    'completed' => 'bg-primary-fixed text-on-primary-fixed-variant',
+                    'awaiting' => 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+                    default => 'bg-surface-container text-on-secondary-container',
+                },
                 'progressPercent' => (float) $enrollment->progress_percent,
-                'featured' => (bool) $program->featured,
-                'recommended' => (bool) $program->recommended,
-                'nextTaskTitle' => $program->next_task_title,
-                'nextTaskId' => $program->next_task_id,
-                'description' => $program->description,
-                'learningOutcomes' => $program->learning_outcomes ?? [],
-                'prerequisites' => $program->prerequisites ?? [],
+                'nextNote' => $nextNote,
+                'nextTaskId' => $nextTaskId,
+                'isCertificateIssued' => $enrollment->status === 'completed',
                 'instructor' => [
                     'name' => $program->instructor_name,
                     'title' => $program->instructor_title,
                     'organization' => $program->instructor_organization,
                 ],
             ];
-        });
+        })->filter()->values();
 
         return Inertia::render('student/MyInternships', [
             'enrolledPrograms' => $enrolledPrograms,

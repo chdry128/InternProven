@@ -33,13 +33,23 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
+            'institution' => ['required', 'string', 'max:255'],
+            'degree' => ['required', 'string', 'max:255'],
+            'contact_number' => ['nullable', 'string', 'max:50'],
+            'github_username' => ['nullable', 'string', 'max:255'],
+            'linkedin_url' => ['nullable', 'string', 'max:255'],
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
-            'role' => 'student',
+            'role' => 'student', // Strictly enforced on server; never assign admin via registration
+            'institution' => $request->institution,
+            'degree' => $request->degree,
+            'contact_number' => $request->contact_number,
+            'github_username' => $request->github_username,
+            'linkedin_url' => $request->linkedin_url,
         ]);
 
         Auth::login($user);

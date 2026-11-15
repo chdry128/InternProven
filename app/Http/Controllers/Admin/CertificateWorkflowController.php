@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\AuditLog;
 use App\Models\Certificate;
 use App\Models\Enrollment;
 use App\Models\Internship;
@@ -112,6 +113,13 @@ class CertificateWorkflowController extends Controller
 
         $certificate = CertificateService::issueForEnrollment($enrollment);
 
+        AuditLog::log('certificate.issued', 'certificate', $certificate->id, [
+            'credential_id' => $certificate->credential_id,
+            'user_id' => $certificate->user_id,
+            'student_name' => $certificate->student_name,
+            'internship_id' => $certificate->internship_id,
+        ]);
+
         return redirect()->back()->with('success', "Certificate {$certificate->credential_id} successfully issued to {$certificate->student_name}.");
     }
 
@@ -122,6 +130,13 @@ class CertificateWorkflowController extends Controller
     {
         $certificate = Certificate::findOrFail($id);
         $credentialId = $certificate->credential_id;
+
+        AuditLog::log('certificate.revoked', 'certificate', $certificate->id, [
+            'credential_id' => $credentialId,
+            'user_id' => $certificate->user_id,
+            'student_name' => $certificate->student_name,
+        ]);
+
         $certificate->delete();
 
         return redirect()->back()->with('success', "Certificate {$credentialId} has been revoked.");

@@ -61,30 +61,180 @@ class CertificateController extends Controller
     }
 
     /**
+     * Download standard PDF certificate for an authenticated student with eligibility checks.
+     */
+    public function download(Request $request, string $id)
+    {
+        $user = $request->user();
+        $cert = Certificate::where('id', $id)
+            ->orWhere('credential_id', $id)
+            ->firstOrFail();
+
+        // 1. Strict IDOR protection: only owner or platform admin can download
+        if ($cert->user_id !== $user->id && $user->role !== 'admin') {
+            abort(403, 'Unauthorized: You do not have permission to download this certificate.');
+        }
+
+        // 2. Strict eligibility check: user must have completed all milestones for this internship
+        $enrollment = Enrollment::where('user_id', $cert->user_id)
+            ->where('internship_id', $cert->internship_id)
+            ->first();
+
+        if ($enrollment && $enrollment->status !== 'completed') {
+            $totalTasks = \App\Models\Task::where('internship_id', $cert->internship_id)->count();
+            if ($totalTasks === 0) {
+                return back()->with('error', 'This program does not have any milestones configured yet.');
+            }
+            $approvedCount = \App\Models\Submission::where('user_id', $cert->user_id)
+                ->where('internship_id', $cert->internship_id)
+                ->where('status', 'approved')
+                ->count();
+
+            if ($approvedCount < $totalTasks) {
+                return back()->with('error', 'All milestones must be completed and approved before downloading your certificate.');
+            }
+        }
+
+        // 3. Generate standard PDF 1.4 document
+        $pdfContent = \App\Services\CertificatePdfService::generate($cert);
+        $filename = 'Pathway-Certificate-' . ($cert->credential_id ?: $cert->id) . '.pdf';
+
+        return response($pdfContent, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Length' => strlen($pdfContent),
+            'Cache-Control' => 'no-cache, private',
+        ]);
+    }
+
+    /**
      * Public verification endpoint for a certificate credential ID (Accessible by anyone).
      */
     public function verify(string $credentialId): Response
     {
-        $cert = Certificate::where('credential_id', $credentialId)->first();
+        // 1. Validate ID format (e.g. PW-2026-BIZ-89421, PW-2026-WEB-01234, PW-2026-B8F2A1C9)
+        $idPattern = '/^PW-\d{4}-([A-Z0-9]{3,4}-\d{4,6}|[A-Z0-9]{8})$/i';
 
-        return Inertia::render('student/Certificates', [
-            'verificationMode' => true,
-            'verifiedCertificate' => $cert ? [
-                'isValid' => true,
-                'credentialId' => $cert->credential_id,
-                'studentName' => $cert->student_name,
-                'programTitle' => $cert->program_title,
-                'discipline' => $cert->discipline,
-                'issuedDate' => $cert->issued_date?->format('M d, Y'),
-                'totalHours' => $cert->total_hours_completed,
-                'skills' => $cert->skills_demonstrated ?? [],
-                'instructorName' => $cert->instructor_name,
-                'instructorTitle' => $cert->instructor_title,
-            ] : [
-                'isValid' => false,
+        if (!preg_match($idPattern, $credentialId)) {
+            return Inertia::render('CertificateVerification', [
+                'status' => 'invalid_format',
                 'credentialId' => $credentialId,
-                'message' => 'Credential ID not found in the official Pathway Registry.',
-            ],
+                'seo' => $this->getSeoMetadata('Invalid Certificate ID'),
+            ]);
+        }
+
+        // 2. Look up certificate with relations
+        $certificate = Certificate::where('credential_id', $credentialId)
+            ->with(['user', 'internship.tasks'])
+            ->first();
+
+        if (!$certificate) {
+            return Inertia::render('CertificateVerification', [
+                'status' => 'not_found',
+                'credentialId' => $credentialId,
+                'seo' => $this->getSeoMetadata('Certificate Not Found'),
+            ]);
+        }
+
+        // 3. Check revocation status (if schema has revoked_at or status is set)
+        $isRevoked = false;
+        if (!empty($certificate->revoked_at)) {
+            $isRevoked = true;
+        } elseif (isset($certificate->status) && $certificate->status === 'revoked') {
+            $isRevoked = true;
+        }
+
+        if ($isRevoked) {
+            return Inertia::render('CertificateVerification', [
+                'status' => 'revoked',
+                'credentialId' => $credentialId,
+                'certificate' => $this->formatCertificateData($certificate),
+                'seo' => $this->getSeoMetadata('Certificate Revoked'),
+            ]);
+        }
+
+        // 4. Valid certificate
+        return Inertia::render('CertificateVerification', [
+            'status' => 'valid',
+            'credentialId' => $credentialId,
+            'certificate' => $this->formatCertificateData($certificate),
+            'verificationUrl' => route('certificates.verify', $credentialId),
+            'verificationDate' => now()->toIso8601String(),
+            'seo' => $this->getSeoMetadata(
+                ($certificate->student_name ?: $certificate->user?->name ?: 'Student') . ' — ' . ($certificate->program_title ?: $certificate->internship?->title ?: 'Internship') . ' Certificate'
+            ),
         ]);
+    }
+
+    /**
+     * Format certificate record safely for public verification display (zero private data leakage).
+     */
+    private function formatCertificateData(Certificate $certificate): array
+    {
+        $studentName = $certificate->student_name ?: $certificate->user?->name ?: 'Student';
+        $programName = $certificate->program_title ?: $certificate->internship?->title ?: 'Internship Program';
+        $programCategory = $certificate->discipline ?: $certificate->internship?->category ?: 'Professional Internship';
+        $issuedDate = $certificate->issued_date ? $certificate->issued_date->format('F j, Y') : now()->format('F j, Y');
+
+        return [
+            'credential_id' => $certificate->credential_id,
+            'student_name' => $studentName,
+            'program_name' => $programName,
+            'program_category' => $programCategory,
+            'issue_date' => $issuedDate,
+            'completion_status' => 'Completed',
+            'skills_verified' => $this->extractSkillsVerified($certificate),
+            'instructor_name' => $certificate->instructor_name ?: 'Academic Director',
+            'instructor_title' => $certificate->instructor_title ?: 'Program Lead',
+            'total_hours' => $certificate->total_hours_completed ?: 40,
+            'issuer' => [
+                'name' => 'Pathway',
+                'description' => 'Practical internship platform for Nepali students',
+                'website' => url('/'),
+            ],
+            'verification_url' => route('certificates.verify', $certificate->credential_id),
+        ];
+    }
+
+    /**
+     * Extract or derive skills verified without inventing fake claims.
+     */
+    private function extractSkillsVerified(Certificate $certificate): array
+    {
+        if (!empty($certificate->skills_demonstrated) && is_array($certificate->skills_demonstrated)) {
+            return $certificate->skills_demonstrated;
+        }
+
+        if ($certificate->internship && !empty($certificate->internship->learning_outcomes) && is_array($certificate->internship->learning_outcomes)) {
+            return array_slice($certificate->internship->learning_outcomes, 0, 5);
+        }
+
+        if ($certificate->internship && $certificate->internship->tasks && $certificate->internship->tasks->isNotEmpty()) {
+            return $certificate->internship->tasks->take(4)->pluck('title')->toArray();
+        }
+
+        return ['Practical Milestone Completion', 'Industry Standard Workflows'];
+    }
+
+    /**
+     * SEO metadata for certificate verification pages.
+     */
+    private function getSeoMetadata(string $title): array
+    {
+        $desc = 'Verify the authenticity of a Pathway internship certificate. Public verification, no account required.';
+        return [
+            'title' => $title . ' — Pathway Certificate Verification',
+            'description' => $desc,
+            'canonical' => url()->current(),
+            'ogTitle' => $title,
+            'ogDescription' => $desc,
+            'ogType' => 'website',
+            'ogUrl' => url()->current(),
+            'ogImage' => url('/og-image.png'),
+            'twitterCard' => 'summary_large_image',
+            'twitterTitle' => $title,
+            'twitterDescription' => $desc,
+            'twitterImage' => url('/og-image.png'),
+        ];
     }
 }

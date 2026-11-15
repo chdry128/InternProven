@@ -21,30 +21,76 @@ class DashboardController extends Controller
     public function index(Request $request): Response
     {
         $user = $request->user();
+        $selectedProgramSlug = $request->query('program');
 
         // 1. Enrolled programs for this authenticated user
-        $enrollments = Enrollment::with(['internship.tasks'])
+        $enrollments = Enrollment::with(['internship.tasks' => function ($q) {
+            $q->orderBy('task_number', 'asc');
+        }])
             ->where('user_id', $user->id)
             ->get();
 
-        $enrolledPrograms = $enrollments->map(function ($enrollment) {
+        $userSubmissions = Submission::where('user_id', $user->id)->get();
+
+        $enrolledPrograms = $enrollments->map(function ($enrollment) use ($userSubmissions) {
             $program = $enrollment->internship;
+            if (! $program) {
+                return null;
+            }
+
+            $subs = $userSubmissions->where('internship_id', $program->id);
+            $approvedTaskIds = $subs->where('status', 'approved')->pluck('task_id')->toArray();
+            $revisionSub = $subs->where('status', 'revision_requested')->first();
+            $underReviewSub = $subs->whereIn('status', ['submitted', 'under_review'])->first();
+
+            $nextTaskId = null;
+            $nextTaskTitle = null;
+            $nextNote = 'Continue program';
+
+            if ($revisionSub) {
+                $revTask = $program->tasks->firstWhere('id', $revisionSub->task_id);
+                $nextTaskId = $revTask?->id;
+                $nextTaskTitle = $revTask ? "Task {$revTask->task_number} — {$revTask->title}" : 'Task revision required';
+                $nextNote = $revTask ? "Action required: Revise Task {$revTask->task_number}" : 'Action required: Task revision';
+            } elseif ($underReviewSub) {
+                $revTask = $program->tasks->firstWhere('id', $underReviewSub->task_id);
+                $nextTaskId = $revTask?->id;
+                $nextTaskTitle = $revTask ? "Task {$revTask->task_number} — {$revTask->title}" : 'Deliverable under review';
+                $nextNote = $revTask ? "Task {$revTask->task_number} under review" : 'Deliverable under review';
+            } else {
+                $nextTask = $program->tasks->whereNotIn('id', $approvedTaskIds)->first();
+                if ($nextTask) {
+                    $nextTaskId = $nextTask->id;
+                    $nextTaskTitle = "Task {$nextTask->task_number} — {$nextTask->title}";
+                    $nextNote = "Next: Task {$nextTask->task_number} — {$nextTask->title}";
+                } else {
+                    $isZeroTasks = $program->tasks->isEmpty();
+                    $nextTaskTitle = $isZeroTasks ? 'Curriculum in preparation' : 'All tasks completed';
+                    $nextNote = $isZeroTasks ? 'Curriculum in preparation' : 'All tasks completed';
+                }
+            }
+
+            $statusKey = $enrollment->status === 'completed'
+                ? 'completed'
+                : ($underReviewSub ? 'awaiting' : 'in_progress');
+
             return [
                 'id' => $program->id,
                 'slug' => $program->slug,
                 'title' => $program->title,
                 'discipline' => $program->discipline,
                 'level' => $program->level,
-                'totalTasks' => $program->total_tasks,
-                'completedTasks' => $enrollment->completed_tasks,
+                'totalTasks' => $program->tasks->count() > 0 ? $program->tasks->count() : $program->total_tasks,
+                'completedTasks' => (int) $enrollment->completed_tasks,
                 'estimatedDuration' => $program->estimated_duration,
                 'weeklyEffort' => $program->weekly_effort,
-                'status' => $enrollment->status,
+                'status' => $statusKey,
                 'progressPercent' => (float) $enrollment->progress_percent,
                 'featured' => (bool) $program->featured,
                 'recommended' => (bool) $program->recommended,
-                'nextTaskTitle' => $program->next_task_title,
-                'nextTaskId' => $program->next_task_id,
+                'nextTaskTitle' => $nextTaskTitle,
+                'nextTaskId' => $nextTaskId,
+                'nextNote' => $nextNote,
                 'description' => $program->description,
                 'learningOutcomes' => $program->learning_outcomes ?? [],
                 'prerequisites' => $program->prerequisites ?? [],
@@ -54,50 +100,71 @@ class DashboardController extends Controller
                     'organization' => $program->instructor_organization,
                 ],
             ];
-        });
+        })->filter()->values();
 
-        // 2. Active Featured program (only from student's actual enrollments)
-        $featuredProgram = $enrolledPrograms->firstWhere('status', 'in_progress')
-            ?? $enrolledPrograms->first()
-            ?? null;
+        // 2. Active Featured program deterministic selection:
+        // a. If requested by slug in URL
+        // b. If student has program with pending revision
+        // c. First in-progress program
+        // d. First enrolled program
+        $featuredProgram = null;
+        if ($selectedProgramSlug) {
+            $featuredProgram = $enrolledPrograms->firstWhere('slug', $selectedProgramSlug);
+        }
+        if (! $featuredProgram) {
+            $featuredProgram = $enrolledPrograms->first(fn ($p) => str_contains($p['nextNote'] ?? '', 'Action required'))
+                ?? $enrolledPrograms->firstWhere('status', 'in_progress')
+                ?? $enrolledPrograms->first()
+                ?? null;
+        }
 
-        // 3. Next priority task (scoped to student's enrolled programs)
+        // 3. Next priority task (scoped strictly to the selected featured program)
         $nextTask = null;
-        if ($enrollments->isNotEmpty()) {
-            $enrolledInternshipIds = $enrollments->pluck('internship_id')->toArray();
-            $approvedTaskIds = Submission::where('user_id', $user->id)
-                ->where('status', 'approved')
-                ->pluck('task_id')
-                ->toArray();
+        if ($featuredProgram) {
+            $matchingEnrollment = $enrollments->firstWhere('internship_id', $featuredProgram['id']);
+            $programModel = $matchingEnrollment?->internship ?? Internship::with(['tasks' => function ($q) {
+                $q->orderBy('task_number', 'asc');
+            }])->find($featuredProgram['id']);
 
-            $nextTaskModel = Task::with('internship')
-                ->whereIn('internship_id', $enrolledInternshipIds)
-                ->whereNotIn('id', $approvedTaskIds)
-                ->orderBy('task_number', 'asc')
-                ->first();
+            if ($programModel) {
+                $approvedTaskIds = $userSubmissions->where('internship_id', $programModel->id)
+                    ->where('status', 'approved')
+                    ->pluck('task_id')
+                    ->toArray();
 
-            if ($nextTaskModel) {
-                $userSub = Submission::where('user_id', $user->id)
-                    ->where('task_id', $nextTaskModel->id)
+                $revisionSub = $userSubmissions->where('internship_id', $programModel->id)
+                    ->where('status', 'revision_requested')
                     ->first();
 
-                $nextTask = [
-                    'id' => $nextTaskModel->id,
-                    'programId' => $nextTaskModel->internship_id,
-                    'taskNumber' => $nextTaskModel->task_number,
-                    'title' => $nextTaskModel->title,
-                    'shortDescription' => $nextTaskModel->short_description,
-                    'instructions' => $nextTaskModel->instructions,
-                    'backgroundContext' => $nextTaskModel->background_context,
-                    'estimatedHours' => $nextTaskModel->estimated_hours,
-                    'dueInDays' => $nextTaskModel->due_in_days,
-                    'dueDate' => $nextTaskModel->due_date?->format('M j, Y') ?? 'Nov 2, 2026',
-                    'submissionType' => $nextTaskModel->submission_type,
-                    'submissionConfig' => $nextTaskModel->submission_config ?? [],
-                    'deliverables' => $nextTaskModel->deliverables ?? [],
-                    'rubric' => $nextTaskModel->rubric ?? [],
-                    'status' => $userSub ? $userSub->status : 'in_progress',
-                ];
+                $nextTaskModel = null;
+                if ($revisionSub) {
+                    $nextTaskModel = $programModel->tasks->firstWhere('id', $revisionSub->task_id);
+                } else {
+                    $nextTaskModel = $programModel->tasks->whereNotIn('id', $approvedTaskIds)->first()
+                        ?? $programModel->tasks->last();
+                }
+
+                if ($nextTaskModel) {
+                    $userSub = $userSubmissions->where('task_id', $nextTaskModel->id)->first();
+
+                    $nextTask = [
+                        'id' => $nextTaskModel->id,
+                        'programId' => $nextTaskModel->internship_id,
+                        'taskNumber' => $nextTaskModel->task_number,
+                        'title' => $nextTaskModel->title,
+                        'shortDescription' => $nextTaskModel->short_description,
+                        'instructions' => $nextTaskModel->instructions,
+                        'backgroundContext' => $nextTaskModel->background_context,
+                        'estimatedHours' => $nextTaskModel->estimated_hours,
+                        'dueInDays' => $nextTaskModel->due_in_days,
+                        'dueDate' => $nextTaskModel->due_date?->format('M j, Y') ?? 'Nov 2, 2026',
+                        'submissionType' => $nextTaskModel->submission_type,
+                        'submissionConfig' => $nextTaskModel->submission_config ?? [],
+                        'deliverables' => $nextTaskModel->deliverables ?? [],
+                        'rubric' => $nextTaskModel->rubric ?? [],
+                        'status' => $userSub ? $userSub->status : 'in_progress',
+                    ];
+                }
             }
         }
 
@@ -219,6 +286,8 @@ class DashboardController extends Controller
         return Inertia::render('student/Dashboard', [
             'user' => $userProfile,
             'featuredProgram' => $featuredProgram,
+            'enrolledPrograms' => $enrolledPrograms,
+            'selectedProgramSlug' => $selectedProgramSlug,
             'nextTask' => $nextTask,
             'recommendedPrograms' => $recommendedPrograms,
             'deadlines' => $deadlines,

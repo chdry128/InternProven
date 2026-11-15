@@ -10,15 +10,35 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
   const { props } = usePage<any>();
   const flash = props?.flash || {};
   const [flashDismissed, setFlashDismissed] = useState(false);
+  const authUser = props?.auth?.user;
+  const adminName = authUser?.name || 'Platform Administrator';
+  const adminRole = authUser?.institution || 'Academic Evaluator';
+  const adminInitials = adminName
+    .split(' ')
+    .filter(Boolean)
+    .map((n: string) => n[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase() || 'AD';
 
   const navItems = [
     { id: 'programs', label: 'Programs & Tasks', href: '/admin/programs', icon: 'layers' },
     { id: 'submissions', label: 'Review Queue', href: '/admin/submissions', icon: 'rate_review' },
+    { id: 'payments', label: 'Payments', href: '/admin/payments', icon: 'payments' },
     { id: 'certificates', label: 'Certificates Ledger', href: '/admin/certificates', icon: 'workspace_premium' },
+    { id: 'settings', label: 'Payment Settings', href: '/admin/settings/payments', icon: 'qr_code_2' },
   ];
 
   return (
     <div className="min-h-screen bg-surface flex flex-col font-body-md text-on-surface antialiased">
+      {/* WCAG 2.2 Skip to Content Link */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#187A63] focus:text-white focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#187A63]"
+      >
+        Skip to content
+      </a>
+
       {/* Top Admin Header Bar */}
       <header className="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant/30 px-4 sm:px-8 py-3.5 shadow-xs">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
@@ -79,14 +99,14 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
 
             <div className="flex items-center gap-2.5">
               <div className="w-8 h-8 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-sm">
-                AS
+                {adminInitials}
               </div>
               <div className="hidden lg:flex flex-col text-left">
                 <span className="text-label-sm font-semibold text-on-surface leading-tight">
-                  Dr. Aruna Shakya
+                  {adminName}
                 </span>
                 <span className="text-[11px] text-on-surface-variant">
-                  Platform Lead
+                  {adminRole}
                 </span>
               </div>
             </div>
@@ -126,7 +146,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
       )}
 
       {/* Main Admin Content Container */}
-      <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6">
+      <main id="main" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6">
         {children}
       </main>
     </div>

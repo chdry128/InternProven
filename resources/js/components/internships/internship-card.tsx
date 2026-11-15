@@ -49,21 +49,35 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
             </span>
           </div>
 
-          {isEnrolled && (
-            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-on-primary-fixed-variant font-medium">
-              Enrolled
-            </span>
-          )}
-          {isInProgress && (
-            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-on-primary-fixed-variant font-medium">
-              Continue
-            </span>
-          )}
-          {!isEnrolled && !isInProgress && (
-            <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-secondary font-medium">
-              Open
-            </span>
-          )}
+          <div className="flex items-center gap-1.5 flex-wrap justify-end">
+            {(program.enrollment_fee !== undefined && Number(program.enrollment_fee) > 0) ||
+            (program.enrollmentFee !== undefined && Number(program.enrollmentFee) > 0) ? (
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                {program.currency || 'NPR'}{' '}
+                {Number(program.enrollment_fee ?? program.enrollmentFee).toLocaleString()}
+              </span>
+            ) : (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                Free
+              </span>
+            )}
+
+            {isEnrolled && (
+              <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-on-primary-fixed-variant font-medium">
+                Enrolled
+              </span>
+            )}
+            {isInProgress && (
+              <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-on-primary-fixed-variant font-medium">
+                Continue
+              </span>
+            )}
+            {!isEnrolled && !isInProgress && (
+              <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-surface-container-low text-secondary font-medium">
+                Open
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Discipline & Title */}

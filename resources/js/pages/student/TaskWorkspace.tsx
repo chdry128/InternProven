@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { router, Link } from '@inertiajs/react';
+import DOMPurify from 'dompurify';
 import { mockTasks } from '../../data/mock-tasks';
 import { mockInternships } from '../../data/mock-internships';
 import { InternshipTask } from '../../types/task';
@@ -10,22 +11,40 @@ import { SubmissionFormSpreadsheet } from '../../components/tasks/submission-for
 import { SubmissionFormWritten } from '../../components/tasks/submission-form-written';
 import { SubmissionFormFile } from '../../components/tasks/submission-form-file';
 import { navigateTo } from '../../lib/navigation';
+import { trackEvent } from '../../lib/analytics';
 
 export interface TaskWorkspacePageProps {
-  activeTask?: InternshipTask;
-  activeProgram?: { id: string; slug: string; title: string; discipline: string; totalTasks?: number };
+  activeTask?: (InternshipTask & { isLocked?: boolean }) | null;
+  activeProgram?: { id: string; slug: string; title: string; discipline: string; totalTasks?: number } | null;
+  enrolledPrograms?: Array<{ id: string; slug: string; title: string; discipline: string }>;
   programTasks?: Array<any>;
-  existingSubmission?: { id: string; status: string; payload: any; submittedAt: string; generalNotes?: string; revisionInstructions?: string } | null;
+  existingSubmission?: {
+    id: string;
+    status: string;
+    payload: any;
+    submittedAt: string;
+    generalNotes?: string;
+    revisionInstructions?: string;
+    score?: number;
+    rubricScores?: any;
+    reviewerName?: string;
+    reviewedAt?: string;
+  } | null;
   isReadOnlyPreview?: boolean;
+  isAllCompleted?: boolean;
+  emptyState?: { title: string; message: string } | null;
   onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
   activeTask: propActiveTask,
   activeProgram: propActiveProgram,
+  enrolledPrograms,
   programTasks: propProgramTasks,
   existingSubmission,
   isReadOnlyPreview = false,
+  isAllCompleted = false,
+  emptyState,
   onNavigate,
 }) => {
   const nav = onNavigate || navigateTo;
@@ -34,14 +53,15 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
 
   const isInertia = typeof document !== 'undefined' && !!document.getElementById('app')?.hasAttribute('data-page');
 
-  // Active task object
-  const activeTask: InternshipTask = propActiveTask || mockTasks[0];
+  // Active task object (Strict null-safety: do not fabricate tasks when prop is null)
+  const activeTask = propActiveTask !== undefined ? propActiveTask : (isInertia ? null : mockTasks[0]);
 
   // Associated program
   const activeProgram =
-    propActiveProgram ||
-    mockInternships.find((p) => p.id === activeTask.programId) ||
-    mockInternships[0];
+    propActiveProgram !== undefined
+      ? propActiveProgram
+      : (!isInertia && activeTask ? mockInternships.find((p) => p.id === activeTask.programId) : null) ||
+        (!isInertia ? mockInternships[0] : null);
 
   const programTasks = propProgramTasks || [];
 
@@ -56,15 +76,58 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
       return;
     }
 
+    if (!activeTask) {
+      alert('No active milestone is available for submission.');
+      return;
+    }
+
+    if (activeTask.status === 'locked' || (activeTask as any).isLocked) {
+      alert('This milestone is locked. Complete preceding milestones first.');
+      return;
+    }
+
+    if (existingSubmission && (existingSubmission.status === 'submitted' || existingSubmission.status === 'under_review')) {
+      alert('This task is currently under mentor review. Please wait for evaluation feedback.');
+      return;
+    }
+
+    if (existingSubmission && existingSubmission.status === 'approved') {
+      alert('This milestone is already approved and complete.');
+      return;
+    }
+
     if (isInertia) {
-      router.post(`/tasks/${activeTask.id}/submit`, { payload: data } as any, {
-        preserveScroll: true,
-        onSuccess: () => {
-          setSubmittedNotice(
-            `Task submitted successfully! Your deliverable has been saved and queued for mentor review.`
-          );
-        },
-      });
+      if (data?.file instanceof File) {
+        router.post(
+          `/tasks/${activeTask.id}/submit`,
+          {
+            file: data.file,
+            notes: data.notes || '',
+            fileName: data.fileName,
+            fileSize: data.fileSize,
+          } as any,
+          {
+            preserveScroll: true,
+            forceFormData: true,
+            onSuccess: () => {
+              trackEvent('task_submit', { taskId: activeTask.id });
+              setSubmittedNotice(
+                `Deliverable document uploaded and submitted successfully! Your milestone has been placed in the mentor evaluation queue.`
+              );
+            },
+          }
+        );
+      } else {
+        router.post(`/tasks/${activeTask.id}/submit`, { payload: data } as any, {
+          preserveScroll: true,
+          onSuccess: () => {
+            trackEvent('task_submit', { taskId: activeTask.id });
+            setSubmittedNotice(
+              `Task submitted successfully! Your deliverable has been saved and queued for mentor review.`
+            );
+          },
+        });
+      }
     } else {
       setSubmittedNotice(
         `Task submitted successfully! Your submission has been queued for mentor review.`
@@ -102,24 +165,38 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
           >
             My internships
           </button>
-          <span>/</span>
-          <button
-            type="button"
-            onClick={() => nav('internship_detail', activeProgram.slug)}
-            className="hover:text-primary transition-colors cursor-pointer"
-          >
-            {activeProgram.title}
-          </button>
-          <span>/</span>
-          <span className="text-on-surface font-label-lg font-semibold">
-            Task {activeTask.taskNumber}
-          </span>
+          {activeProgram && (
+            <>
+              <span>/</span>
+              <button
+                type="button"
+                onClick={() => {
+                  if (isInertia) {
+                    router.visit(`/internships/${activeProgram.slug}`);
+                  } else {
+                    nav('internship_detail', activeProgram.slug);
+                  }
+                }}
+                className="hover:text-primary transition-colors cursor-pointer"
+              >
+                {activeProgram.title}
+              </button>
+            </>
+          )}
+          {activeTask && (
+            <>
+              <span>/</span>
+              <span className="text-on-surface font-label-lg font-semibold">
+                Task {activeTask.taskNumber}
+              </span>
+            </>
+          )}
         </nav>
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-1">
           <div className="flex flex-wrap items-center gap-3">
             <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
-              {activeTask.title}
+              {activeTask ? activeTask.title : (activeProgram?.title || 'Program Workspace')}
             </h1>
             <span
               className={`inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold ${
@@ -129,40 +206,100 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
                   ? 'bg-tertiary-fixed text-tertiary'
                   : existingSubmission
                   ? 'bg-surface-container text-on-surface-variant'
-                  : 'bg-secondary-container text-on-secondary-fixed-variant'
+                  : activeTask
+                  ? 'bg-secondary-container text-on-secondary-fixed-variant'
+                  : 'bg-surface-container text-secondary'
               }`}
             >
-              {existingSubmission ? `Status: ${existingSubmission.status.replace('_', ' ')}` : 'In progress'}
+              {existingSubmission
+                ? `Status: ${existingSubmission.status.replace('_', ' ')}`
+                : activeTask
+                ? 'In progress'
+                : 'In preparation'}
             </span>
           </div>
 
-          {/* Program Tasks Switcher (Real tasks in this enrolled internship) */}
-          {programTasks.length > 1 && (
-            <div className="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/30">
-              <span className="material-symbols-outlined text-secondary text-[18px]">format_list_numbered</span>
-              <label htmlFor="taskSwitcher" className="text-label-sm text-secondary font-medium">
-                Milestone:
-              </label>
-              <select
-                id="taskSwitcher"
-                value={activeTask.id}
-                onChange={(e) => {
-                  if (isInertia) {
-                    window.location.href = `/tasks/${e.target.value}`;
-                  }
-                }}
-                className="bg-transparent text-label-sm text-on-surface font-semibold focus:outline-none cursor-pointer"
-              >
-                {programTasks.map((t) => (
-                  <option key={t.id} value={t.id}>
-                    Task {t.taskNumber}: {t.title} ({t.status})
-                  </option>
-                ))}
-              </select>
-            </div>
-          )}
+          <div className="flex items-center gap-3 flex-wrap">
+            {/* Internship Switcher if multi-enrolled */}
+            {enrolledPrograms && enrolledPrograms.length > 1 && (
+              <div className="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/30">
+                <span className="material-symbols-outlined text-primary text-[18px]">school</span>
+                <label htmlFor="internshipSwitcher" className="text-label-sm text-secondary font-medium">
+                  Program:
+                </label>
+                <select
+                  id="internshipSwitcher"
+                  value={activeProgram?.slug || ''}
+                  onChange={(e) => {
+                    if (isInertia) {
+                      window.location.href = `/tasks?internship=${e.target.value}`;
+                    }
+                  }}
+                  className="bg-transparent text-label-sm text-on-surface font-semibold focus:outline-none cursor-pointer max-w-[180px] truncate"
+                >
+                  {enrolledPrograms.map((p) => (
+                    <option key={p.id} value={p.slug}>
+                      {p.title}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+
+            {/* Program Tasks Switcher (Real tasks in this enrolled internship) */}
+            {programTasks.length > 1 && activeTask && (
+              <div className="flex items-center gap-2 bg-surface-container-low px-3 py-1.5 rounded-lg border border-outline-variant/30">
+                <span className="material-symbols-outlined text-secondary text-[18px]">format_list_numbered</span>
+                <label htmlFor="taskSwitcher" className="text-label-sm text-secondary font-medium">
+                  Milestone:
+                </label>
+                <select
+                  id="taskSwitcher"
+                  value={activeTask.id}
+                  onChange={(e) => {
+                    if (isInertia) {
+                      window.location.href = `/tasks/${e.target.value}`;
+                    }
+                  }}
+                  className="bg-transparent text-label-sm text-on-surface font-semibold focus:outline-none cursor-pointer"
+                >
+                  {programTasks.map((t) => (
+                    <option key={t.id} value={t.id} disabled={t.status === 'locked'}>
+                      Task {t.taskNumber}: {t.title} {t.status === 'locked' ? '🔒 (Locked)' : `(${t.status.replace('_', ' ')})`}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
         </div>
       </div>
+
+      {/* Completion Celebration Banner */}
+      {isAllCompleted && (
+        <div className="p-4 rounded-2xl bg-evergreen/10 border border-evergreen/30 flex items-center justify-between gap-4 text-on-surface flex-wrap sm:flex-nowrap">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-evergreen text-white flex items-center justify-center shrink-0 font-bold shadow-xs">
+              <span className="material-symbols-outlined text-[22px]">military_tech</span>
+            </div>
+            <div>
+              <span className="font-bold text-label-lg text-evergreen block">
+                Milestone Curriculum Completed!
+              </span>
+              <span className="text-body-sm text-on-surface-variant">
+                You have received mentor approval for all required deliverables in {activeProgram?.title}. Your official certificate is ready.
+              </span>
+            </div>
+          </div>
+          <Link
+            href="/certificates"
+            className="px-5 py-2.5 bg-evergreen text-white rounded-xl text-xs font-bold hover:opacity-90 shrink-0 transition-opacity flex items-center gap-1.5 shadow-xs"
+          >
+            <span>View Certificate</span>
+            <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+          </Link>
+        </div>
+      )}
 
       {/* Status Notifications */}
       {submittedNotice && (
@@ -201,8 +338,37 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
         </div>
       )}
 
-      {/* 2-Column Responsive Workspace Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+      {/* Empty State when Program has no tasks */}
+      {!activeTask || programTasks.length === 0 ? (
+        <div className="bg-surface-container-lowest rounded-2xl p-10 border border-outline-variant/30 text-center flex flex-col items-center justify-center max-w-2xl mx-auto my-8 shadow-sm">
+          <div className="w-16 h-16 rounded-full bg-secondary-container/50 text-secondary flex items-center justify-center mb-4">
+            <span className="material-symbols-outlined text-[32px]">architecture</span>
+          </div>
+          <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold mb-2">
+            {emptyState?.title || 'Curriculum In Preparation'}
+          </h2>
+          <p className="font-body-md text-body-md text-on-surface-variant max-w-md mb-6 leading-relaxed">
+            {emptyState?.message ||
+              `The milestone curriculum for ${activeProgram?.title || 'this internship'} is currently being prepared by the mentor team. Check back shortly or continue with another enrolled program.`}
+          </p>
+          <div className="flex items-center gap-3 flex-wrap justify-center">
+            <Link
+              href="/my-internships"
+              className="px-5 py-2.5 bg-primary text-on-primary rounded-xl font-label-md font-semibold hover:opacity-90 transition-opacity"
+            >
+              My Internships
+            </Link>
+            <Link
+              href="/explore"
+              className="px-5 py-2.5 bg-surface-container-low text-on-surface rounded-xl font-label-md font-semibold hover:bg-surface-container transition-colors border border-outline-variant/30"
+            >
+              Explore Other Tracks
+            </Link>
+          </div>
+        </div>
+      ) : (
+        /* 2-Column Responsive Workspace Grid */
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
         {/* Left Column: Brief, Background & Deliverables (7 cols) */}
         <div className="lg:col-span-7 flex flex-col gap-space-lg">
           {/* Card 1: Context & Instructions */}
@@ -233,9 +399,10 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
               <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                 Instructions
               </h2>
-              <div className="font-body-md text-body-md text-on-surface-variant leading-relaxed whitespace-pre-line">
-                {activeTask.instructions}
-              </div>
+              <div
+                className="font-body-md text-body-md text-on-surface-variant leading-relaxed whitespace-pre-line"
+                dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(activeTask.instructions || '') }}
+              />
             </div>
 
             {/* Expected Deliverables */}
@@ -319,80 +486,246 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
           </div>
         </div>
 
-        {/* Right Column: Dynamic Submission Handler (5 cols) */}
+        {/* Right Column: Dynamic Submission Handler or Status Card (5 cols) */}
         <div className="lg:col-span-5 flex flex-col gap-space-lg">
-          <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-5">
-            <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary text-[20px]">send</span>
-                <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
-                  Submit Work
+          {activeTask.isLocked || activeTask.status === 'locked' ? (
+            <div className="bg-surface-container-lowest rounded-2xl p-8 shadow-sm border border-outline-variant/30 flex flex-col gap-5 items-center text-center">
+              <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-outline">
+                <span className="material-symbols-outlined text-[32px]">lock</span>
+              </div>
+              <div className="flex flex-col gap-1.5">
+                <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">
+                  Milestone Locked
+                </h3>
+                <p className="font-body-md text-body-md text-on-surface-variant max-w-sm">
+                  Milestone {activeTask.taskNumber} unlocks automatically once your technical mentor reviews and approves preceding milestones.
+                </p>
+              </div>
+              <Link
+                href={activeProgram ? `/internships/${activeProgram.slug}` : '/my-internships'}
+                className="px-5 py-2.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-semibold hover:opacity-90 transition-opacity"
+              >
+                View Program Roadmap
+              </Link>
+            </div>
+          ) : existingSubmission?.status === 'approved' ? (
+            <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-evergreen/30 flex flex-col gap-5">
+              <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+                <div className="flex items-center gap-2 text-evergreen">
+                  <span className="material-symbols-outlined text-[24px]">verified</span>
+                  <span className="font-headline-sm text-headline-sm font-bold">
+                    Milestone Approved
+                  </span>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-evergreen/10 text-evergreen font-label-sm text-label-sm font-bold">
+                  Complete
                 </span>
               </div>
-              <span className="font-label-sm text-label-sm text-secondary uppercase font-semibold">
-                {activeTask.submissionType.replace('_', ' ')}
-              </span>
+
+              <div className="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 border border-outline-variant/20">
+                <div className="flex justify-between items-center text-body-sm">
+                  <span className="text-secondary font-medium">Evaluation Status:</span>
+                  <span className="font-bold text-evergreen">Approved by Mentor</span>
+                </div>
+                {existingSubmission.score !== undefined && existingSubmission.score !== null && (
+                  <div className="flex justify-between items-center text-body-sm">
+                    <span className="text-secondary font-medium">Evaluation Score:</span>
+                    <span className="font-bold text-on-surface">{existingSubmission.score}%</span>
+                  </div>
+                )}
+                {existingSubmission.reviewedAt && (
+                  <div className="flex justify-between items-center text-body-sm">
+                    <span className="text-secondary font-medium">Approved Date:</span>
+                    <span className="text-on-surface">{existingSubmission.reviewedAt}</span>
+                  </div>
+                )}
+                {existingSubmission.reviewerName && (
+                  <div className="flex justify-between items-center text-body-sm">
+                    <span className="text-secondary font-medium">Evaluator:</span>
+                    <span className="text-on-surface">{existingSubmission.reviewerName}</span>
+                  </div>
+                )}
+              </div>
+
+              {existingSubmission.generalNotes && (
+                <div className="flex flex-col gap-1.5 bg-primary-container/10 p-4 rounded-xl border border-primary/20">
+                  <span className="text-label-sm font-bold text-primary flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[16px]">comment</span>
+                    Mentor Feedback:
+                  </span>
+                  <p className="text-body-sm text-on-surface leading-relaxed">
+                    {existingSubmission.generalNotes}
+                  </p>
+                </div>
+              )}
+
+              <div className="p-3 bg-surface-container-low rounded-xl text-center text-xs text-secondary border border-outline-variant/20 flex items-center justify-center gap-1.5">
+                <span className="material-symbols-outlined text-[16px] text-evergreen">lock</span>
+                <span>Milestone finalized. Resubmission is permanently disabled.</span>
+              </div>
+
+              {/* Next Milestone Action if available */}
+              {(() => {
+                const currentIndex = programTasks.findIndex((t) => t.id === activeTask.id);
+                const nextTask = currentIndex >= 0 && currentIndex < programTasks.length - 1 ? programTasks[currentIndex + 1] : null;
+                if (nextTask) {
+                  return (
+                    <Link
+                      href={`/tasks/${nextTask.id}`}
+                      className="w-full py-3 bg-primary text-on-primary rounded-xl font-label-lg font-bold text-center hover:opacity-95 transition-opacity flex items-center justify-center gap-2 shadow-sm"
+                    >
+                      <span>Proceed to Task {nextTask.taskNumber}: {nextTask.title}</span>
+                      <span className="material-symbols-outlined text-[20px]">arrow_forward</span>
+                    </Link>
+                  );
+                }
+                return (
+                  <Link
+                    href="/certificates"
+                    className="w-full py-3 bg-primary text-on-primary rounded-xl font-label-lg font-bold text-center hover:opacity-95 transition-opacity flex items-center justify-center gap-2 shadow-sm"
+                  >
+                    <span>View Certificates</span>
+                    <span className="material-symbols-outlined text-[20px]">military_tech</span>
+                  </Link>
+                );
+              })()}
             </div>
+          ) : existingSubmission && (existingSubmission.status === 'submitted' || existingSubmission.status === 'under_review') ? (
+            <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-5">
+              <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+                <div className="flex items-center gap-2 text-tertiary">
+                  <span className="material-symbols-outlined text-[24px]">pending_actions</span>
+                  <span className="font-headline-sm text-headline-sm font-bold">
+                    Awaiting Evaluation
+                  </span>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-label-sm text-label-sm font-bold">
+                  {existingSubmission.status === 'under_review' ? 'Under Review' : 'Submitted'}
+                </span>
+              </div>
 
-            {/* Render submission form according to discriminated submissionType */}
-            {activeTask.submissionType === 'github_url' && (
-              <SubmissionFormGithub
-                initialRepoUrl="https://github.com/username/pathway-project"
-                onSubmit={(data) => handleSubmit({ ...data, repoUrl: data.repoUrl, commitNotes: data.explanation })}
-                onSaveDraft={handleSaveDraft}
-              />
-            )}
+              <div className="bg-surface-container-low rounded-xl p-4 flex flex-col gap-3 border border-outline-variant/20">
+                <div className="flex justify-between items-center text-body-sm">
+                  <span className="text-secondary font-medium">Submitted:</span>
+                  <span className="font-semibold text-on-surface">{existingSubmission.submittedAt}</span>
+                </div>
+                <div className="flex justify-between items-center text-body-sm">
+                  <span className="text-secondary font-medium">Queue Status:</span>
+                  <span className="font-semibold text-tertiary">In Mentor Review Queue</span>
+                </div>
+                {existingSubmission.payload?.fileName && (
+                  <div className="flex justify-between items-center text-body-sm">
+                    <span className="text-secondary font-medium">Deliverable:</span>
+                    <span className="font-mono text-xs text-primary font-semibold truncate max-w-[200px]">
+                      {existingSubmission.payload.fileName}
+                    </span>
+                  </div>
+                )}
+                {existingSubmission.payload?.repoUrl && (
+                  <div className="flex justify-between items-center text-body-sm">
+                    <span className="text-secondary font-medium">GitHub Repo:</span>
+                    <span className="font-mono text-xs text-primary font-semibold truncate max-w-[200px]">
+                      {existingSubmission.payload.repoUrl}
+                    </span>
+                  </div>
+                )}
+              </div>
 
-            {activeTask.submissionType === 'code' && (
-              <SubmissionFormCode
-                language="python"
-                onSubmit={(data) => handleSubmit({ ...data, code: data.notes, language: data.language || 'python' })}
-                onSaveDraft={handleSaveDraft}
-              />
-            )}
+              <div className="p-3.5 bg-tertiary-fixed/20 text-on-tertiary-fixed-variant rounded-xl text-body-sm leading-relaxed border border-tertiary/30">
+                Your deliverable has been safely received. The submission form is locked while technical mentors review your work. You will be notified as soon as feedback is posted.
+              </div>
 
-            {activeTask.submissionType === 'cybersecurity_report' && (
-              <SubmissionFormCyber
-                scopeNotice="Strictly authorized test environment: 10.10.14.0/24 only."
-                evidenceChecklist={[
-                  'Port scan log attached',
-                  'Service version enumeration table',
-                  'CVE cross-references included',
-                  'Remediation steps drafted',
-                ]}
-                onSubmit={(data) => handleSubmit({ ...data, reportFileName: data.reportFileName, executiveSummary: data.notes, notes: data.notes })}
-                onSaveDraft={handleSaveDraft}
-              />
-            )}
+              <Link
+                href={`/submissions/${existingSubmission.id}`}
+                className="w-full py-2.5 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low font-label-md text-label-md text-center text-on-surface font-semibold transition-colors flex items-center justify-center gap-2"
+              >
+                <span className="material-symbols-outlined text-[18px]">visibility</span>
+                <span>View Submission & Feedback</span>
+              </Link>
+            </div>
+          ) : (
+            /* Unlocked: initial attempt or revision_requested */
+            <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-5">
+              <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+                <div className="flex items-center gap-2">
+                  <span className="material-symbols-outlined text-primary text-[20px]">send</span>
+                  <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                    {existingSubmission?.status === 'revision_requested' ? 'Resubmit Deliverable' : 'Submit Work'}
+                  </span>
+                </div>
+                <span className="font-label-sm text-label-sm text-secondary uppercase font-semibold">
+                  {activeTask.submissionType.replace('_', ' ')}
+                </span>
+              </div>
 
-            {activeTask.submissionType === 'spreadsheet' && (
-              <SubmissionFormSpreadsheet
-                requiredSheets={['Assumptions', 'Income Statement', 'Balance Sheet', 'Cash Flow', 'Ratios']}
-                onSubmit={(data) => handleSubmit({ ...data, fileName: data.fileName, summary: data.notes, notes: data.notes })}
-                onSaveDraft={handleSaveDraft}
-              />
-            )}
+              {existingSubmission?.status === 'revision_requested' && (
+                <div className="p-3 bg-tertiary-fixed/30 border border-tertiary/50 rounded-xl text-xs font-semibold text-on-tertiary-fixed flex items-center gap-2">
+                  <span className="material-symbols-outlined text-[18px]">edit_document</span>
+                  <span>Revision mode: upload or revise your work per the mentor instructions above.</span>
+                </div>
+              )}
 
-            {activeTask.submissionType === 'written_answer' && (
-              <SubmissionFormWritten
-                minWords={200}
-                maxWords={1500}
-                onSubmit={(data) => handleSubmit({ ...data, content: data.writtenContent, answerText: data.writtenContent, wordCount: data.writtenContent.split(/\s+/).filter(Boolean).length })}
-                onSaveDraft={handleSaveDraft}
-              />
-            )}
+              {/* Render submission form according to discriminated submissionType */}
+              {activeTask.submissionType === 'github_url' && (
+                <SubmissionFormGithub
+                  initialRepoUrl="https://github.com/username/pathway-project"
+                  onSubmit={(data) => handleSubmit({ ...data, repoUrl: data.repoUrl, commitNotes: data.explanation })}
+                  onSaveDraft={handleSaveDraft}
+                />
+              )}
 
-            {activeTask.submissionType === 'file_upload' && (
-              <SubmissionFormFile
-                allowedFormats={['.pdf', '.docx', '.xlsx', '.zip']}
-                maxSizeMB={15}
-                onSubmit={(data) => handleSubmit({ ...data, fileName: data.fileName, fileSize: data.fileSize, notes: data.notes })}
-                onSaveDraft={handleSaveDraft}
-              />
-            )}
-          </div>
+              {activeTask.submissionType === 'code' && (
+                <SubmissionFormCode
+                  language="python"
+                  onSubmit={(data) => handleSubmit({ ...data, code: data.notes, language: data.language || 'python' })}
+                  onSaveDraft={handleSaveDraft}
+                />
+              )}
+
+              {activeTask.submissionType === 'cybersecurity_report' && (
+                <SubmissionFormCyber
+                  scopeNotice="Strictly authorized test environment: 10.10.14.0/24 only."
+                  evidenceChecklist={[
+                    'Port scan log attached',
+                    'Service version enumeration table',
+                    'CVE cross-references included',
+                    'Remediation steps drafted',
+                  ]}
+                  onSubmit={(data) => handleSubmit({ ...data, reportFileName: data.reportFileName, executiveSummary: data.notes, notes: data.notes })}
+                  onSaveDraft={handleSaveDraft}
+                />
+              )}
+
+              {activeTask.submissionType === 'spreadsheet' && (
+                <SubmissionFormSpreadsheet
+                  requiredSheets={['Assumptions', 'Income Statement', 'Balance Sheet', 'Cash Flow', 'Ratios']}
+                  onSubmit={(data) => handleSubmit({ ...data, fileName: data.fileName, summary: data.notes, notes: data.notes })}
+                  onSaveDraft={handleSaveDraft}
+                />
+              )}
+
+              {activeTask.submissionType === 'written_answer' && (
+                <SubmissionFormWritten
+                  minWords={200}
+                  maxWords={1500}
+                  onSubmit={(data) => handleSubmit({ ...data, content: data.writtenContent, answerText: data.writtenContent, wordCount: data.writtenContent.split(/\s+/).filter(Boolean).length })}
+                  onSaveDraft={handleSaveDraft}
+                />
+              )}
+
+              {activeTask.submissionType === 'file_upload' && (
+                <SubmissionFormFile
+                  allowedFormats={['.pdf', '.docx', '.xlsx', '.zip', '.txt', '.png', '.jpg', '.jpeg']}
+                  maxSizeMB={15}
+                  onSubmit={(data) => handleSubmit(data)}
+                  onSaveDraft={handleSaveDraft}
+                />
+              )}
+            </div>
+          )}
         </div>
       </div>
+      )}
     </div>
   );
 };

@@ -14,6 +14,7 @@ export interface EnrolledProgram {
   statusLabel: string;
   statusColorClass: string;
   nextNote: string;
+  nextTaskId?: string | null;
   isCertificateIssued?: boolean;
 }
 
@@ -235,7 +236,17 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
                 <>
                   <button
                     type="button"
-                    onClick={() => nav('task_workspace')}
+                    onClick={() => {
+                      if (prog.nextTaskId) {
+                        nav('task_workspace', prog.nextTaskId);
+                      } else {
+                        if (isInertia) {
+                          window.location.href = `/tasks?internship=${prog.slug}`;
+                        } else {
+                          nav('task_workspace');
+                        }
+                      }
+                    }}
                     className="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold"
                   >
                     Continue
@@ -253,7 +264,13 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
               {prog.status === 'awaiting' && (
                 <button
                   type="button"
-                  onClick={() => nav('submission_detail_and_feedback')}
+                  onClick={() => {
+                    if (isInertia) {
+                      window.location.href = `/submissions?internship=${prog.slug}`;
+                    } else {
+                      nav('my_submissions');
+                    }
+                  }}
                   className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium"
                 >
                   View status

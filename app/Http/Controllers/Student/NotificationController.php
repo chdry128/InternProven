@@ -18,21 +18,30 @@ class NotificationController extends Controller
     {
         $user = $request->user();
 
-        $notifications = Notification::where('user_id', $user->id)
+        $rawNotifications = Notification::where('user_id', $user->id)
             ->orderBy('created_at', 'desc')
-            ->get()
-            ->map(function ($notif) {
-                return [
-                    'id' => $notif->id,
-                    'type' => $notif->type,
-                    'title' => $notif->title,
-                    'message' => $notif->message,
-                    'timestamp' => $notif->created_at->diffForHumans(),
-                    'isRead' => (bool) $notif->is_read,
-                    'linkPath' => $notif->link_path,
-                    'actionText' => $notif->action_text,
-                ];
-            });
+            ->get();
+
+        $notifications = $rawNotifications->map(function ($notif) {
+            return [
+                'id' => $notif->id,
+                'type' => $notif->type,
+                'title' => $notif->title,
+                'message' => $notif->message,
+                'timestamp' => $notif->created_at->diffForHumans(),
+                'isRead' => (bool) $notif->is_read,
+                'linkPath' => $notif->link_path,
+                'actionText' => $notif->action_text,
+            ];
+        });
+
+        // Automatically mark unread notifications as read upon visiting the notifications center
+        Notification::where('user_id', $user->id)
+            ->where('is_read', false)
+            ->update([
+                'is_read' => true,
+                'read_at' => now(),
+            ]);
 
         return Inertia::render('student/Notifications', [
             'notifications' => $notifications,
@@ -46,11 +55,16 @@ class NotificationController extends Controller
     {
         $user = $request->user();
 
-        $notification = Notification::where('id', $id)
-            ->where('user_id', $user->id)
-            ->firstOrFail();
+        $notification = Notification::findOrFail($id);
 
-        $notification->update(['is_read' => true]);
+        if ($notification->user_id !== $user->id && $user->role !== 'admin') {
+            abort(403, 'Unauthorized: You cannot access or modify another student\'s notification.');
+        }
+
+        $notification->update([
+            'is_read' => true,
+            'read_at' => now(),
+        ]);
 
         return back();
     }
@@ -64,7 +78,10 @@ class NotificationController extends Controller
 
         Notification::where('user_id', $user->id)
             ->where('is_read', false)
-            ->update(['is_read' => true]);
+            ->update([
+                'is_read' => true,
+                'read_at' => now(),
+            ]);
 
         return back();
     }

@@ -164,7 +164,7 @@ export const CertificatesLedgerPage: React.FC<CertificatesLedgerProps> = ({
                       <a
                         href={`/verify/${cert.credentialId}`}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="hover:underline flex items-center gap-1"
                       >
                         <span>{cert.credentialId}</span>
@@ -196,7 +196,7 @@ export const CertificatesLedgerPage: React.FC<CertificatesLedgerProps> = ({
                         <a
                           href={`/verify/${cert.credentialId}`}
                           target="_blank"
-                          rel="noreferrer"
+                          rel="noopener noreferrer"
                           className="px-2.5 py-1 rounded-lg bg-surface-container hover:bg-surface-container-high text-on-surface text-[12px] font-semibold transition-colors"
                         >
                           Verify
@@ -221,7 +221,12 @@ export const CertificatesLedgerPage: React.FC<CertificatesLedgerProps> = ({
       {/* Manual Issue Modal */}
       {showIssueModal && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-xl max-w-md w-full p-6 flex flex-col gap-4">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Issue Verified Certificate"
+            className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-xl max-w-md w-full p-6 flex flex-col gap-4"
+          >
             <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
               <h2 className="font-headline-sm text-headline-sm font-bold text-on-surface">
                 Issue Verified Certificate

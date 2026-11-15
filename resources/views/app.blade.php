@@ -3,7 +3,108 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title inertia>{{ config('app.name', 'Pathway') }}</title>
+    <meta name="csrf-token" content="{{ csrf_token() }}" />
+    <title inertia>{{ config('app.name', 'Pathway — Practical Internships for Nepali Students') }}</title>
+    <meta name="description" content="Don't just learn skills. Prove them. Build real projects, earn verified certificates, and get a portfolio that employers actually check." />
+
+    <!-- Open Graph & Social Sharing -->
+    <meta property="og:title" content="Pathway — Practical Internships for Nepali Students" />
+    <meta property="og:description" content="Build real projects. Earn verified certificates. Get noticed by employers." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="{{ url('/') }}" />
+    <meta property="og:image" content="{{ url('/og-image.png') }}" />
+    <link rel="canonical" href="{{ url('/') }}" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pathway — Practical Internships for Nepali Students" />
+    <meta name="twitter:description" content="Build real projects. Earn verified certificates. Get noticed by employers." />
+    <meta name="twitter:image" content="{{ url('/og-image.png') }}" />
+
+    <!-- Plausible Analytics (Production Only) -->
+    @env('production')
+    <script defer data-domain="{{ parse_url(config('app.url'), PHP_URL_HOST) ?: 'pathway.edu.np' }}" src="https://plausible.io/js/script.js"></script>
+    @endenv
+
+    <!-- Dynamic JSON-LD Structured Data -->
+    @php
+      $currentPageComponent = $page['component'] ?? '';
+      $pageProps = $page['props'] ?? [];
+    @endphp
+
+    @if ($currentPageComponent === 'student/InternshipDetail' && (!empty($pageProps['program']) || !empty($pageProps['internship'])))
+      @php
+        $prog = $pageProps['program'] ?? $pageProps['internship'];
+      @endphp
+      <script type="application/ld+json">
+      {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'Course',
+        'name' => $prog['title'] ?? 'Internship',
+        'description' => $prog['short_description'] ?? ($prog['description'] ?? ''),
+        'provider' => [
+          '@type' => 'EducationalOrganization',
+          'name' => 'Pathway',
+          'url' => url('/'),
+        ],
+      ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+      </script>
+    @elseif ($currentPageComponent === 'SkillPassport' && !empty($pageProps['passport']))
+      @php
+        $passport = $pageProps['passport'];
+        $personData = [
+          '@context' => 'https://schema.org',
+          '@type' => 'Person',
+          'name' => $passport['display_name'] ?? 'Student',
+          'url' => $passport['verification_url'] ?? url('/student/' . ($passport['slug'] ?? '')),
+        ];
+        if (!empty($passport['bio'])) {
+          $personData['description'] = $passport['bio'];
+        }
+        if (!empty($passport['skills']) && is_array($passport['skills'])) {
+          $personData['knowsAbout'] = array_map(fn($s) => is_array($s) ? ($s['name'] ?? '') : (string)$s, $passport['skills']);
+        }
+        if (!empty($passport['certificates']) && is_array($passport['certificates'])) {
+          $personData['hasCredential'] = array_map(fn($c) => [
+            '@type' => 'EducationalOccupationalCredential',
+            'identifier' => is_array($c) ? ($c['credential_id'] ?? '') : '',
+            'name' => is_array($c) ? ($c['program_title'] ?? '') : '',
+          ], $passport['certificates']);
+        }
+      @endphp
+      <script type="application/ld+json">
+      {!! json_encode($personData, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+      </script>
+    @elseif ($currentPageComponent === 'CertificateVerification' && !empty($pageProps['certificate']))
+      @php
+        $cert = $pageProps['certificate'];
+      @endphp
+      <script type="application/ld+json">
+      {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'EducationalOccupationalCredential',
+        'identifier' => $cert['credential_id'] ?? '',
+        'name' => ($cert['program_name'] ?? 'Internship') . ' Certificate',
+        'description' => 'Certificate issued by Pathway for ' . ($cert['student_name'] ?? ''),
+        'dateCreated' => $cert['issue_date'] ?? '',
+        'recognizedBy' => [
+          '@type' => 'Organization',
+          'name' => 'Pathway',
+          'url' => url('/'),
+        ],
+      ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+      </script>
+    @else
+      <script type="application/ld+json">
+      {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'EducationalOrganization',
+        'name' => 'Pathway',
+        'description' => 'Practical internships for Nepali students.',
+        'url' => url('/'),
+      ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+      </script>
+    @endif
     <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

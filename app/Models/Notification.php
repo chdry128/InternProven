@@ -20,6 +20,7 @@ class Notification extends Model
         'title',
         'message',
         'is_read',
+        'read_at',
         'link_path',
         'action_text',
     ];
@@ -28,6 +29,7 @@ class Notification extends Model
     {
         return [
             'is_read' => 'boolean',
+            'read_at' => 'datetime',
         ];
     }
 

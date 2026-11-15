@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { usePage, router, Link } from '@inertiajs/react';
 import { mockCurrentUser } from '../data/mock-user';
-import { mockNotifications } from '../data/mock-notifications';
 import { Avatar } from '../components/ui/avatar';
 import { navigateTo, getBreadcrumbsForPath } from '../lib/navigation';
 
@@ -35,9 +34,11 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
   const userLocation = authUser?.location || mockCurrentUser.location;
 
   const activeBreadcrumbs = breadcrumbs || getBreadcrumbsForPath(currentPath);
-  const unreadNotificationsCount = pageProps.notifications
-    ? pageProps.notifications.filter((n: any) => !n.isRead).length
-    : mockNotifications.filter((n) => !n.isRead).length;
+  const unreadNotificationsCount = typeof pageProps.unreadNotificationsCount === 'number'
+    ? pageProps.unreadNotificationsCount
+    : (pageProps.notifications
+        ? pageProps.notifications.filter((n: any) => !n.isRead).length
+        : 0);
 
   const navigationItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
@@ -52,6 +53,9 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
       badge: unreadNotificationsCount > 0 ? unreadNotificationsCount : undefined,
     },
     { id: 'certificates', label: 'Certificates', icon: 'workspace_premium' },
+    { id: 'payments', label: 'My Payments', icon: 'receipt_long' },
+    { id: 'skill_passport', label: 'Skill Passport', icon: 'badge' },
+    { id: 'resume', label: 'Resume Builder', icon: 'description' },
     { id: 'my_profile', label: 'My Profile', icon: 'person' },
   ];
 
@@ -74,6 +78,14 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
 
   return (
     <div className="min-h-screen bg-background font-body-md text-on-surface antialiased flex flex-col">
+      {/* WCAG 2.2 Skip to Content Link */}
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-[#187A63] focus:text-white focus:font-semibold focus:rounded-xl focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#187A63]"
+      >
+        Skip to content
+      </a>
+
       {/* Admin Preview Mode Alert Banner */}
       {isAdmin && (
         <div className="bg-primary text-on-primary px-4 py-2.5 text-xs font-semibold flex items-center justify-between sticky top-0 z-50 shadow-md">
@@ -106,10 +118,12 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
               {mobileMenuOpen ? 'close' : 'menu'}
             </span>
           </button>
-          <div className="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
-            <span className="material-symbols-outlined text-[20px]">school</span>
-          </div>
-          <span className="font-label-lg text-on-surface font-semibold tracking-tight">Pathway</span>
+          <Link href="/dashboard" className="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
+            <div className="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+              <span className="material-symbols-outlined text-[20px]">school</span>
+            </div>
+            <span className="font-label-lg text-on-surface font-semibold tracking-tight">Pathway</span>
+          </Link>
         </div>
 
         <div className="flex items-center gap-2">
@@ -143,7 +157,10 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
           {/* Top Logo and Navigation Menu */}
           <div className="flex flex-col flex-1 overflow-y-auto">
             {/* Brand Logo & Name */}
-            <div className="p-space-lg flex items-center gap-space-sm border-b border-outline-variant/20">
+            <Link
+              href="/dashboard"
+              className="p-space-lg flex items-center gap-space-sm border-b border-outline-variant/20 hover:opacity-90 transition-opacity"
+            >
               <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold shadow-xs">
                 <span className="material-symbols-outlined text-[22px]">school</span>
               </div>
@@ -155,12 +172,14 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
                   Virtual Internship
                 </span>
               </div>
-            </div>
+            </Link>
 
             {/* Navigation Link List */}
             <nav className="p-space-sm flex flex-col gap-1 flex-1">
               {navigationItems.map((item) => {
-                const isActive = currentPath === item.id;
+                const isActive = currentPath === item.id ||
+                  (item.id === 'skill_passport' && (currentPath === 'skill_passport_editor' || currentPath === 'skill_passport')) ||
+                  (item.id === 'resume' && (currentPath === 'resume' || currentPath === 'resume_list' || currentPath === 'resume_create' || currentPath === 'resume_editor' || currentPath === 'resume_locked'));
                 return (
                   <button
                     key={item.id}
@@ -352,7 +371,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
           </header>
 
           {/* Page Container */}
-          <main className={`w-full pt-20 lg:pt-20 min-h-screen bg-background p-4 sm:p-space-md lg:p-space-lg max-w-[1440px] mx-auto flex-1`}>
+          <main id="main" className={`w-full pt-20 lg:pt-20 min-h-screen bg-background p-4 sm:p-space-md lg:p-space-lg max-w-[1440px] mx-auto flex-1`}>
             {children}
           </main>
         </div>
