@@ -64,18 +64,24 @@ Route::middleware('public')->group(function () {
 });
 
 // Guest Authentication routes
-Route::middleware(['public', 'guest'])->group(function () {
+// Login routes — 5 attempts per minute
+Route::middleware(['public', 'guest', 'throttle:5,1'])->group(function () {
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1');
+    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
+});
 
+// Registration routes — 3 attempts per minute
+Route::middleware(['public', 'guest', 'throttle:3,1'])->group(function () {
     Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:5,1');
+    Route::post('/register', [RegisteredUserController::class, 'store']);
+});
 
+// Password reset routes — 3 attempts per minute
+Route::middleware(['public', 'guest', 'throttle:3,1'])->group(function () {
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
-    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email')->middleware('throttle:5,1');
-
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
     Route::get('/reset-password/{token?}', [NewPasswordController::class, 'create'])->name('password.reset');
-    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store')->middleware('throttle:5,1');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
 });
 
 // Authenticated Session Actions & Shared Routes (accessible by student owner OR admin)

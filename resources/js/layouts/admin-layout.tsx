@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Link, usePage } from '@inertiajs/react';
+import { Link, usePage, router } from '@inertiajs/react';
+import { LogOut } from 'lucide-react';
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -110,6 +111,17 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
                 </span>
               </div>
             </div>
+
+            <div className="h-6 w-px bg-outline-variant/30 hidden sm:block" />
+
+            <button
+              onClick={() => router.post('/logout')}
+              className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors border border-red-200/60 cursor-pointer"
+              title="Logout"
+            >
+              <LogOut className="w-4 h-4" />
+              <span>Logout</span>
+            </button>
           </div>
         </div>
       </header>
