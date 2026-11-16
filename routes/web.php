@@ -86,13 +86,15 @@ Route::middleware(['public', 'guest', 'throttle:3,1'])->group(function () {
     Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
 });
 
+// Public Verification Endpoint (Accessible with or without active session)
+Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
+    ->middleware(['public', 'signed', 'throttle:6,1'])
+    ->name('verification.verify');
+
 // Authenticated Session Actions & Shared Routes (accessible by student owner OR admin)
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/verify-email', EmailVerificationPromptController::class)->name('verification.notice');
-    Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
-        ->middleware(['signed', 'throttle:6,1'])
-        ->name('verification.verify');
     Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
         ->middleware(['throttle:6,1'])
         ->name('verification.send');
