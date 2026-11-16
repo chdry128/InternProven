@@ -34,6 +34,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => \App\Http\Middleware\EnsureUserIsAdmin::class,
             'student' => \App\Http\Middleware\EnsureUserIsStudent::class,
             'enrolled' => \App\Http\Middleware\EnsureHasEnrollment::class,
+            'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

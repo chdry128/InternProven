@@ -11,12 +11,14 @@ use App\Http\Controllers\Auth\EmailVerificationPromptController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\VerifyEmailController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\SkillPassportController;
 use App\Http\Controllers\Student\CertificateController;
 use App\Http\Controllers\Student\DashboardController;
 use App\Http\Controllers\Student\InternshipController;
 use App\Http\Controllers\Student\NotificationController;
+use App\Http\Controllers\Student\PasswordChangeController;
 use App\Http\Controllers\Student\PaymentCheckoutController;
 use App\Http\Controllers\Student\ProfileController;
 use App\Http\Controllers\Student\ResumeController;
@@ -88,7 +90,13 @@ Route::middleware(['public', 'guest', 'throttle:3,1'])->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
     Route::get('/verify-email', EmailVerificationPromptController::class)->name('verification.notice');
-    Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])->name('verification.send');
+    Route::get('/verify-email/{id}/{hash}', VerifyEmailController::class)
+        ->middleware(['signed', 'throttle:6,1'])
+        ->name('verification.verify');
+    Route::post('/email/verification-notification', [EmailVerificationNotificationController::class, 'store'])
+        ->middleware(['throttle:6,1'])
+        ->name('verification.send');
+    Route::patch('/password', [PasswordChangeController::class, 'update'])->name('password.update');
 
     // Dual-Role Routes (In-controller IDOR check authorizes either submission owner or admin)
     // Kept under 'auth' only — NOT in 'student' group — per approval & integration tests
@@ -96,8 +104,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/submissions/{id}/download', [SubmissionController::class, 'download'])->name('submissions.download');
 });
 
-// Student Portal Protected Routes (Strict Student Role Required)
-Route::middleware('student')->group(function () {
+// Student Portal Protected Routes (Strict Student Role Required + Verified Email)
+Route::middleware(['student', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Internships & Catalog

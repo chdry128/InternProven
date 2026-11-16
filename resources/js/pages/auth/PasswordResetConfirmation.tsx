@@ -10,8 +10,8 @@ interface PasswordResetConfirmationProps {
 }
 
 export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationProps> = ({
-  email = 'abhay@example.com',
-  token = 'reset_token_demo',
+  email = '',
+  token = '',
   status,
   onNavigate,
 }) => {
@@ -55,33 +55,6 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
 
   return (
     <div className="min-h-screen bg-[#f1f3f7] flex flex-col items-center justify-center p-4 antialiased text-gray-900 relative">
-      {/* Top demo switcher bar */}
-      <div className="fixed top-3 right-3 z-50 flex items-center gap-2 bg-slate-900/90 backdrop-blur-md text-white text-xs px-3.5 py-2 rounded-full shadow-lg border border-white/10">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span className="font-medium text-slate-300">Auth Suite:</span>
-        <button
-          onClick={() => nav('sign_in')}
-          className="text-slate-300 hover:text-white"
-        >
-          Sign In
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('password_reset_request')}
-          className="text-slate-300 hover:text-white"
-        >
-          Reset Request
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('dashboard')}
-          className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
-        >
-          Enter Student Portal
-          <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </button>
-      </div>
-
       <main className="w-full flex items-center justify-center">
         {/* Password Reset Card */}
         <div
@@ -113,7 +86,11 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
               Set a new password
             </h1>
             <p className="text-sm text-gray-500 leading-normal">
-              Choose a strong password you have not used before for <span className="text-slate-700 font-medium">{email}</span>.
+              {email ? (
+                <>Choose a strong password you have not used before for <span className="text-slate-700 font-medium">{email}</span>.</>
+              ) : (
+                'Choose a strong password you have not used before.'
+              )}
             </p>
           </header>
 
@@ -149,6 +126,30 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
           ) : (
             /* Password Reset Form */
             <form className="space-y-5" data-purpose="password-form" onSubmit={handleSubmit}>
+              <input type="hidden" name="token" value={data.token} />
+
+              {!email ? (
+                <div>
+                  <label className="block text-xs font-semibold text-gray-800 mb-2" htmlFor="email">
+                    Email address
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    value={data.email}
+                    onChange={(e) => setData('email', e.target.value)}
+                    required
+                    placeholder="you@example.com"
+                    className="w-full px-4 py-3 bg-[#F4F5F9] border rounded-lg text-sm text-gray-800 placeholder-gray-400 focus:bg-white focus:outline-none transition-all duration-150"
+                  />
+                  {errors.email && (
+                    <p className="text-red-500 text-xs mt-1 font-medium">{errors.email}</p>
+                  )}
+                </div>
+              ) : (
+                <input type="hidden" name="email" value={data.email} />
+              )}
               {clientError && (
                 <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs font-medium flex items-center gap-2">
                   <span className="material-symbols-outlined text-[16px]">error</span>

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import { Link, usePage, router } from '@inertiajs/react';
-import { LogOut } from 'lucide-react';
+import { Link, usePage, router, useForm } from '@inertiajs/react';
+import { LogOut, Key, X } from 'lucide-react';
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -11,6 +11,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
   const { props } = usePage<any>();
   const flash = props?.flash || {};
   const [flashDismissed, setFlashDismissed] = useState(false);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
   const authUser = props?.auth?.user;
   const adminName = authUser?.name || 'Platform Administrator';
   const adminRole = authUser?.institution || 'Academic Evaluator';
@@ -115,6 +116,15 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
             <div className="h-6 w-px bg-outline-variant/30 hidden sm:block" />
 
             <button
+              onClick={() => setShowPasswordModal(true)}
+              className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors border border-outline-variant/30 cursor-pointer"
+              title="Change Password"
+            >
+              <Key className="w-4 h-4" />
+              <span className="hidden sm:inline">Password</span>
+            </button>
+
+            <button
               onClick={() => router.post('/logout')}
               className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors border border-red-200/60 cursor-pointer"
               title="Logout"
@@ -125,6 +135,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
           </div>
         </div>
       </header>
+
+      {/* Admin Change Password Modal */}
+      <AdminPasswordModal isOpen={showPasswordModal} onClose={() => setShowPasswordModal(false)} />
 
       {/* Flash Status Banners */}
       {!flashDismissed && (flash?.success || flash?.warning || flash?.error) && (
@@ -161,6 +174,107 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
       <main id="main" className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-8 py-6">
         {children}
       </main>
+    </div>
+  );
+};
+
+const AdminPasswordModal: React.FC<{ isOpen: boolean; onClose: () => void }> = ({ isOpen, onClose }) => {
+  const { data, setData, patch, processing, recentlySuccessful, errors, reset } = useForm({
+    current_password: '',
+    password: '',
+    password_confirmation: '',
+  });
+
+  if (!isOpen) return null;
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    patch('/password', {
+      preserveScroll: true,
+      onSuccess: () => {
+        reset();
+        setTimeout(onClose, 1200);
+      },
+    });
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4">
+      <div className="bg-surface rounded-2xl shadow-xl border border-outline-variant/30 max-w-md w-full p-6 relative">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 text-primary flex items-center justify-center">
+              <Key className="w-4 h-4" />
+            </div>
+            <h3 className="font-headline-sm text-headline-sm font-bold text-on-surface">Change Password</h3>
+          </div>
+          <button onClick={onClose} className="p-1 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <div>
+            <label className="block text-label-md font-semibold text-on-surface mb-1">Current Password</label>
+            <input
+              type="password"
+              value={data.current_password}
+              onChange={(e) => setData('current_password', e.target.value)}
+              className="w-full h-10 px-3 rounded-lg bg-surface-container-low border border-outline-variant/30 text-sm focus:ring-2 focus:ring-primary focus:outline-none"
+              required
+            />
+            {errors.current_password && <p className="text-error text-xs mt-1">{errors.current_password}</p>}
+          </div>
+
+          <div>
+            <label className="block text-label-md font-semibold text-on-surface mb-1">New Password</label>
+            <input
+              type="password"
+              value={data.password}
+              onChange={(e) => setData('password', e.target.value)}
+              className="w-full h-10 px-3 rounded-lg bg-surface-container-low border border-outline-variant/30 text-sm focus:ring-2 focus:ring-primary focus:outline-none"
+              required
+            />
+            <p className="text-[11px] text-on-surface-variant mt-1">Minimum 8 characters with upper, lower, & numbers.</p>
+            {errors.password && <p className="text-error text-xs mt-1">{errors.password}</p>}
+          </div>
+
+          <div>
+            <label className="block text-label-md font-semibold text-on-surface mb-1">Confirm New Password</label>
+            <input
+              type="password"
+              value={data.password_confirmation}
+              onChange={(e) => setData('password_confirmation', e.target.value)}
+              className="w-full h-10 px-3 rounded-lg bg-surface-container-low border border-outline-variant/30 text-sm focus:ring-2 focus:ring-primary focus:outline-none"
+              required
+            />
+            {errors.password_confirmation && <p className="text-error text-xs mt-1">{errors.password_confirmation}</p>}
+          </div>
+
+          <div className="pt-2 flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2 rounded-lg border border-outline-variant/40 text-sm font-medium hover:bg-surface-container cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              disabled={processing}
+              className="px-4 py-2 rounded-lg bg-primary hover:bg-primary-hover text-on-primary text-sm font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
+            >
+              {processing ? 'Updating...' : 'Update Password'}
+            </button>
+          </div>
+
+          {recentlySuccessful && (
+            <div className="p-2.5 rounded-lg bg-primary/10 text-primary text-xs font-semibold flex items-center gap-1.5">
+              <span>Password updated successfully!</span>
+            </div>
+          )}
+        </form>
+      </div>
     </div>
   );
 };

@@ -42,33 +42,6 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({
 
   return (
     <div className="min-h-screen bg-[#F8F9FB] flex flex-col items-center justify-center p-4 antialiased text-gray-900 relative">
-      {/* Top demo switcher bar */}
-      <div className="fixed top-3 right-3 z-50 flex items-center gap-2 bg-slate-900/90 backdrop-blur-md text-white text-xs px-3.5 py-2 rounded-full shadow-lg border border-white/10">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span className="font-medium text-slate-300">Auth Suite:</span>
-        <button
-          onClick={() => nav('sign_in')}
-          className="text-slate-300 hover:text-white"
-        >
-          Sign In
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('password_reset_confirmation')}
-          className="text-slate-300 hover:text-white"
-        >
-          Reset Confirm
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('dashboard')}
-          className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
-        >
-          Enter Student Portal
-          <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </button>
-      </div>
-
       <main className="w-full flex items-center justify-center">
         {/* Reset Password Card */}
         <div
@@ -121,17 +94,14 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({
                 </p>
               </div>
 
-              {/* Demo shortcut to next step */}
-              <button
-                type="button"
-                onClick={() => nav('password_reset_confirmation')}
-                className="w-full py-3 px-4 rounded-lg bg-[#1A7A61] hover:bg-[#14634E] text-white font-medium text-[14px] transition-colors shadow-sm flex items-center justify-center gap-2"
-              >
-                <span>Continue to Set New Password</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-              </button>
-
-              <div className="text-center pt-2">
+              <div className="text-center pt-3 flex flex-col gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => nav('sign_in')}
+                  className="w-full py-3 px-4 rounded-lg bg-[#1A7A61] hover:bg-[#14634E] text-white font-medium text-[14px] transition-colors shadow-sm"
+                >
+                  Return to Sign In
+                </button>
                 <button
                   type="button"
                   onClick={() => setIsSent(false)}

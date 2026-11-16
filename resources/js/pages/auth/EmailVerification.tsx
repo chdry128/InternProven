@@ -1,19 +1,18 @@
-import { navigateTo } from '../../lib/navigation';
 import React, { useState, useEffect } from 'react';
-import { useForm } from '@inertiajs/react';
+import { useForm, router } from '@inertiajs/react';
 
 interface EmailVerificationProps {
   email?: string;
   status?: string;
-  onNavigate?: (path: string) => void;
+  onNavigate?: (path: string, slug?: string) => void;
 }
 
 export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
-  email = 'abhay@example.com',
+  email = '',
   status,
-  onNavigate,
+  onNavigate: _onNavigate,
 }) => {
-  const nav = onNavigate || navigateTo;
+  void _onNavigate;
   const [secondsLeft, setSecondsLeft] = useState(42);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
 
@@ -50,33 +49,6 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
 
   return (
     <div className="min-h-screen bg-[#eef0f6] flex flex-col items-center justify-center p-4 antialiased selection:bg-[#1d745d] selection:text-white relative">
-      {/* Top demo switcher bar */}
-      <div className="fixed top-3 right-3 z-50 flex items-center gap-2 bg-slate-900/90 backdrop-blur-md text-white text-xs px-3.5 py-2 rounded-full shadow-lg border border-white/10">
-        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span className="font-medium text-slate-300">Auth Suite:</span>
-        <button
-          onClick={() => nav('sign_in')}
-          className="text-slate-300 hover:text-white"
-        >
-          Sign In
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('registration')}
-          className="text-slate-300 hover:text-white"
-        >
-          Register
-        </button>
-        <span className="text-slate-600">·</span>
-        <button
-          onClick={() => nav('dashboard')}
-          className="text-emerald-400 hover:text-emerald-300 flex items-center gap-1 font-medium pl-1"
-        >
-          Enter Student Portal
-          <span className="material-symbols-outlined text-[14px]">arrow_forward</span>
-        </button>
-      </div>
-
       <main className="w-full max-w-[490px]" data-purpose="verification-wrapper">
         {/* Center white card container */}
         <div
@@ -158,20 +130,10 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
           {/* Return Navigation */}
           <div className="mt-7 flex flex-col items-center gap-2">
             <button
-              onClick={() => nav('sign_in')}
-              className="inline-block text-sm font-medium text-[#1c735b] hover:text-[#135442] hover:underline focus:outline-none transition-colors"
-              data-purpose="back-to-signin-link"
+              onClick={() => router.post('/logout')}
+              className="inline-block text-sm font-medium text-slate-500 hover:text-slate-800 hover:underline focus:outline-none transition-colors cursor-pointer"
             >
-              Back to sign in
-            </button>
-
-            {/* Quick simulator helper */}
-            <button
-              onClick={() => nav('dashboard')}
-              className="mt-3 text-xs text-slate-400 hover:text-slate-600 underline flex items-center gap-1"
-            >
-              <span className="material-symbols-outlined text-[14px]">verified</span>
-              Simulate link clicked & enter portal
+              Log out
             </button>
           </div>
         </div>

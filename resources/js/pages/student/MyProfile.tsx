@@ -326,8 +326,113 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = ({ user: propUser }) 
             </div>
           </section>
         </form>
+
+        {/* Change Password Card */}
+        <ChangePasswordSection />
       </div>
     </div>
+  );
+};
+
+const ChangePasswordSection: React.FC = () => {
+  const { data, setData, patch, processing, recentlySuccessful, errors, reset } = useForm({
+    current_password: '',
+    password: '',
+    password_confirmation: '',
+  });
+
+  const submitPasswordChange = (e: React.FormEvent) => {
+    e.preventDefault();
+    patch('/password', {
+      preserveScroll: true,
+      onSuccess: () => reset(),
+    });
+  };
+
+  return (
+    <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg transition-all hover:shadow-md">
+      <div className="flex flex-col gap-1 mb-5">
+        <h2 className="font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight">
+          Change password
+        </h2>
+        <p className="font-body-sm text-body-sm text-on-surface-variant">
+          Update your password to keep your account secure.
+        </p>
+      </div>
+
+      <form onSubmit={submitPasswordChange} className="space-y-4 max-w-xl">
+        <div>
+          <label className="block text-label-md text-label-md font-semibold text-on-surface mb-1.5">
+            Current password
+          </label>
+          <input
+            type="password"
+            value={data.current_password}
+            onChange={(e) => setData('current_password', e.target.value)}
+            className="w-full h-11 px-3.5 rounded-lg bg-surface-container-low border border-outline-variant/30 text-on-surface text-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all"
+            required
+            placeholder="••••••••"
+          />
+          {errors.current_password && (
+            <p className="text-error text-xs mt-1.5 font-medium">{errors.current_password}</p>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-label-md text-label-md font-semibold text-on-surface mb-1.5">
+            New password
+          </label>
+          <input
+            type="password"
+            value={data.password}
+            onChange={(e) => setData('password', e.target.value)}
+            className="w-full h-11 px-3.5 rounded-lg bg-surface-container-low border border-outline-variant/30 text-on-surface text-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all"
+            required
+            placeholder="••••••••"
+          />
+          <p className="text-xs text-on-surface-variant mt-1">
+            Minimum 8 characters, with uppercase, lowercase, and numbers.
+          </p>
+          {errors.password && (
+            <p className="text-error text-xs mt-1.5 font-medium">{errors.password}</p>
+          )}
+        </div>
+
+        <div>
+          <label className="block text-label-md text-label-md font-semibold text-on-surface mb-1.5">
+            Confirm new password
+          </label>
+          <input
+            type="password"
+            value={data.password_confirmation}
+            onChange={(e) => setData('password_confirmation', e.target.value)}
+            className="w-full h-11 px-3.5 rounded-lg bg-surface-container-low border border-outline-variant/30 text-on-surface text-sm focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary focus:outline-none transition-all"
+            required
+            placeholder="••••••••"
+          />
+          {errors.password_confirmation && (
+            <p className="text-error text-xs mt-1.5 font-medium">{errors.password_confirmation}</p>
+          )}
+        </div>
+
+        <div className="pt-2">
+          <button
+            type="submit"
+            disabled={processing}
+            className="h-11 px-6 rounded-lg bg-primary hover:bg-primary-hover text-on-primary font-label-lg text-label-lg font-semibold shadow-sm transition-all active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+          >
+            {processing ? 'Updating...' : 'Update Password'}
+          </button>
+
+          {recentlySuccessful && (
+            <div className="mt-3 p-2.5 rounded-lg bg-primary/10 text-primary font-label-md text-label-md flex items-center gap-2 font-semibold">
+              <span className="material-symbols-outlined text-[18px]">task_alt</span>
+              <span>Password updated successfully!</span>
+            </div>
+          )}
+        </div>
+      </form>
+    </section>
   );
 };
 
