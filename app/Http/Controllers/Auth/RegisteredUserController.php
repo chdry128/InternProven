@@ -53,7 +53,11 @@ class RegisteredUserController extends Controller
             'linkedin_url' => $request->linkedin_url,
         ]);
 
-        event(new Registered($user));
+        try {
+            event(new Registered($user));
+        } catch (\Throwable $e) {
+            \Illuminate\Support\Facades\Log::error('Registration verification email failed: ' . $e->getMessage());
+        }
 
         Auth::login($user);
         $request->session()->regenerate();

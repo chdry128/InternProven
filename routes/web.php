@@ -66,24 +66,20 @@ Route::middleware('public')->group(function () {
 });
 
 // Guest Authentication routes
-// Login routes — 5 attempts per minute
-Route::middleware(['public', 'guest', 'throttle:5,1'])->group(function () {
+Route::middleware(['public', 'guest'])->group(function () {
+    // Login routes — 5 POST attempts per minute
     Route::get('/login', [AuthenticatedSessionController::class, 'create'])->name('login');
-    Route::post('/login', [AuthenticatedSessionController::class, 'store']);
-});
+    Route::post('/login', [AuthenticatedSessionController::class, 'store'])->middleware('throttle:5,1');
 
-// Registration routes — 3 attempts per minute
-Route::middleware(['public', 'guest', 'throttle:3,1'])->group(function () {
+    // Registration routes — 10 POST attempts per minute (GET form unlimited)
     Route::get('/register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('/register', [RegisteredUserController::class, 'store']);
-});
+    Route::post('/register', [RegisteredUserController::class, 'store'])->middleware('throttle:10,1');
 
-// Password reset routes — 3 attempts per minute
-Route::middleware(['public', 'guest', 'throttle:3,1'])->group(function () {
+    // Password reset routes — 5 POST attempts per minute
     Route::get('/forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');
-    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email');
+    Route::post('/forgot-password', [PasswordResetLinkController::class, 'store'])->name('password.email')->middleware('throttle:5,1');
     Route::get('/reset-password/{token?}', [NewPasswordController::class, 'create'])->name('password.reset');
-    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store');
+    Route::post('/reset-password', [NewPasswordController::class, 'store'])->name('password.store')->middleware('throttle:5,1');
 });
 
 // Public Verification Endpoint (Accessible with or without active session)

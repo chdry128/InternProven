@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useForm, router } from '@inertiajs/react';
+import { useForm, router, usePage } from '@inertiajs/react';
 
 interface EmailVerificationProps {
   email?: string;
@@ -13,6 +13,8 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
   onNavigate: _onNavigate,
 }) => {
   void _onNavigate;
+  const pageProps = usePage<any>().props;
+  const flashError = pageProps?.flash?.error;
   const [secondsLeft, setSecondsLeft] = useState(42);
   const [resendStatus, setResendStatus] = useState<string | null>(null);
 
@@ -86,6 +88,13 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
           </p>
 
           {/* Server flash status */}
+          {flashError && (
+            <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-800 text-xs font-medium flex items-center justify-center gap-2">
+              <span className="material-symbols-outlined text-[16px]">error</span>
+              {flashError}
+            </div>
+          )}
+
           {status === 'verification-link-sent' && (
             <div className="mb-4 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center justify-center gap-2">
               <span className="material-symbols-outlined text-[16px]">check_circle</span>
