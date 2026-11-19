@@ -107,7 +107,7 @@ return [
     */
 
     'from' => [
-        'address' => env('MAIL_FROM_ADDRESS', 'onboarding@resend.dev'),
+        'address' => env('MAIL_FROM_ADDRESS', 'noreply@internproven.in'),
         'name' => env('MAIL_FROM_NAME', 'Pathway'),
     ],
 
