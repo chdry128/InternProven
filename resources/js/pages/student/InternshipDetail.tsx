@@ -53,11 +53,15 @@ export interface InternshipDetailPageProps {
   currency?: string;
   isFree?: boolean;
   studentPayment?: {
-    reference: string;
+    id?: number | string;
+    reference?: string;
+    paymentReference?: string;
+    payment_reference?: string;
     status: 'pending' | 'under_review' | 'approved' | 'rejected';
     amount: number;
     currency: string;
     transactionId?: string | null;
+    submittedAt?: string | null;
     adminNote?: string | null;
   } | null;
   seo?: {
@@ -101,6 +105,9 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
   const currency = propCurrency || program?.currency || 'NPR';
   const isFree = propIsFree !== undefined ? propIsFree : enrollmentFee <= 0;
 
+  // Resolve payment reference safely across snake_case and camelCase
+  const paymentRef = studentPayment?.paymentReference || studentPayment?.reference || studentPayment?.payment_reference || '';
+
   // Use full tasks if enrolled, otherwise safe task titles
   const effectiveTasks: TaskItem[] =
     userState === 'student_enrolled' && propTasks && propTasks.length > 0
@@ -119,8 +126,8 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
       router.visit('/register');
       return;
     }
-    if (studentPayment && studentPayment.status !== 'approved') {
-      router.visit(`/payments/checkout/${studentPayment.reference}`);
+    if (studentPayment && studentPayment.status !== 'approved' && paymentRef) {
+      router.visit(`/payments/checkout/${paymentRef}`);
       return;
     }
     if (program?.id) {
@@ -305,7 +312,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
             ) : userState === 'student_not_enrolled' ? (
               studentPayment && studentPayment.status === 'under_review' ? (
                 <Link
-                  href={`/payments/checkout/${studentPayment.reference}`}
+                  href={paymentRef ? `/payments/checkout/${paymentRef}` : '#'}
                   className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
                 >
                   <Clock className="w-4 h-4" />
@@ -313,7 +320,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
                 </Link>
               ) : studentPayment && studentPayment.status === 'rejected' ? (
                 <Link
-                  href={`/payments/checkout/${studentPayment.reference}`}
+                  href={paymentRef ? `/payments/checkout/${paymentRef}` : '#'}
                   className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
                 >
                   <AlertCircle className="w-4 h-4" />
@@ -321,7 +328,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
                 </Link>
               ) : studentPayment && studentPayment.status === 'pending' ? (
                 <Link
-                  href={`/payments/checkout/${studentPayment.reference}`}
+                  href={paymentRef ? `/payments/checkout/${paymentRef}` : '#'}
                   className="px-7 py-3.5 text-sm sm:text-base font-bold text-white bg-amber-600 hover:bg-amber-700 rounded-xl shadow-xs transition-all flex items-center justify-center gap-2"
                 >
                   <Clock className="w-4 h-4" />
@@ -605,9 +612,9 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
                       : `Complete the one-time enrollment fee of ${currency} ${enrollmentFee.toLocaleString()} via QR payment to unlock this internship.`}
                   </p>
                 </div>
-                {studentPayment && studentPayment.status !== 'approved' ? (
+                {studentPayment && studentPayment.status !== 'approved' && paymentRef ? (
                   <Link
-                    href={`/payments/checkout/${studentPayment.reference}`}
+                    href={`/payments/checkout/${paymentRef}`}
                     className="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#187A63] text-white text-xs sm:text-sm font-bold hover:bg-[#13614F] transition-all shadow-xs"
                   >
                     <span>
@@ -719,7 +726,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
               ) : userState === 'student_not_enrolled' ? (
                 studentPayment && studentPayment.status === 'under_review' ? (
                   <Link
-                    href={`/payments/checkout/${studentPayment.reference}`}
+                    href={paymentRef ? `/payments/checkout/${paymentRef}` : '#'}
                     className="w-full py-3.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all text-center"
                   >
                     <Clock className="w-4 h-4" />
@@ -727,7 +734,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
                   </Link>
                 ) : studentPayment && studentPayment.status === 'rejected' ? (
                   <Link
-                    href={`/payments/checkout/${studentPayment.reference}`}
+                    href={paymentRef ? `/payments/checkout/${paymentRef}` : '#'}
                     className="w-full py-3.5 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all text-center"
                   >
                     <AlertCircle className="w-4 h-4" />
@@ -735,7 +742,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
                   </Link>
                 ) : studentPayment && studentPayment.status === 'pending' ? (
                   <Link
-                    href={`/payments/checkout/${studentPayment.reference}`}
+                    href={paymentRef ? `/payments/checkout/${paymentRef}` : '#'}
                     className="w-full py-3.5 px-4 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold flex items-center justify-center gap-2 shadow-xs transition-all text-center"
                   >
                     <Clock className="w-4 h-4" />

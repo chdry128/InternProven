@@ -315,6 +315,8 @@ class InternshipController extends Controller
             'studentPayment' => $studentPayment ? [
                 'id' => $studentPayment->id,
                 'paymentReference' => $studentPayment->payment_reference,
+                'reference' => $studentPayment->payment_reference,
+                'payment_reference' => $studentPayment->payment_reference,
                 'status' => $studentPayment->status,
                 'amount' => (float) $studentPayment->amount,
                 'currency' => $studentPayment->currency,

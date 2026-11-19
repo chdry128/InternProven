@@ -6,6 +6,8 @@ interface Props {
   payment: {
     id: number;
     paymentReference: string;
+    reference?: string;
+    payment_reference?: string;
     amount: number;
     currency: string;
     status: 'pending' | 'under_review' | 'approved' | 'rejected';
@@ -37,6 +39,7 @@ interface Props {
 
 export default function PaymentCheckout({ payment, internship, settings }: Props) {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const paymentRef = payment.paymentReference || payment.reference || payment.payment_reference || '';
 
   const { data, setData, post, processing, errors } = useForm<{
     transaction_id: string;
@@ -61,7 +64,7 @@ export default function PaymentCheckout({ payment, internship, settings }: Props
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    post(`/payments/checkout/${payment.paymentReference}`, {
+    post(`/payments/checkout/${paymentRef}`, {
       forceFormData: true,
       preserveScroll: true,
     });
@@ -116,7 +119,7 @@ export default function PaymentCheckout({ payment, internship, settings }: Props
           </Link>
           <div className="flex items-center gap-2">
             <span className="text-xs font-mono bg-slate-100 text-slate-700 px-2.5 py-1 rounded-md border border-slate-200">
-              Ref: {payment.paymentReference}
+              Ref: {paymentRef}
             </span>
             {getStatusBadge()}
           </div>
@@ -436,7 +439,7 @@ export default function PaymentCheckout({ payment, internship, settings }: Props
                         <span>Current uploaded receipt on file</span>
                       </div>
                       <a
-                        href={`/payments/${payment.paymentReference}/screenshot`}
+                        href={`/payments/${paymentRef}/screenshot`}
                         target="_blank"
                         rel="noreferrer"
                         className="text-emerald-700 hover:text-emerald-800 font-semibold inline-flex items-center gap-1"

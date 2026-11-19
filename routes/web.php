@@ -138,6 +138,7 @@ Route::middleware(['student', 'verified'])->group(function () {
 
     // Payments & QR Checkout
     Route::get('/payments', [PaymentCheckoutController::class, 'history'])->name('payments.history');
+    Route::get('/payments/checkout', [PaymentCheckoutController::class, 'latestCheckout'])->name('payments.checkout.latest');
     Route::get('/payments/checkout/{paymentReference}', [PaymentCheckoutController::class, 'checkout'])->name('payments.checkout');
     Route::post('/payments/checkout/{paymentReference}', [PaymentCheckoutController::class, 'submit'])->middleware('throttle:10,1')->name('payments.submit');
     Route::get('/payments/{paymentReference}/screenshot', [PaymentCheckoutController::class, 'downloadScreenshot'])->name('payments.screenshot');

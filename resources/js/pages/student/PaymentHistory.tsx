@@ -4,6 +4,8 @@ import { StudentLayout } from '../../layouts/student-layout';
 interface PaymentItem {
   id: number;
   paymentReference: string;
+  reference?: string;
+  payment_reference?: string;
   internshipTitle: string;
   internshipSlug?: string;
   amount: number;
@@ -196,7 +198,7 @@ export default function PaymentHistory({ payments }: Props) {
                     <div>
                       {p.hasScreenshot && (
                         <a
-                          href={`/payments/${p.paymentReference}/screenshot`}
+                          href={`/payments/${p.paymentReference || p.reference || p.payment_reference}/screenshot`}
                           target="_blank"
                           rel="noreferrer"
                           className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 hover:text-emerald-800"
@@ -217,7 +219,7 @@ export default function PaymentHistory({ payments }: Props) {
                         </Link>
                       ) : (
                         <Link
-                          href={`/payments/checkout/${p.paymentReference}`}
+                          href={`/payments/checkout/${p.paymentReference || p.reference || p.payment_reference}`}
                           className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold text-white bg-emerald-700 hover:bg-emerald-800 transition-colors shadow-xs"
                         >
                           <span className="material-symbols-outlined text-[16px]">

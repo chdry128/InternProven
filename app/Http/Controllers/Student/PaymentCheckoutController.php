@@ -20,11 +20,43 @@ class PaymentCheckoutController extends Controller
     ) {}
 
     /**
+     * Resolve latest active payment checkout for student if accessed without reference.
+     */
+    public function latestCheckout(Request $request): RedirectResponse
+    {
+        $user = $request->user();
+        $latestPayment = Payment::where('user_id', $user->id)
+            ->whereIn('status', [Payment::STATUS_PENDING, Payment::STATUS_UNDER_REVIEW, Payment::STATUS_REJECTED])
+            ->latest()
+            ->first();
+
+        if ($latestPayment) {
+            return redirect()->route('payments.checkout', $latestPayment->payment_reference);
+        }
+
+        return redirect()->route('explore')->with('info', 'Please select an internship to enroll.');
+    }
+
+    /**
      * Display the QR payment checkout and submission screen for a student.
      */
     public function checkout(Request $request, string $paymentReference): Response|RedirectResponse
     {
         $user = $request->user();
+
+        // Gracefully recover if student hits /payments/checkout/undefined or empty reference
+        if ($paymentReference === 'undefined' || empty(trim($paymentReference))) {
+            $latestPayment = Payment::where('user_id', $user->id)
+                ->whereIn('status', [Payment::STATUS_PENDING, Payment::STATUS_UNDER_REVIEW, Payment::STATUS_REJECTED])
+                ->latest()
+                ->first();
+
+            if ($latestPayment) {
+                return redirect()->route('payments.checkout', $latestPayment->payment_reference);
+            }
+
+            return redirect()->route('explore')->with('info', 'Please select an internship to enroll.');
+        }
 
         $payment = Payment::with('internship')
             ->where('payment_reference', $paymentReference)
@@ -47,6 +79,8 @@ class PaymentCheckoutController extends Controller
             'payment' => [
                 'id' => $payment->id,
                 'paymentReference' => $payment->payment_reference,
+                'reference' => $payment->payment_reference,
+                'payment_reference' => $payment->payment_reference,
                 'amount' => (float) $payment->amount,
                 'currency' => $payment->currency,
                 'status' => $payment->status,
@@ -125,6 +159,8 @@ class PaymentCheckoutController extends Controller
                 return [
                     'id' => $p->id,
                     'paymentReference' => $p->payment_reference,
+                    'reference' => $p->payment_reference,
+                    'payment_reference' => $p->payment_reference,
                     'internshipTitle' => $p->internship?->title ?? 'Internship Program',
                     'internshipSlug' => $p->internship?->slug,
                     'amount' => (float) $p->amount,
