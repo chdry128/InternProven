@@ -15,6 +15,7 @@ use App\Services\ResumeAutoFillService;
 use App\Services\ResumePdfService;
 use App\Services\PaymentService;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -46,6 +47,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        if ($this->app->environment('production') || str_starts_with((string) config('app.url'), 'https://')) {
+            URL::forceScheme('https');
+        }
+
         Gate::policy(Resume::class, ResumePolicy::class);
         Gate::policy(Submission::class, SubmissionPolicy::class);
         Gate::policy(Notification::class, NotificationPolicy::class);

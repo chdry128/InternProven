@@ -8,6 +8,7 @@ use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class VerifyEmailController extends Controller
 {
@@ -26,7 +27,20 @@ class VerifyEmailController extends Controller
             throw new AuthorizationException('Invalid verification hash.');
         }
 
-        if (! $request->hasValidSignature()) {
+        $isValid = $request->hasValidSignature();
+        if (! $isValid && ! $request->isSecure()) {
+            $httpsRequest = Request::create(
+                preg_replace('/^http:/i', 'https:', $request->fullUrl()),
+                $request->method(),
+                [],
+                $request->cookies->all(),
+                [],
+                $request->server->all()
+            );
+            $isValid = $httpsRequest->hasValidSignature();
+        }
+
+        if (! $isValid) {
             abort(403, 'Invalid or expired verification link.');
         }
 
@@ -35,10 +49,12 @@ class VerifyEmailController extends Controller
             event(new Verified($user));
         }
 
-        if ($request->user()) {
-            return redirect()->intended(route('dashboard', absolute: false) . '?verified=1');
+        // Auto-authenticate verified user into their session so they immediately access dashboard
+        if (! Auth::check() || Auth::id() !== $user->id) {
+            Auth::login($user);
+            $request->session()->regenerate();
         }
 
-        return redirect()->route('login')->with('status', 'Email verified successfully! You may now sign in.');
+        return redirect()->route('dashboard', ['verified' => 1]);
     }
 }

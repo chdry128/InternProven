@@ -40,6 +40,13 @@ class AuthenticatedSessionController extends Controller
                 return redirect()->intended(route('admin.programs.index'));
             }
 
+            // Prevent redirecting verified users back to verification prompt if intended url was verify-email
+            $intended = $request->session()->get('url.intended');
+            if ($user->hasVerifiedEmail() && $intended && str_contains($intended, 'verify-email')) {
+                $request->session()->forget('url.intended');
+                return redirect()->route('dashboard');
+            }
+
             return redirect()->intended(route('dashboard'));
         }
 

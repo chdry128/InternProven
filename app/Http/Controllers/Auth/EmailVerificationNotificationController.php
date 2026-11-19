@@ -13,12 +13,18 @@ class EmailVerificationNotificationController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
-        if ($request->user()->hasVerifiedEmail()) {
-            return redirect()->intended(route('dashboard', absolute: false));
+        $user = $request->user();
+
+        if (! $user) {
+            return redirect()->route('login')->with('error', 'Your session expired. Please log in to request a verification email.');
+        }
+
+        if ($user->hasVerifiedEmail()) {
+            return redirect()->route('dashboard')->with('status', 'Your email is already verified.');
         }
 
         try {
-            $request->user()->sendEmailVerificationNotification();
+            $user->sendEmailVerificationNotification();
         } catch (\Throwable $e) {
             \Illuminate\Support\Facades\Log::error('Failed resending verification email: ' . $e->getMessage());
             return back()->with('error', 'Unable to send email: ' . $e->getMessage());
