@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, usePage, router, useForm } from '@inertiajs/react';
 import { LogOut, Key, X } from 'lucide-react';
+import { BrandLogo } from '../components/branding/BrandLogo';
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -46,18 +47,8 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           {/* Brand & Admin Badge */}
           <div className="flex items-center gap-3">
-            <Link href="/admin/programs" className="flex items-center gap-2 group">
-              <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold shadow-xs group-hover:scale-105 transition-transform">
-                <span className="material-symbols-outlined text-[20px]">school</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-headline-sm text-headline-sm font-bold text-on-surface leading-tight tracking-tight">
-                  Pathway
-                </span>
-                <span className="text-[10px] font-semibold text-primary uppercase tracking-wider -mt-0.5">
-                  Admin Console
-                </span>
-              </div>
+            <Link href="/admin/programs" className="flex items-center group">
+              <BrandLogo variant="horizontal" size="sm" adminBadge={true} showTagline={false} />
             </Link>
 
             <span className="hidden sm:inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold tracking-wide">

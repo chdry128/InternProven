@@ -28,17 +28,17 @@ function getInitials(name: string): string {
 
 function formatDisplayUrl(verificationUrl: string, slug: string): string {
   if (!verificationUrl) {
-    return `pathway.com.np/student/${slug}`;
+    return `internproven.in/student/${slug}`;
   }
   // Try to clean up local hostnames for a professional card appearance
   try {
     const urlObj = new URL(verificationUrl);
     if (urlObj.hostname === 'localhost' || urlObj.hostname === '127.0.0.1') {
-      return `pathway.com.np/student/${slug}`;
+      return `internproven.in/student/${slug}`;
     }
     return `${urlObj.host}/student/${slug}`;
   } catch {
-    return `pathway.com.np/student/${slug}`;
+    return `internproven.in/student/${slug}`;
   }
 }
 
@@ -107,20 +107,20 @@ export function SkillCard({ passport, format }: SkillCardProps) {
       />
 
       {/* ─────────────────────────────────────────────────────────────
-          1. CARD HEADER: Pathway Logo (Left) + Verified Badge (Right)
+          1. CARD HEADER: InternProven Logo (Left) + Verified Badge (Right)
          ───────────────────────────────────────────────────────────── */}
       <div className="relative z-10 flex items-center justify-between">
-        {/* Pathway Brand Mark */}
+        {/* InternProven Brand Mark */}
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#187A63] to-[#13614F] flex items-center justify-center shadow-lg shadow-[#187A63]/30 border border-emerald-400/30">
             <GraduationCap className="w-8 h-8 text-white" />
           </div>
           <div className="flex flex-col">
             <span className="font-extrabold text-2xl tracking-wider text-white leading-tight uppercase font-mono">
-              PATHWAY
+              INTERNPROVEN
             </span>
             <span className="text-xs font-bold text-emerald-400 tracking-widest uppercase">
-              Practical Internship Platform
+              Real Experience. Verified Skills.
             </span>
           </div>
         </div>
@@ -166,7 +166,7 @@ export function SkillCard({ passport, format }: SkillCardProps) {
               </h1>
               <div className="h-1 w-20 bg-emerald-400 rounded-full my-2.5" />
               <p className="text-slate-300 text-lg line-clamp-2 leading-relaxed">
-                {passport.bio || 'Verified Pathway Scholar · Hands-on Practical Experience'}
+                {passport.bio || 'Verified InternProven Scholar · Hands-on Practical Experience'}
               </p>
             </div>
           </div>
@@ -282,7 +282,7 @@ export function SkillCard({ passport, format }: SkillCardProps) {
                   {passport.display_name}
                 </h1>
                 <p className="text-slate-300 text-sm line-clamp-1 mt-1">
-                  {passport.bio || 'Verified Pathway Scholar · Practical Internship Experience'}
+                  {passport.bio || 'Verified InternProven Scholar · Practical Internship Experience'}
                 </p>
               </div>
             </div>
@@ -341,8 +341,8 @@ export function SkillCard({ passport, format }: SkillCardProps) {
           3. CARD FOOTER: Thin divider + Platform Attribution
          ───────────────────────────────────────────────────────────── */}
       <div className="relative z-10 pt-4 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
-        <span>Issued by Pathway · Practical internships for Nepali students</span>
-        <span className="font-mono text-slate-400">pathway.com.np</span>
+        <span>Issued by InternProven · Real Experience. Verified Skills.</span>
+        <span className="font-mono text-slate-400">internproven.in</span>
       </div>
     </div>
   );

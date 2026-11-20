@@ -27,8 +27,8 @@ class CertificateService
             return $existing;
         }
 
-        // Generate unique credential ID (e.g. PW-2026-B8F2A1C9)
-        $credentialId = 'PW-2026-' . strtoupper(Str::random(8));
+        // Generate unique credential ID (e.g. IP-2026-B8F2A1C9)
+        $credentialId = 'IP-2026-' . strtoupper(Str::random(8));
 
         // Generate unique certificate ID
         $certId = 'cert_' . strtolower(Str::random(10));

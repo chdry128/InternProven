@@ -87,7 +87,7 @@ class ResumeController extends Controller
 
         return redirect()
             ->route('resume.edit', $resume->id)
-            ->with('success', 'Resume created. Auto-filled with your Pathway data — edit any field to make it yours.');
+            ->with('success', 'Resume created. Auto-filled with your InternProven data — edit any field to make it yours.');
     }
 
     /**
@@ -241,7 +241,7 @@ class ResumeController extends Controller
         return response()->json([
             'success' => true,
             'resume' => $resume->fresh(),
-            'message' => 'Resume re-filled from your Pathway data. All manual edits were overwritten.',
+            'message' => 'Resume re-filled from your InternProven data. All manual edits were overwritten.',
         ]);
     }
 

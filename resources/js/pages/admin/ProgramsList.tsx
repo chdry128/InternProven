@@ -61,7 +61,7 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
     weekly_effort: '6-8 hrs/week',
     instructor_name: 'Dr. Aruna Shakya',
     instructor_title: 'Platform Academic Lead',
-    instructor_organization: 'Pathway Academic Network',
+    instructor_organization: 'InternProven Academic Network',
   });
 
   const handleCreateProgram = (e: React.FormEvent) => {

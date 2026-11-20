@@ -27,7 +27,7 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = ({ user: propUser }) 
   const currentUser: UserProfileData = propUser || pageProps?.user || pageProps?.auth?.user || {
     id: '1',
     name: 'Student',
-    email: 'student@pathway.edu.np',
+    email: 'student@internproven.in',
     institution: 'Tribhuvan University',
     degree: 'Student Intern',
     location: 'Kathmandu, Nepal',

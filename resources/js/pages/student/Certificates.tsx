@@ -119,7 +119,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
 
               <div className="flex items-center gap-2 text-evergreen font-label-md text-label-md bg-evergreen/10 px-4 py-2 rounded-full font-semibold">
                 <span className="material-symbols-outlined text-[18px]">verified_user</span>
-                <span>Verified by Pathway Academic Registry</span>
+                <span>Verified by InternProven Academic Registry</span>
               </div>
             </>
           ) : (
@@ -182,7 +182,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
                     <span className="material-symbols-outlined text-[28px]">verified_user</span>
                   </div>
                   <span className="font-label-sm text-label-sm tracking-widest uppercase text-on-surface-variant font-semibold">
-                    Pathway · Student Portal
+                    InternProven · Student Portal
                   </span>
                   <h2 className="font-headline-lg text-headline-lg text-on-surface mt-1 tracking-tight font-extrabold">
                     Certificate of Completion
@@ -224,7 +224,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
                     </div>
                   </div>
                   <p className="font-label-sm text-label-sm text-outline mt-3">
-                    Official credential verified by Pathway Nepal Academic Partner Network.
+                    Official credential verified by InternProven Academic Partner Network.
                   </p>
                 </div>
               </div>
@@ -415,7 +415,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
               policy
             </span>
             <p className="font-body-sm text-body-sm text-on-surface-variant">
-              Credentials reflect verified completion of practical requirements within the Pathway Student Portal platform.
+              Credentials reflect verified completion of practical requirements within the InternProven Student Portal platform.
             </p>
           </div>
         </div>

@@ -95,7 +95,7 @@ export const SlugEditor: React.FC<SlugEditorProps> = ({
       <div className="flex flex-col gap-1.5">
         <div className="flex items-stretch rounded-xl border border-slate-300 overflow-hidden focus-within:ring-2 focus-within:ring-[#187A63] focus-within:border-transparent bg-slate-50 transition-all">
           <span className="inline-flex items-center px-3 text-xs sm:text-sm text-slate-500 font-mono bg-slate-100/90 border-r border-slate-300 select-none">
-            pathway.com.np/student/
+            internproven.in/student/
           </span>
 
           <input

@@ -23,7 +23,7 @@ export const CertificationsEditor: React.FC<CertificationsEditorProps> = ({
     const newEntry: CertificationEntry = {
       id: generateEntryId(),
       name: '',
-      issuer: 'Pathway',
+      issuer: 'InternProven',
       date: '',
       credential_id: '',
       url: '',
@@ -65,7 +65,7 @@ export const CertificationsEditor: React.FC<CertificationsEditorProps> = ({
           <Award className="w-8 h-8 text-slate-400 mx-auto mb-2" />
           <p className="text-sm font-semibold text-slate-700">No certificates added yet.</p>
           <p className="text-xs text-slate-500 mt-0.5 mb-4">
-            Earn Pathway certificates or add external industry credentials.
+            Earn InternProven certificates or add external industry credentials.
           </p>
           <button
             type="button"
@@ -161,7 +161,7 @@ export const CertificationsEditor: React.FC<CertificationsEditorProps> = ({
                     value={entry.issuer}
                     maxLength={200}
                     onChange={(e) => handleUpdate(entry.id, { issuer: e.target.value })}
-                    placeholder="e.g. Pathway / AWS / Coursera"
+                    placeholder="e.g. InternProven / AWS / Coursera"
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#187A63] focus:border-[#187A63]"
                   />
                 </div>
@@ -208,7 +208,7 @@ export const CertificationsEditor: React.FC<CertificationsEditorProps> = ({
                     value={entry.url || ''}
                     maxLength={255}
                     onChange={(e) => handleUpdate(entry.id, { url: e.target.value })}
-                    placeholder="https://pathway.edu.np/verify/PW-2026-WEB-12345"
+                    placeholder="https://internproven.in/verify/IP-2026-WEB-12345"
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#187A63] focus:border-[#187A63]"
                   />
                 </div>

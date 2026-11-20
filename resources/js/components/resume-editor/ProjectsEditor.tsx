@@ -90,7 +90,7 @@ export const ProjectsEditor: React.FC<ProjectsEditorProps> = ({ entries, onChang
           <FolderGit2 className="w-8 h-8 text-slate-400 mx-auto mb-2" />
           <p className="text-sm font-semibold text-slate-700">No projects added yet.</p>
           <p className="text-xs text-slate-500 mt-0.5 mb-4">
-            Showcase real-world implementations, open-source work, or Pathway task projects.
+            Showcase real-world implementations, open-source work, or InternProven task projects.
           </p>
           <button
             type="button"

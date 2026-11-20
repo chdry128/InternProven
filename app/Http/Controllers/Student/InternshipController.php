@@ -286,7 +286,7 @@ class InternshipController extends Controller
         $seoDesc = $programModel->short_description ?? Str::limit(strip_tags($programModel->description), 160);
         $seoUrl = route('internships.show', $programModel->slug);
         $seo = [
-            'title' => $programModel->title . ' — Pathway Internship',
+            'title' => $programModel->title . ' — InternProven Internship',
             'description' => $seoDesc,
             'canonical' => $seoUrl,
             'ogTitle' => $programModel->title,

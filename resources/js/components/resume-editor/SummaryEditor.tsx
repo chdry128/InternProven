@@ -35,7 +35,7 @@ export const SummaryEditor: React.FC<SummaryEditorProps> = ({ summary, onChange 
         maxLength={2000}
         value={current}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="A 2-3 sentence overview of your background, core strengths, and what you aim to achieve. E.g., Dynamic Full-Stack Developer with hands-on experience in building scalable Laravel and React applications through Pathway practical internships..."
+        placeholder="A 2-3 sentence overview of your background, core strengths, and what you aim to achieve. E.g., Dynamic Full-Stack Developer with hands-on experience in building scalable Laravel and React applications through InternProven practical internships..."
         className={`w-full p-3.5 rounded-xl border text-sm leading-relaxed transition-all focus:outline-hidden focus:ring-2 focus:ring-[#187A63] ${
           isOverLimit
             ? 'border-rose-400 bg-rose-50/20 text-rose-900 focus:ring-rose-500'

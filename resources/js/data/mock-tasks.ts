@@ -18,7 +18,7 @@ export const mockTasks: InternshipTask[] = [
     submissionType: 'github_url',
     submissionConfig: {
       type: 'github_url',
-      repositoryNamePrompt: 'https://github.com/your-username/pathway-landing-page',
+      repositoryNamePrompt: 'https://github.com/your-username/internproven-landing-page',
       branchName: 'main',
       requiredFilesNotice: 'Ensure index.html, style.css or tailwind config, and README.md are at the repository root.',
     },
@@ -157,7 +157,7 @@ export const mockTasks: InternshipTask[] = [
     submissionConfig: {
       type: 'code',
       language: 'python',
-      starterCode: `# Pathway AI & Data Science Internship
+      starterCode: `# InternProven AI & Data Science Internship
 # Task 1: Data Cleaning & Exploratory Analysis
 
 import pandas as pd

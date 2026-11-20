@@ -1,6 +1,7 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
-import { useForm } from '@inertiajs/react';
+import { useForm, Head } from '@inertiajs/react';
+import { BrandLogo } from '../../components/branding/BrandLogo';
 
 interface SignInProps {
   status?: string;
@@ -25,40 +26,26 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
   };
 
   return (
-    <main className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F9FA] text-slate-800 antialiased selection:bg-[#1B6B50] selection:text-white">
+    <main className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F9FA] text-slate-800 antialiased selection:bg-[#187A63] selection:text-white">
+      <Head title="Sign In — InternProven" />
 
       {/* Left Brand Panel */}
       <section
-        className="w-full lg:w-[46%] bg-[#0F2942] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-20 min-h-[480px] lg:min-h-screen"
+        className="w-full lg:w-[46%] bg-[#142B4A] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-20 min-h-[480px] lg:min-h-screen"
         data-purpose="brand-hero-panel"
       >
         {/* Top Brand Header */}
         <header className="flex items-center space-x-3.5" data-purpose="brand-identity">
-          {/* Logo Icon Container */}
-          <div
-            aria-hidden="true"
-            className="w-11 h-11 bg-white/10 rounded-xl flex items-end justify-center gap-[3px] p-2.5 backdrop-blur-sm ring-1 ring-white/10"
-          >
-            <span className="w-1.5 h-3.5 bg-white/80 rounded-full"></span>
-            <span className="w-1.5 h-6 bg-white rounded-full"></span>
-            <span className="w-1.5 h-4 bg-white/80 rounded-full"></span>
-          </div>
-          {/* Logo Text */}
-          <div className="flex flex-col">
-            <span className="font-bold text-lg leading-tight tracking-tight text-white">Pathway</span>
-            <span className="text-[11px] font-semibold tracking-wider text-slate-300 uppercase">
-              STUDENT PORTAL
-            </span>
-          </div>
+          <BrandLogo variant="white" size="lg" taglineText="Student Portal" />
         </header>
 
         {/* Center Hero Message & Category Tags */}
         <div className="my-auto py-12 lg:py-0 max-w-xl" data-purpose="brand-statement">
           <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.2]">
-            Practical internships for students across Nepal.
+            Real experience. Verified skills.
           </h1>
           <p className="mt-4 text-slate-300 text-base sm:text-lg font-normal leading-relaxed">
-            Structured assignments, real feedback, verifiable certificates.
+            Practical internships with real-world milestone assignments, evaluator feedback, and verified credentials.
           </p>
           {/* Topic Badges/Pills */}
           <div className="mt-8 flex flex-wrap gap-2.5" data-purpose="domain-tags">
@@ -79,7 +66,7 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
 
         {/* Bottom Copyright Details */}
         <footer className="text-xs sm:text-sm text-slate-400 font-normal pt-6" data-purpose="footer-copyright">
-          © 2026 Pathway · Kathmandu, Nepal
+          © 2026 InternProven · Real Experience. Verified Skills.
         </footer>
       </section>
 

@@ -11,7 +11,7 @@ export const PassportFooter: React.FC = () => {
 
       <div className="max-w-md">
         <h3 className="text-base font-bold text-[#142B4A]">
-          Verified by Pathway Platform
+          Verified by InternProven Platform
         </h3>
         <p className="text-xs text-slate-500 mt-1 leading-relaxed">
           This Skill Passport serves as an official verifiable record of completed industry-standard practical milestones and earned competencies.
@@ -23,7 +23,7 @@ export const PassportFooter: React.FC = () => {
           href="/"
           className="text-slate-600 hover:text-[#142B4A] transition-colors"
         >
-          Pathway Homepage
+          InternProven Homepage
         </Link>
         <span className="text-slate-300">•</span>
         <Link

@@ -6,13 +6,13 @@ export default function ResumeLockedPage() {
     { number: '1', title: 'Enroll in any internship', desc: 'Choose from software, marketing, finance, or data tracks.' },
     { number: '2', title: 'Complete your first task', desc: 'Submit real deliverables reviewed against industry rubrics.' },
     { number: '3', title: 'Unlock the Resume Builder', desc: 'Instant access to ATS-friendly resume generation.' },
-    { number: '4', title: 'Auto-fill from your Pathway data', desc: 'Verified credentials, tech stack, and projects populate automatically.' },
+    { number: '4', title: 'Auto-fill from your InternProven data', desc: 'Verified credentials, tech stack, and projects populate automatically.' },
     { number: '5', title: 'Download a professional PDF', desc: 'Export polished resumes tailored to every job application.' },
   ];
 
   return (
     <>
-      <Head title="Resume Builder Locked — Pathway Student Portal" />
+      <Head title="Resume Builder Locked — InternProven Student Portal" />
 
       <div className="flex flex-col items-center justify-center min-h-[75vh] py-10 px-4 text-center max-w-xl mx-auto">
         {/* Lock Icon */}

@@ -352,7 +352,7 @@ export default function ResumeEditorPage({
                       onClick={handleQuickAutoFill}
                       className="underline font-semibold hover:text-blue-900 cursor-pointer"
                     >
-                      auto-fill from your Pathway data
+                      auto-fill from your InternProven data
                     </button>.
                   </p>
                 </div>
@@ -600,7 +600,7 @@ export default function ResumeEditorPage({
                     <h2 className="text-sm sm:text-base font-bold text-[#142B4A]">
                       Certifications ({resume.certifications?.length || 0})
                     </h2>
-                    <p className="text-xs text-slate-500">Pathway certificates and verifiable credentials</p>
+                    <p className="text-xs text-slate-500">InternProven certificates and verifiable credentials</p>
                   </div>
                 </div>
                 {openSections.certifications ? <ChevronUp className="w-5 h-5 text-slate-400" /> : <ChevronDown className="w-5 h-5 text-slate-400" />}

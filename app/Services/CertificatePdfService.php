@@ -50,7 +50,7 @@ class CertificatePdfService
         $stream .= "4 w\n";
         $stream .= "24 24 " . ($width - 48) . " " . ($height - 48) . " re S\n";
 
-        // Inner fine border: Pathway Evergreen (#1D775B -> 0.11 0.47 0.36)
+        // Inner fine border: InternProven Evergreen (#187A63 -> 0.11 0.47 0.36)
         $stream .= "0.11 0.47 0.36 RG\n";
         $stream .= "1.5 w\n";
         $stream .= "32 32 " . ($width - 64) . " " . ($height - 64) . " re S\n";
@@ -76,8 +76,8 @@ class CertificatePdfService
         $stream .= "BT\n";
         $stream .= "/F2 13 Tf\n";
         $stream .= "0.11 0.47 0.36 rg\n";
-        $stream .= "310 525 Td\n";
-        $stream .= "(PATHWAY ACADEMIC & PROFESSIONAL REGISTRY) Tj\n";
+        $stream .= "285 525 Td\n";
+        $stream .= "(INTERNPROVEN ACADEMIC & PROFESSIONAL REGISTRY) Tj\n";
         $stream .= "ET\n";
 
         // Certificate Title
@@ -216,15 +216,15 @@ class CertificatePdfService
         $stream .= "/F1 9 Tf\n";
         $stream .= "0.45 0.48 0.52 rg\n";
         $stream .= "530 128 Td\n";
-        $stream .= "(Pathway Directorate of Academic & Industry Certification) Tj\n";
+        $stream .= "(InternProven Directorate of Academic & Industry Certification) Tj\n";
         $stream .= "ET\n";
 
         // Official Security Stamp Notice
         $stream .= "BT\n";
         $stream .= "/F2 8 Tf\n";
         $stream .= "0.55 0.58 0.62 rg\n";
-        $stream .= "260 55 Td\n";
-        $stream .= "(OFFICIAL SECURE CREDENTIAL  *  VERIFIABLE WORLDWIDE VIA PATHWAY REGISTRY) Tj\n";
+        $stream .= "245 55 Td\n";
+        $stream .= "(OFFICIAL SECURE CREDENTIAL  *  VERIFIABLE WORLDWIDE VIA INTERNPROVEN REGISTRY) Tj\n";
         $stream .= "ET\n";
 
         $streamLength = strlen($stream);

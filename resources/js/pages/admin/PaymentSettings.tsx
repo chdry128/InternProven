@@ -55,7 +55,7 @@ export default function PaymentSettings({ settings }: Props) {
 
   return (
     <AdminLayout currentPath="settings">
-      <Head title="Payment Settings & QR Code | Pathway Admin" />
+      <Head title="Payment Settings & QR Code | InternProven Admin" />
 
       <div className="max-w-5xl mx-auto space-y-6 pb-12">
         {/* Header */}
@@ -178,7 +178,7 @@ export default function PaymentSettings({ settings }: Props) {
                   required
                   value={data.merchant_name}
                   onChange={(e) => setData('merchant_name', e.target.value)}
-                  placeholder="e.g. Pathway Education Nepal"
+                  placeholder="e.g. InternProven Global Tech"
                   className={`w-full text-xs px-3.5 py-2.5 rounded-xl border ${
                     errors.merchant_name ? 'border-red-500 bg-red-50/20' : 'border-slate-300'
                   } focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary`}

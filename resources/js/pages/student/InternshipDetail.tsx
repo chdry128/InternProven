@@ -195,27 +195,27 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
     description: program.short_description || program.description,
     provider: {
       '@type': 'EducationalOrganization',
-      name: 'Pathway',
-      url: typeof window !== 'undefined' ? window.location.origin : 'https://pathway.edu.np',
+      name: 'InternProven',
+      url: typeof window !== 'undefined' ? window.location.origin : 'https://internproven.in',
     },
   };
 
   const pageContent = (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 w-full">
       <Head>
-        <title>{seo?.title || `${program.title} — Pathway Internship`}</title>
+        <title>{seo?.title || `${program.title} — InternProven Internship`}</title>
         <meta
           name="description"
           content={seo?.description || program.short_description || program.description}
         />
-        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/internships/${program.slug}`)} />
+        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/internships/${program.slug}`)} />
         <meta property="og:title" content={seo?.ogTitle || program.title} />
         <meta
           property="og:description"
           content={seo?.ogDescription || program.short_description || program.description}
         />
         <meta property="og:type" content={seo?.ogType || 'article'} />
-        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/internships/${program.slug}`)} />
+        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/internships/${program.slug}`)} />
         <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
         <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
         <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || program.title} />

@@ -220,7 +220,7 @@ const StandaloneShowcaseApp: React.FC = () => {
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#187A63]" />
                   <span className="font-bold text-xs uppercase tracking-wider text-slate-700 dark:text-slate-200">
-                    Pathway Navigator
+                    InternProven Navigator
                   </span>
                 </div>
                 <button
@@ -357,7 +357,7 @@ const appElement = document.getElementById('app');
 if (appElement?.hasAttribute('data-page')) {
   // 1. Initialized by Laravel Inertia with code-splitting and Suspense
   createInertiaApp({
-    title: (title) => (title ? `${title} — Pathway` : 'Pathway — Virtual Internship Platform'),
+    title: (title) => (title ? `${title} — InternProven` : 'InternProven — Real Experience. Verified Skills.'),
     resolve: async (name) => {
       const page = await resolvePageComponent(
         `./pages/${name}.tsx`,

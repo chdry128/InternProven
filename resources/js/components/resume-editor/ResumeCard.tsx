@@ -79,7 +79,7 @@ export const ResumeCard: React.FC<ResumeCardProps> = ({ resume, onDelete }) => {
           {resume.last_auto_fill_at && (
             <div className="inline-flex items-center gap-1 text-[11px] text-[#187A63] font-medium bg-[#187A63]/5 px-2 py-0.5 rounded-md">
               <Sparkles className="w-3 h-3" />
-              <span>Synced with Pathway</span>
+              <span>Synced with InternProven</span>
             </div>
           )}
           {Boolean(resume.download_count && resume.download_count > 0) && (

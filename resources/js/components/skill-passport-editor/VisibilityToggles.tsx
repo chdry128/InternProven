@@ -46,7 +46,7 @@ export const VisibilityToggles: React.FC<VisibilityTogglesProps> = ({
     {
       key: 'show_certificates',
       label: 'Earned Certificates',
-      description: 'Display official Pathway certificates with cryptographic verification links.',
+      description: 'Display official InternProven certificates with cryptographic verification links.',
     },
     {
       key: 'show_projects',
@@ -127,11 +127,11 @@ export const VisibilityToggles: React.FC<VisibilityTogglesProps> = ({
             <div className="flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#187A63]" />
               <span className="text-sm font-bold text-[#142B4A]">
-                Feature my passport on Pathway's homepage
+                Feature my passport on InternProven's homepage
               </span>
             </div>
             <p className="text-xs text-slate-600 mt-1 leading-relaxed">
-              Allow Pathway to display a preview of your passport on the homepage. Only your public information is shown. You can disable this anytime.
+              Allow InternProven to display a preview of your passport on the homepage. Only your public information is shown. You can disable this anytime.
             </p>
             {!isPublicProfileEnabled && (
               <span className="text-[11px] font-semibold text-amber-700 block mt-1">
@@ -144,7 +144,7 @@ export const VisibilityToggles: React.FC<VisibilityTogglesProps> = ({
             type="button"
             role="switch"
             aria-checked={Boolean(settings.featured_on_homepage && isPublicProfileEnabled)}
-            aria-label="Toggle Feature my passport on Pathway's homepage"
+            aria-label="Toggle Feature my passport on InternProven's homepage"
             disabled={!isPublicProfileEnabled}
             onClick={() => onToggle('featured_on_homepage', !settings.featured_on_homepage)}
             className={`relative inline-flex h-6 w-11 shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-hidden min-h-[44px] min-w-[44px] items-center p-0.5 ${

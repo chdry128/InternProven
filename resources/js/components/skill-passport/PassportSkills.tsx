@@ -45,7 +45,7 @@ export const PassportSkills: React.FC<PassportSkillsProps> = ({ skills }) => {
 
       <div className="pt-2 text-xs text-slate-400 flex items-center gap-1.5">
         <Award className="w-3.5 h-3.5 text-[#187A63]" />
-        <span>Demonstrated & independently verified through Pathway curriculum tasks.</span>
+        <span>Demonstrated & independently verified through InternProven curriculum tasks.</span>
       </div>
     </div>
   );

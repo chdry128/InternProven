@@ -35,10 +35,10 @@ export const HowItWorks: React.FC = () => {
             <span>Simple 3-Step Process</span>
           </div>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#142B4A] tracking-tight">
-            How Pathway Works
+            How InternProven Works
           </h2>
           <p className="mt-3 text-base sm:text-lg text-slate-600">
-            A structured pathway from foundational exercises to employer-ready verifiable credentials.
+            A structured progression from practical milestone assignments to employer-ready verifiable credentials.
           </p>
         </div>
 

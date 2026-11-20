@@ -154,7 +154,7 @@ export const ExperienceEditor: React.FC<ExperienceEditorProps> = ({ entries, onC
                     value={entry.company}
                     maxLength={200}
                     onChange={(e) => handleUpdate(entry.id, { company: e.target.value })}
-                    placeholder="e.g. Pathway / TechCorp"
+                    placeholder="e.g. InternProven / TechCorp"
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#187A63] focus:border-[#187A63]"
                   />
                 </div>

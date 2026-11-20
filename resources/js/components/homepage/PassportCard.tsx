@@ -41,7 +41,7 @@ export function PassportCard({ passport }: PassportCardProps) {
             </h3>
             <p className="text-xs text-[#187A63] font-semibold flex items-center gap-1 mt-0.5">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Verified by Pathway</span>
+              <span>Verified by InternProven</span>
             </p>
           </div>
         </div>

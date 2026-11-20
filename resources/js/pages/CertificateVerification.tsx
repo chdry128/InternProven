@@ -77,7 +77,7 @@ export default function CertificateVerification({
   const effectiveVerificationUrl =
     verificationUrl ||
     certificate?.verification_url ||
-    (typeof window !== 'undefined' ? window.location.href : `https://pathway.com.np/verify/${credentialId}`);
+    (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/verify/${credentialId}`);
 
   const handleCopy = async (text: string, label: string, key: string) => {
     try {
@@ -144,13 +144,13 @@ export default function CertificateVerification({
           '@type': 'EducationalOccupationalCredential',
           identifier: certificate.credential_id,
           name: `${certificate.program_name} Certificate`,
-          description: `This certificate verifies that ${certificate.student_name} completed the ${certificate.program_name} program at Pathway.`,
+          description: `This certificate verifies that ${certificate.student_name} completed the ${certificate.program_name} program at InternProven.`,
           credentialCategory: 'Internship Completion',
           dateCreated: certificate.issue_date,
           recognizedBy: {
             '@type': 'Organization',
-            name: 'Pathway',
-            url: certificate.issuer?.website || 'https://pathway.com.np',
+            name: 'InternProven',
+            url: certificate.issuer?.website || 'https://internproven.in',
           },
           hasCredential: {
             '@type': 'EducationalOccupationalCredential',
@@ -163,29 +163,29 @@ export default function CertificateVerification({
   return (
     <PublicLayout>
       <Head>
-        <title>{seo?.title || 'Certificate Verification — Pathway'}</title>
+        <title>{seo?.title || 'Certificate Verification — InternProven'}</title>
         <meta
           name="description"
           content={
             seo?.description ||
-            'Verify the authenticity of an official Pathway internship certificate.'
+            'Verify the authenticity of an official InternProven internship certificate.'
           }
         />
-        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/verify/${credentialId}`)} />
-        <meta property="og:title" content={seo?.ogTitle || 'Certificate Verification — Pathway'} />
+        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/verify/${credentialId}`)} />
+        <meta property="og:title" content={seo?.ogTitle || 'Certificate Verification — InternProven'} />
         <meta
           property="og:description"
           content={
             seo?.ogDescription ||
-            'Verify the authenticity of an official Pathway internship certificate.'
+            'Verify the authenticity of an official InternProven internship certificate.'
           }
         />
         <meta property="og:type" content={seo?.ogType || 'website'} />
-        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/verify/${credentialId}`)} />
+        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/verify/${credentialId}`)} />
         <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
         <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
-        <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || seo?.title || 'Certificate Verification — Pathway'} />
-        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || 'Verify the authenticity of an official Pathway internship certificate.'} />
+        <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || seo?.title || 'Certificate Verification — InternProven'} />
+        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || 'Verify the authenticity of an official InternProven internship certificate.'} />
         <meta name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
         {structuredData && (
           <script
@@ -215,7 +215,7 @@ export default function CertificateVerification({
               href="/"
               className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#142B4A] transition-colors"
             >
-              <span className="text-base">←</span> Back to Pathway
+              <span className="text-base">←</span> Back to InternProven
             </Link>
 
             <button
@@ -238,7 +238,7 @@ export default function CertificateVerification({
                   </div>
                   <div>
                     <span className="text-xs font-bold tracking-wider uppercase opacity-90 block">
-                      Official Pathway Registry
+                      Official InternProven Registry
                     </span>
                     <span className="text-base sm:text-lg font-bold flex items-center gap-1.5">
                       ✓ VERIFIED AUTHENTIC CREDENTIAL
@@ -262,7 +262,7 @@ export default function CertificateVerification({
                     {certificate.program_name}
                   </h1>
                   <p className="text-sm text-slate-500 mt-1.5 max-w-2xl leading-relaxed">
-                    This document verifies that the student named below has successfully submitted, defended, and completed all required practical milestone tasks in accordance with Pathway curriculum standards.
+                    This document verifies that the student named below has successfully submitted, defended, and completed all required practical milestone tasks in accordance with InternProven curriculum standards.
                   </p>
                 </div>
 
@@ -443,11 +443,11 @@ export default function CertificateVerification({
                     </div>
                     <div>
                       <div className="text-xs font-bold text-slate-900">
-                        {certificate.issuer?.name || 'Pathway Registry'}
+                        {certificate.issuer?.name || 'InternProven Registry'}
                       </div>
                       <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
                         {certificate.issuer?.description ||
-                          'Practical internship platform for Nepali students'}
+                          'Real Experience. Verified Skills.'}
                       </p>
                       <a
                         href={certificate.issuer?.website || '/'}
@@ -465,7 +465,7 @@ export default function CertificateVerification({
                     <div>
                       <div className="text-xs font-bold text-slate-900">Cryptographic Integrity</div>
                       <p className="text-xs text-slate-500 leading-relaxed mt-0.5">
-                        Verified against Pathway centralized ledger on {formattedVerificationTime}. Immutable public verification.
+                        Verified against InternProven centralized ledger on {formattedVerificationTime}. Immutable public verification.
                       </p>
                     </div>
                   </div>
@@ -513,7 +513,7 @@ export default function CertificateVerification({
                   Verify Another Certificate
                 </button>
                 <a
-                  href="mailto:support@pathway.com.np?subject=Certificate%20Verification%20Inquiry"
+                  href="mailto:support@internproven.in?subject=Certificate%20Verification%20Inquiry"
                   className="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-xl text-sm font-semibold transition-colors"
                 >
                   Contact Support
@@ -544,7 +544,7 @@ export default function CertificateVerification({
               </h1>
 
               <p className="text-sm sm:text-base text-slate-600 max-w-lg mt-3 leading-relaxed">
-                The identifier <code className="font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">{credentialId}</code> does not match the Pathway certificate formatting standard.
+                The identifier <code className="font-mono font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">{credentialId}</code> does not match the InternProven certificate formatting standard.
               </p>
 
               <div className="w-full max-w-md bg-slate-50 rounded-2xl p-5 my-6 text-left border border-slate-200/80">
@@ -552,11 +552,11 @@ export default function CertificateVerification({
                   Expected Format Standard:
                 </span>
                 <p className="text-xs text-slate-600 mb-2">
-                  Pathway credential identifiers follow the standard format:
+                  InternProven credential identifiers follow the standard format:
                 </p>
                 <div className="flex flex-col gap-1.5 font-mono text-xs">
                   <div className="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-[#142B4A] font-bold">
-                    PW-2026-BIZ-89421
+                    IP-2026-BIZ-89421
                   </div>
                   <div className="bg-white border border-slate-200 px-3 py-1.5 rounded-lg text-slate-600">
                     PW-2026-WEB-01234
@@ -628,7 +628,7 @@ export default function CertificateVerification({
 
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="mailto:support@pathway.com.np?subject=Revoked%20Certificate%20Inquiry"
+                  href="mailto:support@internproven.in?subject=Revoked%20Certificate%20Inquiry"
                   className="px-5 py-2.5 bg-rose-600 hover:bg-rose-700 text-white rounded-xl text-sm font-semibold transition-colors"
                 >
                   Contact Support Regarding Revocation
@@ -658,7 +658,7 @@ export default function CertificateVerification({
                 Verify Another Certificate
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 mt-1">
-                Enter any official Pathway Credential ID to check authenticity, issue date, and evaluated skills.
+                Enter any official InternProven Credential ID to check authenticity, issue date, and evaluated skills.
               </p>
 
               <form onSubmit={handleLookupSubmit} className="w-full mt-5">

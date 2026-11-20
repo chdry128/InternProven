@@ -62,7 +62,7 @@ export default function PaymentHistory({ payments }: Props) {
 
   return (
     <StudentLayout currentPath="payments">
-      <Head title="Payment History | Pathway" />
+      <Head title="Payment History | InternProven" />
 
       <div className="max-w-6xl mx-auto space-y-6 pb-12">
         {/* Header */}

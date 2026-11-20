@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { useForm, router, usePage } from '@inertiajs/react';
+import { useForm, router, usePage, Head } from '@inertiajs/react';
+import { BrandLogo } from '../../components/branding/BrandLogo';
 
 interface EmailVerificationProps {
   email?: string;
@@ -50,7 +51,11 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#eef0f6] flex flex-col items-center justify-center p-4 antialiased selection:bg-[#1d745d] selection:text-white relative">
+    <div className="min-h-screen bg-[#eef0f6] flex flex-col items-center justify-center p-4 antialiased selection:bg-[#187A63] selection:text-white relative">
+      <Head title="Verify Email — InternProven" />
+      <div className="mb-6">
+        <BrandLogo variant="horizontal" size="md" href="/" />
+      </div>
       <main className="w-full max-w-[490px]" data-purpose="verification-wrapper">
         {/* Center white card container */}
         <div

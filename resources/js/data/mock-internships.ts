@@ -28,7 +28,7 @@ export const mockInternships: InternshipProgram[] = [
     instructor: {
       name: 'Rohan Shrestha',
       title: 'Principal UI Architect',
-      organization: 'Pathway Tech Nepal',
+      organization: 'InternProven Tech',
     },
   },
   {

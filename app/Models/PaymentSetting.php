@@ -42,10 +42,10 @@ class PaymentSetting extends Model
             ['id' => 1],
             [
                 'payment_method_enabled' => true,
-                'merchant_name' => 'Pathway Internship Network',
+                'merchant_name' => 'InternProven Internship Network',
                 'provider_name' => 'Fonepay / Mobile Banking QR',
-                'account_information' => 'Pathway Global Tech (Nabil Bank)',
-                'payment_instructions' => "1. Scan the QR code using any Nepalese banking app or digital wallet (Fonepay, eSewa, Khalti, ConnectIPS).\n2. Verify the recipient name matches 'Pathway Internship Network'.\n3. Enter the exact fee in NPR.\n4. Complete the transfer and save a screenshot or transaction receipt.\n5. Enter the Transaction ID / Ref and upload the receipt screenshot below.",
+                'account_information' => 'InternProven Global Tech (Nabil Bank)',
+                'payment_instructions' => "1. Scan the QR code using any banking app or digital wallet (Fonepay, eSewa, Khalti, ConnectIPS).\n2. Verify the recipient name matches 'InternProven Internship Network'.\n3. Enter the exact fee in NPR.\n4. Complete the transfer and save a screenshot or transaction receipt.\n5. Enter the Transaction ID / Ref and upload the receipt screenshot below.",
             ]
         );
     }

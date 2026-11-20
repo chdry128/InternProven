@@ -1,7 +1,8 @@
 import { navigateTo } from '../../lib/navigation';
 import { trackEvent } from '../../lib/analytics';
 import React, { useState } from 'react';
-import { useForm } from '@inertiajs/react';
+import { useForm, Head } from '@inertiajs/react';
+import { BrandLogo } from '../../components/branding/BrandLogo';
 
 interface RegistrationProps {
   status?: string;
@@ -43,44 +44,29 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
   };
 
   return (
-    <main className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F9FB] text-slate-800 antialiased selection:bg-[#1D775B] selection:text-white">
+    <main className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F8F9FB] text-slate-800 antialiased selection:bg-[#187A63] selection:text-white">
+      <Head title="Create Account — InternProven" />
 
       {/* Left Hero Section */}
-      <section className="relative flex-1 bg-[#172B46] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 min-h-[420px] lg:min-h-screen">
+      <section className="relative flex-1 bg-[#142B4A] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 min-h-[420px] lg:min-h-screen">
         {/* Top Left Branding / Logo */}
-        <div className="flex items-center gap-3">
-          {/* Logo Icon */}
-          <div className="w-10 h-10 rounded-xl bg-slate-700/50 flex items-center justify-center p-2.5">
-            <div className="flex items-end justify-center gap-[3px] h-full w-full">
-              <span className="w-[3.5px] h-3.5 bg-slate-300 rounded-full"></span>
-              <span className="w-[3.5px] h-5 bg-slate-300 rounded-full"></span>
-              <span className="w-[3.5px] h-2.5 bg-slate-300 rounded-full"></span>
-            </div>
-          </div>
-          {/* Logo Text */}
-          <div>
-            <span className="block font-bold text-base tracking-wide text-white leading-tight">
-              Pathway
-            </span>
-            <span className="block text-[10px] font-medium tracking-wider text-slate-400 uppercase">
-              STUDENT PORTAL
-            </span>
-          </div>
-        </div>
+        <header className="flex items-center gap-3">
+          <BrandLogo variant="white" size="lg" taglineText="Student Portal" />
+        </header>
 
         {/* Center Hero Headline & Subtitle */}
         <div className="my-auto py-12 lg:py-0 max-w-xl">
           <h1 className="text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-white leading-tight">
-            Create your student account.
+            Turn your knowledge into verified experience.
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-300 font-normal leading-relaxed">
-            Free to join. Enroll in programs and earn certificates.
+            Free to join. Complete real-world assignments, receive mentor evaluations, and earn verifiable certificates.
           </p>
         </div>
 
         {/* Bottom Copyright Information */}
         <footer className="text-xs text-slate-400 font-normal">
-          © 2026 Pathway · Kathmandu, Nepal
+          © 2026 InternProven · Real Experience. Verified Skills.
         </footer>
       </section>
 

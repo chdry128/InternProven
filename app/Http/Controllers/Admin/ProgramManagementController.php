@@ -198,7 +198,7 @@ class ProgramManagementController extends Controller
             'prerequisites' => $validated['prerequisites'] ?? [],
             'instructor_name' => $validated['instructor_name'] ?? 'Academic Board',
             'instructor_title' => $validated['instructor_title'] ?? 'Program Supervisor',
-            'instructor_organization' => $validated['instructor_organization'] ?? 'Pathway Academic Network',
+            'instructor_organization' => $validated['instructor_organization'] ?? 'InternProven Academic Network',
             'featured' => false,
             'recommended' => false,
         ]);

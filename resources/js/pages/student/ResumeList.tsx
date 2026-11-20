@@ -37,7 +37,7 @@ export default function ResumeListPage({ resumes, can_create }: ResumeListProps)
 
   return (
     <>
-      <Head title="My Resumes — Pathway Student Portal" />
+      <Head title="My Resumes — InternProven Student Portal" />
 
       <div className="flex flex-col w-full max-w-5xl mx-auto pb-16">
         {/* Flash Notification */}
@@ -55,7 +55,7 @@ export default function ResumeListPage({ resumes, can_create }: ResumeListProps)
               My Resumes
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-1 max-w-xl">
-              Create professional resumes auto-filled from your Pathway experience.
+              Create professional resumes auto-filled from your InternProven experience.
             </p>
           </div>
 
@@ -82,7 +82,7 @@ export default function ResumeListPage({ resumes, can_create }: ResumeListProps)
             </h2>
 
             <p className="text-sm text-slate-500 max-w-md mx-auto mb-6 leading-relaxed">
-              Create your first resume. We&rsquo;ll auto-fill it with your Pathway experience &mdash; you can edit any field.
+              Create your first resume. We&rsquo;ll auto-fill it with your InternProven experience &mdash; you can edit any field.
             </p>
 
             <Link
@@ -124,7 +124,7 @@ export default function ResumeListPage({ resumes, can_create }: ResumeListProps)
             <li className="flex items-start gap-2">
               <span className="text-[#187A63] font-bold">•</span>
               <span>
-                Use <strong>&ldquo;Re-auto-fill from Pathway&rdquo;</strong> in the editor to refresh your skills and projects after completing new internship tasks.
+                Use <strong>&ldquo;Re-auto-fill from InternProven&rdquo;</strong> in the editor to refresh your skills and projects after completing new internship tasks.
               </span>
             </li>
             <li className="flex items-start gap-2">

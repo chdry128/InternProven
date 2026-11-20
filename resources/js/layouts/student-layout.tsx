@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { usePage, router, Link } from '@inertiajs/react';
 import { mockCurrentUser } from '../data/mock-user';
 import { Avatar } from '../components/ui/avatar';
+import { BrandLogo } from '../components/branding/BrandLogo';
 import { navigateTo, getBreadcrumbsForPath } from '../lib/navigation';
 
 export interface StudentLayoutProps {
@@ -119,10 +120,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
             </span>
           </button>
           <Link href="/dashboard" className="flex items-center gap-2.5 hover:opacity-90 transition-opacity">
-            <div className="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
-              <span className="material-symbols-outlined text-[20px]">school</span>
-            </div>
-            <span className="font-label-lg text-on-surface font-semibold tracking-tight">Pathway</span>
+            <BrandLogo variant="horizontal" size="sm" showTagline={false} />
           </Link>
         </div>
 
@@ -159,19 +157,9 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
             {/* Brand Logo & Name */}
             <Link
               href="/dashboard"
-              className="p-space-lg flex items-center gap-space-sm border-b border-outline-variant/20 hover:opacity-90 transition-opacity"
+              className="p-space-lg flex items-center border-b border-outline-variant/20 hover:opacity-90 transition-opacity"
             >
-              <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary font-bold shadow-xs">
-                <span className="material-symbols-outlined text-[22px]">school</span>
-              </div>
-              <div className="flex flex-col">
-                <span className="font-headline-sm text-headline-sm font-bold text-on-surface tracking-tight leading-tight">
-                  Pathway
-                </span>
-                <span className="text-[10px] font-bold text-primary uppercase tracking-widest -mt-0.5">
-                  Virtual Internship
-                </span>
-              </div>
+              <BrandLogo variant="horizontal" size="md" />
             </Link>
 
             {/* Navigation Link List */}

@@ -97,7 +97,7 @@ class CertificateController extends Controller
 
         // 3. Generate standard PDF 1.4 document
         $pdfContent = \App\Services\CertificatePdfService::generate($cert);
-        $filename = 'Pathway-Certificate-' . ($cert->credential_id ?: $cert->id) . '.pdf';
+        $filename = 'InternProven-Certificate-' . ($cert->credential_id ?: $cert->id) . '.pdf';
 
         return response($pdfContent, 200, [
             'Content-Type' => 'application/pdf',
@@ -112,8 +112,8 @@ class CertificateController extends Controller
      */
     public function verify(string $credentialId): Response
     {
-        // 1. Validate ID format (e.g. PW-2026-BIZ-89421, PW-2026-WEB-01234, PW-2026-B8F2A1C9)
-        $idPattern = '/^PW-\d{4}-([A-Z0-9]{3,4}-\d{4,6}|[A-Z0-9]{8})$/i';
+        // 1. Validate ID format (e.g. PW-2026-BIZ-89421, IP-2026-B8F2A1C9, etc.)
+        $idPattern = '/^(PW|IP)-\d{4}-([A-Z0-9]{3,4}-\d{4,6}|[A-Z0-9]{8})$/i';
 
         if (!preg_match($idPattern, $credentialId)) {
             return Inertia::render('CertificateVerification', [
@@ -188,8 +188,8 @@ class CertificateController extends Controller
             'instructor_title' => $certificate->instructor_title ?: 'Program Lead',
             'total_hours' => $certificate->total_hours_completed ?: 40,
             'issuer' => [
-                'name' => 'Pathway',
-                'description' => 'Practical internship platform for Nepali students',
+                'name' => 'InternProven',
+                'description' => 'Real Experience. Verified Skills.',
                 'website' => url('/'),
             ],
             'verification_url' => route('certificates.verify', $certificate->credential_id),
@@ -221,9 +221,9 @@ class CertificateController extends Controller
      */
     private function getSeoMetadata(string $title): array
     {
-        $desc = 'Verify the authenticity of a Pathway internship certificate. Public verification, no account required.';
+        $desc = 'Verify the authenticity of an InternProven internship certificate. Public verification, no account required.';
         return [
-            'title' => $title . ' — Pathway Certificate Verification',
+            'title' => $title . ' — InternProven Certificate Verification',
             'description' => $desc,
             'canonical' => url()->current(),
             'ogTitle' => $title,

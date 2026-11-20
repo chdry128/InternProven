@@ -4,12 +4,19 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="csrf-token" content="{{ csrf_token() }}" />
-    <title inertia>{{ config('app.name', 'Pathway — Practical Internships for Nepali Students') }}</title>
-    <meta name="description" content="Don't just learn skills. Prove them. Build real projects, earn verified certificates, and get a portfolio that employers actually check." />
+    <title inertia>{{ config('app.name', 'InternProven') }} — Real Experience. Verified Skills.</title>
+    <meta name="description" content="InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios." />
+
+    <!-- Favicon & App Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#142B4A" />
 
     <!-- Open Graph & Social Sharing -->
-    <meta property="og:title" content="Pathway — Practical Internships for Nepali Students" />
-    <meta property="og:description" content="Build real projects. Earn verified certificates. Get noticed by employers." />
+    <meta property="og:site_name" content="InternProven" />
+    <meta property="og:title" content="InternProven — Real Experience. Verified Skills." />
+    <meta property="og:description" content="InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ url('/') }}" />
     <meta property="og:image" content="{{ url('/og-image.png') }}" />
@@ -17,13 +24,13 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Pathway — Practical Internships for Nepali Students" />
-    <meta name="twitter:description" content="Build real projects. Earn verified certificates. Get noticed by employers." />
+    <meta name="twitter:title" content="InternProven — Real Experience. Verified Skills." />
+    <meta name="twitter:description" content="InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios." />
     <meta name="twitter:image" content="{{ url('/og-image.png') }}" />
 
     <!-- Plausible Analytics (Production Only) -->
     @env('production')
-    <script defer data-domain="{{ parse_url(config('app.url'), PHP_URL_HOST) ?: 'pathway.edu.np' }}" src="https://plausible.io/js/script.js"></script>
+    <script defer data-domain="{{ parse_url(config('app.url'), PHP_URL_HOST) ?: 'internproven.in' }}" src="https://plausible.io/js/script.js"></script>
     @endenv
 
     <!-- Dynamic JSON-LD Structured Data -->
@@ -44,7 +51,7 @@
         'description' => $prog['short_description'] ?? ($prog['description'] ?? ''),
         'provider' => [
           '@type' => 'EducationalOrganization',
-          'name' => 'Pathway',
+          'name' => 'InternProven',
           'url' => url('/'),
         ],
       ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
@@ -85,11 +92,11 @@
         '@type' => 'EducationalOccupationalCredential',
         'identifier' => $cert['credential_id'] ?? '',
         'name' => ($cert['program_name'] ?? 'Internship') . ' Certificate',
-        'description' => 'Certificate issued by Pathway for ' . ($cert['student_name'] ?? ''),
+        'description' => 'Certificate issued by InternProven for ' . ($cert['student_name'] ?? ''),
         'dateCreated' => $cert['issue_date'] ?? '',
         'recognizedBy' => [
           '@type' => 'Organization',
-          'name' => 'Pathway',
+          'name' => 'InternProven',
           'url' => url('/'),
         ],
       ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
@@ -99,8 +106,8 @@
       {!! json_encode([
         '@context' => 'https://schema.org',
         '@type' => 'EducationalOrganization',
-        'name' => 'Pathway',
-        'description' => 'Practical internships for Nepali students.',
+        'name' => 'InternProven',
+        'description' => 'Real Experience. Verified Skills. Practical Virtual Internships.',
         'url' => url('/'),
       ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
       </script>

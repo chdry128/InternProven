@@ -209,7 +209,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
               <div className="flex flex-col gap-2 max-w-lg">
                 <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider">
                   <span className="material-symbols-outlined text-[18px]">rocket_launch</span>
-                  <span>Get Started on Pathway</span>
+                  <span>Get Started on InternProven</span>
                 </div>
                 <h2 className="font-headline-md text-headline-md font-bold text-on-surface">
                   Ready to build your career portfolio?

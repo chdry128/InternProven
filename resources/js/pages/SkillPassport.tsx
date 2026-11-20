@@ -66,23 +66,23 @@ export default function SkillPassportPage({ passport, seo }: SkillPassportPagePr
   return (
     <PublicLayout>
       <Head>
-        <title>{seo?.title || `${passport.display_name} — Pathway Skill Passport`}</title>
+        <title>{seo?.title || `${passport.display_name} — InternProven Skill Passport`}</title>
         <meta
           name="description"
           content={
             seo?.description ||
-            `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on Pathway.`
+            `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`
           }
         />
-        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/student/${passport.slug}`)} />
+        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/student/${passport.slug}`)} />
         <meta property="og:title" content={seo?.ogTitle || `${passport.display_name} — Skill Passport`} />
-        <meta property="og:description" content={seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on Pathway.`} />
+        <meta property="og:description" content={seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`} />
         <meta property="og:type" content={seo?.ogType || 'profile'} />
-        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://pathway.edu.np/student/${passport.slug}`)} />
+        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/student/${passport.slug}`)} />
         <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
         <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
         <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || `${passport.display_name} — Skill Passport`} />
-        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on Pathway.`} />
+        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`} />
         <meta name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
         <script
           type="application/ld+json"
@@ -98,7 +98,7 @@ export default function SkillPassportPage({ passport, seo }: SkillPassportPagePr
               href="/"
               className="inline-flex items-center gap-1.5 font-semibold text-slate-600 hover:text-[#142B4A] transition-colors"
             >
-              <span>←</span> Back to Pathway
+              <span>←</span> Back to InternProven
             </Link>
 
             <Link

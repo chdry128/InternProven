@@ -111,7 +111,7 @@ export default function PaymentVerificationQueue({ payments, stats, filters, int
 
   return (
     <AdminLayout currentPath="payments">
-      <Head title="Payment Verification Queue | Pathway Admin" />
+      <Head title="Payment Verification Queue | InternProven Admin" />
 
       <div className="space-y-6">
         {/* Header & Page Title */}

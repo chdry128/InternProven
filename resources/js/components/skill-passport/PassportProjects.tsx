@@ -43,7 +43,7 @@ export const PassportProjects: React.FC<PassportProjectsProps> = ({ projects }) 
           </span>
         </div>
         <p className="text-xs sm:text-sm text-slate-500 mt-1">
-          Evaluated and approved milestone projects completed during Pathway internships.
+          Evaluated and approved milestone projects completed during InternProven internships.
         </p>
       </div>
 
@@ -80,7 +80,7 @@ export const PassportProjects: React.FC<PassportProjectsProps> = ({ projects }) 
             <div className="pt-3 border-t border-slate-200/60 flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-emerald-700">
                 <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
-                Approved by Pathway
+                Approved by InternProven
               </span>
 
               <div className="flex items-center gap-2">

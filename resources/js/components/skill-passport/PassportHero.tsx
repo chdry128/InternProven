@@ -63,7 +63,7 @@ export const PassportHero: React.FC<PassportHeroProps> = ({
 
           <div
             className="absolute -bottom-1 -right-1 bg-emerald-600 text-white rounded-full p-1.5 shadow-sm border-2 border-white"
-            title="Verified by Pathway"
+            title="Verified by InternProven"
           >
             <ShieldCheck className="w-4 h-4" />
           </div>
@@ -97,7 +97,7 @@ export const PassportHero: React.FC<PassportHeroProps> = ({
         {/* Card Trust Sub-Footer */}
         <div className="w-full pt-4 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-center gap-2 text-xs font-medium text-slate-400">
           <Award className="w-3.5 h-3.5 text-[#187A63]" />
-          <span>Official Pathway Skill Passport</span>
+          <span>Official InternProven Skill Passport</span>
           <span>•</span>
           <span>Public Verified Candidate Record</span>
         </div>

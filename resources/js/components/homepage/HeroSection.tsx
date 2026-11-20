@@ -20,18 +20,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBrowseClick }) => {
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs sm:text-sm font-semibold tracking-wide shadow-2xs">
               <span className="w-2 h-2 rounded-full bg-[#187A63] animate-pulse" />
-              <span>Built for Nepali students</span>
+              <span>Real Experience. Verified Skills.</span>
             </div>
 
             {/* Main Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#142B4A] tracking-tight leading-[1.1]">
-              Don&apos;t just learn skills.{' '}
-              <span className="text-[#187A63] block sm:inline">Prove them.</span>
+              Your skills deserve more than a{' '}
+              <span className="text-[#187A63] block sm:inline">certificate.</span>
             </h1>
 
             {/* Subhead */}
             <p className="text-lg sm:text-xl text-slate-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-              Build real projects. Earn verified certificates. Get a portfolio that employers actually check.
+              Turn what you know into what you can prove. Work on practical assignments, gain real-world experience and build a professional portfolio that shows what you&apos;re capable of.
             </p>
 
             {/* Call-to-Actions */}
@@ -41,7 +41,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBrowseClick }) => {
                 onClick={onBrowseClick}
                 className="w-full sm:w-auto px-7 py-3.5 text-base font-bold text-white bg-[#187A63] hover:bg-[#13614F] rounded-xl shadow-sm hover:shadow-md transition-all duration-150 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>Browse internships</span>
+                <span>Explore Internships</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -49,7 +49,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBrowseClick }) => {
                 href="/register"
                 className="w-full sm:w-auto px-7 py-3.5 text-base font-bold text-[#142B4A] bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-xs hover:shadow-sm transition-all duration-150 flex items-center justify-center gap-2 text-center"
               >
-                <span>Sign up free</span>
+                <span>Get Started Free</span>
               </Link>
             </div>
 
@@ -80,14 +80,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBrowseClick }) => {
                       <Award className="w-4 h-4 text-emerald-400" />
                     </div>
                     <div>
-                      <span className="font-extrabold text-sm tracking-tight text-[#142B4A] block">Pathway</span>
+                      <span className="font-extrabold text-sm tracking-tight text-[#142B4A] block">InternProven</span>
                       <span className="text-[9px] uppercase tracking-widest text-[#187A63] font-bold block">
                         Verifiable Credential
                       </span>
                     </div>
                   </div>
                   <span className="text-[10px] font-mono text-slate-400 bg-slate-50 px-2 py-0.5 rounded border border-slate-100">
-                    PW-2026-WEB-0123
+                    IP-2026-WEB-0123
                   </span>
                 </div>
 

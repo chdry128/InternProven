@@ -43,6 +43,11 @@ class HandleInertiaRequests extends Middleware
             'unreadNotificationsCount' => fn () => $request->user()
                 ? \App\Models\Notification::where('user_id', $request->user()->id)->where('is_read', false)->count()
                 : 0,
+            'brand' => [
+                'name' => config('branding.name', 'InternProven'),
+                'tagline' => config('branding.tagline', 'Real Experience. Verified Skills.'),
+                'domain' => config('branding.domain', 'https://internproven.in'),
+            ],
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),
                 'success' => fn () => $request->session()->get('success'),

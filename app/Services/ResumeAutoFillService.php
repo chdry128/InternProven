@@ -12,7 +12,7 @@ use Illuminate\Support\Str;
 class ResumeAutoFillService
 {
     /**
-     * Auto-fill a resume from the user's Pathway data.
+     * Auto-fill a resume from the user's InternProven data.
      * Overwrites sections with fresh data from the database.
      * Does NOT save — caller must call $resume->save().
      */
@@ -136,7 +136,7 @@ class ResumeAutoFillService
 
             return [
                 'id' => Resume::generateEntryId(),
-                'company' => 'Pathway',
+                'company' => 'InternProven',
                 'position' => $internshipTitle . ' (Virtual Internship)',
                 'start_date' => $enrollment->created_at?->toDateString(),
                 'end_date' => $enrollment->updated_at?->toDateString(),
@@ -309,7 +309,7 @@ class ResumeAutoFillService
                 return [
                     'id' => Resume::generateEntryId(),
                     'name' => $cert->program_title . ' Certificate',
-                    'issuer' => 'Pathway',
+                    'issuer' => 'InternProven',
                     'date' => $cert->issued_date,
                     'credential_id' => $cert->credential_id,
                     'url' => route('certificates.verify', $cert->credential_id),

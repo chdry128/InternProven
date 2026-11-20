@@ -334,7 +334,7 @@ export const SkillsEditor: React.FC<SkillsEditorProps> = ({ entries, onChange })
             </div>
 
             <p className="text-xs text-slate-600 mb-3 leading-relaxed">
-              Paste or type skills separated by commas or line breaks. Pathway will automatically categorize them into appropriate disciplines.
+              Paste or type skills separated by commas or line breaks. InternProven will automatically categorize them into appropriate disciplines.
             </p>
 
             <textarea

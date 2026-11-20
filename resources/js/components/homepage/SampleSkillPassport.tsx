@@ -31,7 +31,7 @@ export const SampleSkillPassport: React.FC<SampleSkillPassportProps> = ({
             </h2>
 
             <p className="text-base sm:text-lg text-slate-600 leading-relaxed">
-              See what students have built and verified through hands-on practical internships on Pathway.
+              See what students have built and verified through hands-on practical internships on InternProven.
             </p>
           </div>
 
@@ -114,7 +114,7 @@ export const SampleSkillPassport: React.FC<SampleSkillPassportProps> = ({
                 </span>
                 <span className="text-[11px] text-[#187A63] font-medium flex items-center gap-1">
                   <ExternalLink className="w-3 h-3" />
-                  <span>pathway.com.np/student/abhay-c</span>
+                  <span>internproven.in/student/abhay-c</span>
                 </span>
               </div>
 
@@ -175,7 +175,7 @@ export const SampleSkillPassport: React.FC<SampleSkillPassportProps> = ({
                 <div className="pt-4 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                   <div className="flex items-center gap-1.5">
                     <span className="w-2 h-2 rounded-full bg-[#187A63]" />
-                    <span className="font-semibold text-[#142B4A]">Verified by Pathway</span>
+                    <span className="font-semibold text-[#142B4A]">Verified by InternProven</span>
                   </div>
                   <span className="text-[10px] font-mono text-slate-400">ID: PASS-89421</span>
                 </div>

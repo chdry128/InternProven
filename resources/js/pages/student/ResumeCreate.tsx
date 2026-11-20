@@ -72,7 +72,7 @@ export default function ResumeCreatePage({
 
   return (
     <>
-      <Head title="Create New Resume — Pathway Student Portal" />
+      <Head title="Create New Resume — InternProven Student Portal" />
 
       <div className="flex flex-col w-full max-w-3xl mx-auto pb-16">
         {/* Navigation & Header */}
@@ -150,7 +150,7 @@ export default function ResumeCreatePage({
               <div>
                 <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
                   <Sparkles className="w-4 h-4 text-[#187A63]" />
-                  <span>Auto-fill from Pathway</span>
+                  <span>Auto-fill from InternProven</span>
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
                   Save hours by automatically syncing verified credentials and projects.
@@ -177,7 +177,7 @@ export default function ResumeCreatePage({
               />
               <div className="flex-1 text-xs">
                 <span className="font-bold text-[#142B4A] block">
-                  Auto-fill my resume with Pathway data (Recommended)
+                  Auto-fill my resume with InternProven data (Recommended)
                 </span>
                 <span className="text-slate-500 block mt-0.5">
                   Pre-populates your verified skills, internships, project submissions, and certificates.

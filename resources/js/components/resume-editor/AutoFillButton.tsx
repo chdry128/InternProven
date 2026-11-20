@@ -90,7 +90,7 @@ export const AutoFillButton: React.FC<AutoFillButtonProps> = ({
         className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-emerald-300 bg-emerald-50/70 hover:bg-emerald-100/80 text-emerald-900 text-xs sm:text-sm font-bold shadow-2xs transition-colors cursor-pointer min-h-[44px]"
       >
         <Sparkles className="w-4 h-4 text-[#187A63]" />
-        <span>Re-auto-fill from Pathway</span>
+        <span>Re-auto-fill from InternProven</span>
       </button>
 
       {/* Confirmation Modal */}
@@ -118,10 +118,10 @@ export const AutoFillButton: React.FC<AutoFillButtonProps> = ({
 
             <div>
               <h3 id="autofill-modal-title" className="text-lg font-bold text-[#142B4A]">
-                Overwrite and Re-fill from Pathway?
+                Overwrite and Re-fill from InternProven?
               </h3>
               <p className="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed">
-                <strong className="text-rose-600 font-semibold">Warning:</strong> This will replace all your current custom edits in personal info, education, experience, skills, projects, and certifications with fresh, verified data from your Pathway account.
+                <strong className="text-rose-600 font-semibold">Warning:</strong> This will replace all your current custom edits in personal info, education, experience, skills, projects, and certifications with fresh, verified data from your InternProven account.
               </p>
             </div>
 
@@ -135,7 +135,7 @@ export const AutoFillButton: React.FC<AutoFillButtonProps> = ({
             {/* Preview Box */}
             <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-2">
               <span className="font-bold uppercase tracking-wider text-slate-500 block">
-                Fresh Pathway Data to Sync:
+                Fresh InternProven Data to Sync:
               </span>
 
               {isLoadingPreview ? (

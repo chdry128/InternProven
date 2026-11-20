@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 56" fill="none">
+  <!-- Icon Mark (50x50) -->
+  <g transform="translate(0, 3)">
+    <rect width="50" height="50" rx="14" fill="#187A63"/>
+    <rect x="11" y="12" width="7" height="26" rx="3.5" fill="#FFFFFF"/>
+    <path d="M18 16H28C32.418 16 36 19.582 36 24C36 28.418 32.418 32 28 32H18" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+    <path d="M24 24L28 28L35 20" stroke="#2ED3B7" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Wordmark & Tagline -->
+  <text x="64" y="32" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" letter-spacing="-0.4">Intern<tspan fill="#2ED3B7" font-weight="800">Proven</tspan></text>
+  <text x="64.5" y="46" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="7.5" font-weight="700" fill="#94A3B8" letter-spacing="1.4">REAL EXPERIENCE. VERIFIED SKILLS.</text>
+</svg>

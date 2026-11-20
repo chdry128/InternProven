@@ -16,7 +16,7 @@ export const PublicUrlCard: React.FC<PublicUrlCardProps> = ({
 
   const fallbackUrl = typeof window !== 'undefined'
     ? `${window.location.origin}/student/${slug}`
-    : `https://pathway.com.np/student/${slug}`;
+    : `https://internproven.in/student/${slug}`;
 
   const effectiveUrl = publicUrl || fallbackUrl;
 

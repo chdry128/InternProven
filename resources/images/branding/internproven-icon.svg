@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#142B4A"/>
+  <!-- Pillar "I" in crisp white -->
+  <rect x="14" y="16" width="9" height="32" rx="4.5" fill="#FFFFFF"/>
+  <!-- "P" loop in Brand Evergreen -->
+  <path d="M23 20.5H35.5C41.299 20.5 46 25.201 46 31C46 36.799 41.299 41.5 35.5 41.5H23" stroke="#187A63" stroke-width="7" stroke-linecap="round"/>
+  <!-- Verified Check Accent in Vibrant Mint -->
+  <path d="M30 31L35 36L44 26" stroke="#2ED3B7" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

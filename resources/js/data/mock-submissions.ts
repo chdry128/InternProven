@@ -13,7 +13,7 @@ export const mockSubmissions: StudentSubmission[] = [
     status: 'approved',
     submissionType: 'github_url',
     submissionPayload: {
-      githubUrl: 'https://github.com/abhaysharma-tu/pathway-interactive-nav',
+      githubUrl: 'https://github.com/abhaysharma-tu/internproven-interactive-nav',
       notes: 'Implemented with semantic nav, aria-expanded attributes, and keyboard Escape listener for mobile drawer dismissal.',
     },
     feedback: {

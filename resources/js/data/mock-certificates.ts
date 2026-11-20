@@ -18,6 +18,6 @@ export const mockCertificates: StudentCertificate[] = [
     ],
     instructorName: 'Aayush Rijal',
     instructorTitle: 'Venture Partner, Himalayan Seed Fund',
-    verificationUrl: 'https://pathway.edu.np/verify/PW-2026-BIZ-89421',
+    verificationUrl: 'https://internproven.in/verify/PW-2026-BIZ-89421',
   },
 ];

@@ -1,6 +1,7 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
-import { useForm } from '@inertiajs/react';
+import { useForm, Head } from '@inertiajs/react';
+import { BrandLogo } from '../../components/branding/BrandLogo';
 
 interface PasswordResetConfirmationProps {
   email?: string;
@@ -55,6 +56,10 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
 
   return (
     <div className="min-h-screen bg-[#f1f3f7] flex flex-col items-center justify-center p-4 antialiased text-gray-900 relative">
+      <Head title="Set New Password — InternProven" />
+      <div className="mb-6">
+        <BrandLogo variant="horizontal" size="md" href="/" />
+      </div>
       <main className="w-full flex items-center justify-center">
         {/* Password Reset Card */}
         <div

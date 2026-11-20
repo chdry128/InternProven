@@ -668,7 +668,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
               {/* Render submission form according to discriminated submissionType */}
               {activeTask.submissionType === 'github_url' && (
                 <SubmissionFormGithub
-                  initialRepoUrl="https://github.com/username/pathway-project"
+                  initialRepoUrl="https://github.com/username/internproven-project"
                   onSubmit={(data) => handleSubmit({ ...data, repoUrl: data.repoUrl, commitNotes: data.explanation })}
                   onSaveDraft={handleSaveDraft}
                 />

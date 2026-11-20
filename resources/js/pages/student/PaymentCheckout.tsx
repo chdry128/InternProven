@@ -105,7 +105,7 @@ export default function PaymentCheckout({ payment, internship, settings }: Props
 
   return (
     <StudentLayout currentPath="payment_checkout">
-      <Head title={`Enrollment Payment - ${internship.title} | Pathway`} />
+      <Head title={`Enrollment Payment - ${internship.title} | InternProven`} />
 
       <div className="max-w-6xl mx-auto space-y-6 pb-12">
         {/* Navigation Breadcrumb & Back Link */}
@@ -276,7 +276,7 @@ export default function PaymentCheckout({ payment, internship, settings }: Props
                       Merchant Name
                     </span>
                     <p className="font-bold text-slate-900 text-base">
-                      {settings.merchantName || 'Pathway Virtual Internships'}
+                      {settings.merchantName || 'InternProven Virtual Internships'}
                     </p>
                   </div>
                   <div>

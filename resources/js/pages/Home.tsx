@@ -100,21 +100,21 @@ export default function HomePage({
     }
   };
 
-  const pageTitle = seo?.title || 'Pathway — Practical Internships for Nepali Students';
+  const pageTitle = seo?.title || 'InternProven — Real Experience. Verified Skills.';
   const pageDescription =
     seo?.description ||
-    "Don't just learn skills. Prove them. Build real projects, earn verified certificates, and get a portfolio that employers actually check.";
+    'InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios.';
 
   return (
     <PublicLayout>
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.origin : 'https://pathway.edu.np')} />
+        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.origin : 'https://internproven.in')} />
         <meta property="og:title" content={seo?.ogTitle || pageTitle} />
         <meta property="og:description" content={seo?.ogDescription || pageDescription} />
         <meta property="og:type" content={seo?.ogType || 'website'} />
-        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : 'https://pathway.edu.np')} />
+        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : 'https://internproven.in')} />
         <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
         <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
         <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || pageTitle} />
@@ -126,9 +126,9 @@ export default function HomePage({
             __html: JSON.stringify({
               '@context': 'https://schema.org',
               '@type': 'EducationalOrganization',
-              name: 'Pathway',
-              url: seo?.canonical || (typeof window !== 'undefined' ? window.location.origin : 'https://pathway.edu.np'),
-              logo: seo?.ogImage || 'https://pathway.edu.np/og-image.png',
+              name: 'InternProven',
+              url: seo?.canonical || (typeof window !== 'undefined' ? window.location.origin : 'https://internproven.in'),
+              logo: seo?.ogImage || 'https://internproven.in/og-image.png',
               description: pageDescription,
               sameAs: ['https://github.com', 'https://linkedin.com'],
             }),

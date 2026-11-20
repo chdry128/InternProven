@@ -118,7 +118,7 @@ export default function PaymentDetail({ payment, student, internship, existingEn
 
   return (
     <AdminLayout currentPath="payments">
-      <Head title={`Verify Payment #${payment.paymentReference} | Pathway Admin`} />
+      <Head title={`Verify Payment #${payment.paymentReference} | InternProven Admin`} />
 
       <div className="space-y-6 pb-12">
         {/* Navigation & Header */}

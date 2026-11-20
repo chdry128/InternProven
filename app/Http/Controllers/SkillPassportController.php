@@ -30,7 +30,7 @@ class SkillPassportController extends Controller
 
         // 3. Extract public-safe passport structure (Zero Data Leakage: no user id, password, internal models)
         $displayName = $passportData['display_name'];
-        $bio = $passportData['bio'] ?: 'Verified skills and certificates from Pathway.';
+        $bio = $passportData['bio'] ?: 'Verified skills and certificates from InternProven.';
 
         $safePassport = [
             'display_name' => $displayName,
@@ -50,7 +50,7 @@ class SkillPassportController extends Controller
         $passportUrl = route('skill_passport.public', $slug);
         $seoDesc = Str::limit(strip_tags($bio), 160);
         $seo = [
-            'title' => $displayName . ' — Pathway Skill Passport',
+            'title' => $displayName . ' — InternProven Skill Passport',
             'description' => $seoDesc,
             'canonical' => $passportUrl,
             'ogTitle' => $displayName . ' — Skill Passport',
