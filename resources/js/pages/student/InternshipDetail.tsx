@@ -104,6 +104,10 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
   const enrollmentFee = propFee !== undefined ? Number(propFee) : Number(program?.enrollment_fee || program?.enrollmentFee || 0);
   const currency = propCurrency || program?.currency || 'NPR';
   const isFree = propIsFree !== undefined ? propIsFree : enrollmentFee <= 0;
+  const isJunior = (program?.academicTier || program?.academic_tier) === 'junior';
+  const targetAudience = program?.targetAudience || program?.target_audience;
+  const finalProjectTitle = program?.finalProjectTitle || program?.final_project_title;
+  const curriculumConnections = program?.curriculumConnections || program?.curriculum_connections;
 
   // Resolve payment reference safely across snake_case and camelCase
   const paymentRef = studentPayment?.paymentReference || studentPayment?.reference || studentPayment?.payment_reference || '';
@@ -264,9 +268,20 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
       <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-8 sm:mb-12">
         <div className="max-w-4xl space-y-4">
           <div className="flex flex-wrap items-center gap-2">
+            {isJunior && (
+              <span className="px-3.5 py-1 rounded-full bg-[#187A63] text-white text-xs font-bold shadow-xs flex items-center gap-1.5">
+                <School className="w-3.5 h-3.5" />
+                InternProven Junior
+              </span>
+            )}
             <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200/80 text-xs font-semibold">
               {program.discipline}
             </span>
+            {targetAudience && (
+              <span className="px-3 py-1 rounded-full bg-slate-100 text-[#142B4A] text-xs font-bold border border-slate-200">
+                {targetAudience}
+              </span>
+            )}
             <span className="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-medium border border-slate-200">
               {program.level}
             </span>
@@ -288,6 +303,13 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#142B4A] tracking-tight leading-tight">
             {program.title}
           </h1>
+
+          {finalProjectTitle && (
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-200 w-fit">
+              <FileText className="w-4 h-4 text-[#187A63] shrink-0" />
+              <span>Capstone Project: <strong className="text-[#142B4A]">{finalProjectTitle}</strong></span>
+            </div>
+          )}
 
           {program.short_description && (
             <p className="text-base sm:text-lg font-medium text-[#187A63] leading-relaxed">
@@ -378,6 +400,46 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
         {/* Left Column: Overview & Tasks (8 cols desktop) */}
         <div className="lg:col-span-8 space-y-8 sm:space-y-10">
+          {/* Section: +2 Safety Notice (for Junior Programs) */}
+          {isJunior && (
+            <section className="bg-amber-50/90 rounded-2xl border border-amber-200/90 p-5 sm:p-6 shadow-xs flex items-start gap-3.5">
+              <ShieldCheck className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h2 className="text-xs sm:text-sm font-bold text-amber-950 uppercase tracking-wider">
+                  +2 Secondary School Safety &amp; Educational Simulation Notice
+                </h2>
+                <p className="text-xs sm:text-sm text-amber-800 leading-relaxed">
+                  All tasks in this InternProven Junior program are structured exclusively as educational simulations and non-hazardous observational inquiries. Fieldwork is strictly limited to safe public areas or domestic verges with no hazardous chemicals, high-voltage mains, or live wildlife handling.
+                </p>
+              </div>
+            </section>
+          )}
+
+          {/* Section: +2 Curriculum Connections (for Junior Programs) */}
+          {isJunior && curriculumConnections && Object.keys(curriculumConnections).length > 0 && (
+            <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+                <div>
+                  <h2 className="text-lg sm:text-xl font-bold text-[#142B4A] tracking-tight">
+                    +2 Science Curriculum Connections
+                  </h2>
+                  <p className="text-xs text-slate-500">How this program connects with Grade 11 &amp; 12 concepts in Nepal</p>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {Object.entries(curriculumConnections).map(([subject, topics]) => (
+                  <div key={subject} className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
+                    <span className="text-xs font-bold text-[#187A63] uppercase tracking-wider">{subject}</span>
+                    <p className="text-xs text-slate-700 leading-relaxed">{String(topics)}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Section: Learning Outcomes */}
           {program.learningOutcomes && program.learningOutcomes.length > 0 && (
             <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-4">

@@ -1,0 +1,11 @@
+Transect_ID,Zone_Name,Material_Category,Sub_Type,Count_Units,Weight_Estimate_grams,Recyclability_Status,Dominant_Brand_Identified
+T-01,Bagmati Corridor A,Soft Plastic,Snack Packaging / Wrapper,142,426,Non-recyclable,WaiWai / Lays
+T-01,Bagmati Corridor A,Rigid Plastic,PET Water Bottle (500ml),68,1020,Recyclable,Aquafina / Kinley
+T-01,Bagmati Corridor A,Paper & Cardboard,Paper Tea Cups (PE lined),94,376,Non-recyclable,Generic local stall
+T-01,Bagmati Corridor A,Metal,Beverage Cans (Aluminum),18,270,Recyclable,Red Bull / Coke
+T-01,Bagmati Corridor A,Glass,Broken Beverage Bottles,12,1800,Recyclable,Beer / Liquor
+T-02,Patan Commercial Square,Soft Plastic,Single-use Shopping Bags,115,575,Non-recyclable,Black grocery bags
+T-02,Patan Commercial Square,Rigid Plastic,Takeaway Food Containers,44,660,Recyclable,Generic catering
+T-02,Patan Commercial Square,Organic Waste,Food Scraps & Fruit Peels,85,3400,Compostable,Market stalls
+T-03,Residential Green Belt,Soft Plastic,Milk Pouches (LDPE),53,212,Recyclable,DDC / Sita Milk
+T-03,Residential Green Belt,Rigid Plastic,Bottle Caps (HDPE),77,154,Recyclable,Various

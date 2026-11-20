@@ -1,0 +1,9 @@
+Record_ID,Common_Name,Scientific_Name,Taxonomic_Group,Conservation_Status_IUCN,Habitat_Type,Canopy_Layer,Observed_Abundance,Ecological_Role
+BIO-001,Peepal Tree,Ficus religiosa,Plantae / Moraceae,Least Concern,Sacred grove / Urban roadside,Emergent Canopy,24,Keystone food source for frugivorous birds
+BIO-002,Uttis,Alnus nepalensis,Plantae / Betulaceae,Least Concern,Subtropical moist slope,Overstory Canopy,85,Nitrogen-fixing pioneer tree in degraded lands
+BIO-003,Himalayan Bulbul,Pycnonotus leucogenys,Aves / Pycnonotidae,Least Concern,Urban garden & woodland,Mid-canopy,46,Seed dispersal agent for fruiting shrubs
+BIO-004,Spiny Babbler,Turdoides nipalensis,Aves / Leiothrichidae,Least Concern (Endemic),Dense shrubbery & ravines,Understory,4,Nepal endemic insectivore
+BIO-005,Asian Honeybee,Apis cerana,Insecta / Apidae,Data Deficient,Agricultural fringe,Herbaceous layer,132,Primary native pollinator for mustard and fruits
+BIO-006,Mile-a-Minute Weed,Mikania micrantha,Plantae / Asteraceae,Invasive Alien,Riparian riverbank,Smothering canopy,310,Invasive vine suppressing native sapling growth
+BIO-007,Common Myna,Acridotheres tristis,Aves / Sturnidae,Least Concern,Urban open verge,Ground & Rooftop,68,Opportunistic urban scavenger
+BIO-008,Dubo Grass,Cynodon dactylon,Plantae / Poaceae,Least Concern,Lawn & park soil,Ground cover,450,Soil erosion prevention on footpaths

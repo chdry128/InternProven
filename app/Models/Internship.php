@@ -40,6 +40,11 @@ class Internship extends Model
         'recommended',
         'next_task_title',
         'next_task_id',
+        'academic_tier',
+        'status',
+        'target_audience',
+        'curriculum_connections',
+        'final_project_title',
     ];
 
     protected function casts(): array
@@ -47,6 +52,7 @@ class Internship extends Model
         return [
             'learning_outcomes' => 'array',
             'prerequisites' => 'array',
+            'curriculum_connections' => 'array',
             'featured' => 'boolean',
             'is_featured' => 'boolean',
             'recommended' => 'boolean',
@@ -63,6 +69,16 @@ class Internship extends Model
     public function isPaid(): bool
     {
         return (float) ($this->enrollment_fee ?? 0.00) > 0.00;
+    }
+
+    public function isJunior(): bool
+    {
+        return strtolower($this->academic_tier ?? '') === 'junior';
+    }
+
+    public function isPublished(): bool
+    {
+        return strtolower($this->status ?? 'published') === 'published';
     }
 
     /**

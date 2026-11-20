@@ -5,7 +5,13 @@ export type Discipline =
   | 'Commerce & Finance'
   | 'Marketing & Content'
   | 'Business & Strategy'
-  | 'Research & Analytics';
+  | 'Research & Analytics'
+  | 'Science'
+  | 'Arts & Humanities'
+  | 'Management'
+  | string;
+
+export type AcademicTier = 'junior' | 'bachelor';
 
 export type InternshipLevel = 'Beginner' | 'Intermediate' | 'Advanced';
 
@@ -21,6 +27,15 @@ export interface InternshipProgram {
   title: string;
   discipline: Discipline;
   level: InternshipLevel;
+  academicTier?: AcademicTier | string;
+  academic_tier?: AcademicTier | string;
+  targetAudience?: string;
+  target_audience?: string;
+  finalProjectTitle?: string;
+  final_project_title?: string;
+  curriculumConnections?: Record<string, string>;
+  curriculum_connections?: Record<string, string>;
+  programStatus?: 'draft' | 'published';
   totalTasks: number;
   completedTasks: number;
   estimatedDuration: string; // e.g. "4-6 weeks"
@@ -55,6 +70,15 @@ export interface PublicInternship {
   title: string;
   discipline: string;
   level: InternshipLevel;
+  academicTier?: AcademicTier | string;
+  academic_tier?: AcademicTier | string;
+  targetAudience?: string;
+  target_audience?: string;
+  finalProjectTitle?: string;
+  final_project_title?: string;
+  curriculumConnections?: Record<string, string>;
+  curriculum_connections?: Record<string, string>;
+  programStatus?: 'draft' | 'published';
   total_tasks: number;
   estimated_duration?: string;
   weekly_effort?: string;

@@ -24,9 +24,23 @@ class InternshipController extends Controller
     {
         $user = $request->user();
         $selectedDiscipline = $request->query('discipline', 'All');
+        $selectedTier = $request->query('tier', 'all');
         $search = $request->query('search');
 
         $query = Internship::with('tasks');
+
+        // On production, only show published programs unless admin or enrolled
+        if (! app()->environment('local') && (! $user || $user->role !== 'admin')) {
+            $query->where('status', 'published');
+        }
+
+        if ($selectedTier === 'junior') {
+            $query->where('academic_tier', 'junior');
+        } elseif ($selectedTier === 'bachelor') {
+            $query->where(function ($q) {
+                $q->where('academic_tier', 'bachelor')->orWhereNull('academic_tier');
+            });
+        }
 
         if ($selectedDiscipline && $selectedDiscipline !== 'All') {
             $query->where('discipline', $selectedDiscipline);
@@ -52,6 +66,15 @@ class InternshipController extends Controller
                 'title' => $p->title,
                 'discipline' => $p->discipline,
                 'level' => $p->level,
+                'academicTier' => $p->academic_tier ?? 'bachelor',
+                'academic_tier' => $p->academic_tier ?? 'bachelor',
+                'targetAudience' => $p->target_audience,
+                'target_audience' => $p->target_audience,
+                'finalProjectTitle' => $p->final_project_title,
+                'final_project_title' => $p->final_project_title,
+                'curriculumConnections' => $p->curriculum_connections,
+                'curriculum_connections' => $p->curriculum_connections,
+                'programStatus' => $p->status ?? 'published',
                 'totalTasks' => $p->total_tasks,
                 'completedTasks' => 0,
                 'estimatedDuration' => $p->estimated_duration,
@@ -82,6 +105,7 @@ class InternshipController extends Controller
             'disciplines' => $disciplines,
             'filters' => [
                 'discipline' => $selectedDiscipline,
+                'tier' => $selectedTier,
                 'search' => $search ?: '',
             ],
         ]);
@@ -256,6 +280,15 @@ class InternshipController extends Controller
             'title' => $programModel->title,
             'discipline' => $programModel->discipline,
             'level' => $programModel->level,
+            'academicTier' => $programModel->academic_tier ?? 'bachelor',
+            'academic_tier' => $programModel->academic_tier ?? 'bachelor',
+            'targetAudience' => $programModel->target_audience,
+            'target_audience' => $programModel->target_audience,
+            'finalProjectTitle' => $programModel->final_project_title,
+            'final_project_title' => $programModel->final_project_title,
+            'curriculumConnections' => $programModel->curriculum_connections,
+            'curriculum_connections' => $programModel->curriculum_connections,
+            'programStatus' => $programModel->status ?? 'published',
             'enrollmentFee' => (float) ($programModel->enrollment_fee ?? 0.00),
             'currency' => $programModel->currency ?? 'NPR',
             'isFree' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,

@@ -1,0 +1,4 @@
+Observation_ID,Date,Time,Location_Municipality,Site_Type,Primary_Pollutant_Observed,Source_Type,Severity_Rating_1_5,Evidence_Notes,Photo_Filename
+ENV-OBS-001,2026-11-01,08:30,Lalitpur Ward 4,Riverbank Verge,Single-use Polyethylene Bags,Non-point Runoff,4,Accumulation at bridge pilings blocking storm drainage,photo_env_001.jpg
+ENV-OBS-002,2026-11-01,09:15,Kathmandu Ward 10,Bus Corridor,Diesel Particulate Soot,Point Emission,5,High tailpipe opacity from aged microbuses during morning rush,photo_env_002.jpg
+ENV-OBS-003,2026-11-02,16:00,Bhaktapur Ward 2,Public Park Verge,PET Plastic Beverage Bottles,Littering,3,Discarded water bottles near open seating pavilion,photo_env_003.jpg

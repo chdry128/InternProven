@@ -1,0 +1,61 @@
+Transaction_ID,Date,Customer_School,Item_Category,Item_Description,Unit_Cost_NPR,Quantity_Sold,Discount_Rate
+TXN-1001,2026-10-08,Everest Model College,Textbooks,Class 12 Chemistry Guidebook,420,6,0.05
+TXN-1002,2026-10-22,Prabhat Secondary School,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,13,0.08
+TXN-1003,2026-10-02,Himalayan Science Academy,Textbooks,Class 12 Chemistry Guidebook,420,42,0.05
+TXN-1004,2026-10-08,Kanti Higher Secondary,Textbooks,Class 11 Physics Laboratory Manual,350,10,0.1
+TXN-1005,2026-10-23,Kanti Higher Secondary,Textbooks,Class 11 Physics Laboratory Manual,350,40,0.1
+TXN-1006,2026-10-19,Himalayan Science Academy,Art Materials,Poster Colour 12-Shade Box,310,19,0.05
+TXN-1007,2026-10-23,Kanti Higher Secondary,Writing Essentials,A4 Spiral Graph Notebook 200p,160,5,0.12
+TXN-1008,2026-10-05,Everest Model College,Art Materials,Poster Colour 12-Shade Box,310,26,0.05
+TXN-1009,2026-10-03,Prabhat Secondary School,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,26,0.08
+TXN-1010,2026-10-28,Everest Model College,Art Materials,Poster Colour 12-Shade Box,310,11,0.05
+TXN-1011,2026-10-26,Everest Model College,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,43,0.1
+TXN-1012,2026-10-04,Bagmati Boarding School,Textbooks,Class 11 Physics Laboratory Manual,350,34,0.1
+TXN-1013,2026-10-10,Bagmati Boarding School,Art Materials,Poster Colour 12-Shade Box,310,10,0.05
+TXN-1014,2026-10-23,Kanti Higher Secondary,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,41,0.1
+TXN-1015,2026-10-25,Kanti Higher Secondary,Textbooks,Class 12 Chemistry Guidebook,420,7,0.05
+TXN-1016,2026-10-28,Kanti Higher Secondary,Writing Essentials,A4 Spiral Graph Notebook 200p,160,10,0.12
+TXN-1017,2026-10-15,Everest Model College,Textbooks,Class 12 Chemistry Guidebook,420,29,0.05
+TXN-1018,2026-10-12,Everest Model College,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,15,0.1
+TXN-1019,2026-10-23,Everest Model College,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,47,0.08
+TXN-1020,2026-10-18,Kanti Higher Secondary,Textbooks,Class 12 Chemistry Guidebook,420,43,0.05
+TXN-1021,2026-10-13,Himalayan Science Academy,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,15,0.08
+TXN-1022,2026-10-08,Bagmati Boarding School,Writing Essentials,A4 Spiral Graph Notebook 200p,160,45,0.12
+TXN-1023,2026-10-27,Kanti Higher Secondary,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,8,0.1
+TXN-1024,2026-10-09,Himalayan Science Academy,Textbooks,Class 11 Physics Laboratory Manual,350,25,0.1
+TXN-1025,2026-10-23,Bagmati Boarding School,Textbooks,Class 12 Chemistry Guidebook,420,18,0.05
+TXN-1026,2026-10-13,Himalayan Science Academy,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,18,0.1
+TXN-1027,2026-10-05,Everest Model College,Paper Goods,White Chart Paper Pack of 25,250,14,0.15
+TXN-1028,2026-10-09,Bagmati Boarding School,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,40,0.08
+TXN-1029,2026-10-12,Himalayan Science Academy,Art Materials,Poster Colour 12-Shade Box,310,42,0.05
+TXN-1030,2026-10-16,Bagmati Boarding School,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,13,0.08
+TXN-1031,2026-10-05,Prabhat Secondary School,Textbooks,Class 12 Chemistry Guidebook,420,8,0.05
+TXN-1032,2026-10-20,Himalayan Science Academy,Lab Supplies,Dissection Needle & Forceps Kit,280,48,0.15
+TXN-1033,2026-10-20,Himalayan Science Academy,Textbooks,Class 12 Chemistry Guidebook,420,29,0.05
+TXN-1034,2026-10-18,Everest Model College,Paper Goods,White Chart Paper Pack of 25,250,38,0.15
+TXN-1035,2026-10-22,Prabhat Secondary School,Textbooks,Class 11 Physics Laboratory Manual,350,48,0.1
+TXN-1036,2026-10-04,Everest Model College,Writing Essentials,A4 Spiral Graph Notebook 200p,160,46,0.12
+TXN-1037,2026-10-15,Kanti Higher Secondary,Writing Essentials,A4 Spiral Graph Notebook 200p,160,32,0.12
+TXN-1038,2026-10-25,Bagmati Boarding School,Textbooks,Class 11 Physics Laboratory Manual,350,21,0.1
+TXN-1039,2026-10-28,Prabhat Secondary School,Lab Supplies,Dissection Needle & Forceps Kit,280,37,0.15
+TXN-1040,2026-10-20,Bagmati Boarding School,Writing Essentials,A4 Spiral Graph Notebook 200p,160,45,0.12
+TXN-1041,2026-10-25,Everest Model College,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,14,0.08
+TXN-1042,2026-10-01,Bagmati Boarding School,Lab Supplies,Dissection Needle & Forceps Kit,280,39,0.15
+TXN-1043,2026-10-04,Prabhat Secondary School,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,36,0.1
+TXN-1044,2026-10-02,Kanti Higher Secondary,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,24,0.1
+TXN-1045,2026-10-03,Prabhat Secondary School,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,41,0.08
+TXN-1046,2026-10-25,Bagmati Boarding School,Paper Goods,White Chart Paper Pack of 25,250,9,0.15
+TXN-1047,2026-10-18,Himalayan Science Academy,Lab Supplies,Dissection Needle & Forceps Kit,280,13,0.15
+TXN-1048,2026-10-28,Bagmati Boarding School,Lab Supplies,Dissection Needle & Forceps Kit,280,21,0.15
+TXN-1049,2026-10-25,Bagmati Boarding School,Art Materials,Poster Colour 12-Shade Box,310,18,0.05
+TXN-1050,2026-10-13,Everest Model College,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,50,0.08
+TXN-1051,2026-10-15,Bagmati Boarding School,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,33,0.1
+TXN-1052,2026-10-03,Kanti Higher Secondary,Textbooks,Class 12 Chemistry Guidebook,420,20,0.05
+TXN-1053,2026-10-18,Bagmati Boarding School,Writing Essentials,Scientific Drafting Ruler & Compass Set,220,6,0.1
+TXN-1054,2026-10-01,Kanti Higher Secondary,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,42,0.08
+TXN-1055,2026-10-08,Prabhat Secondary School,Textbooks,Class 12 Chemistry Guidebook,420,50,0.05
+TXN-1056,2026-10-03,Everest Model College,Textbooks,Class 12 Chemistry Guidebook,420,7,0.05
+TXN-1057,2026-10-07,Himalayan Science Academy,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,22,0.08
+TXN-1058,2026-10-16,Bagmati Boarding School,Lab Supplies,Dissection Needle & Forceps Kit,280,41,0.15
+TXN-1059,2026-10-07,Himalayan Science Academy,Lab Supplies,Glass Beaker 250ml Heat-Resistant,190,35,0.08
+TXN-1060,2026-10-12,Himalayan Science Academy,Textbooks,Class 12 Chemistry Guidebook,420,11,0.05

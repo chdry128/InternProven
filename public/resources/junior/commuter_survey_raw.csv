@@ -1,0 +1,201 @@
+Respondent_ID,Name,City,Transport_Mode,Commute_Minutes,Daily_Cost_NPR,Satisfaction_Rating_1_5
+RES-001,Commuter_1,kathmandu ,Bicycle,65,92,3
+RES-002,Commuter_2,Lalitpur,Bus,69,109,5
+RES-003,Commuter_3,Lalitpur,Motorbike,55,149,5
+RES-004,Commuter_4,Kathmandu,Walking,19,85,3
+RES-005,Commuter_5,Pokhara,Bus,42,50,1
+RES-006,Commuter_6,Bhaktapur,Microbus,59,101,1
+RES-007,Commuter_7,Kathmandu,Motorbike,65,39,3
+RES-008,Commuter_8, Lalitpur,Motorbike,42,62,2
+RES-009,Commuter_9,Lalitpur,Walking,58,71,2
+RES-010,Commuter_10,KTM,Bus,54,122,5
+RES-011,Commuter_11,Pokhara,Bicycle,73,174,2
+RES-012,Commuter_12,Pokhara,Bicycle,-20,90,4
+RES-013,Commuter_13,pokhara,Bus,72,144,3
+RES-014,Commuter_14,KTM,Bus,43,113,5
+RES-015,Commuter_15,pokhara,Bicycle,59,89,4
+RES-016,Commuter_16,pokhara,Microbus,39,148,1
+RES-017,Commuter_17,Pokhara,Bicycle,51,116,5
+RES-018,Commuter_18,pokhara,Motorbike,16,193,4
+RES-019,Commuter_19,pokhara,Bus,51,200,1
+RES-020,Commuter_20,Bhaktapur,Motorbike,64,83,5
+RES-021,Commuter_21, Lalitpur,Microbus,55,73,5
+RES-022,Commuter_22,pokhara,Microbus,55,49,1
+RES-023,Commuter_23,pokhara,Bicycle,17,173,3
+RES-024,Commuter_24,KTM,Bus,73,100,3
+RES-025,Commuter_25,Lalitpur,Microbus,27,58,5
+RES-026,Commuter_26, Lalitpur,Walking,47,94,2
+RES-027,Commuter_27,pokhara,Bicycle,66,100,3
+RES-028,Commuter_28,kathmandu ,Bicycle,19,61,2
+RES-029,Commuter_29,Lalitpur,Walking,38,48,4
+RES-030,Commuter_30,Kathmandu,Motorbike,49,56,4
+RES-031,Commuter_31, Lalitpur,Motorbike,52,122,3
+RES-032,Commuter_32,kathmandu ,Microbus,45,31,5
+RES-033,Commuter_33, Lalitpur,Walking,29,190,1
+RES-034,Commuter_34,Bhaktapur,Motorbike,56,129,1
+RES-035,Commuter_35,KTM,Bus,75,34,3
+RES-036,Commuter_36,Bhaktapur,Bus,21,85,5
+RES-037,Commuter_37,KTM,Bicycle,44,119,5
+RES-038,Commuter_38,Lalitpur,Walking,62,64,4
+RES-039,Commuter_39,kathmandu ,Bicycle,54,129,3
+RES-040,Commuter_40,Kathmandu,Motorbike,28,138,4
+RES-041,Commuter_41,Pokhara,Motorbike,21,200,3
+RES-042,Commuter_42, Lalitpur,Bus,40,95,2
+RES-043,Commuter_43,kathmandu ,Bicycle,20,194,2
+RES-044,Commuter_44,Kathmandu,Bus,65,110,2
+RES-045,Commuter_45,KTM,Walking,28,42,99
+RES-046,Commuter_46,Pokhara,Walking,28,84,3
+RES-047,Commuter_47,KTM,Walking,15,95,2
+RES-048,Commuter_48,KTM,Walking,31,69,1
+RES-049,Commuter_49,Kathmandu,Microbus,15,116,2
+RES-050,Commuter_50, Lalitpur,Bus,26,92,1
+RES-051,Commuter_51,KTM,Bicycle,48,54,1
+RES-052,Commuter_52,Bhaktapur,Bicycle,64,117,5
+RES-053,Commuter_53,kathmandu ,Bicycle,47,81,5
+RES-054,Commuter_54,Kathmandu,Walking,34,142,1
+RES-055,Commuter_55,Kathmandu,Bicycle,69,127,4
+RES-056,Commuter_56,kathmandu ,Bicycle,60,138,1
+RES-057,Commuter_57,kathmandu ,Motorbike,53,62,1
+RES-058,Commuter_58,KTM,Motorbike,54,187,5
+RES-059,Commuter_59, Lalitpur,Bicycle,53,160,3
+RES-060,Commuter_60,Bhaktapur,Walking,53,135,1
+RES-061,Commuter_61,kathmandu ,Walking,61,80,4
+RES-062,Commuter_62,Bhaktapur,Microbus,41,111,4
+RES-063,Commuter_63,Lalitpur,Bicycle,61,49,3
+RES-064,Commuter_64,Lalitpur,Motorbike,57,90,3
+RES-065,Commuter_65,KTM,Bicycle,19,48,1
+RES-066,Commuter_66,kathmandu ,Bicycle,21,120,2
+RES-067,Commuter_67,Kathmandu,Walking,50,168,3
+RES-068,Commuter_68,kathmandu ,Bicycle,37,195,4
+RES-069,Commuter_69,Kathmandu,Motorbike,53,104,3
+RES-070,Commuter_70,kathmandu ,Walking,47,79,2
+RES-071,Commuter_71,Bhaktapur,Microbus,69,52,3
+RES-072,Commuter_72, Lalitpur,Bus,63,96,5
+RES-073,Commuter_73,Pokhara,Bicycle,69,168,5
+RES-074,Commuter_74,Kathmandu,Walking,74,193,3
+RES-075,Commuter_75,Kathmandu,Microbus,32,104,3
+RES-076,Commuter_76, Lalitpur,Bus,26,61,5
+RES-077,Commuter_77,Lalitpur,Bus,24,187,1
+RES-078,Commuter_78,kathmandu ,Walking,28,121,4
+RES-079,Commuter_79,Bhaktapur,Motorbike,25,119,3
+RES-080,Commuter_80,Kathmandu,Bus,40,50,3
+RES-081,Commuter_80,Kathmandu,Bus,40,50,3
+RES-082,Commuter_82,kathmandu ,Motorbike,43,194,4
+RES-083,Commuter_83,Bhaktapur,Walking,43,131,3
+RES-084,Commuter_84,Pokhara,Walking,22,113,4
+RES-085,Commuter_85,kathmandu ,Motorbike,58,198,5
+RES-086,Commuter_86,Bhaktapur,Walking,57,103,1
+RES-087,Commuter_87,Pokhara,Bicycle,53,39,1
+RES-088,Commuter_88,Pokhara,Motorbike,75,79,2
+RES-089,Commuter_89,pokhara,Motorbike,35,55,1
+RES-090,Commuter_90,Bhaktapur,Bicycle,26,58,4
+RES-091,Commuter_91,Pokhara,Walking,50,196,3
+RES-092,Commuter_92,kathmandu ,Bicycle,70,35,4
+RES-093,Commuter_93,Kathmandu,Bicycle,73,44,3
+RES-094,Commuter_94,Lalitpur,Walking,40,188,4
+RES-095,Commuter_95,pokhara,Bus,40,30,3
+RES-096,Commuter_96,KTM,Walking,44,117,1
+RES-097,Commuter_97,Lalitpur,Bus,30,136,5
+RES-098,Commuter_98,Lalitpur,Walking,20,126,3
+RES-099,Commuter_99, Lalitpur,Microbus,36,68,1
+RES-100,Commuter_100,kathmandu ,Walking,47,74,3
+RES-101,Commuter_101, Lalitpur,Microbus,30,51,2
+RES-102,Commuter_102,pokhara,Microbus,26,179,2
+RES-103,Commuter_103,kathmandu ,Microbus,75,185,4
+RES-104,Commuter_104,Bhaktapur,Walking,63,173,4
+RES-105,Commuter_105, Lalitpur,Motorbike,24,137,1
+RES-106,Commuter_106,Bhaktapur,Bicycle,55,102,3
+RES-107,Commuter_107,Kathmandu,Motorbike,47,43,3
+RES-108,Commuter_108,Bhaktapur,Bicycle,17,39,3
+RES-109,Commuter_109,pokhara,Bus,56,48,5
+RES-110,Commuter_110,Lalitpur,Bicycle,52,166,1
+RES-111,Commuter_111,Bhaktapur,Walking,56,73,3
+RES-112,Commuter_112,Bhaktapur,Walking,24,40,4
+RES-113,Commuter_113,kathmandu ,Motorbike,60,46,5
+RES-114,Commuter_114,KTM,Bus,30,137,4
+RES-115,Commuter_115,KTM,Motorbike,38,97,4
+RES-116,Commuter_116,Lalitpur,Motorbike,58,178,1
+RES-117,Commuter_117, Lalitpur,Bus,36,49,5
+RES-118,Commuter_118,Lalitpur,Motorbike,31,193,5
+RES-119,Commuter_119,KTM,Motorbike,20,174,2
+RES-120,Commuter_120, Lalitpur,Motorbike,56,194,4
+RES-121,Commuter_121,KTM,Walking,60,46,3
+RES-122,Commuter_122,Lalitpur,Motorbike,67,57,5
+RES-123,Commuter_123,kathmandu ,Bicycle,47,117,1
+RES-124,Commuter_124, Lalitpur,Motorbike,26,79,3
+RES-125,Commuter_125,Bhaktapur,Microbus,29,60,2
+RES-126,Commuter_126,kathmandu ,Motorbike,69,50,5
+RES-127,Commuter_127,Kathmandu,Motorbike,71,183,2
+RES-128,Commuter_128,Lalitpur,Microbus,25,71,5
+RES-129,Commuter_129,KTM,Bicycle,17,130,3
+RES-130,Commuter_130,Pokhara,Bicycle,54,97,4
+RES-131,Commuter_131,Pokhara,Walking,30,104,4
+RES-132,Commuter_132,Pokhara,Motorbike,58,171,4
+RES-133,Commuter_133,Bhaktapur,Motorbike,64,122,5
+RES-134,Commuter_134,Lalitpur,Microbus,67,76,5
+RES-135,Commuter_135,KTM,Motorbike,18,189,4
+RES-136,Commuter_136, Lalitpur,Walking,74,51,5
+RES-137,Commuter_137,kathmandu ,Motorbike,20,66,3
+RES-138,Commuter_138,Bhaktapur,Walking,24,136,1
+RES-139,Commuter_139,Pokhara,Bicycle,71,114,1
+RES-140,Commuter_140,Lalitpur,Bus,40,153,3
+RES-141,Commuter_141,Pokhara,Bicycle,20,120,2
+RES-142,Commuter_142,Kathmandu,Motorbike,74,50,3
+RES-143,Commuter_143,KTM,Microbus,17,98,4
+RES-144,Commuter_144,KTM,Bicycle,43,182,1
+RES-145,Commuter_145,kathmandu ,Bus,31,80,2
+RES-146,Commuter_146,Lalitpur,Bus,64,98,2
+RES-147,Commuter_147,pokhara,Bus,18,86,4
+RES-148,Commuter_148,Bhaktapur,Bus,22,152,5
+RES-149,Commuter_149,Kathmandu,Walking,51,86,2
+RES-150,Commuter_150,pokhara,Bicycle,15,182,3
+RES-151,Commuter_151,Pokhara,Walking,41,72,1
+RES-152,Commuter_152, Lalitpur,Bus,48,164,5
+RES-153,Commuter_153,Kathmandu,Bicycle,70,145,1
+RES-154,Commuter_154,Lalitpur,Motorbike,31,29,3
+RES-155,Commuter_155,kathmandu ,Motorbike,30,193,1
+RES-156,Commuter_156, Lalitpur,Microbus,17,115,5
+RES-157,Commuter_157, Lalitpur,Microbus,68,200,4
+RES-158,Commuter_158,Bhaktapur,Microbus,66,59,1
+RES-159,Commuter_159,Bhaktapur,Bus,33,76,1
+RES-160,Commuter_160,Pokhara,Bus,35,104,5
+RES-161,Commuter_161,Lalitpur,Walking,45,89,1
+RES-162,Commuter_162,Pokhara,Motorbike,37,37,3
+RES-163,Commuter_163,pokhara,Bus,66,119,4
+RES-164,Commuter_164,Lalitpur,Bicycle,72,123,3
+RES-165,Commuter_165,KTM,Bicycle,59,152,3
+RES-166,Commuter_166,pokhara,Bus,61,133,1
+RES-167,Commuter_167,Lalitpur,Walking,67,71,5
+RES-168,Commuter_168,pokhara,Motorbike,21,45,3
+RES-169,Commuter_169,pokhara,Motorbike,43,179,4
+RES-170,Commuter_170,KTM,Bicycle,37,139,1
+RES-171,Commuter_171, Lalitpur,Walking,42,95,1
+RES-172,Commuter_172,kathmandu ,Bicycle,38,156,2
+RES-173,Commuter_173,Kathmandu,Microbus,69,180,4
+RES-174,Commuter_174,Kathmandu,Microbus,19,85,3
+RES-175,Commuter_175, Lalitpur,Bicycle,75,170,1
+RES-176,Commuter_176,KTM,Bicycle,75,119,3
+RES-177,Commuter_177,Bhaktapur,Bus,51,60,5
+RES-178,Commuter_178, Lalitpur,Bicycle,35,191,3
+RES-179,Commuter_179,Pokhara,Bus,16,72,4
+RES-180,Commuter_180,Lalitpur,Walking,22,92,3
+RES-181,Commuter_181,Bhaktapur,Microbus,54,98,4
+RES-182,Commuter_182,Pokhara,Bus,23,43,4
+RES-183,Commuter_183,KTM,Bicycle,20,199,3
+RES-184,Commuter_184, Lalitpur,Bus,50,163,3
+RES-185,Commuter_185,pokhara,Microbus,60,188,2
+RES-186,Commuter_186, Lalitpur,Walking,29,56,2
+RES-187,Commuter_187,KTM,Microbus,65,151,1
+RES-188,Commuter_188, Lalitpur,Walking,51,119,4
+RES-189,Commuter_189,KTM,Walking,71,47,1
+RES-190,Commuter_190,pokhara,Bicycle,60,147,5
+RES-191,Commuter_191,Lalitpur,Bicycle,67,172,1
+RES-192,Commuter_192,KTM,Motorbike,56,43,4
+RES-193,Commuter_193,Bhaktapur,Walking,37,57,5
+RES-194,Commuter_194,KTM,Microbus,42,153,1
+RES-195,Commuter_195,kathmandu ,Walking,24,102,2
+RES-196,Commuter_196,KTM,Motorbike,74,82,3
+RES-197,Commuter_197,pokhara,Bus,31,75,5
+RES-198,Commuter_198,pokhara,Microbus,55,102,5
+RES-199,Commuter_199,kathmandu ,Walking,56,68,5
+RES-200,Commuter_200,KTM,Microbus,57,184,5

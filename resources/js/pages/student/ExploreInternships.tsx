@@ -19,12 +19,20 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({
   const allPrograms = propPrograms !== undefined ? propPrograms : (isInertia ? [] : mockInternships);
 
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedTier, setSelectedTier] = useState('all');
   const [selectedDiscipline, setSelectedDiscipline] = useState('All disciplines');
   const [selectedLevel, setSelectedLevel] = useState('All levels');
   const [selectedSort, setSelectedSort] = useState('Popular');
 
   const filteredPrograms = useMemo(() => {
     return allPrograms.filter((program) => {
+      // Academic tier filter
+      const programTier = (program.academicTier || program.academic_tier || 'bachelor').toLowerCase();
+      const matchesTier =
+        selectedTier === 'all' ||
+        (selectedTier === 'junior' && programTier === 'junior') ||
+        (selectedTier === 'bachelor' && (programTier === 'bachelor' || !program.academicTier));
+
       // Search filter
       const matchesSearch =
         searchQuery.trim() === '' ||
@@ -40,12 +48,13 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({
       const matchesLevel =
         selectedLevel === 'All levels' || program.level === selectedLevel;
 
-      return matchesSearch && matchesDiscipline && matchesLevel;
+      return matchesTier && matchesSearch && matchesDiscipline && matchesLevel;
     });
-  }, [allPrograms, searchQuery, selectedDiscipline, selectedLevel]);
+  }, [allPrograms, searchQuery, selectedTier, selectedDiscipline, selectedLevel]);
 
   const handleClearFilters = () => {
     setSearchQuery('');
+    setSelectedTier('all');
     setSelectedDiscipline('All disciplines');
     setSelectedLevel('All levels');
     setSelectedSort('Popular');
@@ -67,12 +76,14 @@ export const ExploreInternshipsPage: React.FC<ExploreInternshipsPageProps> = ({
       {/* Filter and Search Bar Section */}
       <ExploreFilters
         searchQuery={searchQuery}
+        selectedTier={selectedTier}
         selectedDiscipline={selectedDiscipline}
         selectedLevel={selectedLevel}
         selectedSort={selectedSort}
         totalFilteredCount={filteredPrograms.length}
         totalCount={allPrograms.length}
         onSearchChange={setSearchQuery}
+        onTierChange={setSelectedTier}
         onDisciplineChange={setSelectedDiscipline}
         onLevelChange={setSelectedLevel}
         onSortChange={setSelectedSort}

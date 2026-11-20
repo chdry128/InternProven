@@ -1,0 +1,366 @@
+Day_ID,Month,Weather_Condition,Visibility_Meters,Flight_Status
+DAY-001,M01,Heavy Fog / Storm,1458,On-Time Arrival
+DAY-002,M01,Heavy Fog / Storm,1349,On-Time Arrival
+DAY-003,M01,Heavy Fog / Storm,1325,Delayed (>1 hr)
+DAY-004,M01,Heavy Fog / Storm,1425,Delayed (>1 hr)
+DAY-005,M01,Heavy Fog / Storm,1598,On-Time Arrival
+DAY-006,M01,Heavy Fog / Storm,1519,Delayed (>1 hr)
+DAY-007,M01,Heavy Fog / Storm,1246,Delayed (>1 hr)
+DAY-008,M01,Heavy Fog / Storm,451,Delayed (>1 hr)
+DAY-009,M01,Heavy Fog / Storm,1608,On-Time Arrival
+DAY-010,M01,Heavy Fog / Storm,813,On-Time Arrival
+DAY-011,M01,Heavy Fog / Storm,584,Delayed (>1 hr)
+DAY-012,M01,Heavy Fog / Storm,1728,On-Time Arrival
+DAY-013,M01,Heavy Fog / Storm,735,Delayed (>1 hr)
+DAY-014,M01,Heavy Fog / Storm,653,Delayed (>1 hr)
+DAY-015,M01,Heavy Fog / Storm,1320,Delayed (>1 hr)
+DAY-016,M01,Heavy Fog / Storm,574,Delayed (>1 hr)
+DAY-017,M01,Heavy Fog / Storm,1186,Delayed (>1 hr)
+DAY-018,M01,Heavy Fog / Storm,1447,Delayed (>1 hr)
+DAY-019,M01,Heavy Fog / Storm,727,Delayed (>1 hr)
+DAY-020,M01,Heavy Fog / Storm,1179,Delayed (>1 hr)
+DAY-021,M01,Heavy Fog / Storm,749,On-Time Arrival
+DAY-022,M01,Heavy Fog / Storm,1558,On-Time Arrival
+DAY-023,M01,Heavy Fog / Storm,707,Delayed (>1 hr)
+DAY-024,M01,Heavy Fog / Storm,696,Delayed (>1 hr)
+DAY-025,M01,Heavy Fog / Storm,505,Delayed (>1 hr)
+DAY-026,M01,Heavy Fog / Storm,1033,Delayed (>1 hr)
+DAY-027,M01,Heavy Fog / Storm,1313,Delayed (>1 hr)
+DAY-028,M01,Heavy Fog / Storm,770,Delayed (>1 hr)
+DAY-029,M01,Heavy Fog / Storm,669,On-Time Arrival
+DAY-030,M01,Heavy Fog / Storm,407,Delayed (>1 hr)
+DAY-031,M02,Heavy Fog / Storm,918,Delayed (>1 hr)
+DAY-032,M02,Heavy Fog / Storm,1419,On-Time Arrival
+DAY-033,M02,Heavy Fog / Storm,1513,On-Time Arrival
+DAY-034,M02,Heavy Fog / Storm,1645,On-Time Arrival
+DAY-035,M02,Heavy Fog / Storm,887,Delayed (>1 hr)
+DAY-036,M02,Heavy Fog / Storm,1750,Delayed (>1 hr)
+DAY-037,M02,Heavy Fog / Storm,1239,Delayed (>1 hr)
+DAY-038,M02,Heavy Fog / Storm,1631,Delayed (>1 hr)
+DAY-039,M02,Heavy Fog / Storm,901,On-Time Arrival
+DAY-040,M02,Heavy Fog / Storm,969,Delayed (>1 hr)
+DAY-041,M02,Heavy Fog / Storm,1541,On-Time Arrival
+DAY-042,M02,Heavy Fog / Storm,825,Delayed (>1 hr)
+DAY-043,M02,Heavy Fog / Storm,703,Delayed (>1 hr)
+DAY-044,M02,Heavy Fog / Storm,1114,Delayed (>1 hr)
+DAY-045,M02,Heavy Fog / Storm,466,Delayed (>1 hr)
+DAY-046,M02,Heavy Fog / Storm,1635,Delayed (>1 hr)
+DAY-047,M02,Heavy Fog / Storm,579,Delayed (>1 hr)
+DAY-048,M02,Heavy Fog / Storm,1253,On-Time Arrival
+DAY-049,M02,Heavy Fog / Storm,730,Delayed (>1 hr)
+DAY-050,M02,Clear Weather,9873,On-Time Arrival
+DAY-051,M02,Clear Weather,9605,On-Time Arrival
+DAY-052,M02,Clear Weather,8730,On-Time Arrival
+DAY-053,M02,Clear Weather,7950,On-Time Arrival
+DAY-054,M02,Clear Weather,5762,On-Time Arrival
+DAY-055,M02,Clear Weather,7644,On-Time Arrival
+DAY-056,M02,Clear Weather,8104,On-Time Arrival
+DAY-057,M02,Clear Weather,8500,On-Time Arrival
+DAY-058,M02,Clear Weather,5531,On-Time Arrival
+DAY-059,M02,Clear Weather,6102,Delayed (>1 hr)
+DAY-060,M02,Clear Weather,7248,On-Time Arrival
+DAY-061,M02,Clear Weather,8389,On-Time Arrival
+DAY-062,M03,Clear Weather,6712,On-Time Arrival
+DAY-063,M03,Clear Weather,5895,On-Time Arrival
+DAY-064,M03,Clear Weather,9333,On-Time Arrival
+DAY-065,M03,Clear Weather,8962,On-Time Arrival
+DAY-066,M03,Clear Weather,9954,On-Time Arrival
+DAY-067,M03,Clear Weather,7352,On-Time Arrival
+DAY-068,M03,Clear Weather,7592,On-Time Arrival
+DAY-069,M03,Clear Weather,9711,On-Time Arrival
+DAY-070,M03,Clear Weather,7898,On-Time Arrival
+DAY-071,M03,Clear Weather,9609,On-Time Arrival
+DAY-072,M03,Clear Weather,9077,On-Time Arrival
+DAY-073,M03,Clear Weather,6473,On-Time Arrival
+DAY-074,M03,Clear Weather,6906,On-Time Arrival
+DAY-075,M03,Clear Weather,6585,Delayed (>1 hr)
+DAY-076,M03,Clear Weather,5196,On-Time Arrival
+DAY-077,M03,Clear Weather,5966,On-Time Arrival
+DAY-078,M03,Clear Weather,6698,On-Time Arrival
+DAY-079,M03,Clear Weather,8396,On-Time Arrival
+DAY-080,M03,Clear Weather,7734,On-Time Arrival
+DAY-081,M03,Clear Weather,6739,Delayed (>1 hr)
+DAY-082,M03,Clear Weather,6648,On-Time Arrival
+DAY-083,M03,Clear Weather,7084,On-Time Arrival
+DAY-084,M03,Clear Weather,7521,On-Time Arrival
+DAY-085,M03,Clear Weather,9505,On-Time Arrival
+DAY-086,M03,Clear Weather,5050,Delayed (>1 hr)
+DAY-087,M03,Clear Weather,7730,On-Time Arrival
+DAY-088,M03,Clear Weather,9660,On-Time Arrival
+DAY-089,M03,Clear Weather,5238,On-Time Arrival
+DAY-090,M03,Clear Weather,6589,On-Time Arrival
+DAY-091,M03,Clear Weather,7768,On-Time Arrival
+DAY-092,M03,Clear Weather,8924,On-Time Arrival
+DAY-093,M04,Clear Weather,5291,On-Time Arrival
+DAY-094,M04,Clear Weather,8944,On-Time Arrival
+DAY-095,M04,Clear Weather,8773,On-Time Arrival
+DAY-096,M04,Clear Weather,9398,On-Time Arrival
+DAY-097,M04,Clear Weather,8788,On-Time Arrival
+DAY-098,M04,Clear Weather,8391,On-Time Arrival
+DAY-099,M04,Clear Weather,5458,On-Time Arrival
+DAY-100,M04,Clear Weather,7452,On-Time Arrival
+DAY-101,M04,Clear Weather,7584,On-Time Arrival
+DAY-102,M04,Clear Weather,5153,On-Time Arrival
+DAY-103,M04,Clear Weather,7717,On-Time Arrival
+DAY-104,M04,Clear Weather,7896,Delayed (>1 hr)
+DAY-105,M04,Clear Weather,6223,On-Time Arrival
+DAY-106,M04,Clear Weather,5255,On-Time Arrival
+DAY-107,M04,Clear Weather,8073,On-Time Arrival
+DAY-108,M04,Clear Weather,6359,On-Time Arrival
+DAY-109,M04,Clear Weather,8191,On-Time Arrival
+DAY-110,M04,Clear Weather,5957,On-Time Arrival
+DAY-111,M04,Clear Weather,7525,On-Time Arrival
+DAY-112,M04,Clear Weather,7576,On-Time Arrival
+DAY-113,M04,Clear Weather,7224,On-Time Arrival
+DAY-114,M04,Clear Weather,9071,On-Time Arrival
+DAY-115,M04,Clear Weather,8044,On-Time Arrival
+DAY-116,M04,Clear Weather,7479,On-Time Arrival
+DAY-117,M04,Clear Weather,7476,On-Time Arrival
+DAY-118,M04,Clear Weather,8065,On-Time Arrival
+DAY-119,M04,Clear Weather,6655,On-Time Arrival
+DAY-120,M04,Clear Weather,8635,On-Time Arrival
+DAY-121,M04,Clear Weather,8953,On-Time Arrival
+DAY-122,M04,Clear Weather,6262,On-Time Arrival
+DAY-123,M04,Clear Weather,8960,On-Time Arrival
+DAY-124,M05,Clear Weather,9289,On-Time Arrival
+DAY-125,M05,Clear Weather,7681,On-Time Arrival
+DAY-126,M05,Clear Weather,5804,On-Time Arrival
+DAY-127,M05,Clear Weather,9228,On-Time Arrival
+DAY-128,M05,Clear Weather,6087,On-Time Arrival
+DAY-129,M05,Clear Weather,5299,On-Time Arrival
+DAY-130,M05,Clear Weather,9279,Delayed (>1 hr)
+DAY-131,M05,Clear Weather,7547,On-Time Arrival
+DAY-132,M05,Clear Weather,9868,On-Time Arrival
+DAY-133,M05,Clear Weather,7730,On-Time Arrival
+DAY-134,M05,Clear Weather,5377,Delayed (>1 hr)
+DAY-135,M05,Clear Weather,7559,Delayed (>1 hr)
+DAY-136,M05,Clear Weather,7557,On-Time Arrival
+DAY-137,M05,Clear Weather,6719,On-Time Arrival
+DAY-138,M05,Clear Weather,6577,On-Time Arrival
+DAY-139,M05,Clear Weather,9360,On-Time Arrival
+DAY-140,M05,Clear Weather,8613,On-Time Arrival
+DAY-141,M05,Clear Weather,7233,On-Time Arrival
+DAY-142,M05,Clear Weather,7241,Delayed (>1 hr)
+DAY-143,M05,Clear Weather,9584,On-Time Arrival
+DAY-144,M05,Clear Weather,6692,On-Time Arrival
+DAY-145,M05,Clear Weather,9500,On-Time Arrival
+DAY-146,M05,Clear Weather,6159,On-Time Arrival
+DAY-147,M05,Clear Weather,7320,On-Time Arrival
+DAY-148,M05,Clear Weather,6403,Delayed (>1 hr)
+DAY-149,M05,Clear Weather,7774,On-Time Arrival
+DAY-150,M05,Clear Weather,5415,Delayed (>1 hr)
+DAY-151,M05,Clear Weather,8856,On-Time Arrival
+DAY-152,M05,Clear Weather,5413,Delayed (>1 hr)
+DAY-153,M05,Clear Weather,5440,Delayed (>1 hr)
+DAY-154,M05,Clear Weather,8210,On-Time Arrival
+DAY-155,M06,Clear Weather,9883,On-Time Arrival
+DAY-156,M06,Clear Weather,8652,On-Time Arrival
+DAY-157,M06,Clear Weather,7559,On-Time Arrival
+DAY-158,M06,Clear Weather,6623,On-Time Arrival
+DAY-159,M06,Clear Weather,9370,Delayed (>1 hr)
+DAY-160,M06,Clear Weather,8814,On-Time Arrival
+DAY-161,M06,Clear Weather,5761,On-Time Arrival
+DAY-162,M06,Clear Weather,8836,Delayed (>1 hr)
+DAY-163,M06,Clear Weather,7542,On-Time Arrival
+DAY-164,M06,Clear Weather,8812,On-Time Arrival
+DAY-165,M06,Clear Weather,6833,On-Time Arrival
+DAY-166,M06,Clear Weather,7113,On-Time Arrival
+DAY-167,M06,Clear Weather,8211,On-Time Arrival
+DAY-168,M06,Clear Weather,7706,On-Time Arrival
+DAY-169,M06,Clear Weather,7660,On-Time Arrival
+DAY-170,M06,Clear Weather,5247,Delayed (>1 hr)
+DAY-171,M06,Clear Weather,5924,On-Time Arrival
+DAY-172,M06,Clear Weather,8778,On-Time Arrival
+DAY-173,M06,Clear Weather,7312,On-Time Arrival
+DAY-174,M06,Clear Weather,9951,On-Time Arrival
+DAY-175,M06,Clear Weather,9161,Delayed (>1 hr)
+DAY-176,M06,Clear Weather,5876,On-Time Arrival
+DAY-177,M06,Clear Weather,5581,On-Time Arrival
+DAY-178,M06,Clear Weather,9364,On-Time Arrival
+DAY-179,M06,Clear Weather,9837,On-Time Arrival
+DAY-180,M06,Clear Weather,6996,On-Time Arrival
+DAY-181,M06,Clear Weather,8951,On-Time Arrival
+DAY-182,M06,Clear Weather,7791,On-Time Arrival
+DAY-183,M06,Clear Weather,9841,On-Time Arrival
+DAY-184,M06,Clear Weather,8566,On-Time Arrival
+DAY-185,M06,Clear Weather,7803,On-Time Arrival
+DAY-186,M07,Clear Weather,6934,On-Time Arrival
+DAY-187,M07,Clear Weather,5638,On-Time Arrival
+DAY-188,M07,Clear Weather,9703,On-Time Arrival
+DAY-189,M07,Clear Weather,5936,On-Time Arrival
+DAY-190,M07,Clear Weather,8792,On-Time Arrival
+DAY-191,M07,Clear Weather,5799,On-Time Arrival
+DAY-192,M07,Clear Weather,6443,On-Time Arrival
+DAY-193,M07,Clear Weather,8324,Delayed (>1 hr)
+DAY-194,M07,Clear Weather,5890,On-Time Arrival
+DAY-195,M07,Clear Weather,9885,On-Time Arrival
+DAY-196,M07,Clear Weather,8104,On-Time Arrival
+DAY-197,M07,Clear Weather,5503,Delayed (>1 hr)
+DAY-198,M07,Clear Weather,6138,On-Time Arrival
+DAY-199,M07,Clear Weather,5001,On-Time Arrival
+DAY-200,M07,Clear Weather,6222,On-Time Arrival
+DAY-201,M07,Clear Weather,7387,On-Time Arrival
+DAY-202,M07,Clear Weather,9734,On-Time Arrival
+DAY-203,M07,Clear Weather,6684,On-Time Arrival
+DAY-204,M07,Clear Weather,7593,On-Time Arrival
+DAY-205,M07,Clear Weather,7494,On-Time Arrival
+DAY-206,M07,Clear Weather,8561,On-Time Arrival
+DAY-207,M07,Clear Weather,7820,On-Time Arrival
+DAY-208,M07,Clear Weather,9773,Delayed (>1 hr)
+DAY-209,M07,Clear Weather,9181,On-Time Arrival
+DAY-210,M07,Clear Weather,6044,On-Time Arrival
+DAY-211,M07,Clear Weather,5511,On-Time Arrival
+DAY-212,M07,Clear Weather,9496,On-Time Arrival
+DAY-213,M07,Clear Weather,5006,On-Time Arrival
+DAY-214,M07,Clear Weather,7942,Delayed (>1 hr)
+DAY-215,M07,Clear Weather,7311,On-Time Arrival
+DAY-216,M07,Clear Weather,6927,On-Time Arrival
+DAY-217,M08,Clear Weather,9834,On-Time Arrival
+DAY-218,M08,Clear Weather,7606,On-Time Arrival
+DAY-219,M08,Clear Weather,8326,On-Time Arrival
+DAY-220,M08,Clear Weather,9465,On-Time Arrival
+DAY-221,M08,Clear Weather,6420,On-Time Arrival
+DAY-222,M08,Clear Weather,6541,On-Time Arrival
+DAY-223,M08,Clear Weather,7951,On-Time Arrival
+DAY-224,M08,Clear Weather,6263,On-Time Arrival
+DAY-225,M08,Clear Weather,6028,Delayed (>1 hr)
+DAY-226,M08,Clear Weather,5587,On-Time Arrival
+DAY-227,M08,Clear Weather,6179,On-Time Arrival
+DAY-228,M08,Clear Weather,8987,On-Time Arrival
+DAY-229,M08,Clear Weather,6112,Delayed (>1 hr)
+DAY-230,M08,Clear Weather,8406,On-Time Arrival
+DAY-231,M08,Clear Weather,9951,On-Time Arrival
+DAY-232,M08,Clear Weather,6472,On-Time Arrival
+DAY-233,M08,Clear Weather,8474,On-Time Arrival
+DAY-234,M08,Clear Weather,8686,On-Time Arrival
+DAY-235,M08,Clear Weather,6849,On-Time Arrival
+DAY-236,M08,Clear Weather,9952,Delayed (>1 hr)
+DAY-237,M08,Clear Weather,9080,On-Time Arrival
+DAY-238,M08,Clear Weather,6939,On-Time Arrival
+DAY-239,M08,Clear Weather,7205,On-Time Arrival
+DAY-240,M08,Clear Weather,9474,On-Time Arrival
+DAY-241,M08,Clear Weather,5274,On-Time Arrival
+DAY-242,M08,Clear Weather,9654,On-Time Arrival
+DAY-243,M08,Clear Weather,8019,Delayed (>1 hr)
+DAY-244,M08,Clear Weather,8944,On-Time Arrival
+DAY-245,M08,Clear Weather,5655,On-Time Arrival
+DAY-246,M08,Clear Weather,9312,On-Time Arrival
+DAY-247,M08,Clear Weather,7289,On-Time Arrival
+DAY-248,M09,Clear Weather,5640,On-Time Arrival
+DAY-249,M09,Clear Weather,9997,Delayed (>1 hr)
+DAY-250,M09,Clear Weather,8870,On-Time Arrival
+DAY-251,M09,Clear Weather,5639,On-Time Arrival
+DAY-252,M09,Clear Weather,9417,On-Time Arrival
+DAY-253,M09,Clear Weather,7559,On-Time Arrival
+DAY-254,M09,Clear Weather,7814,On-Time Arrival
+DAY-255,M09,Clear Weather,5088,On-Time Arrival
+DAY-256,M09,Clear Weather,9199,On-Time Arrival
+DAY-257,M09,Clear Weather,9701,On-Time Arrival
+DAY-258,M09,Clear Weather,8448,On-Time Arrival
+DAY-259,M09,Clear Weather,7413,On-Time Arrival
+DAY-260,M09,Clear Weather,5289,On-Time Arrival
+DAY-261,M09,Clear Weather,9895,On-Time Arrival
+DAY-262,M09,Clear Weather,9617,On-Time Arrival
+DAY-263,M09,Clear Weather,8876,On-Time Arrival
+DAY-264,M09,Clear Weather,9692,Delayed (>1 hr)
+DAY-265,M09,Clear Weather,7390,On-Time Arrival
+DAY-266,M09,Clear Weather,5223,On-Time Arrival
+DAY-267,M09,Clear Weather,5675,Delayed (>1 hr)
+DAY-268,M09,Clear Weather,5629,On-Time Arrival
+DAY-269,M09,Clear Weather,7276,On-Time Arrival
+DAY-270,M09,Clear Weather,7301,On-Time Arrival
+DAY-271,M09,Clear Weather,7104,Delayed (>1 hr)
+DAY-272,M09,Clear Weather,5913,On-Time Arrival
+DAY-273,M09,Clear Weather,9847,On-Time Arrival
+DAY-274,M09,Clear Weather,8658,On-Time Arrival
+DAY-275,M09,Clear Weather,6436,On-Time Arrival
+DAY-276,M09,Clear Weather,6934,On-Time Arrival
+DAY-277,M09,Clear Weather,9320,On-Time Arrival
+DAY-278,M09,Clear Weather,7808,On-Time Arrival
+DAY-279,M10,Clear Weather,6188,On-Time Arrival
+DAY-280,M10,Clear Weather,6262,On-Time Arrival
+DAY-281,M10,Clear Weather,8382,On-Time Arrival
+DAY-282,M10,Clear Weather,6949,On-Time Arrival
+DAY-283,M10,Clear Weather,6370,On-Time Arrival
+DAY-284,M10,Clear Weather,7826,Delayed (>1 hr)
+DAY-285,M10,Clear Weather,7165,On-Time Arrival
+DAY-286,M10,Clear Weather,5950,Delayed (>1 hr)
+DAY-287,M10,Clear Weather,8801,On-Time Arrival
+DAY-288,M10,Clear Weather,7468,On-Time Arrival
+DAY-289,M10,Clear Weather,9362,On-Time Arrival
+DAY-290,M10,Clear Weather,8195,On-Time Arrival
+DAY-291,M10,Clear Weather,6189,On-Time Arrival
+DAY-292,M10,Clear Weather,8561,Delayed (>1 hr)
+DAY-293,M10,Clear Weather,8676,On-Time Arrival
+DAY-294,M10,Clear Weather,7586,On-Time Arrival
+DAY-295,M10,Clear Weather,5336,Delayed (>1 hr)
+DAY-296,M10,Clear Weather,9352,On-Time Arrival
+DAY-297,M10,Clear Weather,8537,On-Time Arrival
+DAY-298,M10,Clear Weather,7233,On-Time Arrival
+DAY-299,M10,Clear Weather,7187,On-Time Arrival
+DAY-300,M10,Clear Weather,7091,On-Time Arrival
+DAY-301,M10,Clear Weather,8204,On-Time Arrival
+DAY-302,M10,Clear Weather,6980,On-Time Arrival
+DAY-303,M10,Clear Weather,9822,On-Time Arrival
+DAY-304,M10,Clear Weather,9259,On-Time Arrival
+DAY-305,M10,Clear Weather,6473,On-Time Arrival
+DAY-306,M10,Clear Weather,5086,On-Time Arrival
+DAY-307,M10,Clear Weather,5556,Delayed (>1 hr)
+DAY-308,M10,Clear Weather,5800,On-Time Arrival
+DAY-309,M10,Clear Weather,8653,On-Time Arrival
+DAY-310,M11,Clear Weather,7320,On-Time Arrival
+DAY-311,M11,Clear Weather,5278,Delayed (>1 hr)
+DAY-312,M11,Clear Weather,5753,Delayed (>1 hr)
+DAY-313,M11,Clear Weather,9867,On-Time Arrival
+DAY-314,M11,Clear Weather,6776,On-Time Arrival
+DAY-315,M11,Clear Weather,5997,On-Time Arrival
+DAY-316,M11,Clear Weather,5982,Delayed (>1 hr)
+DAY-317,M11,Clear Weather,9953,Delayed (>1 hr)
+DAY-318,M11,Clear Weather,9637,On-Time Arrival
+DAY-319,M11,Clear Weather,6513,On-Time Arrival
+DAY-320,M11,Heavy Fog / Storm,777,Delayed (>1 hr)
+DAY-321,M11,Heavy Fog / Storm,1356,Delayed (>1 hr)
+DAY-322,M11,Heavy Fog / Storm,555,Delayed (>1 hr)
+DAY-323,M11,Heavy Fog / Storm,966,On-Time Arrival
+DAY-324,M11,Heavy Fog / Storm,1767,On-Time Arrival
+DAY-325,M11,Heavy Fog / Storm,1062,Delayed (>1 hr)
+DAY-326,M11,Heavy Fog / Storm,551,Delayed (>1 hr)
+DAY-327,M11,Heavy Fog / Storm,527,Delayed (>1 hr)
+DAY-328,M11,Heavy Fog / Storm,1081,On-Time Arrival
+DAY-329,M11,Heavy Fog / Storm,928,On-Time Arrival
+DAY-330,M11,Heavy Fog / Storm,942,Delayed (>1 hr)
+DAY-331,M11,Heavy Fog / Storm,542,Delayed (>1 hr)
+DAY-332,M11,Heavy Fog / Storm,810,Delayed (>1 hr)
+DAY-333,M11,Heavy Fog / Storm,765,Delayed (>1 hr)
+DAY-334,M11,Heavy Fog / Storm,622,Delayed (>1 hr)
+DAY-335,M11,Heavy Fog / Storm,1283,Delayed (>1 hr)
+DAY-336,M11,Heavy Fog / Storm,1717,Delayed (>1 hr)
+DAY-337,M11,Heavy Fog / Storm,1304,Delayed (>1 hr)
+DAY-338,M11,Heavy Fog / Storm,611,Delayed (>1 hr)
+DAY-339,M11,Heavy Fog / Storm,544,Delayed (>1 hr)
+DAY-340,M11,Heavy Fog / Storm,913,On-Time Arrival
+DAY-341,M12,Heavy Fog / Storm,438,On-Time Arrival
+DAY-342,M12,Heavy Fog / Storm,704,Delayed (>1 hr)
+DAY-343,M12,Heavy Fog / Storm,401,On-Time Arrival
+DAY-344,M12,Heavy Fog / Storm,1761,Delayed (>1 hr)
+DAY-345,M12,Heavy Fog / Storm,710,Delayed (>1 hr)
+DAY-346,M12,Heavy Fog / Storm,1201,Delayed (>1 hr)
+DAY-347,M12,Heavy Fog / Storm,1455,Delayed (>1 hr)
+DAY-348,M12,Heavy Fog / Storm,1404,Delayed (>1 hr)
+DAY-349,M12,Heavy Fog / Storm,1227,On-Time Arrival
+DAY-350,M12,Heavy Fog / Storm,543,Delayed (>1 hr)
+DAY-351,M12,Clear Weather,5027,On-Time Arrival
+DAY-352,M12,Clear Weather,8949,Delayed (>1 hr)
+DAY-353,M12,Clear Weather,9385,On-Time Arrival
+DAY-354,M12,Clear Weather,7940,On-Time Arrival
+DAY-355,M12,Clear Weather,7480,On-Time Arrival
+DAY-356,M12,Clear Weather,5742,On-Time Arrival
+DAY-357,M12,Clear Weather,7785,Delayed (>1 hr)
+DAY-358,M12,Clear Weather,8765,On-Time Arrival
+DAY-359,M12,Clear Weather,7375,On-Time Arrival
+DAY-360,M12,Clear Weather,6446,On-Time Arrival
+DAY-361,M12,Clear Weather,8147,On-Time Arrival
+DAY-362,M12,Clear Weather,7448,On-Time Arrival
+DAY-363,M12,Clear Weather,5874,On-Time Arrival
+DAY-364,M12,Clear Weather,7943,On-Time Arrival
+DAY-365,M12,Clear Weather,8587,On-Time Arrival

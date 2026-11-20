@@ -1,0 +1,251 @@
+Graduate_ID,Discipline,Province,Course_Duration_Weeks,Certification_Exam_Score,Employed_Within_90_Days,Starting_Salary_NPR
+GRAD-0001,IT & Web Development,Lumbini,12,87,Yes,44308
+GRAD-0002,Agricultural Agronomy,Koshi,16,90,Yes,27337
+GRAD-0003,Electrical & Wiring,Koshi,16,64,Yes,25348
+GRAD-0004,IT & Web Development,Bagmati,12,97,No,0
+GRAD-0005,Renewable Solar Technician,Gandaki,16,61,Yes,29101
+GRAD-0006,Electrical & Wiring,Gandaki,16,82,Yes,19155
+GRAD-0007,Renewable Solar Technician,Koshi,16,66,Yes,28977
+GRAD-0008,IT & Web Development,Bagmati,12,72,No,0
+GRAD-0009,Renewable Solar Technician,Koshi,16,66,No,0
+GRAD-0010,Agricultural Agronomy,Lumbini,16,83,Yes,25779
+GRAD-0011,IT & Web Development,Bagmati,12,82,No,0
+GRAD-0012,Hospitality & Culinary,Bagmati,8,92,Yes,27540
+GRAD-0013,IT & Web Development,Gandaki,12,67,Yes,33622
+GRAD-0014,Electrical & Wiring,Gandaki,16,95,Yes,23565
+GRAD-0015,IT & Web Development,Gandaki,12,91,Yes,37307
+GRAD-0016,Electrical & Wiring,Lumbini,16,74,Yes,27973
+GRAD-0017,Electrical & Wiring,Lumbini,16,72,No,0
+GRAD-0018,Hospitality & Culinary,Gandaki,8,71,Yes,13542
+GRAD-0019,Hospitality & Culinary,Lumbini,8,93,Yes,9176
+GRAD-0020,IT & Web Development,Koshi,12,69,Yes,34581
+GRAD-0021,Renewable Solar Technician,Koshi,16,83,No,0
+GRAD-0022,Electrical & Wiring,Bagmati,16,98,No,0
+GRAD-0023,Hospitality & Culinary,Koshi,8,74,No,0
+GRAD-0024,Hospitality & Culinary,Gandaki,8,97,Yes,566
+GRAD-0025,Hospitality & Culinary,Gandaki,8,90,Yes,37355
+GRAD-0026,Agricultural Agronomy,Gandaki,16,69,Yes,21262
+GRAD-0027,IT & Web Development,Koshi,12,76,Yes,39706
+GRAD-0028,IT & Web Development,Koshi,12,63,No,0
+GRAD-0029,Hospitality & Culinary,Koshi,8,71,Yes,34329
+GRAD-0030,Electrical & Wiring,Bagmati,16,79,Yes,24984
+GRAD-0031,Agricultural Agronomy,Lumbini,16,89,Yes,24681
+GRAD-0032,Hospitality & Culinary,Lumbini,8,92,Yes,10722
+GRAD-0033,Agricultural Agronomy,Koshi,16,62,No,0
+GRAD-0034,IT & Web Development,Lumbini,12,88,Yes,45424
+GRAD-0035,Hospitality & Culinary,Lumbini,8,89,Yes,22626
+GRAD-0036,Electrical & Wiring,Bagmati,16,91,Yes,27946
+GRAD-0037,Electrical & Wiring,Lumbini,16,91,Yes,20836
+GRAD-0038,Agricultural Agronomy,Lumbini,16,90,Yes,22539
+GRAD-0039,Renewable Solar Technician,Koshi,16,85,Yes,26133
+GRAD-0040,Electrical & Wiring,Gandaki,16,80,Yes,22417
+GRAD-0041,Agricultural Agronomy,Koshi,16,68,No,0
+GRAD-0042,Electrical & Wiring,Koshi,16,81,Yes,15617
+GRAD-0043,Hospitality & Culinary,Gandaki,8,63,Yes,27412
+GRAD-0044,Renewable Solar Technician,Bagmati,16,79,Yes,30089
+GRAD-0045,Electrical & Wiring,Koshi,16,81,Yes,23410
+GRAD-0046,Agricultural Agronomy,Gandaki,16,62,Yes,26540
+GRAD-0047,Hospitality & Culinary,Gandaki,8,61,Yes,11531
+GRAD-0048,Agricultural Agronomy,Koshi,16,80,Yes,20981
+GRAD-0049,Hospitality & Culinary,Koshi,8,73,Yes,23838
+GRAD-0050,Agricultural Agronomy,Gandaki,16,70,Yes,21902
+GRAD-0051,Hospitality & Culinary,Koshi,8,94,Yes,23708
+GRAD-0052,Electrical & Wiring,Koshi,16,79,No,0
+GRAD-0053,Hospitality & Culinary,Bagmati,8,65,Yes,10173
+GRAD-0054,Electrical & Wiring,Koshi,16,96,Yes,22105
+GRAD-0055,Hospitality & Culinary,Lumbini,8,73,Yes,29428
+GRAD-0056,Agricultural Agronomy,Gandaki,16,87,Yes,26589
+GRAD-0057,Electrical & Wiring,Bagmati,16,86,Yes,21668
+GRAD-0058,Agricultural Agronomy,Bagmati,16,61,Yes,21669
+GRAD-0059,Agricultural Agronomy,Bagmati,16,96,Yes,21028
+GRAD-0060,Hospitality & Culinary,Gandaki,8,94,Yes,7465
+GRAD-0061,Hospitality & Culinary,Koshi,8,93,Yes,13297
+GRAD-0062,Electrical & Wiring,Lumbini,16,86,Yes,24519
+GRAD-0063,IT & Web Development,Bagmati,12,86,Yes,37926
+GRAD-0064,Agricultural Agronomy,Bagmati,16,85,Yes,25727
+GRAD-0065,Renewable Solar Technician,Bagmati,16,61,Yes,30823
+GRAD-0066,Agricultural Agronomy,Lumbini,16,87,Yes,21035
+GRAD-0067,IT & Web Development,Bagmati,12,70,Yes,45792
+GRAD-0068,Electrical & Wiring,Bagmati,16,62,No,0
+GRAD-0069,Hospitality & Culinary,Koshi,8,63,No,0
+GRAD-0070,IT & Web Development,Gandaki,12,98,Yes,39850
+GRAD-0071,IT & Web Development,Lumbini,12,83,Yes,41680
+GRAD-0072,Renewable Solar Technician,Bagmati,16,67,Yes,26684
+GRAD-0073,Agricultural Agronomy,Koshi,16,93,Yes,19465
+GRAD-0074,Agricultural Agronomy,Gandaki,16,91,No,0
+GRAD-0075,Renewable Solar Technician,Koshi,16,80,Yes,26073
+GRAD-0076,Agricultural Agronomy,Lumbini,16,75,No,0
+GRAD-0077,Renewable Solar Technician,Bagmati,16,66,Yes,32698
+GRAD-0078,Electrical & Wiring,Koshi,16,91,Yes,23393
+GRAD-0079,IT & Web Development,Gandaki,12,94,Yes,34070
+GRAD-0080,Renewable Solar Technician,Gandaki,16,90,Yes,20792
+GRAD-0081,Electrical & Wiring,Koshi,16,98,Yes,23644
+GRAD-0082,IT & Web Development,Bagmati,12,76,Yes,30993
+GRAD-0083,Electrical & Wiring,Gandaki,16,67,Yes,24277
+GRAD-0084,IT & Web Development,Lumbini,12,76,Yes,43022
+GRAD-0085,Renewable Solar Technician,Gandaki,16,73,No,0
+GRAD-0086,Renewable Solar Technician,Lumbini,16,80,No,0
+GRAD-0087,Hospitality & Culinary,Koshi,8,77,No,0
+GRAD-0088,Hospitality & Culinary,Lumbini,8,86,No,0
+GRAD-0089,Electrical & Wiring,Lumbini,16,66,No,0
+GRAD-0090,Electrical & Wiring,Koshi,16,82,Yes,23508
+GRAD-0091,Electrical & Wiring,Lumbini,16,61,Yes,20252
+GRAD-0092,Renewable Solar Technician,Lumbini,16,68,Yes,29922
+GRAD-0093,Agricultural Agronomy,Koshi,16,67,Yes,26436
+GRAD-0094,Agricultural Agronomy,Bagmati,16,98,Yes,24696
+GRAD-0095,Hospitality & Culinary,Bagmati,8,76,Yes,12447
+GRAD-0096,Agricultural Agronomy,Gandaki,16,78,Yes,22366
+GRAD-0097,Hospitality & Culinary,Bagmati,8,61,No,0
+GRAD-0098,Agricultural Agronomy,Bagmati,16,65,No,0
+GRAD-0099,Renewable Solar Technician,Gandaki,16,70,Yes,30134
+GRAD-0100,Agricultural Agronomy,Lumbini,16,98,Yes,26435
+GRAD-0101,Agricultural Agronomy,Koshi,16,60,Yes,25525
+GRAD-0102,Hospitality & Culinary,Lumbini,8,91,Yes,17196
+GRAD-0103,Electrical & Wiring,Gandaki,16,91,Yes,22100
+GRAD-0104,Hospitality & Culinary,Bagmati,8,98,Yes,23116
+GRAD-0105,Renewable Solar Technician,Lumbini,16,71,Yes,23962
+GRAD-0106,Renewable Solar Technician,Koshi,16,78,No,0
+GRAD-0107,Renewable Solar Technician,Lumbini,16,75,Yes,27444
+GRAD-0108,IT & Web Development,Lumbini,12,68,No,0
+GRAD-0109,Hospitality & Culinary,Bagmati,8,84,Yes,11304
+GRAD-0110,Agricultural Agronomy,Gandaki,16,64,Yes,26517
+GRAD-0111,Renewable Solar Technician,Lumbini,16,82,No,0
+GRAD-0112,Agricultural Agronomy,Koshi,16,60,Yes,24973
+GRAD-0113,Agricultural Agronomy,Lumbini,16,79,No,0
+GRAD-0114,Electrical & Wiring,Bagmati,16,95,Yes,24785
+GRAD-0115,Hospitality & Culinary,Gandaki,8,89,Yes,21947
+GRAD-0116,Electrical & Wiring,Lumbini,16,69,Yes,20781
+GRAD-0117,Hospitality & Culinary,Gandaki,8,83,No,0
+GRAD-0118,Electrical & Wiring,Gandaki,16,76,Yes,31665
+GRAD-0119,Hospitality & Culinary,Bagmati,8,80,Yes,1577
+GRAD-0120,Agricultural Agronomy,Lumbini,16,63,Yes,24402
+GRAD-0121,IT & Web Development,Bagmati,12,71,Yes,38078
+GRAD-0122,Hospitality & Culinary,Koshi,8,91,Yes,28817
+GRAD-0123,Electrical & Wiring,Lumbini,16,89,Yes,27412
+GRAD-0124,IT & Web Development,Gandaki,12,65,Yes,31548
+GRAD-0125,Electrical & Wiring,Bagmati,16,70,Yes,25700
+GRAD-0126,Agricultural Agronomy,Bagmati,16,97,No,0
+GRAD-0127,IT & Web Development,Bagmati,12,86,No,0
+GRAD-0128,Renewable Solar Technician,Lumbini,16,66,No,0
+GRAD-0129,IT & Web Development,Gandaki,12,67,Yes,33646
+GRAD-0130,Agricultural Agronomy,Koshi,16,80,Yes,28936
+GRAD-0131,Hospitality & Culinary,Lumbini,8,77,Yes,24449
+GRAD-0132,IT & Web Development,Gandaki,12,62,Yes,42047
+GRAD-0133,Agricultural Agronomy,Bagmati,16,73,No,0
+GRAD-0134,Electrical & Wiring,Gandaki,16,63,Yes,23192
+GRAD-0135,Agricultural Agronomy,Lumbini,16,65,Yes,27395
+GRAD-0136,Hospitality & Culinary,Koshi,8,61,No,0
+GRAD-0137,Renewable Solar Technician,Lumbini,16,85,Yes,37153
+GRAD-0138,Renewable Solar Technician,Koshi,16,79,Yes,23222
+GRAD-0139,Electrical & Wiring,Bagmati,16,82,Yes,26241
+GRAD-0140,Electrical & Wiring,Bagmati,16,91,Yes,22190
+GRAD-0141,Agricultural Agronomy,Lumbini,16,65,Yes,25533
+GRAD-0142,Electrical & Wiring,Bagmati,16,87,Yes,27003
+GRAD-0143,Hospitality & Culinary,Bagmati,8,69,No,0
+GRAD-0144,Agricultural Agronomy,Koshi,16,78,Yes,25985
+GRAD-0145,IT & Web Development,Lumbini,12,79,Yes,44800
+GRAD-0146,Renewable Solar Technician,Lumbini,16,78,Yes,34437
+GRAD-0147,Agricultural Agronomy,Koshi,16,62,Yes,20910
+GRAD-0148,Hospitality & Culinary,Gandaki,8,82,Yes,17730
+GRAD-0149,IT & Web Development,Koshi,12,67,Yes,31322
+GRAD-0150,Hospitality & Culinary,Koshi,8,65,Yes,20960
+GRAD-0151,Electrical & Wiring,Gandaki,16,97,Yes,24151
+GRAD-0152,Electrical & Wiring,Gandaki,16,71,Yes,20723
+GRAD-0153,IT & Web Development,Gandaki,12,66,Yes,42683
+GRAD-0154,IT & Web Development,Bagmati,12,90,Yes,38972
+GRAD-0155,Hospitality & Culinary,Lumbini,8,79,Yes,24546
+GRAD-0156,Hospitality & Culinary,Gandaki,8,65,Yes,17150
+GRAD-0157,IT & Web Development,Bagmati,12,67,Yes,37597
+GRAD-0158,IT & Web Development,Bagmati,12,90,Yes,35942
+GRAD-0159,Renewable Solar Technician,Lumbini,16,94,Yes,27771
+GRAD-0160,Hospitality & Culinary,Lumbini,8,61,Yes,25402
+GRAD-0161,Renewable Solar Technician,Lumbini,16,91,Yes,31955
+GRAD-0162,Renewable Solar Technician,Gandaki,16,96,No,0
+GRAD-0163,Hospitality & Culinary,Koshi,8,81,Yes,11241
+GRAD-0164,Hospitality & Culinary,Lumbini,8,91,Yes,11075
+GRAD-0165,Electrical & Wiring,Koshi,16,91,Yes,21839
+GRAD-0166,Agricultural Agronomy,Lumbini,16,74,Yes,20908
+GRAD-0167,Electrical & Wiring,Koshi,16,77,No,0
+GRAD-0168,Hospitality & Culinary,Lumbini,8,67,Yes,16940
+GRAD-0169,Electrical & Wiring,Lumbini,16,87,Yes,23536
+GRAD-0170,Electrical & Wiring,Lumbini,16,74,Yes,25904
+GRAD-0171,Agricultural Agronomy,Gandaki,16,98,No,0
+GRAD-0172,Hospitality & Culinary,Bagmati,8,78,Yes,12747
+GRAD-0173,Electrical & Wiring,Lumbini,16,70,Yes,25980
+GRAD-0174,Electrical & Wiring,Koshi,16,90,Yes,25277
+GRAD-0175,IT & Web Development,Lumbini,12,91,Yes,43944
+GRAD-0176,Renewable Solar Technician,Koshi,16,61,Yes,28642
+GRAD-0177,Renewable Solar Technician,Koshi,16,64,Yes,34249
+GRAD-0178,IT & Web Development,Bagmati,12,67,Yes,25186
+GRAD-0179,Electrical & Wiring,Koshi,16,95,Yes,24816
+GRAD-0180,Renewable Solar Technician,Koshi,16,63,No,0
+GRAD-0181,Hospitality & Culinary,Lumbini,8,67,No,0
+GRAD-0182,Agricultural Agronomy,Koshi,16,95,Yes,27335
+GRAD-0183,Renewable Solar Technician,Gandaki,16,70,Yes,32034
+GRAD-0184,Hospitality & Culinary,Lumbini,8,66,Yes,9958
+GRAD-0185,IT & Web Development,Bagmati,12,88,No,0
+GRAD-0186,IT & Web Development,Bagmati,12,90,Yes,44367
+GRAD-0187,Agricultural Agronomy,Bagmati,16,65,Yes,23326
+GRAD-0188,Renewable Solar Technician,Bagmati,16,93,Yes,25461
+GRAD-0189,Renewable Solar Technician,Bagmati,16,87,Yes,25734
+GRAD-0190,Agricultural Agronomy,Gandaki,16,61,Yes,25793
+GRAD-0191,IT & Web Development,Koshi,12,65,Yes,32610
+GRAD-0192,Hospitality & Culinary,Koshi,8,85,Yes,24978
+GRAD-0193,Renewable Solar Technician,Koshi,16,93,No,0
+GRAD-0194,Hospitality & Culinary,Lumbini,8,95,No,0
+GRAD-0195,Electrical & Wiring,Gandaki,16,60,No,0
+GRAD-0196,Agricultural Agronomy,Bagmati,16,85,Yes,25046
+GRAD-0197,Agricultural Agronomy,Lumbini,16,82,No,0
+GRAD-0198,Hospitality & Culinary,Bagmati,8,79,Yes,26390
+GRAD-0199,Agricultural Agronomy,Gandaki,16,84,Yes,23902
+GRAD-0200,Agricultural Agronomy,Gandaki,16,73,Yes,22446
+GRAD-0201,Agricultural Agronomy,Gandaki,16,93,Yes,23570
+GRAD-0202,Agricultural Agronomy,Gandaki,16,75,No,0
+GRAD-0203,Electrical & Wiring,Lumbini,16,92,Yes,23508
+GRAD-0204,IT & Web Development,Gandaki,12,76,Yes,37698
+GRAD-0205,IT & Web Development,Lumbini,12,79,Yes,39540
+GRAD-0206,IT & Web Development,Lumbini,12,81,No,0
+GRAD-0207,Agricultural Agronomy,Bagmati,16,82,Yes,21251
+GRAD-0208,Agricultural Agronomy,Bagmati,16,84,Yes,19222
+GRAD-0209,Renewable Solar Technician,Koshi,16,80,Yes,31146
+GRAD-0210,Hospitality & Culinary,Koshi,8,69,Yes,29246
+GRAD-0211,Hospitality & Culinary,Koshi,8,65,Yes,24112
+GRAD-0212,Hospitality & Culinary,Koshi,8,83,Yes,13214
+GRAD-0213,Hospitality & Culinary,Lumbini,8,76,Yes,3230
+GRAD-0214,Hospitality & Culinary,Lumbini,8,70,Yes,902
+GRAD-0215,Renewable Solar Technician,Lumbini,16,89,Yes,27032
+GRAD-0216,IT & Web Development,Bagmati,12,89,Yes,30461
+GRAD-0217,Renewable Solar Technician,Gandaki,16,67,Yes,27508
+GRAD-0218,Agricultural Agronomy,Gandaki,16,62,Yes,24827
+GRAD-0219,IT & Web Development,Gandaki,12,79,No,0
+GRAD-0220,Electrical & Wiring,Gandaki,16,91,Yes,27273
+GRAD-0221,Hospitality & Culinary,Koshi,8,79,No,0
+GRAD-0222,Renewable Solar Technician,Bagmati,16,91,Yes,33789
+GRAD-0223,Agricultural Agronomy,Gandaki,16,64,No,0
+GRAD-0224,Hospitality & Culinary,Lumbini,8,96,Yes,12300
+GRAD-0225,Hospitality & Culinary,Lumbini,8,98,Yes,20020
+GRAD-0226,Renewable Solar Technician,Lumbini,16,88,Yes,32348
+GRAD-0227,IT & Web Development,Lumbini,12,84,Yes,43956
+GRAD-0228,Hospitality & Culinary,Gandaki,8,94,Yes,14673
+GRAD-0229,Electrical & Wiring,Koshi,16,70,Yes,21151
+GRAD-0230,Agricultural Agronomy,Gandaki,16,95,Yes,23217
+GRAD-0231,Agricultural Agronomy,Koshi,16,96,Yes,23005
+GRAD-0232,Hospitality & Culinary,Koshi,8,67,Yes,1130
+GRAD-0233,Electrical & Wiring,Bagmati,16,75,No,0
+GRAD-0234,Agricultural Agronomy,Lumbini,16,65,Yes,22472
+GRAD-0235,Agricultural Agronomy,Gandaki,16,85,Yes,17018
+GRAD-0236,Electrical & Wiring,Lumbini,16,71,Yes,24374
+GRAD-0237,Agricultural Agronomy,Gandaki,16,84,Yes,25031
+GRAD-0238,Renewable Solar Technician,Gandaki,16,69,Yes,30056
+GRAD-0239,IT & Web Development,Bagmati,12,79,No,0
+GRAD-0240,Renewable Solar Technician,Koshi,16,80,Yes,28327
+GRAD-0241,IT & Web Development,Gandaki,12,69,Yes,35060
+GRAD-0242,Electrical & Wiring,Gandaki,16,84,No,0
+GRAD-0243,IT & Web Development,Koshi,12,72,Yes,35970
+GRAD-0244,Agricultural Agronomy,Lumbini,16,67,Yes,22738
+GRAD-0245,Electrical & Wiring,Lumbini,16,95,Yes,20945
+GRAD-0246,Renewable Solar Technician,Koshi,16,77,Yes,29355
+GRAD-0247,Agricultural Agronomy,Koshi,16,75,Yes,23098
+GRAD-0248,Agricultural Agronomy,Lumbini,16,88,Yes,22733
+GRAD-0249,Agricultural Agronomy,Bagmati,16,69,Yes,29214
+GRAD-0250,Agricultural Agronomy,Lumbini,16,95,Yes,23517

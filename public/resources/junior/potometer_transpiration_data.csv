@@ -1,0 +1,21 @@
+Replicate_ID,Treatment_Condition,Chamber_Temp_C,Relative_Humidity_Pct,Wind_Speed_ms,Leaf_Surface_Area_m2,Water_Loss_60min_mL
+REP-BAS-1,Baseline Control,22,60,0.2,0.07,11.32
+REP-BAS-2,Baseline Control,22,60,0.2,0.076,13.74
+REP-BAS-3,Baseline Control,22,60,0.2,0.089,17.19
+REP-BAS-4,Baseline Control,22,60,0.2,0.08,14.2
+REP-BAS-5,Baseline Control,22,60,0.2,0.082,14.87
+REP-HIG-1,High Temperature,35,60,0.2,0.077,21.06
+REP-HIG-2,High Temperature,35,60,0.2,0.083,22.62
+REP-HIG-3,High Temperature,35,60,0.2,0.071,19.51
+REP-HIG-4,High Temperature,35,60,0.2,0.085,23.33
+REP-HIG-5,High Temperature,35,60,0.2,0.078,21.64
+REP-HIG-1,High Humidity,22,95,0.2,0.072,3.28
+REP-HIG-2,High Humidity,22,95,0.2,0.076,3.53
+REP-HIG-3,High Humidity,22,95,0.2,0.079,1.9
+REP-HIG-4,High Humidity,22,95,0.2,0.076,1.98
+REP-HIG-5,High Humidity,22,95,0.2,0.084,3.0
+REP-ELE-1,Elevated Wind Velocity,22,60,4.5,0.085,28.87
+REP-ELE-2,Elevated Wind Velocity,22,60,4.5,0.079,26.51
+REP-ELE-3,Elevated Wind Velocity,22,60,4.5,0.077,27.51
+REP-ELE-4,Elevated Wind Velocity,22,60,4.5,0.079,26.38
+REP-ELE-5,Elevated Wind Velocity,22,60,4.5,0.084,28.08

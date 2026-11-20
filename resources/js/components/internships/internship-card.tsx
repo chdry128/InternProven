@@ -26,6 +26,8 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
         return 'campaign';
       case 'AI & Data Science':
         return 'bar_chart';
+      case 'Science':
+        return 'science';
       default:
         return 'work';
     }
@@ -33,6 +35,8 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
 
   const isEnrolled = program.status === 'enrolled';
   const isInProgress = program.status === 'in_progress';
+  const isJunior = (program.academicTier || program.academic_tier) === 'junior';
+  const targetAudience = program.targetAudience || program.target_audience;
 
   return (
     <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow border border-outline-variant/30">
@@ -41,7 +45,11 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
         <div className="flex items-start justify-between mb-4">
           <div
             className={`w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center ${
-              isEnrolled || isInProgress ? 'text-primary' : 'text-secondary'
+              isJunior
+                ? 'text-emerald-700 bg-emerald-50'
+                : isEnrolled || isInProgress
+                ? 'text-primary'
+                : 'text-secondary'
             }`}
           >
             <span className="material-symbols-outlined text-[24px]">
@@ -50,6 +58,13 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
           </div>
 
           <div className="flex items-center gap-1.5 flex-wrap justify-end">
+            {isJunior && (
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">
+                <span className="material-symbols-outlined text-[13px]">school</span>
+                InternProven Junior
+              </span>
+            )}
+
             {(program.enrollment_fee !== undefined && Number(program.enrollment_fee) > 0) ||
             (program.enrollmentFee !== undefined && Number(program.enrollmentFee) > 0) ? (
               <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
@@ -81,9 +96,14 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
         </div>
 
         {/* Discipline & Title */}
-        <span className="text-primary font-label-sm text-label-sm tracking-wide block mb-1 font-semibold">
-          {program.discipline}
-        </span>
+        <div className="flex items-center gap-2 mb-1 flex-wrap">
+          <span className="text-primary font-label-sm text-label-sm tracking-wide font-semibold">
+            {program.discipline}
+          </span>
+          {targetAudience && (
+            <span className="text-xs text-slate-500 font-medium">· {targetAudience}</span>
+          )}
+        </div>
         <h3 className="font-headline-sm text-headline-sm text-on-surface mb-2 tracking-tight line-clamp-1 font-semibold">
           {program.title}
         </h3>
