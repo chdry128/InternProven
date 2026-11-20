@@ -16,6 +16,12 @@ export interface EnrolledProgram {
   nextNote: string;
   nextTaskId?: string | null;
   isCertificateIssued?: boolean;
+  offerLetter?: {
+    id: string;
+    letterNumber: string;
+    status: 'active' | 'revoked';
+    downloadUrl: string;
+  } | null;
 }
 
 export interface MyInternshipsPageProps {
@@ -286,6 +292,22 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
                   <span className="material-symbols-outlined text-[18px]">download</span>
                   <span>View certificate</span>
                 </button>
+              )}
+
+              {prog.offerLetter && prog.offerLetter.status === 'active' && (
+                <a
+                  href={prog.offerLetter.downloadUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-2 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-primary hover:bg-surface-container-low font-label-sm text-xs transition-colors flex items-center justify-between font-semibold group"
+                  title={`Download Official Offer Letter (${prog.offerLetter.letterNumber})`}
+                >
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className="material-symbols-outlined text-[17px] text-primary shrink-0">description</span>
+                    <span className="truncate">Offer Letter: {prog.offerLetter.letterNumber}</span>
+                  </div>
+                  <span className="material-symbols-outlined text-[15px] text-secondary group-hover:text-primary shrink-0 transition-colors">download</span>
+                </a>
               )}
             </div>
           </div>

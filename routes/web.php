@@ -40,6 +40,7 @@ Route::get('/', [HomeController::class, 'index'])->middleware('public')->name('h
 // Public Verifiable Credential & Internship Syllabus Endpoints (Read-Only)
 Route::middleware('public')->group(function () {
     Route::get('/verify/{credentialId}', [CertificateController::class, 'verify'])->middleware('throttle:60,1')->name('certificates.verify');
+    Route::get('/verify-offer/{token}', [\App\Http\Controllers\Public\OfferLetterVerificationController::class, 'verify'])->middleware('throttle:60,1')->name('offer-letters.verify');
     Route::get('/internships/{slug}', [InternshipController::class, 'show'])->name('internships.show');
     Route::get('/student/{slug}', [SkillPassportController::class, 'show'])->name('skill_passport.public');
     Route::get('/sitemap.xml', function () {
@@ -119,6 +120,7 @@ Route::middleware(['student', 'verified'])->group(function () {
     // Certificates
     Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
     Route::get('/certificates/{id}/download', [CertificateController::class, 'download'])->name('certificates.download');
+    Route::get('/offer-letters/{id}/download', [\App\Http\Controllers\Student\OfferLetterController::class, 'download'])->name('offer-letters.download');
 
     // Notifications
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
@@ -200,4 +202,14 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     // Payment Settings (Global QR Code & Instructions)
     Route::get('/settings/payments', [PaymentSettingsController::class, 'index'])->name('settings.payments');
     Route::post('/settings/payments', [PaymentSettingsController::class, 'update'])->name('settings.payments.update');
+
+    // Offer Letter Management & Verification Control
+    Route::get('/offer-letters', [\App\Http\Controllers\Admin\AdminOfferLetterController::class, 'index'])->name('offer-letters.index');
+    Route::get('/offer-letters/{id}/download', [\App\Http\Controllers\Admin\AdminOfferLetterController::class, 'download'])->name('offer-letters.download');
+    Route::post('/offer-letters/{id}/revoke', [\App\Http\Controllers\Admin\AdminOfferLetterController::class, 'revoke'])->name('offer-letters.revoke');
+    Route::post('/offer-letters/{id}/resend', [\App\Http\Controllers\Admin\AdminOfferLetterController::class, 'resend'])->name('offer-letters.resend');
+
+    // Offer Letter Institutional & Signatory Settings
+    Route::get('/settings/offer-letters', [\App\Http\Controllers\Admin\OfferLetterSettingsController::class, 'index'])->name('settings.offer-letters');
+    Route::post('/settings/offer-letters', [\App\Http\Controllers\Admin\OfferLetterSettingsController::class, 'update'])->name('settings.offer-letters.update');
 });

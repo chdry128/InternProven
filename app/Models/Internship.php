@@ -148,5 +148,13 @@ class Internship extends Model
     {
         return $this->hasMany(Certificate::class, 'internship_id');
     }
+
+    /**
+     * Issued offer letters.
+     */
+    public function offerLetters(): HasMany
+    {
+        return $this->hasMany(OfferLetter::class, 'internship_id');
+    }
 }
 

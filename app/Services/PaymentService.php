@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
 class PaymentService
@@ -231,6 +232,14 @@ class PaymentService
                 'admin_id' => $admin->id,
                 'admin_name' => $admin->name,
             ], $admin->id);
+
+            // 5. Automatically issue formal Offer Letter & trigger delivery
+            try {
+                $offerLetterService = app(OfferLetterService::class);
+                $offerLetterService->issueForEnrollment($enrollment);
+            } catch (\Throwable $e) {
+                Log::error("Failed auto-issuing offer letter for verified payment {$lockedPayment->payment_reference}: " . $e->getMessage());
+            }
 
             return [
                 'payment' => $lockedPayment->fresh(),

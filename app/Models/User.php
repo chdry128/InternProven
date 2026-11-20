@@ -94,6 +94,14 @@ class User extends Authenticatable implements MustVerifyEmail
     }
 
     /**
+     * User internship offer letters.
+     */
+    public function offerLetters(): HasMany
+    {
+        return $this->hasMany(OfferLetter::class);
+    }
+
+    /**
      * User resumes.
      */
     public function resumes(): HasMany

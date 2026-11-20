@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Enrollment extends Model
 {
@@ -48,6 +49,11 @@ class Enrollment extends Model
     public function internship(): BelongsTo
     {
         return $this->belongsTo(Internship::class, 'internship_id');
+    }
+
+    public function offerLetter(): HasOne
+    {
+        return $this->hasOne(OfferLetter::class);
     }
 }
 

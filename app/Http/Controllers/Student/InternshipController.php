@@ -386,8 +386,8 @@ class InternshipController extends Controller
 
         // 2. Free internship: instant enrollment
         if ($internship->isFree()) {
-            DB::transaction(function () use ($user, $internship) {
-                Enrollment::firstOrCreate(
+            $enrollment = DB::transaction(function () use ($user, $internship) {
+                return Enrollment::firstOrCreate(
                     [
                         'user_id' => $user->id,
                         'internship_id' => $internship->id,
@@ -401,7 +401,15 @@ class InternshipController extends Controller
                 );
             });
 
-            return redirect()->route('internships.show', $internship->slug)->with('success', "Enrolled in {$internship->title} successfully!");
+            // Automatically issue formal Offer Letter & trigger delivery
+            try {
+                $offerLetterService = app(\App\Services\OfferLetterService::class);
+                $offerLetterService->issueForEnrollment($enrollment);
+            } catch (\Throwable $e) {
+                \Illuminate\Support\Facades\Log::error("Failed auto-issuing offer letter for free enrollment #{$enrollment->id}: " . $e->getMessage());
+            }
+
+            return redirect()->route('internships.show', $internship->slug)->with('success', "Enrolled in {$internship->title} successfully! Your official offer letter has been generated.");
         }
 
         // 3. Paid internship: create/retrieve pending payment and redirect to QR checkout
@@ -417,9 +425,12 @@ class InternshipController extends Controller
     {
         $user = $request->user();
 
-        $enrollments = Enrollment::with(['internship.tasks' => function ($q) {
-            $q->orderBy('task_number', 'asc');
-        }])
+        $enrollments = Enrollment::with([
+            'internship.tasks' => function ($q) {
+                $q->orderBy('task_number', 'asc');
+            },
+            'offerLetter',
+        ])
             ->where('user_id', $user->id)
             ->get();
 
@@ -461,6 +472,22 @@ class InternshipController extends Controller
                 ? 'completed'
                 : ($underReviewSub ? 'awaiting' : 'in-progress');
 
+            $offerLetter = $enrollment->offerLetter;
+            if (!$offerLetter) {
+                try {
+                    $offerLetter = app(\App\Services\OfferLetterService::class)->issueForEnrollment($enrollment);
+                } catch (\Throwable $e) {
+                    \Illuminate\Support\Facades\Log::warning("On-the-fly offer letter issue for enrollment #{$enrollment->id}: " . $e->getMessage());
+                }
+            }
+
+            $offerLetterData = $offerLetter ? [
+                'id' => $offerLetter->id,
+                'letterNumber' => $offerLetter->letter_number,
+                'status' => $offerLetter->status,
+                'downloadUrl' => route('offer-letters.download', $offerLetter->id),
+            ] : null;
+
             return [
                 'id' => $program->id,
                 'slug' => $program->slug,
@@ -488,6 +515,7 @@ class InternshipController extends Controller
                 'nextNote' => $nextNote,
                 'nextTaskId' => $nextTaskId,
                 'isCertificateIssued' => $enrollment->status === 'completed',
+                'offerLetter' => $offerLetterData,
                 'instructor' => [
                     'name' => $program->instructor_name,
                     'title' => $program->instructor_title,

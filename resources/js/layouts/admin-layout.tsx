@@ -29,6 +29,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
     { id: 'submissions', label: 'Review Queue', href: '/admin/submissions', icon: 'rate_review' },
     { id: 'payments', label: 'Payments', href: '/admin/payments', icon: 'payments' },
     { id: 'certificates', label: 'Certificates Ledger', href: '/admin/certificates', icon: 'workspace_premium' },
+    { id: 'offer-letters', label: 'Offer Letters', href: '/admin/offer-letters', icon: 'description' },
     { id: 'settings', label: 'Payment Settings', href: '/admin/settings/payments', icon: 'qr_code_2' },
   ];
 
