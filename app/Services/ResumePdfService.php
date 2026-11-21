@@ -67,7 +67,7 @@ class ResumePdfService
         $updatedAt = $resume->updated_at ? $resume->updated_at->timestamp : 0;
         $cacheKey = "resume_pdf:{$resumeId}:{$updatedAt}:{$template}";
 
-        return Cache::remember($cacheKey, 60, function () use ($resume, $template) {
+        $encoded = Cache::remember($cacheKey, 60, function () use ($resume, $template) {
             $data = $this->prepareTemplateData($resume);
 
             $pdf = Pdf::loadView("resumes.templates.{$template}", $data)
@@ -98,8 +98,10 @@ class ResumePdfService
                 $canvas->add_info('Keywords', 'Resume, CV, ' . $data['headline']);
             }
 
-            return $dompdf->output();
+            return base64_encode($dompdf->output());
         });
+
+        return base64_decode($encoded);
     }
 
     /**
