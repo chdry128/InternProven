@@ -13,6 +13,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
   const flash = props?.flash || {};
   const [flashDismissed, setFlashDismissed] = useState(false);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const authUser = props?.auth?.user;
   const adminName = authUser?.name || 'Platform Administrator';
   const adminRole = authUser?.institution || 'Academic Evaluator';
@@ -122,10 +123,55 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
               title="Logout"
             >
               <LogOut className="w-4 h-4" />
-              <span>Logout</span>
+              <span className="hidden sm:inline">Logout</span>
+            </button>
+
+            {/* Mobile Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer"
+              aria-label="Toggle Admin Navigation Menu"
+            >
+              <span className="material-symbols-outlined text-[24px]">
+                {mobileMenuOpen ? 'close' : 'menu'}
+              </span>
             </button>
           </div>
         </div>
+
+        {/* Mobile Navigation Drawer */}
+        {mobileMenuOpen && (
+          <div className="md:hidden max-w-7xl mx-auto border-t border-outline-variant/20 pt-3 pb-2 mt-3 flex flex-col gap-1">
+            {navItems.map((item) => {
+              const isActive = currentPath.includes(item.id);
+              return (
+                <Link
+                  key={item.id}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg font-label-md text-label-md font-semibold transition-all ${
+                    isActive
+                      ? 'bg-primary-container/20 text-primary border border-primary/20 shadow-xs'
+                      : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
+                  }`}
+                >
+                  <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+            <div className="my-1 border-t border-outline-variant/20" />
+            <Link
+              href="/dashboard"
+              onClick={() => setMobileMenuOpen(false)}
+              className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low text-sm font-medium"
+            >
+              <span className="material-symbols-outlined text-[18px]">arrow_back</span>
+              <span>Student Portal</span>
+            </Link>
+          </div>
+        )}
       </header>
 
       {/* Admin Change Password Modal */}

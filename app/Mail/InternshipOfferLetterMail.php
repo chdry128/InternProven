@@ -12,7 +12,7 @@ use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Storage;
 
-class InternshipOfferLetterMail extends Mailable implements ShouldQueue
+class InternshipOfferLetterMail extends Mailable
 {
     use Queueable, SerializesModels;
 
@@ -45,14 +45,22 @@ class InternshipOfferLetterMail extends Mailable implements ShouldQueue
 
     /**
      * Get the attachments for the message.
+     * Attaches the official PDF offer letter securely from local storage using absolute path.
      *
      * @return array<int, \Illuminate\Mail\Mailables\Attachment>
      */
     public function attachments(): array
     {
+        // Guarantee PDF is saved to disk before attaching
+        if (!$this->offerLetter->file_path || !Storage::disk('local')->exists($this->offerLetter->file_path)) {
+            app(\App\Services\OfferLetterService::class)->ensurePdfStored($this->offerLetter);
+            $this->offerLetter->refresh();
+        }
+
         if ($this->offerLetter->file_path && Storage::disk('local')->exists($this->offerLetter->file_path)) {
+            $absolutePath = Storage::disk('local')->path($this->offerLetter->file_path);
             return [
-                Attachment::fromStorageDisk('local', $this->offerLetter->file_path)
+                Attachment::fromPath($absolutePath)
                     ->as('InternProven-Offer-Letter-' . $this->offerLetter->letter_number . '.pdf')
                     ->withMime('application/pdf'),
             ];

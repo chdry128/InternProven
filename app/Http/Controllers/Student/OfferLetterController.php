@@ -13,14 +13,17 @@ class OfferLetterController extends Controller
 {
     /**
      * Download standard PDF offer letter with strict IDOR ownership checks.
+     * Supports lookup by primary ID, letter_number, verification_token, or enrollment_id.
      */
     public function download(Request $request, string $id, OfferLetterService $offerLetterService): Response
     {
         $user = $request->user();
 
-        // Find by primary key (ol_...) or letter_number (IP-OFR-...)
+        // Resilient lookup: Find by primary key (ol_...), letter_number (IP-OFR-...), verification_token, or enrollment_id
         $offerLetter = OfferLetter::where('id', $id)
             ->orWhere('letter_number', $id)
+            ->orWhere('verification_token', $id)
+            ->orWhere('enrollment_id', $id)
             ->firstOrFail();
 
         // Strict IDOR protection: only the student who owns this letter or a platform admin can download it
@@ -29,13 +32,19 @@ class OfferLetterController extends Controller
         }
 
         // Ensure PDF is generated and safely stored in private storage
-        $offerLetterService->ensurePdfStored($offerLetter);
+        $storedFilename = $offerLetterService->ensurePdfStored($offerLetter);
+        $offerLetter->refresh();
 
-        if (!Storage::disk('local')->exists($offerLetter->file_path)) {
-            abort(404, 'Offer letter document could not be located.');
+        $filePath = $offerLetter->file_path ?: $storedFilename;
+
+        if (!Storage::disk('local')->exists($filePath)) {
+            // Self-healing fallback: Generate PDF on-the-fly and store
+            $pdfContent = $offerLetterService->generatePdfContent($offerLetter);
+            Storage::disk('local')->put($filePath, $pdfContent);
+        } else {
+            $pdfContent = Storage::disk('local')->get($filePath);
         }
 
-        $pdfContent = Storage::disk('local')->get($offerLetter->file_path);
         $filename = 'InternProven-Offer-Letter-' . $offerLetter->letter_number . '.pdf';
 
         return response($pdfContent, 200, [

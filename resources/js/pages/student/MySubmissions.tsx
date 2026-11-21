@@ -362,7 +362,7 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({
           {/* Submissions Table Canvas */}
           <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="min-w-[700px] w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-outline-variant/20 bg-surface-container-low/50">
                     <th className="py-3 px-space-md font-label-sm text-label-sm text-outline uppercase font-semibold">

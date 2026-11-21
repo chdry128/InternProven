@@ -459,39 +459,10 @@ class SubmissionReviewController extends Controller
             $internship = $submission->internship;
             $task = $submission->task;
 
+            // Authoritative enrollment progress recalculation (strictly counts distinct approved tasks)
+            Enrollment::recalculateProgress($user->id, $internship->id);
+
             if ($isApproved) {
-                // Update enrollment progress
-                $enrollment = Enrollment::where('user_id', $user->id)
-                    ->where('internship_id', $internship->id)
-                    ->first();
-
-                if ($enrollment) {
-                    // Count distinct approved tasks for this user & internship
-                    $approvedTasksCount = Submission::where('user_id', $user->id)
-                        ->where('internship_id', $internship->id)
-                        ->where('status', 'approved')
-                        ->distinct('task_id')
-                        ->count('task_id');
-
-                    $enrollment->completed_tasks = $approvedTasksCount;
-
-                    $totalTasks = max(1, $internship->total_tasks ?: 1);
-                    $progressPercent = min(100.0, round(($approvedTasksCount / $totalTasks) * 100, 2));
-                    $enrollment->progress_percent = $progressPercent;
-
-                    // Check for certificate milestone completion
-                    if ($approvedTasksCount >= $internship->total_tasks && $internship->total_tasks > 0) {
-                        $enrollment->status = 'completed';
-                        $enrollment->completed_at = now();
-                        $enrollment->save();
-
-                        // Automatically generate and issue certificate
-                        CertificateService::issueForEnrollment($enrollment);
-                    } else {
-                        $enrollment->save();
-                    }
-                }
-
                 // Send notification to student
                 Notification::create([
                     'id' => 'notif_' . strtolower(Str::random(10)),

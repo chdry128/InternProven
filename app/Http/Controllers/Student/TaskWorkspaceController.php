@@ -465,6 +465,9 @@ class TaskWorkspaceController extends Controller
                     ]);
                 }
 
+                // Recompute progress strictly on approved tasks
+                Enrollment::recalculateProgress($user->id, $task->internship_id);
+
                 // Generate notification for student confirmation
                 Notification::create([
                     'id' => 'notif_' . strtolower(Str::random(10)),

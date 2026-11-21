@@ -121,8 +121,11 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
       : propTasks || [];
 
   const handleDownloadSyllabus = () => {
-    setDownloadNotice('Syllabus PDF download initiated.');
-    setTimeout(() => setDownloadNotice(null), 3500);
+    if (program?.slug || program?.id) {
+      window.location.href = `/internships/${program.slug || program.id}/syllabus`;
+      setDownloadNotice('Syllabus PDF download initiated.');
+      setTimeout(() => setDownloadNotice(null), 3500);
+    }
   };
 
   const handleEnroll = () => {

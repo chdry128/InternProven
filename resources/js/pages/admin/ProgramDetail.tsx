@@ -69,6 +69,7 @@ export const ProgramDetailPage: React.FC<ProgramDetailProps> = ({ program }) => 
     is_featured: !!program.isFeatured,
     enrollment_fee: (program as any).enrollmentFee ?? (program as any).enrollment_fee ?? 0,
     currency: (program as any).currency || 'NPR',
+    academic_tier: (program as any).academicTier ?? (program as any).academic_tier ?? 'bachelor',
     estimated_duration: program.estimatedDuration,
     weekly_effort: program.weeklyEffort,
   });
@@ -563,6 +564,21 @@ export const ProgramDetailPage: React.FC<ProgramDetailProps> = ({ program }) => 
                   />
                   <span className="text-[11px] text-on-surface-variant">Fixed to NPR</span>
                 </div>
+              </div>
+
+              <div>
+                <label className="block text-label-md font-semibold text-on-surface mb-1">
+                  Educational Tier
+                </label>
+                <select
+                  value={editProgramData.academic_tier}
+                  onChange={(e) => setEditProgramData('academic_tier', e.target.value)}
+                  className="w-full px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-on-surface focus:border-primary focus:outline-none"
+                >
+                  <option value="bachelor">Bachelor & Professional</option>
+                  <option value="junior">+2 / InternProven Junior</option>
+                </select>
+                <span className="text-[11px] text-on-surface-variant">Determines educational positioning and curriculum connection displays</span>
               </div>
 
               <div className="flex items-center justify-end gap-3 pt-3 border-t border-outline-variant/20">

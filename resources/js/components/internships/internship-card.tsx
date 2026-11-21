@@ -65,17 +65,19 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
               </span>
             )}
 
-            {(program.enrollment_fee !== undefined && Number(program.enrollment_fee) > 0) ||
-            (program.enrollmentFee !== undefined && Number(program.enrollmentFee) > 0) ? (
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
-                {program.currency || 'NPR'}{' '}
-                {Number(program.enrollment_fee ?? program.enrollmentFee).toLocaleString()}
-              </span>
-            ) : (
-              <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                Free
-              </span>
-            )}
+            {(() => {
+              const fee = Number(program.enrollmentFee ?? program.enrollment_fee ?? 0);
+              const isFreeProgram = fee <= 0;
+              return !isFreeProgram ? (
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200">
+                  {program.currency || 'NPR'} {fee.toLocaleString()}
+                </span>
+              ) : (
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                  Free
+                </span>
+              );
+            })()}
 
             {isEnrolled && (
               <span className="inline-flex items-center px-3 py-0.5 rounded-full text-label-sm font-label-sm bg-primary-fixed/50 text-on-primary-fixed-variant font-medium">

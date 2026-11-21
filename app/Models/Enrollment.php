@@ -55,5 +55,56 @@ class Enrollment extends Model
     {
         return $this->hasOne(OfferLetter::class);
     }
+
+    /**
+     * Authoritatively recalculate completed tasks and progress percent
+     * strictly based on distinct approved submissions.
+     */
+    public static function recalculateProgress(int $userId, string $internshipId): ?self
+    {
+        $enrollment = self::where('user_id', $userId)
+            ->where('internship_id', $internshipId)
+            ->first();
+
+        if (! $enrollment) {
+            return null;
+        }
+
+        $internship = Internship::find($internshipId);
+        $totalTasks = max(1, ($internship?->tasks()->count() ?: ($internship?->total_tasks ?: 1)));
+
+        $approvedTasksCount = Submission::where('user_id', $userId)
+            ->where('internship_id', $internshipId)
+            ->where('status', 'approved')
+            ->distinct('task_id')
+            ->count('task_id');
+
+        $enrollment->completed_tasks = $approvedTasksCount;
+        $enrollment->progress_percent = min(100.0, round(($approvedTasksCount / $totalTasks) * 100, 2));
+
+        if ($approvedTasksCount >= $totalTasks && $totalTasks > 0) {
+            if ($enrollment->status !== 'completed') {
+                $enrollment->status = 'completed';
+                $enrollment->completed_at = now();
+                $enrollment->save();
+
+                try {
+                    \App\Services\CertificateService::issueForEnrollment($enrollment);
+                } catch (\Throwable $e) {
+                    \Illuminate\Support\Facades\Log::error("Certificate issue error in recalculateProgress: " . $e->getMessage());
+                }
+            } else {
+                $enrollment->save();
+            }
+        } else {
+            if ($enrollment->status === 'completed') {
+                $enrollment->status = 'in_progress';
+                $enrollment->completed_at = null;
+            }
+            $enrollment->save();
+        }
+
+        return $enrollment;
+    }
 }
 

@@ -169,7 +169,7 @@ class ProgramManagementController extends Controller
             'discipline' => 'required|string|max:100',
             'level' => 'required|in:Beginner,Intermediate,Advanced',
             'description' => 'required|string',
-            'short_description' => 'nullable|string|max:120',
+            'short_description' => 'nullable|string|max:255',
             'enrollment_fee' => 'nullable|numeric|min:0|max:999999.99',
             'currency' => 'nullable|string|in:NPR',
             'is_featured' => 'nullable|boolean',
@@ -232,7 +232,7 @@ class ProgramManagementController extends Controller
             'discipline' => 'required|string|max:100',
             'level' => 'required|in:Beginner,Intermediate,Advanced',
             'description' => 'required|string',
-            'short_description' => 'nullable|string|max:120',
+            'short_description' => 'nullable|string|max:255',
             'enrollment_fee' => 'nullable|numeric|min:0|max:999999.99',
             'currency' => 'nullable|string|in:NPR',
             'is_featured' => 'nullable|boolean',
@@ -256,16 +256,24 @@ class ProgramManagementController extends Controller
         }
 
         if ($request->has('currency')) {
-            $validated['currency'] = $request->input('currency');
+            $validated['currency'] = $request->input('currency', 'NPR');
         }
 
-        $feeChanged = $program->isDirty('enrollment_fee');
         $program->update($validated);
+
+        // Ensure all application caches for catalogs and homepage are purged immediately
+        \Illuminate\Support\Facades\Cache::forget('featured_internships');
+        \Illuminate\Support\Facades\Cache::forget('homepage_catalog_all');
+        \Illuminate\Support\Facades\Cache::forget('internship_categories');
+        if ($program->discipline) {
+            \Illuminate\Support\Facades\Cache::forget("homepage_catalog_{$program->discipline}");
+        }
 
         AuditLog::log('program.updated', 'program', $program->id, [
             'title' => $program->title,
             'enrollment_fee' => $program->enrollment_fee,
             'currency' => $program->currency,
+            'academic_tier' => $program->academic_tier,
         ]);
 
         return redirect()->back()->with('success', "Program '{$program->title}' updated successfully.");
@@ -390,17 +398,8 @@ class ProgramManagementController extends Controller
 
             // Re-calculate enrollment progress for enrolled students
             $enrollments = Enrollment::where('internship_id', $internship->id)->get();
-            $totalCount = max(1, $remainingTasks->count());
             foreach ($enrollments as $enrollment) {
-                $approvedCount = Submission::where('user_id', $enrollment->user_id)
-                    ->where('internship_id', $internship->id)
-                    ->where('status', 'approved')
-                    ->distinct('task_id')
-                    ->count('task_id');
-
-                $enrollment->completed_tasks = $approvedCount;
-                $enrollment->progress_percent = min(100.0, round(($approvedCount / $totalCount) * 100, 2));
-                $enrollment->save();
+                Enrollment::recalculateProgress($enrollment->user_id, $internship->id);
             }
         });
 

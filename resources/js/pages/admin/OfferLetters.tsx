@@ -279,7 +279,7 @@ export default function OfferLettersPage({
         {/* Data Table */}
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-2xs overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm border-collapse">
+            <table className="min-w-[800px] w-full text-left text-sm border-collapse">
               <thead>
                 <tr className="bg-surface-container-low/70 border-b border-outline-variant/30 text-xs font-bold text-secondary uppercase tracking-wider">
                   <th className="py-3 px-4">Letter Reference</th>

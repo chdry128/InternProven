@@ -85,8 +85,10 @@ class InternshipController extends Controller
                 'recommended' => (bool) $p->recommended,
                 'description' => $p->description,
                 'enrollmentFee' => (float) ($p->enrollment_fee ?? 0.00),
+                'enrollment_fee' => (float) ($p->enrollment_fee ?? 0.00),
                 'currency' => $p->currency ?? 'NPR',
                 'isFree' => (float) ($p->enrollment_fee ?? 0.00) <= 0.00,
+                'is_free' => (float) ($p->enrollment_fee ?? 0.00) <= 0.00,
                 'learningOutcomes' => $p->learning_outcomes ?? [],
                 'prerequisites' => $p->prerequisites ?? [],
                 'instructor' => [
@@ -290,8 +292,10 @@ class InternshipController extends Controller
             'curriculum_connections' => $programModel->curriculum_connections,
             'programStatus' => $programModel->status ?? 'published',
             'enrollmentFee' => (float) ($programModel->enrollment_fee ?? 0.00),
+            'enrollment_fee' => (float) ($programModel->enrollment_fee ?? 0.00),
             'currency' => $programModel->currency ?? 'NPR',
             'isFree' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,
+            'is_free' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,
             'totalTasks' => $programModel->tasks->count() > 0 ? $programModel->tasks->count() : $programModel->total_tasks,
             'completedTasks' => $enrollment?->completed_tasks ?? 0,
             'estimatedDuration' => $programModel->estimated_duration,
@@ -337,6 +341,9 @@ class InternshipController extends Controller
             'slug' => $programModel->slug,
             'internship' => $programModel,
             'program' => $program,
+            'enrollmentFee' => (float) ($programModel->enrollment_fee ?? 0.00),
+            'currency' => $programModel->currency ?? 'NPR',
+            'isFree' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,
             'tasks' => $tasks,
             'taskTitles' => $taskTitles,
             'fullTasks' => $fullTasks,
@@ -358,6 +365,29 @@ class InternshipController extends Controller
                 'adminNote' => $studentPayment->admin_note,
             ] : null,
             'seo' => $seo,
+        ]);
+    }
+
+    /**
+     * Download official internship syllabus as a branded PDF document.
+     */
+    public function downloadSyllabus(Request $request, string $slug)
+    {
+        $internship = Internship::where('slug', $slug)
+            ->orWhere('id', $slug)
+            ->with(['tasks' => function ($query) {
+                $query->orderBy('task_number', 'asc');
+            }])
+            ->firstOrFail();
+
+        $pdfContent = \App\Services\SyllabusPdfService::generate($internship);
+        $filename = 'InternProven-Syllabus-' . Str::slug($internship->title) . '.pdf';
+
+        return response($pdfContent, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Content-Length' => strlen($pdfContent),
+            'Cache-Control' => 'public, max-age=3600',
         ]);
     }
 

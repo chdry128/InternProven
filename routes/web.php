@@ -41,6 +41,7 @@ Route::get('/', [HomeController::class, 'index'])->middleware('public')->name('h
 Route::middleware('public')->group(function () {
     Route::get('/verify/{credentialId}', [CertificateController::class, 'verify'])->middleware('throttle:60,1')->name('certificates.verify');
     Route::get('/verify-offer/{token}', [\App\Http\Controllers\Public\OfferLetterVerificationController::class, 'verify'])->middleware('throttle:60,1')->name('offer-letters.verify');
+    Route::get('/internships/{slug}/syllabus', [InternshipController::class, 'downloadSyllabus'])->name('internships.syllabus');
     Route::get('/internships/{slug}', [InternshipController::class, 'show'])->name('internships.show');
     Route::get('/student/{slug}', [SkillPassportController::class, 'show'])->name('skill_passport.public');
     Route::get('/sitemap.xml', function () {
@@ -101,6 +102,7 @@ Route::middleware('auth')->group(function () {
     // Kept under 'auth' only — NOT in 'student' group — per approval & integration tests
     Route::get('/submissions/{id}', [SubmissionController::class, 'show'])->name('submissions.show');
     Route::get('/submissions/{id}/download', [SubmissionController::class, 'download'])->name('submissions.download');
+    Route::get('/offer-letters/{id}/download', [\App\Http\Controllers\Student\OfferLetterController::class, 'download'])->name('offer-letters.download');
 });
 
 // Student Portal Protected Routes (Strict Student Role Required + Verified Email)
@@ -120,7 +122,6 @@ Route::middleware(['student', 'verified'])->group(function () {
     // Certificates
     Route::get('/certificates', [CertificateController::class, 'index'])->name('certificates.index');
     Route::get('/certificates/{id}/download', [CertificateController::class, 'download'])->name('certificates.download');
-    Route::get('/offer-letters/{id}/download', [\App\Http\Controllers\Student\OfferLetterController::class, 'download'])->name('offer-letters.download');
 
     // Notifications
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');

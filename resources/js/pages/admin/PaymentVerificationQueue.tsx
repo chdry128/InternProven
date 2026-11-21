@@ -266,7 +266,7 @@ export default function PaymentVerificationQueue({ payments, stats, filters, int
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs">
+              <table className="min-w-[750px] w-full text-left text-xs">
                 <thead>
                   <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-600 uppercase font-semibold text-[11px] tracking-wider">
                     <th className="py-3 px-4">Ref & Date</th>

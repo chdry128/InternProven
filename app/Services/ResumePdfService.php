@@ -77,10 +77,10 @@ class ResumePdfService
                     'isRemoteEnabled' => false,  // Security: no external resources
                     'defaultFont' => 'sans-serif',
                     'dpi' => 150,
-                    'margin_top' => 15,
-                    'margin_bottom' => 15,
-                    'margin_left' => 15,
-                    'margin_right' => 15,
+                    'margin_top' => 0,
+                    'margin_bottom' => 0,
+                    'margin_left' => 0,
+                    'margin_right' => 0,
                     'isPhpEnabled' => false,
                     'encoding' => 'UTF-8',
                 ]);

@@ -102,20 +102,28 @@ class AdminOfferLetterController extends Controller
 
     /**
      * Download the standard Offer Letter PDF as admin.
+     * Supports lookup by primary ID, letter_number, verification_token, or enrollment_id.
      */
     public function download(Request $request, string $id, OfferLetterService $service): SymfonyResponse
     {
         $offerLetter = OfferLetter::where('id', $id)
             ->orWhere('letter_number', $id)
+            ->orWhere('verification_token', $id)
+            ->orWhere('enrollment_id', $id)
             ->firstOrFail();
 
-        $service->ensurePdfStored($offerLetter);
+        $storedFilename = $service->ensurePdfStored($offerLetter);
+        $offerLetter->refresh();
 
-        if (!Storage::disk('local')->exists($offerLetter->file_path)) {
-            abort(404, 'Offer letter PDF file could not be found.');
+        $filePath = $offerLetter->file_path ?: $storedFilename;
+
+        if (!Storage::disk('local')->exists($filePath)) {
+            $pdfContent = $service->generatePdfContent($offerLetter);
+            Storage::disk('local')->put($filePath, $pdfContent);
+        } else {
+            $pdfContent = Storage::disk('local')->get($filePath);
         }
 
-        $pdfContent = Storage::disk('local')->get($offerLetter->file_path);
         $filename = 'InternProven-Offer-Letter-' . $offerLetter->letter_number . '.pdf';
 
         return response($pdfContent, 200, [

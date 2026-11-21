@@ -237,9 +237,9 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-3 pt-6 mt-4">
+            <div className="flex flex-col gap-2.5 pt-6 mt-4">
               {prog.status === 'in-progress' && (
-                <>
+                <div className="flex items-center gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -253,18 +253,18 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
                         }
                       }
                     }}
-                    className="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold"
+                    className="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold min-h-[44px] flex items-center justify-center"
                   >
                     Continue
                   </button>
                   <button
                     type="button"
                     onClick={() => nav('internship_detail', prog.slug)}
-                    className="py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium"
+                    className="py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium min-h-[44px] flex items-center justify-center"
                   >
                     View program
                   </button>
-                </>
+                </div>
               )}
 
               {prog.status === 'awaiting' && (
@@ -277,7 +277,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
                       nav('my_submissions');
                     }
                   }}
-                  className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium"
+                  className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium min-h-[44px] flex items-center justify-center"
                 >
                   View status
                 </button>
@@ -287,7 +287,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
                 <button
                   type="button"
                   onClick={() => nav('certificates')}
-                  className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2 cursor-pointer font-medium"
+                  className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2 cursor-pointer font-medium min-h-[44px]"
                 >
                   <span className="material-symbols-outlined text-[18px]">download</span>
                   <span>View certificate</span>
@@ -299,7 +299,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
                   href={prog.offerLetter.downloadUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full py-2 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-primary hover:bg-surface-container-low font-label-sm text-xs transition-colors flex items-center justify-between font-semibold group"
+                  className="w-full py-2.5 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-primary hover:bg-surface-container-low font-label-sm text-xs transition-colors flex items-center justify-between font-semibold group min-h-[40px]"
                   title={`Download Official Offer Letter (${prog.offerLetter.letterNumber})`}
                 >
                   <div className="flex items-center gap-1.5 min-w-0">
