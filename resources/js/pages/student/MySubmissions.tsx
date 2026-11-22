@@ -1,6 +1,7 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState, useMemo } from 'react';
 import { router } from '@inertiajs/react';
+import { MarkdownContent } from '../../components/ui/MarkdownContent';
 
 export interface EnrolledProgramSummary {
   id: string;
@@ -361,7 +362,7 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({
 
           {/* Submissions Table Canvas */}
           <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto">
+            <div className="responsive-table-container">
               <table className="min-w-[700px] w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-outline-variant/20 bg-surface-container-low/50">
@@ -533,7 +534,7 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Submission Review Details"
-            className="bg-surface-container-lowest max-w-lg w-full rounded-2xl shadow-xl border border-outline-variant/30 p-space-lg flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-150"
+            className="bg-surface-container-lowest max-w-lg w-full rounded-2xl shadow-xl border border-outline-variant/30 p-space-lg flex flex-col gap-space-md animate-in fade-in zoom-in-95 duration-150 modal-responsive-card max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-start justify-between">
               <div>
@@ -562,9 +563,9 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({
                   <span className="material-symbols-outlined text-[16px]">warning</span>
                   Revision Instructions
                 </span>
-                <p className="font-body-md text-body-md text-on-surface">
-                  {activeModalItem.revisionInstructions}
-                </p>
+                <div className="font-body-md text-body-md text-on-surface">
+                  <MarkdownContent content={activeModalItem.revisionInstructions} />
+                </div>
               </div>
             )}
 
@@ -572,9 +573,13 @@ export const MySubmissionsPage: React.FC<MySubmissionsPageProps> = ({
               <span className="font-label-sm text-label-sm uppercase tracking-wider text-outline font-semibold">
                 Mentor Feedback & Notes
               </span>
-              <p className="font-body-md text-body-md text-on-surface">
-                {activeModalItem.feedbackNotes || 'No additional mentor notes recorded.'}
-              </p>
+              <div className="font-body-md text-body-md text-on-surface">
+                {activeModalItem.feedbackNotes ? (
+                  <MarkdownContent content={activeModalItem.feedbackNotes} />
+                ) : (
+                  <span className="italic text-on-surface-variant">No additional mentor notes recorded.</span>
+                )}
+              </div>
             </div>
 
             <div className="flex items-center justify-between pt-2">

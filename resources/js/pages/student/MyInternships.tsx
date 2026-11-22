@@ -105,12 +105,12 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
   const completedCount = programs.filter((p) => p.status === 'completed').length;
 
   return (
-    <div className="flex flex-col w-full gap-space-lg pb-12">
+    <div className="flex flex-col w-full min-w-0 gap-space-lg pb-12">
       {/* Header and Progress Badge */}
-      <div className="flex flex-col gap-space-sm">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-          <div>
-            <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
+      <div className="flex flex-col gap-space-sm min-w-0 w-full">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md min-w-0">
+          <div className="min-w-0">
+            <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold break-words">
               My internships
             </h1>
             <p className="font-body-md text-body-md text-secondary mt-1">
@@ -118,7 +118,7 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
             </p>
           </div>
 
-          <div className="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-2.5 rounded-xl shadow-sm border border-outline-variant/30">
+          <div className="flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-2.5 rounded-xl shadow-sm border border-outline-variant/30 self-start md:self-auto shrink-0">
             <span className="material-symbols-outlined text-primary text-[22px]">school</span>
             <div className="flex flex-col">
               <span className="font-label-sm text-[10px] text-secondary uppercase tracking-wider font-semibold">
@@ -132,48 +132,44 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
         </div>
 
         {/* Filter Tab Pills */}
-        <div className="flex items-center gap-2 pt-space-sm overflow-x-auto">
+        <div className="flex items-center gap-2 pt-space-sm overflow-x-auto pb-1 scrollbar-none w-full min-w-0 max-w-full">
           <button
             type="button"
             onClick={() => setActiveTab('all')}
-            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium ${
-              activeTab === 'all'
-                ? 'bg-inverse-surface text-inverse-on-surface'
-                : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
-            }`}
+            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium shrink-0 ${activeTab === 'all'
+              ? 'bg-inverse-surface text-inverse-on-surface'
+              : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
+              }`}
           >
             All ({programs.length})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('in-progress')}
-            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium ${
-              activeTab === 'in-progress'
-                ? 'bg-inverse-surface text-inverse-on-surface'
-                : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
-            }`}
+            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium shrink-0 ${activeTab === 'in-progress'
+              ? 'bg-inverse-surface text-inverse-on-surface'
+              : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
+              }`}
           >
             In Progress ({inProgressCount})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('awaiting')}
-            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium ${
-              activeTab === 'awaiting'
-                ? 'bg-inverse-surface text-inverse-on-surface'
-                : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
-            }`}
+            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium shrink-0 ${activeTab === 'awaiting'
+              ? 'bg-inverse-surface text-inverse-on-surface'
+              : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
+              }`}
           >
             Awaiting Review ({awaitingCount})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('completed')}
-            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium ${
-              activeTab === 'completed'
-                ? 'bg-inverse-surface text-inverse-on-surface'
-                : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
-            }`}
+            className={`px-4 py-2 rounded-full font-label-md text-label-md shadow-sm transition-all cursor-pointer font-medium shrink-0 ${activeTab === 'completed'
+              ? 'bg-inverse-surface text-inverse-on-surface'
+              : 'bg-surface-container-lowest text-secondary hover:text-on-surface hover:bg-surface-container-low border border-outline-variant/30'
+              }`}
           >
             Completed ({completedCount})
           </button>
@@ -183,135 +179,134 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
       {/* Internships Cards Grid */}
       {filteredPrograms.length > 0 ? (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg w-full">
-        {filteredPrograms.map((prog) => (
-          <div
-            key={prog.id}
-            className="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow border border-outline-variant/30"
-          >
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">
-                  {prog.discipline}
-                </span>
-                <span
-                  className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-medium ${prog.statusColorClass}`}
-                >
-                  {prog.statusLabel}
-                </span>
-              </div>
-
-              <div>
-                <h2 className="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">
-                  {prog.title}
-                </h2>
-                <p className="font-body-sm text-body-sm text-secondary mt-1">{prog.subtitle}</p>
-              </div>
-
-              <div className="flex flex-col gap-2 pt-2">
-                <div className="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
-                  <div
-                    className="bg-primary h-full rounded-full transition-all duration-500"
-                    style={{ width: `${prog.progressPercent}%` }}
-                  />
-                </div>
-                <div className="flex items-center justify-between text-secondary font-body-sm text-body-sm">
-                  <span>
-                    {prog.completedTasks} of {prog.totalTasks} tasks
+          {filteredPrograms.map((prog) => (
+            <div
+              key={prog.id}
+              className="flex flex-col justify-between bg-surface-container-lowest rounded-2xl p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow border border-outline-variant/30"
+            >
+              <div className="flex flex-col gap-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-label-sm text-label-sm uppercase tracking-wider text-primary font-semibold">
+                    {prog.discipline}
                   </span>
-                  {prog.isCertificateIssued ? (
-                    <div className="flex items-center gap-1 text-primary font-medium">
-                      <span className="material-symbols-outlined text-[16px]">workspace_premium</span>
-                      <span>{prog.nextNote}</span>
-                    </div>
-                  ) : (
-                    <span
-                      className={`font-medium truncate max-w-[170px] text-right ${
-                        prog.status === 'awaiting' ? 'text-tertiary' : 'text-on-surface'
-                      }`}
-                    >
-                      {prog.nextNote}
+                  <span
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full font-label-sm text-label-sm font-medium ${prog.statusColorClass}`}
+                  >
+                    {prog.statusLabel}
+                  </span>
+                </div>
+
+                <div>
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface tracking-tight font-semibold">
+                    {prog.title}
+                  </h2>
+                  <p className="font-body-sm text-body-sm text-secondary mt-1">{prog.subtitle}</p>
+                </div>
+
+                <div className="flex flex-col gap-2 pt-2">
+                  <div className="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+                    <div
+                      className="bg-primary h-full rounded-full transition-all duration-500"
+                      style={{ width: `${prog.progressPercent}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-secondary font-body-sm text-body-sm">
+                    <span>
+                      {prog.completedTasks} of {prog.totalTasks} tasks
                     </span>
-                  )}
+                    {prog.isCertificateIssued ? (
+                      <div className="flex items-center gap-1 text-primary font-medium">
+                        <span className="material-symbols-outlined text-[16px]">workspace_premium</span>
+                        <span>{prog.nextNote}</span>
+                      </div>
+                    ) : (
+                      <span
+                        className={`font-medium truncate max-w-[170px] text-right ${prog.status === 'awaiting' ? 'text-tertiary' : 'text-on-surface'
+                          }`}
+                      >
+                        {prog.nextNote}
+                      </span>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Action Buttons */}
-            <div className="flex flex-col gap-2.5 pt-6 mt-4">
-              {prog.status === 'in-progress' && (
-                <div className="flex items-center gap-2.5">
+              {/* Action Buttons */}
+              <div className="flex flex-col gap-2.5 pt-6 mt-4">
+                {prog.status === 'in-progress' && (
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (prog.nextTaskId) {
+                          nav('task_workspace', prog.nextTaskId);
+                        } else {
+                          if (isInertia) {
+                            window.location.href = `/tasks?internship=${prog.slug}`;
+                          } else {
+                            nav('task_workspace');
+                          }
+                        }
+                      }}
+                      className="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold min-h-[44px] flex items-center justify-center"
+                    >
+                      Continue
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => nav('internship_detail', prog.slug)}
+                      className="py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium min-h-[44px] flex items-center justify-center"
+                    >
+                      View program
+                    </button>
+                  </div>
+                )}
+
+                {prog.status === 'awaiting' && (
                   <button
                     type="button"
                     onClick={() => {
-                      if (prog.nextTaskId) {
-                        nav('task_workspace', prog.nextTaskId);
+                      if (isInertia) {
+                        window.location.href = `/submissions?internship=${prog.slug}`;
                       } else {
-                        if (isInertia) {
-                          window.location.href = `/tasks?internship=${prog.slug}`;
-                        } else {
-                          nav('task_workspace');
-                        }
+                        nav('my_submissions');
                       }
                     }}
-                    className="flex-1 py-2.5 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold min-h-[44px] flex items-center justify-center"
+                    className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium min-h-[44px] flex items-center justify-center"
                   >
-                    Continue
+                    View status
                   </button>
+                )}
+
+                {prog.status === 'completed' && (
                   <button
                     type="button"
-                    onClick={() => nav('internship_detail', prog.slug)}
-                    className="py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium min-h-[44px] flex items-center justify-center"
+                    onClick={() => nav('certificates')}
+                    className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2 cursor-pointer font-medium min-h-[44px]"
                   >
-                    View program
+                    <span className="material-symbols-outlined text-[18px]">download</span>
+                    <span>View certificate</span>
                   </button>
-                </div>
-              )}
+                )}
 
-              {prog.status === 'awaiting' && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (isInertia) {
-                      window.location.href = `/submissions?internship=${prog.slug}`;
-                    } else {
-                      nav('my_submissions');
-                    }
-                  }}
-                  className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors text-center cursor-pointer font-medium min-h-[44px] flex items-center justify-center"
-                >
-                  View status
-                </button>
-              )}
-
-              {prog.status === 'completed' && (
-                <button
-                  type="button"
-                  onClick={() => nav('certificates')}
-                  className="w-full py-2.5 px-4 rounded-lg bg-surface-container-low text-on-surface font-label-md text-label-md hover:bg-surface-container transition-colors flex items-center justify-center gap-2 cursor-pointer font-medium min-h-[44px]"
-                >
-                  <span className="material-symbols-outlined text-[18px]">download</span>
-                  <span>View certificate</span>
-                </button>
-              )}
-
-              {prog.offerLetter && prog.offerLetter.status === 'active' && (
-                <a
-                  href={prog.offerLetter.downloadUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-primary hover:bg-surface-container-low font-label-sm text-xs transition-colors flex items-center justify-between font-semibold group min-h-[40px]"
-                  title={`Download Official Offer Letter (${prog.offerLetter.letterNumber})`}
-                >
-                  <div className="flex items-center gap-1.5 min-w-0">
-                    <span className="material-symbols-outlined text-[17px] text-primary shrink-0">description</span>
-                    <span className="truncate">Offer Letter: {prog.offerLetter.letterNumber}</span>
-                  </div>
-                  <span className="material-symbols-outlined text-[15px] text-secondary group-hover:text-primary shrink-0 transition-colors">download</span>
-                </a>
-              )}
+                {prog.offerLetter && prog.offerLetter.status === 'active' && (
+                  <a
+                    href={prog.offerLetter.downloadUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full py-2.5 px-3 rounded-lg bg-surface-container-lowest border border-outline-variant/60 text-primary hover:bg-surface-container-low font-label-sm text-xs transition-colors flex items-center justify-between font-semibold group min-h-[40px]"
+                    title={`Download Official Offer Letter (${prog.offerLetter.letterNumber})`}
+                  >
+                    <div className="flex items-center gap-1.5 min-w-0">
+                      <span className="material-symbols-outlined text-[17px] text-primary shrink-0">description</span>
+                      <span className="truncate">Offer Letter: {prog.offerLetter.letterNumber}</span>
+                    </div>
+                    <span className="material-symbols-outlined text-[15px] text-secondary group-hover:text-primary shrink-0 transition-colors">download</span>
+                  </a>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          ))}
         </div>
       ) : (
         <div className="bg-surface-container-lowest rounded-2xl p-12 text-center border border-outline-variant/30 flex flex-col items-center justify-center gap-4">
@@ -340,12 +335,12 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
       {/* Weekly Digest and Quick Support Row */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-space-lg mt-4">
         {/* Ready for your next milestone banner */}
-        <div className="lg:col-span-2 bg-surface-container-low/60 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm border border-outline-variant/30">
-          <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+        <div className="lg:col-span-2 bg-surface-container-low/60 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 sm:gap-6 shadow-sm border border-outline-variant/30">
+          <div className="flex items-start gap-3.5 sm:gap-4">
+            <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center shrink-0">
               <span className="material-symbols-outlined text-[24px]">verified</span>
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col min-w-0">
               <span className="font-label-lg text-label-lg text-on-surface font-semibold">
                 Ready for your next learning milestone?
               </span>
@@ -358,14 +353,14 @@ export const MyInternshipsPage: React.FC<MyInternshipsPageProps> = ({
           <button
             type="button"
             onClick={() => nav('explore_internships')}
-            className="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors whitespace-nowrap shadow-sm cursor-pointer font-semibold shrink-0"
+            className="w-full sm:w-auto px-5 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:bg-primary-container transition-colors text-center shadow-sm cursor-pointer font-semibold shrink-0"
           >
             Explore Internships
           </button>
         </div>
 
         {/* Academic Mentor card */}
-        <div className="bg-surface-container-lowest rounded-2xl p-6 flex items-center justify-between shadow-sm border border-outline-variant/30">
+        <div className="bg-surface-container-lowest rounded-2xl p-5 sm:p-6 flex items-center justify-between shadow-sm border border-outline-variant/30">
           <div className="flex items-center gap-3.5">
             <div className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
               <span className="material-symbols-outlined text-[20px]">support_agent</span>

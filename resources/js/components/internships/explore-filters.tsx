@@ -99,9 +99,9 @@ export const ExploreFilters: React.FC<ExploreFiltersProps> = ({
           </div>
 
           {/* Select Menus */}
-          <div className="flex items-center gap-space-sm flex-wrap sm:flex-nowrap">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm w-full lg:w-auto">
             {/* Discipline Select */}
-            <div className="relative min-w-[200px] w-full sm:w-auto">
+            <div className="relative w-full sm:w-auto sm:min-w-[180px]">
               <select
                 value={selectedDiscipline}
                 onChange={(e) => onDisciplineChange(e.target.value)}
@@ -122,7 +122,7 @@ export const ExploreFilters: React.FC<ExploreFiltersProps> = ({
             </div>
 
             {/* Level Select */}
-            <div className="relative min-w-[140px] w-full sm:w-auto">
+            <div className="relative w-full sm:w-auto sm:min-w-[130px]">
               <select
                 value={selectedLevel}
                 onChange={(e) => onLevelChange(e.target.value)}
@@ -139,7 +139,7 @@ export const ExploreFilters: React.FC<ExploreFiltersProps> = ({
             </div>
 
             {/* Sort Select */}
-            <div className="relative min-w-[160px] w-full sm:w-auto">
+            <div className="relative w-full sm:w-auto sm:min-w-[150px]">
               <select
                 value={selectedSort}
                 onChange={(e) => onSortChange(e.target.value)}

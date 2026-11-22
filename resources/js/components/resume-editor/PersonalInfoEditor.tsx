@@ -74,7 +74,7 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
             value={current.full_name || ''}
             maxLength={100}
             onChange={(e) => handleFieldChange('full_name', e.target.value)}
-            placeholder="e.g. Abhay Sharma"
+            placeholder="e.g. Bikram Shah"
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-[#187A63] ${
               errors.full_name
                 ? 'border-rose-300 bg-rose-50/30 text-rose-900 focus:ring-rose-500'
@@ -101,7 +101,7 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
             value={current.email || ''}
             maxLength={100}
             onChange={(e) => handleFieldChange('email', e.target.value)}
-            placeholder="e.g. abhay@example.com"
+            placeholder="e.g. bikram@example.com"
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-[#187A63] ${
               errors.email
                 ? 'border-rose-300 bg-rose-50/30 text-rose-900 focus:ring-rose-500'
@@ -168,7 +168,7 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
             value={current.website || ''}
             maxLength={255}
             onChange={(e) => handleFieldChange('website', e.target.value)}
-            placeholder="https://abhay.dev"
+            placeholder="https://bikram.dev"
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-[#187A63] ${
               errors.website
                 ? 'border-rose-300 bg-rose-50/30 text-rose-900 focus:ring-rose-500'

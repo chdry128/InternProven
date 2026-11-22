@@ -247,7 +247,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
           {program.discipline}
         </Link>
         <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-        <span className="font-semibold text-slate-900 truncate max-w-xs sm:max-w-md">
+        <span className="font-semibold text-slate-900 truncate max-w-[150px] sm:max-w-md">
           {program.title}
         </span>
       </nav>
@@ -268,7 +268,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
       )}
 
       {/* Hero Section */}
-      <section className="bg-white rounded-3xl border border-slate-200/90 p-6 sm:p-10 shadow-xs mb-8 sm:mb-12">
+      <section className="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-10 shadow-xs mb-8 sm:mb-12">
         <div className="max-w-4xl space-y-4">
           <div className="flex flex-wrap items-center gap-2">
             {isJunior && (
@@ -308,9 +308,9 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
           </h1>
 
           {finalProjectTitle && (
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-200 w-fit">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-slate-100 text-slate-800 text-xs sm:text-sm font-semibold border border-slate-200 w-fit max-w-full">
               <FileText className="w-4 h-4 text-[#187A63] shrink-0" />
-              <span>Capstone Project: <strong className="text-[#142B4A]">{finalProjectTitle}</strong></span>
+              <span className="truncate">Capstone Project: <strong className="text-[#142B4A]">{finalProjectTitle}</strong></span>
             </div>
           )}
 

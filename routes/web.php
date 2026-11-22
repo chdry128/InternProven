@@ -39,32 +39,13 @@ Route::get('/', [HomeController::class, 'index'])->middleware('public')->name('h
 
 // Public Verifiable Credential & Internship Syllabus Endpoints (Read-Only)
 Route::middleware('public')->group(function () {
-    Route::get('/verify/{credentialId}', [CertificateController::class, 'verify'])->middleware('throttle:60,1')->name('certificates.verify');
+    Route::get('/verify/{credentialId}', [CertificateController::class, 'verify'])->middleware('throttle:certificate_verification')->name('certificates.verify');
     Route::get('/verify-offer/{token}', [\App\Http\Controllers\Public\OfferLetterVerificationController::class, 'verify'])->middleware('throttle:60,1')->name('offer-letters.verify');
     Route::get('/internships/{slug}/syllabus', [InternshipController::class, 'downloadSyllabus'])->name('internships.syllabus');
     Route::get('/internships/{slug}', [InternshipController::class, 'show'])->name('internships.show');
     Route::get('/student/{slug}', [SkillPassportController::class, 'show'])->name('skill_passport.public');
-    Route::get('/sitemap.xml', function () {
-        $path = public_path('sitemap.xml');
-        if (!file_exists($path)) {
-            \Illuminate\Support\Facades\Artisan::call('sitemap:generate');
-        }
-        return response(file_get_contents($path), 200, [
-            'Content-Type' => 'application/xml',
-            'Cache-Control' => 'public, max-age=3600',
-        ]);
-    })->name('sitemap');
-    Route::get('/robots.txt', function () {
-        $path = public_path('robots.txt');
-        if (!file_exists($path)) {
-            $content = "User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /dashboard\nDisallow: /my-internships\nDisallow: /tasks\nDisallow: /submissions\nDisallow: /notifications\nDisallow: /profile\nDisallow: /skill-passport/editor\nDisallow: /resume\n\nSitemap: " . url('/sitemap.xml') . "\n";
-            file_put_contents($path, $content);
-        }
-        return response(file_get_contents($path), 200, [
-            'Content-Type' => 'text/plain',
-            'Cache-Control' => 'public, max-age=86400',
-        ]);
-    })->name('robots');
+    Route::get('/sitemap.xml', [\App\Http\Controllers\Public\SeoController::class, 'sitemap'])->name('sitemap');
+    Route::get('/robots.txt', [\App\Http\Controllers\Public\SeoController::class, 'robots'])->name('robots');
 });
 
 // Guest Authentication routes

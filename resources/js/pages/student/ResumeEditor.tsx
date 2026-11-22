@@ -758,7 +758,7 @@ export default function ResumeEditorPage({
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-4">
+          <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-7 max-w-md w-full shadow-2xl space-y-4 modal-responsive-card max-h-[90vh] overflow-y-auto">
             <div className="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100">
               <AlertTriangle className="w-6 h-6" />
             </div>
@@ -805,7 +805,7 @@ export default function ResumeEditorPage({
           role="dialog"
           aria-modal="true"
         >
-          <div className="bg-white rounded-3xl border border-slate-200 p-6 max-w-md w-full shadow-2xl space-y-4">
+          <div className="bg-white rounded-3xl border border-slate-200 p-6 max-w-md w-full shadow-2xl space-y-4 modal-responsive-card max-h-[90vh] overflow-y-auto">
             <div className="w-10 h-10 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center border border-rose-100">
               <AlertTriangle className="w-5 h-5" />
             </div>

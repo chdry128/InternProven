@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useForm, usePage } from '@inertiajs/react';
 import { AdminLayout } from '../../layouts/admin-layout';
+import { MarkdownContent } from '../../components/ui/MarkdownContent';
 
 interface ReviewDetailProps {
   submission: {
@@ -485,9 +486,7 @@ export const ReviewDetailPage: React.FC<ReviewDetailProps> = ({ submission }) =>
               <span className="material-symbols-outlined text-secondary text-[20px]">assignment</span>
               <span>Task Assignment Brief</span>
             </h3>
-            <p className="text-body-sm text-on-surface leading-relaxed whitespace-pre-wrap">
-              {submission.task.instructions}
-            </p>
+            <MarkdownContent content={submission.task.instructions} />
 
             {submission.task.deliverables && submission.task.deliverables.length > 0 && (
               <div className="bg-surface-container-low p-4 rounded-xl border border-outline-variant/20 flex flex-col gap-2 mt-2">

@@ -280,7 +280,7 @@ export const ReviewQueuePage: React.FC<ReviewQueueProps> = ({
             </span>
           </div>
 
-          <div className="overflow-x-auto">
+          <div className="responsive-table-container">
             <table className="min-w-[700px] w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-outline-variant/20 bg-surface-container-low text-on-surface-variant text-[11px] font-bold uppercase tracking-wider">
@@ -621,7 +621,7 @@ export const ReviewQueuePage: React.FC<ReviewQueueProps> = ({
 
         {/* Table */}
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-xs overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="responsive-table-container">
             <table className="min-w-[700px] w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-outline-variant/20 bg-surface-container-low text-on-surface-variant text-[11px] font-bold uppercase tracking-wider">
@@ -801,7 +801,7 @@ export const ReviewQueuePage: React.FC<ReviewQueueProps> = ({
 
       {/* Student Directory Table */}
       <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="responsive-table-container">
           <table className="min-w-[700px] w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-outline-variant/20 bg-surface-container-low text-on-surface-variant text-[11px] font-bold uppercase tracking-wider">

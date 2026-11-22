@@ -313,9 +313,8 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
             <div
               key={cert.id}
               onClick={() => setSelectedCertIndex(idx)}
-              className={`bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border transition-all cursor-pointer flex flex-col gap-space-md relative overflow-hidden ${
-                selectedCertIndex === idx ? 'border-primary ring-1 ring-primary' : 'border-outline-variant/30 hover:shadow-md'
-              }`}
+              className={`bg-surface-container-lowest rounded-xl p-space-lg shadow-sm border transition-all cursor-pointer flex flex-col gap-space-md relative overflow-hidden ${selectedCertIndex === idx ? 'border-primary ring-1 ring-primary' : 'border-outline-variant/30 hover:shadow-md'
+                }`}
             >
               <div className="flex items-start justify-between gap-space-sm">
                 <div className="flex items-start gap-space-sm">
@@ -428,7 +427,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Verified Credential Details"
-            className="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-md p-6 flex flex-col gap-4 border border-outline-variant/30"
+            className="bg-surface-container-lowest rounded-2xl shadow-xl w-full max-w-md p-6 flex flex-col gap-4 border border-outline-variant/30 modal-responsive-card max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-start justify-between">
               <div className="flex items-center gap-2 text-primary font-bold text-headline-sm">

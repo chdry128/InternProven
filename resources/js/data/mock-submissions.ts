@@ -13,7 +13,7 @@ export const mockSubmissions: StudentSubmission[] = [
     status: 'approved',
     submissionType: 'github_url',
     submissionPayload: {
-      githubUrl: 'https://github.com/abhaysharma-tu/internproven-interactive-nav',
+      githubUrl: 'https://github.com/bikramshah-tu/internproven-interactive-nav',
       notes: 'Implemented with semantic nav, aria-expanded attributes, and keyboard Escape listener for mobile drawer dismissal.',
     },
     feedback: {
@@ -75,7 +75,7 @@ export const mockSubmissions: StudentSubmission[] = [
     status: 'under_review',
     submissionType: 'spreadsheet',
     submissionPayload: {
-      fileName: 'Kathmandu_Retailers_Trial_Balance_Abhay.xlsx',
+      fileName: 'Kathmandu_Retailers_Trial_Balance_Bikram.xlsx',
       fileSize: '1.4 MB',
       notes: 'All 48 transactions recorded in the journal. Trial balance debits equal credits ($452,000).',
     },

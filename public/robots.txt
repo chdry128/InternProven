@@ -1,14 +1,25 @@
 User-agent: *
 Allow: /
+Allow: /internships/
+Allow: /student/
+Allow: /verify/
+Allow: /build/
+
+# Authenticated Student & Admin Workspaces
 Disallow: /admin/
 Disallow: /dashboard
 Disallow: /my-internships
-Disallow: /tasks
-Disallow: /submissions
+Disallow: /tasks/
+Disallow: /submissions/
 Disallow: /notifications
 Disallow: /profile
 Disallow: /skill-passport/editor
 Disallow: /resume
+Disallow: /payments/
+Disallow: /offer-letters/
+Disallow: /verify-offer/
+Disallow: /forgot-password
+Disallow: /reset-password
+Disallow: /verify-email
 
-Sitemap: https://pathway.edu.np/sitemap.xml
-
+Sitemap: https://internproven.in/sitemap.xml

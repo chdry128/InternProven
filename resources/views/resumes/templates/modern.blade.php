@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -9,11 +10,13 @@
             size: a4 portrait;
             margin: 14mm 16mm 14mm 16mm;
         }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
+
         body {
             font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
             font-size: 9.5pt;
@@ -28,6 +31,7 @@
             padding-bottom: 12px;
             margin-bottom: 14px;
         }
+
         .header-name {
             font-size: 22pt;
             font-weight: 800;
@@ -35,21 +39,25 @@
             letter-spacing: -0.5px;
             margin-bottom: 2px;
         }
+
         .header-headline {
             font-size: 11pt;
             font-weight: 600;
             color: #187A63;
             margin-bottom: 6px;
         }
+
         .contact-bar {
             font-size: 8.5pt;
             color: #64748B;
             line-height: 1.4;
         }
+
         .contact-item {
             display: inline-block;
             margin-right: 12px;
         }
+
         .contact-item strong {
             color: #334155;
         }
@@ -82,16 +90,19 @@
             margin-bottom: 10px;
             page-break-inside: avoid;
         }
+
         .entry-header-table {
             width: 100%;
             margin-bottom: 2px;
         }
+
         .entry-title {
             font-size: 10pt;
             font-weight: 700;
             color: #0F172A;
             text-align: left;
         }
+
         .entry-dates {
             font-size: 8.5pt;
             font-weight: 600;
@@ -99,12 +110,14 @@
             text-align: right;
             white-space: nowrap;
         }
+
         .entry-subtitle {
             font-size: 9pt;
             font-weight: 600;
             color: #187A63;
             margin-bottom: 3px;
         }
+
         .entry-description {
             font-size: 8.5pt;
             color: #334155;
@@ -119,12 +132,14 @@
             line-height: 1.5;
             page-break-inside: avoid;
         }
+
         .skills-category {
             font-weight: 700;
             color: #142B4A;
             display: inline-block;
             min-width: 150px;
         }
+
         .skills-list {
             color: #334155;
         }
@@ -136,6 +151,7 @@
             color: #187A63;
             margin-top: 2px;
         }
+
         .project-url {
             color: #187A63;
             text-decoration: none;
@@ -148,6 +164,7 @@
             color: #0F172A;
             font-size: 9.5pt;
         }
+
         .cert-badge {
             display: inline-block;
             background-color: #ECFDF5;
@@ -160,6 +177,7 @@
             margin-left: 5px;
             text-transform: uppercase;
         }
+
         .cert-meta {
             font-size: 8.5pt;
             color: #64748B;
@@ -167,6 +185,7 @@
         }
     </style>
 </head>
+
 <body>
     <!-- Header -->
     <div class="header-container">
@@ -178,16 +197,20 @@
             @if(!empty($email))<span class="contact-item"><strong>Email:</strong> {{ $email }}</span>@endif
             @if(!empty($phone))<span class="contact-item"><strong>Phone:</strong> {{ $phone }}</span>@endif
             @if(!empty($location))<span class="contact-item"><strong>Location:</strong> {{ $location }}</span>@endif
-            @if(!empty($website))<span class="contact-item"><strong>Web:</strong> {{ preg_replace('#^https?://#', '', $website) }}</span>@endif
-            @if(!empty($linkedin))<span class="contact-item"><strong>LinkedIn:</strong> {{ preg_replace('#^https?://#', '', $linkedin) }}</span>@endif
-            @if(!empty($github))<span class="contact-item"><strong>GitHub:</strong> {{ preg_replace('#^https?://#', '', $github) }}</span>@endif
+            @if(!empty($website))<span class="contact-item"><strong>Web:</strong>
+            {{ preg_replace('#^https?://#', '', $website) }}</span>@endif
+            @if(!empty($linkedin))<span class="contact-item"><strong>LinkedIn:</strong>
+            {{ preg_replace('#^https?://#', '', $linkedin) }}</span>@endif
+            @if(!empty($github))<span class="contact-item"><strong>GitHub:</strong>
+            {{ preg_replace('#^https?://#', '', $github) }}</span>@endif
         </div>
     </div>
 
     @if(($is_empty ?? false) || (!$has_summary && !$has_experience && !$has_education && !$has_skills && !$has_projects && !$has_certifications))
         <div style="margin-top: 40px; text-align: center; color: #64748B;">
             <p style="font-size: 11pt; margin-bottom: 6px;">This resume does not have any content yet.</p>
-            <p style="font-size: 9pt;">Add your credentials, experience, and education in the InternProven Resume Editor.</p>
+            <p style="font-size: 9pt;">Add your credentials, experience, and education in the InternProven Resume Editor.
+            </p>
         </div>
     @endif
 
@@ -248,7 +271,8 @@
                         <div class="entry-description">{{ $project['description'] }}</div>
                     @endif
                     @if(!empty($project['url']))
-                        <div style="margin-top: 2px;"><a href="{{ $project['url'] }}" class="project-url">{{ $project['url'] }}</a></div>
+                        <div style="margin-top: 2px;"><a href="{{ $project['url'] }}" class="project-url">{{ $project['url'] }}</a>
+                        </div>
                     @endif
                 </div>
             @endforeach
@@ -328,4 +352,5 @@
         </section>
     @endif
 </body>
+
 </html>

@@ -14,7 +14,10 @@ use App\Services\SkillPassportService;
 use App\Services\ResumeAutoFillService;
 use App\Services\ResumePdfService;
 use App\Services\PaymentService;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
 
@@ -55,6 +58,10 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Submission::class, SubmissionPolicy::class);
         Gate::policy(Notification::class, NotificationPolicy::class);
         Gate::policy(Certificate::class, CertificatePolicy::class);
+
+        RateLimiter::for('certificate_verification', function (Request $request) {
+            return Limit::perMinute(120)->by($request->ip());
+        });
     }
 }
 

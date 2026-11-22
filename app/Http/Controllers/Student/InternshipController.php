@@ -29,8 +29,8 @@ class InternshipController extends Controller
 
         $query = Internship::with('tasks');
 
-        // On production, only show published programs unless admin or enrolled
-        if (! app()->environment('local') && (! $user || $user->role !== 'admin')) {
+        // Only show published programs to guests and prospective students (admins can see all programs)
+        if (! $user || $user->role !== 'admin') {
             $query->where('status', 'published');
         }
 
@@ -138,6 +138,18 @@ class InternshipController extends Controller
         // State 4: Admin → redirect to admin portal
         if ($user && $user->role === 'admin') {
             return redirect()->route('admin.programs.show', $programModel->id);
+        }
+
+        // Only published programs are accessible to the public or prospective students
+        if ($programModel->status !== 'published') {
+            $isEnrolled = $user && Enrollment::where('user_id', $user->id)
+                ->where('internship_id', $programModel->id)
+                ->whereIn('status', ['enrolled', 'in_progress', 'completed', 'active'])
+                ->exists();
+
+            if (! $isEnrolled) {
+                abort(404, 'Internship program not found.');
+            }
         }
 
         // State 1 & 2: Public Task Titles & Briefs (NO rubrics, instructions, or starter templates exposed)
@@ -379,6 +391,17 @@ class InternshipController extends Controller
                 $query->orderBy('task_number', 'asc');
             }])
             ->firstOrFail();
+
+        $user = $request->user();
+        if ($internship->status !== 'published') {
+            $isEnrolled = $user && Enrollment::where('user_id', $user->id)
+                ->where('internship_id', $internship->id)
+                ->exists();
+
+            if (! $user || ($user->role !== 'admin' && ! $isEnrolled)) {
+                abort(404, 'Syllabus not found.');
+            }
+        }
 
         $pdfContent = \App\Services\SyllabusPdfService::generate($internship);
         $filename = 'InternProven-Syllabus-' . Str::slug($internship->title) . '.pdf';

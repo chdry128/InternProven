@@ -162,7 +162,7 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
 
       {/* Programs List Table */}
       <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-xs overflow-hidden">
-        <div className="overflow-x-auto">
+        <div className="responsive-table-container">
           <table className="min-w-[750px] w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-outline-variant/20 bg-surface-container-low text-on-surface-variant text-[11px] font-bold uppercase tracking-wider">
@@ -238,7 +238,7 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
             role="dialog"
             aria-modal="true"
             aria-label="Create New Program"
-            className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-xl max-w-xl w-full p-6 flex flex-col gap-4"
+            className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 shadow-xl max-w-xl w-full p-6 flex flex-col gap-4 modal-responsive-card max-h-[90vh] overflow-y-auto"
           >
             <div className="flex items-center justify-between pb-2 border-b border-outline-variant/20">
               <h2 className="font-headline-sm text-headline-sm font-bold text-on-surface">

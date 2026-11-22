@@ -32,8 +32,6 @@ class SkillPassportService
             }
 
             return [
-                'setting' => $setting,
-                'user' => $user,
                 'display_name' => $this->getDisplayName($user, $setting),
                 'bio' => $setting->public_bio,
                 'avatar_url' => $setting->show_profile_picture ? $this->getAvatarUrl($user) : null,
@@ -84,8 +82,8 @@ class SkillPassportService
 
     /**
      * Returns display name based on privacy setting.
-     * - show_full_name = true: "Abhay Sharma"
-     * - show_full_name = false: "Abhay S."
+     * - show_full_name = true: "Bikram Shah"
+     * - show_full_name = false: "Bikram S."
      */
     public function getDisplayName(User $user, SkillPassportSetting $setting): string
     {
@@ -95,7 +93,7 @@ class SkillPassportService
             return $name;
         }
 
-        // First name + last initial (e.g. "Abhay S." or "Dipendra T.")
+        // First name + last initial (e.g. "Bikram S." or "Dipendra T.")
         $parts = preg_split('/\s+/', $name);
         $firstName = $parts[0] ?? '';
         $lastWord = count($parts) > 1 ? end($parts) : '';

@@ -31,7 +31,7 @@ export const VisibilityToggles: React.FC<VisibilityTogglesProps> = ({
     {
       key: 'show_full_name',
       label: 'Full Legal Name',
-      description: 'Show your complete name. When disabled, displays first name + last initial (e.g. Abhay S.).',
+      description: 'Show your complete name. When disabled, displays first name + last initial (e.g. Bikram S.).',
     },
     {
       key: 'show_profile_picture',

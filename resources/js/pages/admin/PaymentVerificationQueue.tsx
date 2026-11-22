@@ -265,7 +265,7 @@ export default function PaymentVerificationQueue({ payments, stats, filters, int
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="responsive-table-container">
               <table className="min-w-[750px] w-full text-left text-xs">
                 <thead>
                   <tr className="bg-slate-50/80 border-b border-slate-200 text-slate-600 uppercase font-semibold text-[11px] tracking-wider">

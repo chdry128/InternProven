@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { usePage, router, Link } from '@inertiajs/react';
 import { mockCurrentUser } from '../data/mock-user';
 import { Avatar } from '../components/ui/avatar';
@@ -21,6 +21,10 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
 
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+  const drawerRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+
   // Read authenticated session user from Inertia page props
   const pageProps = usePage<any>()?.props || {};
   const authUser = pageProps.auth?.user;
@@ -38,8 +42,8 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
   const unreadNotificationsCount = typeof pageProps.unreadNotificationsCount === 'number'
     ? pageProps.unreadNotificationsCount
     : (pageProps.notifications
-        ? pageProps.notifications.filter((n: any) => !n.isRead).length
-        : 0);
+      ? pageProps.notifications.filter((n: any) => !n.isRead).length
+      : 0);
 
   const navigationItems = [
     { id: 'dashboard', label: 'Dashboard', icon: 'dashboard' },
@@ -77,6 +81,61 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
     }
   };
 
+  const handleCloseDrawer = () => {
+    setMobileMenuOpen(false);
+    triggerRef.current?.focus();
+  };
+
+  // Lock background body scroll and manage focus when mobile drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+      const timer = setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 50);
+      return () => clearTimeout(timer);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
+  // Support Escape key to dismiss mobile drawer and trap focus within it
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (!mobileMenuOpen) return;
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        handleCloseDrawer();
+        return;
+      }
+
+      if (e.key === 'Tab' && drawerRef.current) {
+        const focusableElements = drawerRef.current.querySelectorAll<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey && document.activeElement === firstElement) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && document.activeElement === lastElement) {
+          e.preventDefault();
+          firstElement.focus();
+        }
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
     <div className="min-h-screen bg-background font-body-md text-on-surface antialiased flex flex-col">
       {/* WCAG 2.2 Skip to Content Link */}
@@ -110,10 +169,15 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
       <div className={`lg:hidden fixed left-0 right-0 h-16 bg-surface-container-lowest border-b border-outline-variant/30 z-40 flex items-center justify-between px-4 ${isAdmin ? 'top-10' : 'top-0'}`}>
         <div className="flex items-center gap-2.5">
           <button
+            ref={triggerRef}
             type="button"
+            id="student-mobile-menu-trigger"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="p-2 -ml-2 rounded-lg text-secondary hover:bg-surface-container-low transition-colors"
-            aria-label="Toggle Navigation Menu"
+            aria-label={mobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="student-mobile-drawer"
+            aria-haspopup="dialog"
           >
             <span className="material-symbols-outlined text-[24px]">
               {mobileMenuOpen ? 'close' : 'menu'}
@@ -146,21 +210,38 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
 
       {/* Responsive Layout Container */}
       <div className="flex-1 flex w-full">
-        {/* Desktop Sidebar (lg:block, 240px wide) */}
+        {/* Sidebar & Mobile Slide-Out Drawer */}
         <aside
-          className={`fixed inset-y-0 left-0 w-60 bg-surface-container-lowest border-r border-outline-variant/20 z-40 flex flex-col justify-between transition-transform duration-200 lg:translate-x-0 ${
-            mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
-          } ${isAdmin ? 'top-10' : 'top-0'}`}
+          ref={drawerRef}
+          id="student-mobile-drawer"
+          role="dialog"
+          aria-modal={mobileMenuOpen ? 'true' : undefined}
+          aria-label="Student Navigation Menu"
+          tabIndex={-1}
+          className={`fixed inset-y-0 left-0 w-72 sm:w-80 max-w-[85vw] lg:w-60 bg-surface-container-lowest border-r border-outline-variant/20 z-50 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:translate-x-0 ${mobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
+            } ${isAdmin ? 'top-10' : 'top-0'}`}
         >
           {/* Top Logo and Navigation Menu */}
           <div className="flex flex-col flex-1 overflow-y-auto">
-            {/* Brand Logo & Name */}
-            <Link
-              href="/dashboard"
-              className="p-space-lg flex items-center border-b border-outline-variant/20 hover:opacity-90 transition-opacity"
-            >
-              <BrandLogo variant="horizontal" size="md" />
-            </Link>
+            {/* Brand Logo & Close Button (Mobile Only Header) */}
+            <div className="p-4 sm:p-space-lg flex items-center justify-between border-b border-outline-variant/20">
+              <Link
+                href="/dashboard"
+                onClick={handleCloseDrawer}
+                className="flex items-center hover:opacity-90 transition-opacity"
+              >
+                <BrandLogo variant="horizontal" size="md" />
+              </Link>
+              <button
+                ref={closeButtonRef}
+                type="button"
+                onClick={handleCloseDrawer}
+                className="lg:hidden p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors"
+                aria-label="Close navigation drawer"
+              >
+                <span className="material-symbols-outlined text-[22px]">close</span>
+              </button>
+            </div>
 
             {/* Navigation Link List */}
             <nav className="p-space-sm flex flex-col gap-1 flex-1">
@@ -172,17 +253,15 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
                   <button
                     key={item.id}
                     onClick={() => handleNavClick(item.id)}
-                    className={`w-full flex items-center justify-between px-space-md py-2.5 rounded-xl font-label-md text-label-md transition-all text-left cursor-pointer ${
-                      isActive
-                        ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
-                        : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
-                    }`}
+                    className={`w-full flex items-center justify-between px-space-md py-3 rounded-xl font-label-md text-label-md transition-all text-left cursor-pointer min-h-[44px] ${isActive
+                      ? 'bg-primary-container text-on-primary-container font-semibold shadow-xs'
+                      : 'text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface'
+                      }`}
                   >
                     <div className="flex items-center gap-space-sm">
                       <span
-                        className={`material-symbols-outlined text-[20px] ${
-                          isActive ? 'text-primary' : 'text-outline'
-                        }`}
+                        className={`material-symbols-outlined text-[20px] ${isActive ? 'text-primary' : 'text-outline'
+                          }`}
                       >
                         {item.icon}
                       </span>
@@ -190,11 +269,10 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
                     </div>
                     {item.badge !== undefined && (
                       <span
-                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
-                          isActive
-                            ? 'bg-primary text-on-primary'
-                            : 'bg-primary-container text-on-primary-container'
-                        }`}
+                        className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${isActive
+                          ? 'bg-primary text-on-primary'
+                          : 'bg-primary-container text-on-primary-container'
+                          }`}
                       >
                         {item.badge}
                       </span>
@@ -206,7 +284,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
           </div>
 
           {/* User Account Card at Sidebar Bottom */}
-          <div className="p-space-sm border-t border-outline-variant/20 bg-surface-container-low/40 shrink-0">
+          <div className="p-space-sm border-t border-outline-variant/20 bg-surface-container-low/40 shrink-0 space-y-2">
             <div
               onClick={() => handleNavClick('my_profile')}
               className="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-lowest cursor-pointer transition-colors"
@@ -226,9 +304,21 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
                 expand_less
               </span>
             </div>
-            <div className="px-2 pt-1.5 flex items-center gap-1.5 text-on-surface-variant font-label-sm text-[11px]">
+            <div className="px-2 flex items-center gap-1.5 text-on-surface-variant font-label-sm text-[11px]">
               <span className="material-symbols-outlined text-[14px]">location_on</span>
-              <span>{userLocation}</span>
+              <span className="truncate">{userLocation}</span>
+            </div>
+
+            {/* Mobile Drawer Quick Sign Out */}
+            <div className="lg:hidden pt-2 border-t border-outline-variant/20">
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-error bg-error-container/10 hover:bg-error-container/20 border border-error/20 font-label-md text-label-md font-semibold transition-colors cursor-pointer min-h-[44px]"
+              >
+                <span className="material-symbols-outlined text-[18px]">logout</span>
+                <span>Sign Out</span>
+              </button>
             </div>
           </div>
         </aside>
@@ -236,13 +326,14 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
         {/* Backdrop for mobile navigation drawer */}
         {mobileMenuOpen && (
           <div
-            className="lg:hidden fixed inset-0 bg-black/40 backdrop-blur-xs z-30"
-            onClick={() => setMobileMenuOpen(false)}
+            className="lg:hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 transition-opacity"
+            onClick={handleCloseDrawer}
+            aria-hidden="true"
           />
         )}
 
         {/* Content Area */}
-        <div className="lg:pl-60 flex-1 flex flex-col">
+        <div className="lg:pl-60 flex-1 flex flex-col min-w-0 w-full">
           {/* Top Header (Desktop) */}
           <header className={`hidden lg:flex fixed left-60 right-0 h-16 bg-surface-container-lowest/95 backdrop-blur-md border-b border-outline-variant/20 z-30 items-center justify-between px-space-lg ${isAdmin ? 'top-10' : 'top-0'}`}>
             {/* Breadcrumbs */}
@@ -359,7 +450,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
           </header>
 
           {/* Page Container */}
-          <main id="main" className={`w-full pt-20 lg:pt-20 min-h-screen bg-background p-4 sm:p-space-md lg:p-space-lg max-w-[1440px] mx-auto flex-1`}>
+          <main id="main" aria-hidden={mobileMenuOpen ? 'true' : undefined} className={`w-full min-w-0 pt-20 lg:pt-20 min-h-screen bg-background p-4 sm:p-space-md lg:p-space-lg max-w-[1440px] mx-auto flex-1`}>
             {children}
           </main>
         </div>

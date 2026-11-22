@@ -113,24 +113,24 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
   };
 
   return (
-    <div className="flex flex-col gap-space-lg w-full pb-12">
+    <div className="flex flex-col gap-space-lg w-full min-w-0 pb-12">
       {/* Welcome Sub-Header with CTA Button */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2">
-        <div className="flex flex-col gap-1">
-          <div className="flex items-center gap-2">
-            <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 min-w-0">
+        <div className="flex flex-col gap-1 min-w-0">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold truncate">
               Welcome back, {currentUser.name}
             </h1>
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-xs font-semibold shrink-0">
               Fall 2026 Cohort
             </span>
           </div>
-          <p className="font-body-md text-body-md text-on-surface-variant">
+          <p className="font-body-md text-body-md text-on-surface-variant truncate">
             {currentUser.institution} · {currentUser.degree}
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => nav('explore_internships')}
@@ -143,14 +143,14 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       </div>
 
       {/* Primary Dashboard Grid: 65% / 35% Asymmetric Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start min-w-0 w-full">
         {/* Left Column (approx 65% / 8 of 12 cols) */}
-        <div className="lg:col-span-8 flex flex-col gap-space-lg">
+        <div className="lg:col-span-8 flex flex-col gap-space-lg min-w-0 w-full">
           {/* Active Journey Featured Hero Card or Onboarding Empty State */}
           {featuredProgram ? (
             <>
               {enrolledPrograms && enrolledPrograms.length > 1 && (
-                <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                <div className="flex items-center gap-2 overflow-x-auto pb-1 max-w-full min-w-0">
                   <span className="text-xs font-semibold text-secondary uppercase tracking-wider shrink-0">
                     Switch Program:
                   </span>
@@ -238,7 +238,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
         </div>
 
         {/* Right Column (approx 35% / 4 of 12 cols) */}
-        <div className="lg:col-span-4 flex flex-col gap-space-lg">
+        <div className="lg:col-span-4 flex flex-col gap-space-lg min-w-0 w-full">
           {/* Internship Progress 2x2 Grid with Real Live Stats */}
           <DashboardStatsGrid
             activeCount={stats?.activeCount ?? 0}

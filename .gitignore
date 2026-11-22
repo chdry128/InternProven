@@ -41,6 +41,9 @@ composer.lock
 package-lock.json
 *.sql
 *.zip
+*.tar.gz
+*.sha256
+scratch/
 .DS_Store
 Thumbs.db
 /public/storage

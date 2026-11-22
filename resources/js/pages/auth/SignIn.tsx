@@ -31,7 +31,7 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
 
       {/* Left Brand Panel */}
       <section
-        className="w-full lg:w-[46%] bg-[#142B4A] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-20 min-h-[480px] lg:min-h-screen"
+        className="w-full lg:w-[46%] bg-[#142B4A] text-white flex flex-col justify-between p-6 sm:p-12 lg:p-20 py-8 sm:py-12 lg:py-20 min-h-auto lg:min-h-screen"
         data-purpose="brand-hero-panel"
       >
         {/* Top Brand Header */}
@@ -72,12 +72,12 @@ export const SignInPage: React.FC<SignInProps> = ({ status, onNavigate }) => {
 
       {/* Right Auth Panel */}
       <section
-        className="w-full lg:w-[54%] bg-[#F8F9FA] flex items-center justify-center p-6 sm:p-12 lg:p-16"
+        className="w-full lg:w-[54%] bg-[#F8F9FA] flex items-center justify-center p-4 sm:p-8 lg:p-16 py-8 sm:py-12"
         data-purpose="signin-card-container"
       >
         {/* White Floating Card */}
         <div
-          className="w-full max-w-[480px] bg-white rounded-3xl p-8 sm:p-12 shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-slate-100"
+          className="w-full max-w-[480px] bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-[0_4px_25px_rgba(0,0,0,0.03)] border border-slate-100"
           data-purpose="login-card"
         >
           {/* Card Header */}

@@ -27,7 +27,7 @@ class SubmissionSeeder extends Seeder
                 'status' => 'approved',
                 'submission_type' => 'github_url',
                 'submission_payload' => [
-                    'githubUrl' => 'https://github.com/abhaysharma-tu/pathway-interactive-nav',
+                    'githubUrl' => 'https://github.com/bikramshah-tu/pathway-interactive-nav',
                     'notes' => 'Implemented with semantic nav, aria-expanded attributes, and keyboard Escape listener for mobile drawer dismissal.',
                 ],
                 'submitted_at' => now()->subHours(6),
@@ -76,7 +76,7 @@ class SubmissionSeeder extends Seeder
                 'status' => 'under_review',
                 'submission_type' => 'spreadsheet',
                 'submission_payload' => [
-                    'fileName' => 'Kathmandu_Retailers_Trial_Balance_Abhay.xlsx',
+                    'fileName' => 'Kathmandu_Retailers_Trial_Balance_Bikram.xlsx',
                     'fileSize' => '1.4 MB',
                     'notes' => 'All 48 transactions recorded in the journal. Trial balance debits equal credits ($452,000).',
                 ],

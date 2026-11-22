@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBrowseClick }) => {
           <div className="lg:col-span-5 flex justify-center lg:justify-end">
             <div className="relative w-full max-w-md sm:max-w-lg">
               {/* Floating verified badge */}
-              <div className="absolute -top-4 -right-2 sm:-right-4 z-20 bg-white px-3.5 py-2 rounded-2xl shadow-lg border border-emerald-200 flex items-center gap-2 text-xs font-bold text-[#187A63]">
+              <div className="absolute -top-4 right-0 sm:-right-4 z-20 bg-white px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-2xl shadow-lg border border-emerald-200 flex items-center gap-2 text-xs font-bold text-[#187A63]">
                 <ShieldCheck className="w-4 h-4 text-[#187A63]" />
                 <span>Public Verification URL</span>
               </div>
@@ -97,7 +97,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onBrowseClick }) => {
                     Certificate of Internship Completion
                   </span>
                   <div className="text-xl sm:text-2xl font-bold text-[#142B4A]">
-                    Abhay Chaudhary
+                    Bikram Shah
                   </div>
                   <p className="text-xs text-slate-500 max-w-xs mx-auto leading-relaxed">
                     has successfully completed all 24 industry milestone tasks in

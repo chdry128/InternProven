@@ -2,9 +2,9 @@ import { UserProfile } from '../types/user';
 
 export const mockCurrentUser: UserProfile = {
   id: 'usr_nepal_01',
-  name: 'Abhay Sharma',
-  email: 'abhay.sharma@student.tu.edu.np',
-  avatarInitials: 'AS',
+  name: 'Bikram Shah',
+  email: 'bikram.shah@student.tu.edu.np',
+  avatarInitials: 'BS',
   role: 'student',
   institution: 'Tribhuvan University (TU)',
   degree: 'Bachelor of Business Administration (BBA)',
@@ -13,6 +13,6 @@ export const mockCurrentUser: UserProfile = {
   skills: ['HTML5 & CSS3', 'JavaScript', 'Tailwind CSS', 'Financial Accounting', 'Market Research', 'Git & GitHub'],
   joinedDate: 'August 2026',
   contactNumber: '+977 9841234567',
-  githubUsername: 'abhaysharma-tu',
-  linkedinUrl: 'https://linkedin.com/in/abhaysharma-nepal',
+  githubUsername: 'bikramshah-tu',
+  linkedinUrl: 'https://linkedin.com/in/bikramshah-nepal',
 };

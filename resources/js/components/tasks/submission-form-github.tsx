@@ -7,7 +7,7 @@ export interface SubmissionFormGithubProps {
 }
 
 export const SubmissionFormGithub: React.FC<SubmissionFormGithubProps> = ({
-  initialRepoUrl = 'https://github.com/abhaysharma-tu/internproven-landing-page',
+  initialRepoUrl = 'https://github.com/bikramshah-tu/internproven-landing-page',
   onSubmit,
   onSaveDraft,
 }) => {

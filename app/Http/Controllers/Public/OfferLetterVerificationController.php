@@ -28,6 +28,10 @@ class OfferLetterVerificationController extends Controller
             return Inertia::render('OfferLetterVerification', [
                 'status' => 'not_found',
                 'token' => $cleanToken,
+                'seo' => [
+                    'title' => 'Offer Letter Not Found | InternProven',
+                    'robots' => 'noindex, nofollow',
+                ],
             ]);
         }
 
@@ -60,6 +64,7 @@ class OfferLetterVerificationController extends Controller
             'seo' => [
                 'title' => "Offer Letter Verification — {$offerLetter->student_name} | InternProven",
                 'description' => "Official digital verification for InternProven Offer Letter {$offerLetter->letter_number} issued to {$offerLetter->student_name}.",
+                'robots' => 'noindex, nofollow',
             ],
         ]);
     }

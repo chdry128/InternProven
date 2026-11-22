@@ -1,5 +1,6 @@
 import { navigateTo } from '../../lib/navigation';
 import React, { useState } from 'react';
+import { MarkdownContent } from '../../components/ui/MarkdownContent';
 
 export interface SubmissionDetailAndFeedbackPageProps {
   onNavigate?: (path: string, slug?: string) => void;
@@ -133,12 +134,12 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
             </div>
 
             {/* File Asset Card */}
-            <div className="flex items-center justify-between p-space-md bg-surface-container-low rounded-lg transition-all hover:bg-surface-container border border-outline-variant/20">
-              <div className="flex items-center gap-space-md min-w-0">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 p-space-md bg-surface-container-low rounded-lg transition-all hover:bg-surface-container border border-outline-variant/20">
+              <div className="flex items-center gap-space-md min-w-0 w-full sm:w-auto">
                 <div className="w-12 h-12 rounded-lg bg-surface-container-highest text-primary flex items-center justify-center shrink-0">
                   <span className="material-symbols-outlined text-[28px]">description</span>
                 </div>
-                <div className="flex flex-col min-w-0">
+                <div className="flex flex-col min-w-0 flex-1">
                   <span className="font-label-lg text-label-lg text-on-surface font-semibold truncate">
                     {sub.submissionPayload?.fileName || sub.submissionPayload?.repoUrl || `${sub.taskTitle}_deliverable`}
                   </span>
@@ -150,7 +151,7 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
               <button
                 type="button"
                 onClick={() => setPreviewModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-colors shadow-sm cursor-pointer border border-outline-variant/30"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-surface-container-lowest text-primary font-label-md text-label-md font-semibold hover:bg-primary hover:text-on-primary transition-colors shadow-sm cursor-pointer border border-outline-variant/30 w-full sm:w-auto self-end sm:self-auto min-h-[44px]"
               >
                 <span className="material-symbols-outlined text-[18px]">visibility</span>
                 <span>Preview</span>
@@ -192,7 +193,11 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
 
               {/* Feedback commentary */}
               <div className="pl-1 text-on-surface font-body-lg text-body-lg leading-relaxed bg-surface-container-lowest py-1 font-medium">
-                "{sub.feedback.generalNotes}"
+                {sub.feedback.generalNotes ? (
+                  <MarkdownContent content={sub.feedback.generalNotes} />
+                ) : (
+                  <span className="italic text-on-surface-variant">No general notes provided.</span>
+                )}
               </div>
 
               {/* Revision Instructions box if applicable */}
@@ -202,7 +207,7 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
                     <span className="material-symbols-outlined text-[18px]">build</span>
                     <span>Action Required:</span>
                   </strong>
-                  <span>{sub.feedback.revisionInstructions}</span>
+                  <MarkdownContent content={sub.feedback.revisionInstructions} />
                 </div>
               )}
 

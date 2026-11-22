@@ -12,7 +12,7 @@ export const SubmissionFormSpreadsheet: React.FC<SubmissionFormSpreadsheetProps>
   onSubmit,
   onSaveDraft,
 }) => {
-  const [fileName, setFileName] = useState('Kathmandu_Retailers_3Statement_Model_Abhay.xlsx');
+  const [fileName, setFileName] = useState('Kathmandu_Retailers_3Statement_Model_Bikram.xlsx');
   const [notes, setNotes] = useState('Dynamic sensitivity table linked on cell range F12:M30. Conservative revenue forecast assumed at 6.5% YoY.');
   const [modelBalancedChecked, setModelBalancedChecked] = useState(true);
 

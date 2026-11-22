@@ -59,7 +59,7 @@ export const EmailVerificationPage: React.FC<EmailVerificationProps> = ({
       <main className="w-full max-w-[490px]" data-purpose="verification-wrapper">
         {/* Center white card container */}
         <div
-          className="bg-white rounded-2xl border border-gray-100 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.02)] px-8 py-12 sm:px-12 sm:py-14 text-center"
+          className="bg-white rounded-2xl border border-gray-100 shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.02)] px-5 py-8 sm:px-12 sm:py-14 text-center"
           data-purpose="verification-card"
         >
           {/* Icon Header */}

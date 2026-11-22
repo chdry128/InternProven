@@ -53,7 +53,7 @@ class TaskSeeder extends Seeder
                 'submission_type' => 'github_url',
                 'submission_config' => [
                     'type' => 'github_url',
-                    'repositoryNamePrompt' => 'https://github.com/abhaysharma-tu/pathway-interactive-nav',
+                    'repositoryNamePrompt' => 'https://github.com/bikramshah-tu/pathway-interactive-nav',
                     'branchName' => 'main',
                 ],
                 'deliverables' => [

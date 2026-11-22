@@ -50,7 +50,7 @@ export const PasswordResetRequestPage: React.FC<PasswordResetRequestProps> = ({
       <main className="w-full flex items-center justify-center">
         {/* Reset Password Card */}
         <div
-          className="w-full max-w-[460px] bg-white rounded-2xl shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.01)] border border-gray-100 p-8 sm:p-10"
+          className="w-full max-w-[460px] bg-white rounded-2xl shadow-[0_4px_25px_-5px_rgba(0,0,0,0.05),0_8px_10px_-6px_rgba(0,0,0,0.01)] border border-gray-100 p-5 sm:p-10"
           data-purpose="password-reset-card"
         >
           {/* Icon Container */}

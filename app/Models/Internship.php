@@ -90,6 +90,7 @@ class Internship extends Model
             \Illuminate\Support\Facades\Cache::forget('featured_internships');
             \Illuminate\Support\Facades\Cache::forget('homepage_catalog_all');
             \Illuminate\Support\Facades\Cache::forget('internship_categories');
+            \Illuminate\Support\Facades\Cache::forget('seo.sitemap.xml');
             if ($internship && $internship->discipline) {
                 \Illuminate\Support\Facades\Cache::forget("homepage_catalog_{$internship->discipline}");
             }

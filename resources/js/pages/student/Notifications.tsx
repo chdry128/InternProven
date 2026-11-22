@@ -85,11 +85,11 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
   const unreadCount = items.filter((i) => i.isUnread).length;
 
   return (
-    <div className="flex flex-col w-full pb-12">
-      <div className="p-space-xl max-w-5xl mx-auto w-full">
+    <div className="flex flex-col w-full min-w-0 pb-12">
+      <div className="p-0 sm:p-space-md lg:p-space-xl max-w-5xl mx-auto w-full min-w-0">
         {/* Header Block */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md mb-space-lg">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-space-md mb-space-lg min-w-0 w-full">
+          <div className="min-w-0">
             <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
               Notifications
             </h1>
@@ -102,7 +102,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
             type="button"
             onClick={handleMarkAllRead}
             disabled={unreadCount === 0}
-            className={`self-start sm:self-auto inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg font-label-md text-label-md shadow-sm transition-colors border border-outline-variant/30 ${
+            className={`self-start sm:self-auto inline-flex items-center gap-space-xs px-space-md py-2.5 rounded-lg font-label-md text-label-md shadow-sm transition-colors border border-outline-variant/30 shrink-0 ${
               unreadCount === 0
                 ? 'bg-surface-container-low text-secondary opacity-60 cursor-not-allowed'
                 : 'bg-surface-container-lowest text-on-surface hover:bg-surface-container cursor-pointer'
@@ -116,14 +116,14 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
         </div>
 
         {/* Notification Container Card */}
-        <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden flex flex-col">
+        <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 overflow-hidden flex flex-col w-full min-w-0">
           {items.length > 0 ? (
             items.map((item, idx) => (
               <React.Fragment key={item.id}>
                 {idx > 0 && <div className="h-[1px] bg-surface-container mx-space-md" />}
                 <div
                   onClick={() => handleItemClick(item)}
-                  className="group relative flex items-start gap-space-md p-space-md hover:bg-surface-container-low transition-colors cursor-pointer"
+                  className="group relative flex items-start gap-space-md p-space-md hover:bg-surface-container-low transition-colors cursor-pointer w-full min-w-0"
                 >
                   {/* Read/Unread indicator pip */}
                   <div className="pt-2 shrink-0">
@@ -146,10 +146,10 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
                   </div>
 
                   {/* Notification Content */}
-                  <div className="flex-1 flex flex-col gap-0.5 min-w-0">
-                    <div className="flex items-center justify-between gap-space-sm">
+                  <div className="flex-1 flex flex-col gap-0.5 min-w-0 overflow-hidden">
+                    <div className="flex items-center justify-between gap-space-sm min-w-0 w-full">
                       <h3
-                        className={`font-label-lg text-label-lg text-on-surface truncate ${
+                        className={`font-label-lg text-label-lg text-on-surface truncate min-w-0 ${
                           item.isUnread ? 'font-bold' : 'font-medium'
                         }`}
                       >
@@ -159,7 +159,7 @@ export const NotificationsPage: React.FC<NotificationsPageProps> = ({
                         {item.timestamp}
                       </span>
                     </div>
-                    <p className="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                    <p className="font-body-md text-body-md text-on-surface-variant line-clamp-2 break-words">
                       {item.description}
                     </p>
                   </div>

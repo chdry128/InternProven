@@ -48,7 +48,7 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
       <Head title="Create Account — InternProven" />
 
       {/* Left Hero Section */}
-      <section className="relative flex-1 bg-[#142B4A] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 min-h-[420px] lg:min-h-screen">
+      <section className="relative flex-1 bg-[#142B4A] text-white flex flex-col justify-between p-6 sm:p-12 lg:p-16 py-8 sm:py-12 lg:py-16 min-h-auto lg:min-h-screen">
         {/* Top Left Branding / Logo */}
         <header className="flex items-center gap-3">
           <BrandLogo variant="white" size="lg" taglineText="Student Portal" />
@@ -71,9 +71,9 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
       </section>
 
       {/* Right Form Section */}
-      <section className="flex-1 bg-[#F8F9FB] flex items-center justify-center p-6 sm:p-10 lg:p-16">
+      <section className="flex-1 bg-[#F8F9FB] flex items-center justify-center p-4 sm:p-8 lg:p-16 py-8 sm:py-12">
         {/* Registration Card */}
-        <div className="w-full max-w-[490px] bg-white rounded-2xl shadow-sm border border-slate-100 p-8 sm:p-10">
+        <div className="w-full max-w-[490px] bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sm:p-8 lg:p-10">
           {/* Header */}
           <header className="mb-7">
             <h2 className="text-2xl sm:text-[28px] font-bold text-slate-900 tracking-tight">
@@ -111,7 +111,7 @@ export const RegistrationPage: React.FC<RegistrationProps> = ({ status, onNaviga
                 }`}
                 id="fullName"
                 name="name"
-                placeholder="e.g. Abhay Sharma"
+                placeholder="e.g. Bikram Shah"
                 required
                 type="text"
                 value={data.name}

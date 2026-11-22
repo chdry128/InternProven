@@ -47,5 +47,26 @@ class Certificate extends Model
     {
         return $this->belongsTo(Internship::class, 'internship_id');
     }
+
+    /**
+     * Get canonical verification URL, dynamically ensuring the current canonical domain.
+     */
+    public function getVerificationUrlAttribute(?string $value): string
+    {
+        $canonicalBase = rtrim((string) config('app.url', 'https://internproven.in'), '/');
+        if (app()->environment('production') || str_contains($canonicalBase, 'localhost') || str_contains($canonicalBase, '127.0.0.1') || empty($canonicalBase)) {
+            $canonicalBase = 'https://internproven.in';
+        }
+
+        if (!empty($this->credential_id)) {
+            return "{$canonicalBase}/verify/{$this->credential_id}";
+        }
+
+        if (!empty($value)) {
+            return preg_replace('#^https?://[^/]+#i', $canonicalBase, $value);
+        }
+
+        return "{$canonicalBase}/verify";
+    }
 }
 

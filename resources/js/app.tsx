@@ -133,8 +133,8 @@ const StandaloneShowcaseApp: React.FC = () => {
               ],
               student: {
                 id: 1,
-                name: 'Abhay Sharma',
-                email: 'abhay.sharma@example.com',
+                name: 'Bikram Shah',
+                email: 'bikram.shah@example.com',
                 institution: 'Tribhuvan University',
                 degree: 'BBA - 7th Semester',
               },
@@ -357,7 +357,11 @@ const appElement = document.getElementById('app');
 if (appElement?.hasAttribute('data-page')) {
   // 1. Initialized by Laravel Inertia with code-splitting and Suspense
   createInertiaApp({
-    title: (title) => (title ? `${title} — InternProven` : 'InternProven — Real Experience. Verified Skills.'),
+    title: (title) => {
+      if (!title) return 'InternProven — Real Experience. Verified Skills.';
+      if (title.includes('InternProven')) return title;
+      return `${title} — InternProven`;
+    },
     resolve: async (name) => {
       const page = await resolvePageComponent(
         `./pages/${name}.tsx`,

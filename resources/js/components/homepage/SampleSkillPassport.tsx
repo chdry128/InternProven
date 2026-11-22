@@ -114,7 +114,7 @@ export const SampleSkillPassport: React.FC<SampleSkillPassportProps> = ({
                 </span>
                 <span className="text-[11px] text-[#187A63] font-medium flex items-center gap-1">
                   <ExternalLink className="w-3 h-3" />
-                  <span>internproven.in/student/abhay-c</span>
+                  <span>internproven.in/student/bikram-s</span>
                 </span>
               </div>
 
@@ -123,11 +123,11 @@ export const SampleSkillPassport: React.FC<SampleSkillPassportProps> = ({
                 {/* Profile header */}
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-full bg-[#142B4A] text-white font-extrabold text-lg flex items-center justify-center shadow-xs border-2 border-emerald-400">
-                    AC
+                    BS
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <h3 className="text-lg font-bold text-[#142B4A]">Abhay C.</h3>
+                      <h3 className="text-lg font-bold text-[#142B4A]">Bikram S.</h3>
                       <ShieldCheck className="w-4 h-4 text-[#187A63]" />
                     </div>
                     <p className="text-xs text-slate-500 font-medium">Web Development Intern</p>

@@ -205,17 +205,17 @@ export default function OfferLettersPage({
         </div>
 
         {/* Filters Toolbar */}
-        <div className="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-2xs">
-          <form onSubmit={handleFilterSubmit} className="flex flex-col md:flex-row gap-3">
+        <div className="bg-surface-container-lowest p-4 rounded-xl border border-outline-variant/30 shadow-2xs w-full min-w-0">
+          <form onSubmit={handleFilterSubmit} className="flex flex-col lg:flex-row flex-wrap lg:flex-nowrap gap-3 w-full min-w-0">
             {/* Search Input */}
-            <div className="flex-1 relative">
+            <div className="flex-1 min-w-0 w-full relative">
               <Search className="w-4 h-4 text-secondary absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search by student, email, letter ID, token..."
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                className="w-full pl-9 pr-4 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface"
+                className="w-full min-w-0 pl-9 pr-4 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface"
               />
             </div>
 
@@ -223,7 +223,7 @@ export default function OfferLettersPage({
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface"
+              className="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface w-full sm:w-auto min-w-0 max-w-full"
             >
               <option value="all">All Statuses</option>
               <option value="active">Active Only</option>
@@ -234,7 +234,7 @@ export default function OfferLettersPage({
             <select
               value={emailStatusFilter}
               onChange={(e) => setEmailStatusFilter(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface"
+              className="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface w-full sm:w-auto min-w-0 max-w-full"
             >
               <option value="all">All Email States</option>
               <option value="sent">Email Sent</option>
@@ -246,7 +246,7 @@ export default function OfferLettersPage({
             <select
               value={internshipFilter}
               onChange={(e) => setInternshipFilter(e.target.value)}
-              className="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface max-w-xs truncate"
+              className="px-3 py-2 rounded-lg bg-surface-container-low border border-outline-variant/40 text-sm focus:outline-none focus:ring-2 focus:ring-primary text-on-surface w-full sm:w-auto min-w-0 max-w-full sm:max-w-xs truncate"
             >
               <option value="all">All Programs</option>
               {internships.map((p) => (
@@ -255,10 +255,10 @@ export default function OfferLettersPage({
             </select>
 
             {/* Filter Buttons */}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 shrink-0">
               <button
                 type="submit"
-                className="px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors shadow-2xs"
+                className="px-4 py-2 bg-primary text-on-primary rounded-lg text-sm font-semibold hover:bg-primary-container transition-colors shadow-2xs cursor-pointer"
               >
                 Filter
               </button>
@@ -278,7 +278,7 @@ export default function OfferLettersPage({
 
         {/* Data Table */}
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant/30 shadow-2xs overflow-hidden">
-          <div className="overflow-x-auto">
+          <div className="responsive-table-container">
             <table className="min-w-[800px] w-full text-left text-sm border-collapse">
               <thead>
                 <tr className="bg-surface-container-low/70 border-b border-outline-variant/30 text-xs font-bold text-secondary uppercase tracking-wider">
@@ -432,7 +432,7 @@ export default function OfferLettersPage({
       {/* Revocation Modal */}
       {revokingLetter && (
         <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-6 shadow-xl border border-outline-variant/40 space-y-5 animate-in fade-in zoom-in-95 duration-150">
+          <div className="bg-surface-container-lowest rounded-2xl max-w-lg w-full p-6 shadow-xl border border-outline-variant/40 space-y-5 animate-in fade-in zoom-in-95 duration-150 modal-responsive-card max-h-[90vh] overflow-y-auto">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
                 <Ban className="w-6 h-6" />

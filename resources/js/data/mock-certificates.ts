@@ -7,7 +7,7 @@ export const mockCertificates: StudentCertificate[] = [
     programId: 'int_biz_06',
     programTitle: 'Business Strategy & Entrepreneurship',
     discipline: 'Business & Strategy',
-    studentName: 'Abhay Sharma',
+    studentName: 'Bikram Shah',
     issuedDate: 'October 24, 2026',
     totalHoursCompleted: 24,
     skillsDemonstrated: [

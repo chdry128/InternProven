@@ -63,7 +63,7 @@ export const PasswordResetConfirmationPage: React.FC<PasswordResetConfirmationPr
       <main className="w-full flex items-center justify-center">
         {/* Password Reset Card */}
         <div
-          className="w-full max-w-[440px] bg-white rounded-2xl shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.02)] p-8 sm:p-10 border border-gray-100"
+          className="w-full max-w-[440px] bg-white rounded-2xl shadow-[0_4px_25px_-4px_rgba(0,0,0,0.05),0_1px_3px_rgba(0,0,0,0.02)] p-5 sm:p-10 border border-gray-100"
           data-purpose="password-reset-modal"
         >
           {/* Icon Container */}

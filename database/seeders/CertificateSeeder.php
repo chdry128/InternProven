@@ -26,7 +26,7 @@ class CertificateSeeder extends Seeder
                 'internship_id' => 'int_biz_03',
                 'program_title' => 'Business Strategy & Entrepreneurship',
                 'discipline' => 'Business & Strategy',
-                'student_name' => 'Abhay Sharma',
+                'student_name' => 'Bikram Shah',
                 'issued_date' => '2026-10-24',
                 'total_hours_completed' => 24,
                 'skills_demonstrated' => [

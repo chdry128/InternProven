@@ -81,10 +81,10 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = ({ user: propUser }) 
     'ST';
 
   return (
-    <div className="flex flex-col w-full pb-12">
-      <div className="max-w-6xl mx-auto w-full px-space-lg py-space-xl flex flex-col gap-space-lg">
+    <div className="flex flex-col w-full min-w-0 pb-12">
+      <div className="max-w-6xl mx-auto w-full px-0 sm:px-space-md lg:px-space-lg py-4 sm:py-space-xl flex flex-col gap-space-lg min-w-0">
         {/* Title & Subtitle */}
-        <div className="flex flex-col gap-1">
+        <div className="flex flex-col gap-1 min-w-0">
           <h1 className="font-headline-lg text-headline-lg text-on-surface tracking-tight font-bold">
             My profile
           </h1>
@@ -94,25 +94,25 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = ({ user: propUser }) 
         </div>
 
         {/* Top Card: Profile Summary Banner */}
-        <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-md transition-all hover:shadow-md">
-          <div className="flex items-center gap-space-md">
+        <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-4 sm:p-space-lg flex flex-col sm:flex-row sm:items-center justify-between gap-space-md transition-all hover:shadow-md min-w-0 w-full overflow-hidden">
+          <div className="flex items-center gap-space-md min-w-0">
             {/* Avatar Badge */}
-            <div className="w-16 h-16 rounded-full bg-inverse-surface text-inverse-on-surface flex items-center justify-center font-headline-md text-headline-md tracking-tight font-bold shrink-0 shadow-inner">
+            <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-inverse-surface text-inverse-on-surface flex items-center justify-center font-headline-md text-headline-md tracking-tight font-bold shrink-0 shadow-inner">
               {avatarInitials}
             </div>
 
             {/* Info Content */}
-            <div className="flex flex-col gap-1">
-              <div className="flex items-center gap-space-sm flex-wrap">
-                <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+            <div className="flex flex-col gap-1 min-w-0">
+              <div className="flex items-center gap-space-sm flex-wrap min-w-0">
+                <h2 className="font-headline-sm text-headline-sm text-on-surface font-semibold truncate">
                   {data.name}
                 </h2>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary font-label-sm text-label-sm font-semibold shrink-0">
                   <span className="material-symbols-outlined text-[14px]">check_circle</span>
                   Verified student
                 </span>
               </div>
-              <p className="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 flex-wrap">
+              <p className="font-body-md text-body-md text-on-surface-variant flex items-center gap-1.5 flex-wrap break-all">
                 <span>{currentUser.email}</span>
                 <span className="text-outline">·</span>
                 <span>{data.location}</span>
@@ -122,7 +122,7 @@ export const MyProfilePage: React.FC<MyProfilePageProps> = ({ user: propUser }) 
         </section>
 
         {/* Form Container */}
-        <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start">
+        <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-2 gap-space-lg items-start min-w-0 w-full">
           {/* Left Column: Education */}
           <section className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col gap-space-lg">
             <div className="flex items-center justify-between">
