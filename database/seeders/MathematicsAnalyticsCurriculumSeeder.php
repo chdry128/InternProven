@@ -241,7 +241,7 @@ Audit and prepare the raw student performance dataset, resolve data quality anom
 4. **Apply Mathematical Foundations**:
    - Calculate Total Marks Sum using `=SUM()`.
    - Calculate Cohort Mean using `=AVERAGE()`.
-   - Compute Overall Pass Percentage using `=COUNTIF(..., " >= 60, ") / COUNT(...) * 100`.
+   - Compute Overall Pass Percentage using `=COUNTIF(..., '>=60') / COUNT(...) * 100`.
    - Calculate Score Gain/Loss between Midterm and Final (`=final - midterm`).
    - Calculate Attendance-to-Score Ratios and Gender Proportions as fractions and percentages.
 5. **Author Mathematical Foundations Memo**:
