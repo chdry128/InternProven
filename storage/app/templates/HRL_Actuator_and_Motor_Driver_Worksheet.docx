@@ -1,0 +1,19 @@
+HIMALAYAN ROBOTICS LAB (HRL)
+Assignment 05: Actuators, Motor Control and Robot Movement Worksheet
+Project: Autonomous Greenhouse Monitoring Robot (AGMR-1)
+
+================================================================================
+1. H-BRIDGE CIRCUIT PRINCIPLE & MOTOR ISOLATION
+--------------------------------------------------------------------------------
+1.1 Why Microcontrollers Cannot Drive Motors Directly
+- Current Limit: An Arduino Uno I/O pin can source a maximum of 40 mA (safe limit: 20 mA). A small DC gear motor draws 200 mA under normal load and up to 1,000 mA (1.0 A) during startup or stall. Connecting a motor directly to an Arduino pin causes thermal failure and destroys the microcontroller silicon.
+- Back-EMF Voltage Spikes: When a spinning motor is stopped or reversed, its collapsing magnetic field generates a large reverse voltage spike (L * di/dt) that can exceed 50V. Motor driver boards include internal flyback diodes to clamp these spikes safely.
+
+1.2 H-Bridge Truth Table (L298N Channel A)
+ENA (PWM) | IN1  | IN2  | Motor Behavior
+0         | X    | X    | Motor Coast / Stop
+255 (100%)| HIGH | LOW  | Motor Spins Forward (Full Speed)
+128 (50%) | HIGH | LOW  | Motor Spins Forward (Half Speed)
+255 (100%)| LOW  | HIGH | Motor Spins Reverse (Full Speed)
+255 (100%)| HIGH | HIGH | Active Electric Brake (Fast Stop)
+255 (100%)| LOW  | LOW  | Motor Coast / Stop

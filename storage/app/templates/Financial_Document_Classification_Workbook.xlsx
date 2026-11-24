@@ -1,0 +1,5 @@
+document_reference,document_type,transaction_date,counterparty,primary_account_category,debit_account_code,credit_account_code,gross_amount_npr,vat_tax_applicability,audit_classification_notes
+"INV-2024-001","Sales Invoice","2024-01-05","Apex International Academy","Revenue / Asset","1030 Accounts Receivable","4010 Sales Office Supplies",72000.00,"Taxable 13% VAT","Credit sale of A4 photocopy paper"
+"PUR-8812","Purchase Invoice","2024-01-08","Nepal Paper Mills Pvt. Ltd.","COGS / Liability","5010 Merchandise Purchases","2010 Accounts Payable",145000.00,"Taxable 13% VAT","Bulk inventory paper acquisition"
+"VCH-0112","Petty Cash Voucher","2024-01-11","Pashupati Fuel Centre","Operating Expense","6060 Vehicle Fuel Expense","1010 Cash in Hand",6500.00,"Direct Operating Expense","Delivery van fuel replenishment"
+"REC-00142","Payment Receipt","2024-01-04","Kathmandu Valley High School","Asset Transfer","1020 Bank Current Account","1030 Accounts Receivable",100000.00,"Settlement Transfer","Collection of opening B2B credit"

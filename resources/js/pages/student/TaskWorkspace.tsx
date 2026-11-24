@@ -10,6 +10,7 @@ import { SubmissionFormCyber } from '../../components/tasks/submission-form-cybe
 import { SubmissionFormSpreadsheet } from '../../components/tasks/submission-form-spreadsheet';
 import { SubmissionFormWritten } from '../../components/tasks/submission-form-written';
 import { SubmissionFormFile } from '../../components/tasks/submission-form-file';
+import { SubmissionFormUniversal } from '../../components/tasks/submission-form-universal';
 import { navigateTo } from '../../lib/navigation';
 import { trackEvent } from '../../lib/analytics';
 
@@ -55,6 +56,7 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
 
   // Active task object (Strict null-safety: do not fabricate tasks when prop is null)
   const activeTask = propActiveTask !== undefined ? propActiveTask : (isInertia ? null : mockTasks[0]);
+  const submissionConfig = (activeTask?.submissionConfig || {}) as any;
 
   // Associated program
   const activeProgram =
@@ -97,40 +99,54 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
     }
 
     if (isInertia) {
+      const formData = new FormData();
       if (data?.file instanceof File) {
-        router.post(
-          `/tasks/${activeTask.id}/submit`,
-          {
-            file: data.file,
-            notes: data.notes || '',
-            fileName: data.fileName,
-            fileSize: data.fileSize,
-          } as any,
-          {
-            preserveScroll: true,
-            forceFormData: true,
-            onSuccess: () => {
-              trackEvent('task_submit', { taskId: activeTask.id });
-              setSubmittedNotice(
-                `Deliverable document uploaded and submitted successfully! Your milestone has been placed in the mentor evaluation queue.`
-              );
-            },
-          }
-        );
-      } else {
-        router.post(`/tasks/${activeTask.id}/submit`, { payload: data } as any, {
-          preserveScroll: true,
-          onSuccess: () => {
-            trackEvent('task_submit', { taskId: activeTask.id });
-            setSubmittedNotice(
-              `Task submitted successfully! Your deliverable has been saved and queued for mentor review.`
-            );
-          },
-        });
+        formData.append('file', data.file);
       }
+      if (data?.screenshot instanceof File) {
+        formData.append('screenshot', data.screenshot);
+      }
+      if (data?.repoUrl) {
+        formData.append('repoUrl', data.repoUrl);
+        formData.append('repo_url', data.repoUrl);
+      }
+      if (data?.liveUrl) {
+        formData.append('liveUrl', data.liveUrl);
+        formData.append('live_url', data.liveUrl);
+      }
+      if (data?.notes) {
+        formData.append('notes', data.notes);
+        formData.append('studentNotes', data.notes);
+      }
+      if (data?.originalityDeclared) {
+        formData.append('originality_declared', '1');
+      }
+      if (data?.fileName) {
+        formData.append('fileName', data.fileName);
+      }
+      if (data?.fileSize) {
+        formData.append('fileSize', data.fileSize);
+      }
+      if (data?.writtenContent || data?.content) {
+        formData.append('content', data.writtenContent || data.content);
+      }
+      if (data?.code) {
+        formData.append('code', data.code);
+      }
+
+      router.post(`/tasks/${activeTask.id}/submit`, formData as any, {
+        preserveScroll: true,
+        forceFormData: true,
+        onSuccess: () => {
+          trackEvent('task_submit', { taskId: activeTask.id });
+          setSubmittedNotice(
+            `Assignment deliverable submitted successfully! Your submission has been placed in the supervisor evaluation queue.`
+          );
+        },
+      });
     } else {
       setSubmittedNotice(
-        `Task submitted successfully! Your submission has been queued for mentor review.`
+        `Assignment deliverable submitted successfully! Your submission has been queued for supervisor review.`
       );
     }
   };
@@ -401,9 +417,17 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
 
               {/* Expected Deliverables */}
               <div className="flex flex-col gap-3 pt-2">
-                <h3 className="font-label-lg text-label-lg text-on-surface font-semibold">
-                  Expected Deliverables
-                </h3>
+                <div className="flex items-center justify-between">
+                  <h3 className="font-label-lg text-label-lg text-on-surface font-semibold">
+                    Expected Deliverables
+                  </h3>
+                  {submissionConfig?.portfolio_eligible && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-bold border border-primary/20 flex items-center gap-1">
+                      <span className="material-symbols-outlined text-[14px]">workspace_premium</span>
+                      <span>Skill Passport Verified</span>
+                    </span>
+                  )}
+                </div>
                 <div className="flex flex-col gap-2.5">
                   {(activeTask.deliverables || ['Completed practical deliverable according to instructions']).map((del: any, idx: number) => {
                     const title = typeof del === 'string' ? del : del.title;
@@ -433,18 +457,100 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
               </div>
             </div>
 
-            {/* Card 2: Evaluation Rubric */}
+            {/* Card 2: Downloadable Reference Templates */}
+            {submissionConfig?.downloadable_templates && submissionConfig.downloadable_templates.length > 0 && (
+              <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-4">
+                <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-primary text-[20px]">download</span>
+                    <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                      Downloadable Reference Templates
+                    </span>
+                  </div>
+                  <span className="font-label-sm text-label-sm text-secondary">Starter Assets</span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {submissionConfig.downloadable_templates.map((tpl: any, idx: number) => (
+                    <a
+                      key={idx}
+                      href={`/tasks/templates/${tpl.filename}`}
+                      download
+                      className="p-3.5 rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-primary/40 hover:bg-surface-container transition-all flex items-center justify-between gap-3 group"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                          <span className="material-symbols-outlined text-[20px]">description</span>
+                        </div>
+                        <div className="flex flex-col min-w-0">
+                          <span className="font-label-md text-label-md text-on-surface font-semibold truncate">
+                            {tpl.title}
+                          </span>
+                          <span className="font-body-sm text-xs text-on-surface-variant font-mono">
+                            {tpl.filename} • {tpl.size}
+                          </span>
+                        </div>
+                      </div>
+                      <span className="material-symbols-outlined text-secondary group-hover:text-primary text-[20px] shrink-0">
+                        download
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Card 3: Learning Resources & Guides */}
+            {submissionConfig?.learning_resources && submissionConfig.learning_resources.length > 0 && (
+              <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-4">
+                <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+                  <div className="flex items-center gap-2">
+                    <span className="material-symbols-outlined text-secondary text-[20px]">menu_book</span>
+                    <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
+                      Learning Resources & Guidance
+                    </span>
+                  </div>
+                  <span className="font-label-sm text-label-sm text-secondary">Recommended Reading</span>
+                </div>
+                <div className="flex flex-col gap-2.5">
+                  {submissionConfig.learning_resources.map((res: any, idx: number) => (
+                    <a
+                      key={idx}
+                      href={res.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-3 rounded-xl bg-surface-container-low border border-outline-variant/20 hover:border-primary/30 hover:bg-surface-container transition-all flex items-center justify-between gap-3 text-on-surface group"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="material-symbols-outlined text-secondary group-hover:text-primary text-[18px]">
+                          open_in_new
+                        </span>
+                        <span className="font-label-md text-label-md font-semibold truncate group-hover:text-primary transition-colors">
+                          {res.title}
+                        </span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded text-[11px] font-bold uppercase tracking-wider bg-surface-container-high text-on-surface-variant shrink-0">
+                        {res.type || 'guide'}
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Card 4: Evaluation Rubric */}
             <div className="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-outline-variant/30 flex flex-col gap-4">
-              <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20">
+              <div className="flex items-center justify-between pb-3 border-b border-outline-variant/20 flex-wrap gap-2">
                 <div className="flex items-center gap-2">
                   <span className="material-symbols-outlined text-primary text-[20px]">grading</span>
                   <span className="font-headline-sm text-headline-sm text-on-surface font-semibold">
                     Evaluation Rubric
                   </span>
                 </div>
-                <span className="font-label-sm text-label-sm text-secondary">
-                  Evaluator Standard
-                </span>
+                <div className="flex items-center gap-2">
+                  <span className="px-2.5 py-1 rounded-full bg-evergreen/10 text-evergreen font-label-sm text-label-sm font-bold border border-evergreen/20">
+                    Passing Score: {submissionConfig?.passing_score ?? 60} / {(activeTask.rubric || []).reduce((acc: number, curr: any) => acc + (Number(curr.points || curr.maxScore || 5)), 0) || 100} marks
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-col gap-3">
@@ -659,61 +765,75 @@ export const TaskWorkspacePage: React.FC<TaskWorkspacePageProps> = ({
                   </div>
                 )}
 
-                {/* Render submission form according to discriminated submissionType */}
-                {activeTask.submissionType === 'github_url' && (
-                  <SubmissionFormGithub
-                    initialRepoUrl="https://github.com/username/internproven-project"
-                    onSubmit={(data) => handleSubmit({ ...data, repoUrl: data.repoUrl, commitNotes: data.explanation })}
-                    onSaveDraft={handleSaveDraft}
-                  />
-                )}
-
-                {activeTask.submissionType === 'code' && (
-                  <SubmissionFormCode
-                    language="python"
-                    onSubmit={(data) => handleSubmit({ ...data, code: data.notes, language: data.language || 'python' })}
-                    onSaveDraft={handleSaveDraft}
-                  />
-                )}
-
-                {activeTask.submissionType === 'cybersecurity_report' && (
-                  <SubmissionFormCyber
-                    scopeNotice="Strictly authorized test environment: 10.10.14.0/24 only."
-                    evidenceChecklist={[
-                      'Port scan log attached',
-                      'Service version enumeration table',
-                      'CVE cross-references included',
-                      'Remediation steps drafted',
-                    ]}
-                    onSubmit={(data) => handleSubmit({ ...data, reportFileName: data.reportFileName, executiveSummary: data.notes, notes: data.notes })}
-                    onSaveDraft={handleSaveDraft}
-                  />
-                )}
-
-                {activeTask.submissionType === 'spreadsheet' && (
-                  <SubmissionFormSpreadsheet
-                    requiredSheets={['Assumptions', 'Income Statement', 'Balance Sheet', 'Cash Flow', 'Ratios']}
-                    onSubmit={(data) => handleSubmit({ ...data, fileName: data.fileName, summary: data.notes, notes: data.notes })}
-                    onSaveDraft={handleSaveDraft}
-                  />
-                )}
-
-                {activeTask.submissionType === 'written_answer' && (
-                  <SubmissionFormWritten
-                    minWords={200}
-                    maxWords={1500}
-                    onSubmit={(data) => handleSubmit({ ...data, content: data.writtenContent, answerText: data.writtenContent, wordCount: data.writtenContent.split(/\s+/).filter(Boolean).length })}
-                    onSaveDraft={handleSaveDraft}
-                  />
-                )}
-
-                {activeTask.submissionType === 'file_upload' && (
-                  <SubmissionFormFile
-                    allowedFormats={['.pdf', '.docx', '.xlsx', '.zip', '.txt', '.png', '.jpg', '.jpeg']}
-                    maxSizeMB={15}
+                {/* Modern Universal Flexible Submission Handler */}
+                {activeTask.submissionConfig ? (
+                  <SubmissionFormUniversal
+                    submissionType={activeTask.submissionType}
+                    submissionConfig={submissionConfig}
+                    initialPayload={existingSubmission?.payload}
+                    isRevision={existingSubmission?.status === 'revision_requested'}
+                    revisionInstructions={existingSubmission?.revisionInstructions || existingSubmission?.generalNotes}
                     onSubmit={(data) => handleSubmit(data)}
                     onSaveDraft={handleSaveDraft}
                   />
+                ) : (
+                  <>
+                    {activeTask.submissionType === 'github_url' && (
+                      <SubmissionFormGithub
+                        initialRepoUrl="https://github.com/username/internproven-project"
+                        onSubmit={(data) => handleSubmit({ ...data, repoUrl: data.repoUrl, commitNotes: data.explanation })}
+                        onSaveDraft={handleSaveDraft}
+                      />
+                    )}
+
+                    {activeTask.submissionType === 'code' && (
+                      <SubmissionFormCode
+                        language="python"
+                        onSubmit={(data) => handleSubmit({ ...data, code: data.notes, language: data.language || 'python' })}
+                        onSaveDraft={handleSaveDraft}
+                      />
+                    )}
+
+                    {activeTask.submissionType === 'cybersecurity_report' && (
+                      <SubmissionFormCyber
+                        scopeNotice="Strictly authorized test environment: 10.10.14.0/24 only."
+                        evidenceChecklist={[
+                          'Port scan log attached',
+                          'Service version enumeration table',
+                          'CVE cross-references included',
+                          'Remediation steps drafted',
+                        ]}
+                        onSubmit={(data) => handleSubmit({ ...data, reportFileName: data.reportFileName, executiveSummary: data.notes, notes: data.notes })}
+                        onSaveDraft={handleSaveDraft}
+                      />
+                    )}
+
+                    {activeTask.submissionType === 'spreadsheet' && (
+                      <SubmissionFormSpreadsheet
+                        requiredSheets={['Assumptions', 'Income Statement', 'Balance Sheet', 'Cash Flow', 'Ratios']}
+                        onSubmit={(data) => handleSubmit({ ...data, fileName: data.fileName, summary: data.notes, notes: data.notes })}
+                        onSaveDraft={handleSaveDraft}
+                      />
+                    )}
+
+                    {activeTask.submissionType === 'written_answer' && (
+                      <SubmissionFormWritten
+                        minWords={200}
+                        maxWords={1500}
+                        onSubmit={(data) => handleSubmit({ ...data, content: data.writtenContent, answerText: data.writtenContent, wordCount: data.writtenContent.split(/\s+/).filter(Boolean).length })}
+                        onSaveDraft={handleSaveDraft}
+                      />
+                    )}
+
+                    {activeTask.submissionType === 'file_upload' && (
+                      <SubmissionFormFile
+                        allowedFormats={['.pdf', '.docx', '.xlsx', '.zip', '.txt', '.png', '.jpg', '.jpeg']}
+                        maxSizeMB={15}
+                        onSubmit={(data) => handleSubmit(data)}
+                        onSaveDraft={handleSaveDraft}
+                      />
+                    )}
+                  </>
                 )}
               </div>
             )}

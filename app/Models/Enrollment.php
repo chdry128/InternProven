@@ -14,6 +14,7 @@ class Enrollment extends Model
     protected $fillable = [
         'user_id',
         'internship_id',
+        'curriculum_version_id',
         'status',
         'progress_percent',
         'completed_tasks',
@@ -56,9 +57,24 @@ class Enrollment extends Model
         return $this->hasOne(OfferLetter::class);
     }
 
+    public function curriculumVersion(): BelongsTo
+    {
+        return $this->belongsTo(CurriculumVersion::class, 'curriculum_version_id');
+    }
+
+    public function batch(): BelongsTo
+    {
+        return $this->curriculumVersion();
+    }
+
+    public function getBatchNameAttribute(): string
+    {
+        return $this->curriculumVersion?->batch_name ?? 'Batch 01';
+    }
+
     /**
      * Authoritatively recalculate completed tasks and progress percent
-     * strictly based on distinct approved submissions.
+     * strictly based on distinct approved submissions for the enrollment's curriculum version.
      */
     public static function recalculateProgress(int $userId, string $internshipId): ?self
     {
@@ -70,14 +86,25 @@ class Enrollment extends Model
             return null;
         }
 
-        $internship = Internship::find($internshipId);
-        $totalTasks = max(1, ($internship?->tasks()->count() ?: ($internship?->total_tasks ?: 1)));
+        // Determine total tasks for this enrollment's specific version
+        if ($enrollment->curriculum_version_id) {
+            $totalTasks = max(1, Task::where('curriculum_version_id', $enrollment->curriculum_version_id)->count());
+            $versionTaskIds = Task::where('curriculum_version_id', $enrollment->curriculum_version_id)->pluck('id')->toArray();
+        } else {
+            $internship = Internship::find($internshipId);
+            $totalTasks = max(1, ($internship?->tasks()->count() ?: ($internship?->total_tasks ?: 1)));
+            $versionTaskIds = null;
+        }
 
-        $approvedTasksCount = Submission::where('user_id', $userId)
+        $approvedQuery = Submission::where('user_id', $userId)
             ->where('internship_id', $internshipId)
-            ->where('status', 'approved')
-            ->distinct('task_id')
-            ->count('task_id');
+            ->where('status', 'approved');
+
+        if (!empty($versionTaskIds)) {
+            $approvedQuery->whereIn('task_id', $versionTaskIds);
+        }
+
+        $approvedTasksCount = $approvedQuery->distinct('task_id')->count('task_id');
 
         $enrollment->completed_tasks = $approvedTasksCount;
         $enrollment->progress_percent = min(100.0, round(($approvedTasksCount / $totalTasks) * 100, 2));

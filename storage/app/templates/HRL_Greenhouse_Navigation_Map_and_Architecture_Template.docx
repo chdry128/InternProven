@@ -1,0 +1,31 @@
+HIMALAYAN ROBOTICS LAB (HRL)
+Assignment 06: Robot Architecture and Basic Navigation Template
+Project: Autonomous Greenhouse Monitoring Robot (AGMR-1)
+
+================================================================================
+1. CHASSIS PHYSICAL ARCHITECTURE & DIFFERENTIAL DRIVE
+--------------------------------------------------------------------------------
+- Drive Mechanism: 2-Wheel Differential Drive with rear passive omnidirectional castor wheel.
+- Wheel Diameter: 65 mm (Circumference = pi * d = 204.2 mm per full rotation).
+- Wheelbase (Track Width): 150 mm distance between left and right drive wheels.
+- Turning Radius: Zero-radius point turn capability (motors spin in opposite directions).
+
+================================================================================
+2. GREENHOUSE ENVIRONMENT GRID MAP (10m x 8m)
+--------------------------------------------------------------------------------
+Coordinate Grid (Origin [0,0] at Base Station Dock):
+- [0,0] to [1,1]: Base Charging & Telemetry Docking Station.
+- Row 1 (Tomato Beds): Y = 2.0m, X = 1.0m to 9.0m (Clear aisle width: 1.2m).
+- Row 2 (Cucumber Trellis): Y = 4.0m, X = 1.0m to 9.0m.
+- Row 3 (Bell Pepper Beds): Y = 6.0m, X = 1.0m to 9.0m.
+- Turning Bays: Clear turning zones at X = 0.5m (West Turn Zone) and X = 9.5m (East Turn Zone).
+
+================================================================================
+3. PATROL TRAJECTORY DESIGN
+--------------------------------------------------------------------------------
+Waypoints:
+WP1: Start at Dock [0,0] -> Traverse along West aisle to Row 1 Entry [1,2].
+WP2: Patrol East along Row 1 to [9,2], logging temperature, humidity, and light at 2-second intervals.
+WP3: Execute 90-degree Left turn, advance 2m north to Row 2 Entry [9,4], execute 90-degree Left turn.
+WP4: Patrol West along Row 2 to [1,4].
+WP5: Repeat sequence for Row 3 and return to Docking Station [0,0].

@@ -1,0 +1,7 @@
+"defect_id","record_id","field_affected","issue_description","original_raw_value","action_taken","cleaned_value","justification_and_assumption"
+"DEF-01","BIO-014","habitat_type","Missing habitat classification for Banyan Tree at Ratna Park","[BLANK]","Imputed missing value","Urban Park","Ratna Park is established in project metadata as an Urban Park habitat."
+"DEF-02","BIO-028","observation_count","Missing observation count for Indian Cabbage White at Godavari","[BLANK]","Imputed conservative count","1","Field observation protocol dictates minimum count of 1 when occurrence is confirmed."
+"DEF-03","BIO-033","ALL (Duplicate)","BIO-033 is an exact duplicate of record BIO-032 (Corvus splendens at Ratna Park)","Duplicate row","Removed redundant record","[DELETED]","Dual entry identified: identical observer, date, location, coordinates, and count."
+"DEF-04","BIO-042","observation_date","Non-standard slash date format (2026/05/02)","2026/05/02","Standardized to ISO 8601","2026-05-02","Maintained date integrity while ensuring software compatibility."
+"DEF-05","BIO-051","taxonomic_class","Inconsistent lowercase capitalization (""aves"" instead of ""Aves"")","aves","Standardized capitalization","Aves","Biological class taxonomy requires capitalized Latin proper noun format."
+"DEF-06","BIO-060","scientific_name","Typo in species epithet (""Passer domestica"" instead of ""Passer domesticus"")","Passer domestica","Corrected taxonomic spelling","Passer domesticus","Linnaean binomen for House Sparrow is masculine grammatical gender (Passer domesticus)."

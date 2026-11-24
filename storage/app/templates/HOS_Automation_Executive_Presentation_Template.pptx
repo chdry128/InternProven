@@ -1,0 +1,30 @@
+HIMALAYAN OFFICE SUPPLIES
+AI-Assisted Sales and Operations Workflow Automation
+Executive Stakeholder Presentation Slide Deck
+
+SLIDE 1: Title & Overview
+Himalayan Office Supplies (HOS) - B2B Automation Transformation
+Author: Junior Workflow Automation Consultant | Kathmandu, Nepal
+
+SLIDE 2: The Problem
+- 120-150 manual weekly inquiries across email and WhatsApp
+- 4.2 hours average quotation turnaround time
+- 8.5% error rate in product pricing, SKUs, and discount calculation
+- 40% of quotes lost with zero follow-up tracking
+
+SLIDE 3: Proposed Automated Architecture
+- Ingestion: Webhooks capture customer messages automatically
+- Intelligence: LLM structured parsing extracts items, quantities, and urgency
+- Integration: Mock API validates inventory and computes credit tier discounts
+- Safety: Mandatory human approval gateway for orders > NPR 50,000
+- Output: Instant quotation PDF generation and dispatch
+
+SLIDE 4: Testing & Reliability Evidence
+- 8 test scenarios executed: Happy paths, validation errors, security injection
+- Zero hardcoded credentials; strict environment variable isolation
+- 100% audit logging of all quotes and approval decisions
+
+SLIDE 5: Expected Business Impact
+- Quote turnaround reduced from 4.2 hours to under 90 seconds
+- Eliminates 4.5 hours daily of manual administrative typing for sales reps
+- 0% calculation discrepancies; 100% client follow-up visibility

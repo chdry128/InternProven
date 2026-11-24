@@ -1,0 +1,8 @@
+Metric Category,KPI Name,Formula / Calculation,Historical Value,Target Value,Variance %,Analytical Interpretation
+Financial Performance,Total Gross Revenue (NPR),SUM(revenue_npr where status='Completed'),NPR 2485600,NPR 2500000,-0.58%,On track to annual targets; Q4 festival surge contributed 38% of total annual revenue.
+Financial Performance,Net Gross Profit (NPR),SUM(gross_profit_npr where status='Completed'),NPR 1142800,NPR 1200000,-4.77%,Compression in textiles and jewelry due to higher raw wool and silver costs.
+Financial Performance,Gross Profit Margin %,(Gross Profit / Revenue) * 100,45.98%,48.00%,-2.02%,Margin impacted by 15-20% holiday discount campaigns in November-December.
+Operational Efficiency,Average Order Value (AOV),Revenue / Completed Orders,NPR 3780,NPR 3500,+8.00%,Higher AOV driven by gift hampers and multi-item tea bundles during Dashain.
+Store Productivity,Sales per Sq. Ft. (Kathmandu Flagship),Flagship Revenue / 4200 Sq. Ft.,NPR 235.40 / sq. ft.,NPR 220.00 / sq. ft.,+7.00%,Kathmandu flagship store generates highest density and customer footfall.
+Store Productivity,Sales per Sq. Ft. (Butwal Branch),Butwal Revenue / 2100 Sq. Ft.,NPR 84.20 / sq. ft.,NPR 150.00 / sq. ft.,-43.87%,Severe underperformance in Butwal store; requires product assortment re-alignment.
+Customer Experience,Return / Cancellation Rate %,(Returned + Cancelled) / Total Orders * 100,5.80%,< 4.00%,+1.80%,Apparel sizing and damaged courier parcels in online channel drove returns.

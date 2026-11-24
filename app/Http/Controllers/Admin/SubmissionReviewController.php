@@ -155,6 +155,15 @@ class SubmissionReviewController extends Controller
                     'email' => $student->email,
                     'institution' => $student->institution ?? 'Tribhuvan University',
                     'degree' => $student->degree ?? 'B.Sc. Computer Science',
+                    'currentYear' => $student->current_year,
+                    'phone' => $student->contact_number,
+                    'whatsapp' => $student->whatsapp_number,
+                    'country' => $student->country,
+                    'stateProvince' => $student->state_province,
+                    'city' => $student->city,
+                    'whatsappConsent' => (bool) $student->whatsapp_marketing_consent,
+                    'whatsappConsentAt' => $student->whatsapp_marketing_consent_at?->format('M d, Y'),
+                    'github' => $student->github_username,
                     'avatar' => $student->avatar,
                     'totalPrograms' => $enrollments->count(),
                     'totalApprovedTasks' => $studentSubmissions->where('status', 'approved')->count(),
@@ -245,7 +254,10 @@ class SubmissionReviewController extends Controller
             $studentsQuery->where(function ($q) use ($search) {
                 $q->where('name', 'like', "%{$search}%")
                     ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('institution', 'like', "%{$search}%");
+                    ->orWhere('institution', 'like', "%{$search}%")
+                    ->orWhere('city', 'like', "%{$search}%")
+                    ->orWhere('country', 'like', "%{$search}%")
+                    ->orWhere('contact_number', 'like', "%{$search}%");
             });
         }
 
@@ -264,6 +276,15 @@ class SubmissionReviewController extends Controller
                 'email' => $student->email,
                 'institution' => $student->institution ?? 'Tribhuvan University',
                 'degree' => $student->degree ?? 'B.Sc. Computer Science',
+                'currentYear' => $student->current_year,
+                'phone' => $student->contact_number,
+                'whatsapp' => $student->whatsapp_number,
+                'country' => $student->country,
+                'stateProvince' => $student->state_province,
+                'city' => $student->city,
+                'whatsappConsent' => (bool) $student->whatsapp_marketing_consent,
+                'whatsappConsentAt' => $student->whatsapp_marketing_consent_at?->format('M d, Y'),
+                'github' => $student->github_username,
                 'avatar' => $student->avatar,
                 'enrolledCount' => $enrolledCount,
                 'pendingCount' => $pendingCount,

@@ -182,12 +182,14 @@ class PaymentService
             }
 
             // 1. Activate or create enrollment record
+            $openBatch = $lockedPayment->internship?->openBatch() ?? $lockedPayment->internship?->currentCurriculumVersion();
             $enrollment = Enrollment::firstOrCreate(
                 [
                     'user_id' => $lockedPayment->user_id,
                     'internship_id' => $lockedPayment->internship_id,
                 ],
                 [
+                    'curriculum_version_id' => $openBatch?->id,
                     'status' => 'in_progress',
                     'progress_percent' => 0.0,
                     'completed_tasks' => 0,

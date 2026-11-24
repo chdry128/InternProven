@@ -1,0 +1,48 @@
+HIMALAYAN INSIGHTS ANALYTICS (HIA)
+Assignment 07: Solving an Analytical Problem and Making Recommendations
+Project: Understanding Student Performance and Learning Trends Through Data
+Author: Junior Mathematics & Data Analytics Assistant
+
+================================================================================
+1. EXECUTIVE SUMMARY & EVIDENCE BASELINE
+--------------------------------------------------------------------------------
+Analysis of 79 student records reveals that while the cohort mean final score is 71.95 marks
+with an 86.1% passing rate, subject-level analysis uncovers notable disparities. Mathematics
+records the lowest mean (68.4 marks) and widest spread (IQR 20.3 marks). Furthermore,
+bivariate correlation reveals that attendance <80% is present in 72.7% of failing grades,
+and study hours strongly correlate with final marks (r = 0.742, r^2 = 55.1%).
+
+================================================================================
+2. PRACTICAL INSTITUTIONAL RECOMMENDATIONS
+--------------------------------------------------------------------------------
+2.1 Recommendation 1: Targeted Mathematics Peer-Tutoring & Guided Problem Clinics
+- Empirical Evidence: Mathematics has the lowest mean (68.4) and highest standard deviation (12.8);
+  tutored students in Mathematics scored an average of 8.4 marks higher on finals than untutored peers.
+- Action: Establish twice-weekly 45-minute peer problem-solving clinics focusing on foundational algebra and calculus.
+- Resources Required: Classroom space, 4 senior peer tutors, faculty coordinator (3 hrs/week). Budget: Minimal (NPR 15,000/term).
+
+2.2 Recommendation 2: Early-Warning Attendance Alert System
+- Empirical Evidence: P(Final < 60 | Attendance < 80%) = 0.727; absenteeism is the strongest early-warning signal of academic distress.
+- Action: Trigger academic advisor outreach whenever a student's rolling attendance falls below 82% over 3 consecutive weeks.
+- Resources Required: Automated weekly attendance summary in school management spreadsheet.
+
+2.3 Recommendation 3: Guided Study Skills & Homework Feedback Loops
+- Empirical Evidence: Homework completion correlates positively with score stability (r = 0.584), but 25% of students complete <70% of homework.
+- Action: Shift homework from grading for accuracy to grading for effort and providing structured solution walkthroughs in class.
+
+================================================================================
+3. EVALUATION & MONITORING FRAMEWORK
+--------------------------------------------------------------------------------
+| Evaluation Metric | Baseline Value | Target (Next Term) | Verification Method |
+| :--- | :--- | :--- | :--- |
+| Mathematics Mean Final Score | 68.4 marks | 73.0 marks | End-of-term score database |
+| Students with Attendance <80% | 13.9% (11 students)| < 5.0% (< 4 students)| Weekly attendance register |
+| Mathematics Passing Rate (%) | 80.0% | 90.0% | Final examination grade ledger |
+| Cohort Median Study Hours | 11.2 hrs/week | 13.5 hrs/week | Mid-term study habit survey |
+
+================================================================================
+4. ANALYTICAL CONSTRAINTS & LIMITATIONS
+--------------------------------------------------------------------------------
+- Sample Size: 79 records from a single academy and single term cannot be generalized to all Nepali secondary schools.
+- Self-Reported Metrics: Study hours rely on self-reporting, which may reflect social desirability bias.
+- Causation Caution: Peer tutoring associates with higher marks, but motivated students may self-select into tutoring.

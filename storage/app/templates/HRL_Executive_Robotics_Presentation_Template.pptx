@@ -1,0 +1,55 @@
+AUTONOMOUS GREENHOUSE MONITORING ROBOT (AGMR-1)
+Final Engineering Design Review & Boardroom Slide Deck
+Himalayan Robotics Lab (HRL) &bull; Putalisadak, Kathmandu
+Author: Junior Robotics & Embedded Systems Engineer
+
+SLIDE 1: Title Slide
+- Project Title: Autonomous Greenhouse Monitoring Robot (AGMR-1)
+- Subtitle: Low-Cost Embedded Microclimate Sensing and Obstacle Avoidance Rover
+- Presenter Name & Role: Junior Robotics & Embedded Systems Engineer, HRL
+
+SLIDE 2: Problem Context & Agricultural Need
+- Microclimatic volatility in Nepali greenhouse cultivation
+- High labor demands of manual crop monitoring
+- Solution: Automated 24/7 patrol rover logging climate and alerting growers
+
+SLIDE 3: System Block Diagram & Electronics
+- Controller: Arduino Uno (ATmega328P 16MHz)
+- Power: 7.4V DC battery with 5V linear regulation
+- Sensor Array: DHT22 (Temp/RH), LDR (Light), HC-SR04 (Ultrasonic distance)
+- Actuation: L298N Dual H-Bridge driving 2x DC TT Gear Motors
+
+SLIDE 4: Electronics Schematic & Component Budget
+- Circuit schematic diagram overview
+- Ohm's law current budgeting (<450mA total nominal operating current)
+- Back-EMF inductive spike suppression via flyback diodes
+
+SLIDE 5: Firmware Architecture & Sensor Interfacing
+- Non-blocking loop() execution utilizing millis() timer scheduling
+- Digital one-wire protocol for DHT22 temperature & humidity
+- Analog 10-bit ADC scaling for ambient light lux estimation
+
+SLIDE 6: Motor Control & Differential Drive Kinematics
+- PWM speed modulation (analogWrite 0-255)
+- Independent directional H-Bridge logic
+- Zero-radius point turn demonstration
+
+SLIDE 7: Greenhouse Navigation & Patrol Route
+- 10m x 8m greenhouse coordinate layout
+- Row-by-row serpentine waypoint patrol plan
+- Clear aisle navigation without plant bed interference
+
+SLIDE 8: Autonomous Obstacle Avoidance Logic
+- Ultrasonic time-of-flight echolocation calculation
+- Finite state machine: FORWARD -> WARN -> REVERSE -> EVASION_TURN
+- Safe clearance distance threshold (25cm) and emergency stop (15cm)
+
+SLIDE 9: Telemetry Logging & Integration Test Results
+- Real-time CSV UART serial telemetry stream
+- Integration verification matrix (6 test scenarios: 100% pass)
+- Data visualization charts showing microclimate stability
+
+SLIDE 10: Conclusion & Prototype Roadmap
+- Key engineering milestones achieved in Wokwi simulation
+- Path forward: Physical PCB fabrication, 3D printed chassis, solar docking dock
+- Personal engineering reflection & Skill Passport portfolio integration

@@ -1,0 +1,6 @@
+"probability_scenario","mathematical_notation","favorable_outcomes_count","total_possible_outcomes_n","calculated_probability","percentage_equivalent","statistical_interpretation"
+"P(Student scores A or A+)","P(Final >= 80)","21","79","0.2658","26.58%","Approximately 26.6% of students achieve grade A or higher."
+"P(Student passes exam)","P(Final >= 60)","68","79","0.8608","86.08%","Cohort overall pass probability is 86.1%."
+"P(High Study | Final >= 80)","P(Study >= 12 | Final >= 80)","18","21","0.8571","85.71%","Given that a student scored >=80, there is an 85.7% probability they studied >=12 hrs/wk."
+"P(Low Attendance | Final < 60)","P(Attend < 80 | Final < 60)","8","11","0.7273","72.73%","Among students who failed (<60), 72.7% had attendance below 80%."
+"P(Female Student in Cohort)","P(Gender = Female)","40","79","0.5063","50.63%","Sample exhibits balanced gender distribution (~50.6%)."

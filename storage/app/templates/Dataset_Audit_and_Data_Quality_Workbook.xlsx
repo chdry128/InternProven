@@ -1,0 +1,7 @@
+Table Name,Column Name,Data Type,Total Records,Missing Values Count,Missing Values %,Duplicate Rows Detected,Identified Anomalies & Quality Issues,Proposed Cleaning Remediation
+sales_transactions,order_id,VARCHAR(10),726,0,0.0%,6 duplicate rows found,Duplicate transactions sharing identical order numbers,Deduplicate by retaining unique order_id primary records
+sales_transactions,order_date,DATE/VARCHAR,726,0,0.0%,0,Mixed date formats (DD/MM/YYYY vs YYYY-MM-DD),Standardize all timestamps to ISO YYYY-MM-DD using DATE parsing
+sales_transactions,customer_id,VARCHAR(10),726,18,2.5%,0,Blank customer keys on walk-in store sales,Impute with synthetic guest key 'CUST_WALKIN' to preserve referential integrity
+sales_transactions,product_category,VARCHAR(50),726,0,0.0%,0,Inconsistent casing (ORGANIC TEA vs organic teas),Apply INITCAP / PROPER title casing across all category strings
+sales_transactions,discount_percent,INT,726,0,0.0%,0,Anomalous 85% discount on ORD_01312,Verify if promotional voucher or data entry error; flag for audit
+sales_transactions,payment_method,VARCHAR(30),726,15,2.1%,0,Null values and casing variations (fonepay vs Fonepay QR),Standardize payment taxonomy and impute missing store payments as 'Cash'

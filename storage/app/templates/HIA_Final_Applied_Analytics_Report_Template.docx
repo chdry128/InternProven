@@ -1,0 +1,62 @@
+HIMALAYAN INSIGHTS ANALYTICS (HIA)
+Assignment 08: Final Applied Data Analytics Report
+Title: Understanding Student Performance Patterns, Attendance Dynamics, and Learning Trends: An Empirical Analysis
+Author: Junior Mathematics & Data Analytics Assistant | Secondary School (+2 Science) Practice
+Date: ________________________ Supervisor: Er. Ritesh Sharma
+
+================================================================================
+EXECUTIVE SUMMARY (150–200 words)
+--------------------------------------------------------------------------------
+[Provide structured executive summary: Analytical Context, Primary Questions, Methodology & Dataset,
+Core Mathematical & Statistical Findings, Practical Recommendations, and Institutional Value]
+
+1. INTRODUCTION & ANALYTICAL PROBLEM DEFINITION
+--------------------------------------------------------------------------------
+1.1 Background of Himalayan Model Academy Academic Operations
+1.2 Analytical Problem Statement and Objectives
+1.3 Three Core Analytical Questions
+
+2. DATASET SCHEMA & MATHEMATICAL FOUNDATIONS
+--------------------------------------------------------------------------------
+2.1 Variable Taxonomy (Continuous, Discrete, Nominal, Ordinal)
+2.2 Data Quality Audit & Hygiene Procedures (Cleaning 6 intentional defects)
+2.3 Mathematical Foundational Metrics (Ratios, Fractions, Percentages)
+
+3. DESCRIPTIVE STATISTICS & DISTRIBUTION ANALYSIS
+--------------------------------------------------------------------------------
+3.1 Central Tendency (Mean, Median, Mode) Across Academic Subjects
+3.2 Measures of Spread and Dispersion (Range, Quartiles, IQR, Standard Deviation)
+3.3 Comparative Subject Breakdown (Mathematics vs Science vs English vs Social Studies)
+
+4. DATA VISUALIZATION & ANALYTICAL COMMUNICATION
+--------------------------------------------------------------------------------
+4.1 Subject Comparison Bar Chart (Mean vs Median)
+4.2 Final Score Distribution Histogram (Continuous Frequency)
+4.3 Weekly Study Hours vs Final Score Scatter Plot with Trendline
+
+5. PROBABILITY MODELING & BIVARIATE CORRELATION
+--------------------------------------------------------------------------------
+5.1 Event Probabilities and Relative Frequencies
+5.2 Pearson Correlation Analysis (Study Hours, Attendance, Homework vs Exam Scores)
+5.3 Correlation vs Causation Analysis and Confounding Variables
+
+6. EVIDENCE-BASED INSTITUTIONAL RECOMMENDATIONS
+--------------------------------------------------------------------------------
+6.1 Targeted Mathematics Peer Clinics
+6.2 Early-Warning Attendance Alert Thresholds
+6.3 Evaluation & Monitoring Framework (Baseline to Target Metrics)
+
+7. LIMITATIONS, UNCERTAINTY & ETHICAL DECLARATION
+--------------------------------------------------------------------------------
+7.1 Sample Size and Cross-Sectional Constraints (N = 79)
+7.2 Self-Reporting Biases in Study Hours
+7.3 Ethical Data Use Statement (Non-labeling, Simulated Educational Nature)
+
+8. CONCLUSION & ANALYTICAL REFLECTION
+--------------------------------------------------------------------------------
+8.1 Synthesis of Core Learnings
+8.2 Personal Growth in Applied Mathematics and Data Literacy
+
+9. ACKNOWLEDGMENTS & REFERENCES
+--------------------------------------------------------------------------------
+[References formatted in APA 7th Edition style]

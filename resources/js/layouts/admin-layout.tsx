@@ -1,6 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, usePage, router, useForm } from '@inertiajs/react';
-import { LogOut, Key, X } from 'lucide-react';
+import {
+  LogOut,
+  Key,
+  X,
+  Layers,
+  ClipboardCheck,
+  CreditCard,
+  Award,
+  FileText,
+  Settings,
+  ChevronDown,
+  Menu,
+  CheckCircle2,
+  AlertTriangle,
+  AlertCircle,
+} from 'lucide-react';
 import { BrandLogo } from '../components/branding/BrandLogo';
 
 interface AdminLayoutProps {
@@ -14,35 +29,53 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
   const [flashDismissed, setFlashDismissed] = useState(false);
   const [showPasswordModal, setShowPasswordModal] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [profileDropdownOpen, setProfileDropdownOpen] = useState(false);
 
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const drawerRef = useRef<HTMLElement | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const profileDropdownRef = useRef<HTMLDivElement | null>(null);
 
   const authUser = props?.auth?.user;
   const adminName = authUser?.name || 'Platform Administrator';
   const adminRole = authUser?.institution || 'Academic Evaluator';
-  const adminInitials = adminName
-    .split(' ')
-    .filter(Boolean)
-    .map((n: string) => n[0])
-    .join('')
-    .slice(0, 2)
-    .toUpperCase() || 'AD';
+  const adminInitials =
+    adminName
+      .split(' ')
+      .filter(Boolean)
+      .map((n: string) => n[0])
+      .join('')
+      .slice(0, 2)
+      .toUpperCase() || 'AD';
 
   const navItems = [
-    { id: 'programs', label: 'Programs & Tasks', href: '/admin/programs', icon: 'layers' },
-    { id: 'submissions', label: 'Review Queue', href: '/admin/submissions', icon: 'rate_review' },
-    { id: 'payments', label: 'Payments', href: '/admin/payments', icon: 'payments' },
-    { id: 'certificates', label: 'Certificates Ledger', href: '/admin/certificates', icon: 'workspace_premium' },
-    { id: 'offer-letters', label: 'Offer Letters', href: '/admin/offer-letters', icon: 'description' },
-    { id: 'settings', label: 'Payment Settings', href: '/admin/settings/payments', icon: 'qr_code_2' },
+    { id: 'programs', label: 'Programs', href: '/admin/programs', icon: Layers },
+    { id: 'submissions', label: 'Review Queue', href: '/admin/submissions', icon: ClipboardCheck },
+    { id: 'payments', label: 'Payments', href: '/admin/payments', icon: CreditCard },
+    { id: 'certificates', label: 'Certificates', href: '/admin/certificates', icon: Award },
+    { id: 'offer-letters', label: 'Offer Letters', href: '/admin/offer-letters', icon: FileText },
+    { id: 'settings', label: 'Settings', href: '/admin/settings/payments', icon: Settings },
   ];
 
   const handleCloseDrawer = () => {
     setMobileMenuOpen(false);
     triggerRef.current?.focus();
   };
+
+  // Close profile dropdown on outside click
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (profileDropdownRef.current && !profileDropdownRef.current.contains(e.target as Node)) {
+        setProfileDropdownOpen(false);
+      }
+    };
+    if (profileDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [profileDropdownOpen]);
 
   // Lock background body scroll and manage focus when mobile drawer is open
   useEffect(() => {
@@ -60,18 +93,21 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
     };
   }, [mobileMenuOpen]);
 
-  // Support Escape key to dismiss mobile drawer and trap focus within it
+  // Support Escape key to dismiss mobile drawer or profile dropdown
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (!mobileMenuOpen) return;
-
       if (e.key === 'Escape') {
-        e.preventDefault();
-        handleCloseDrawer();
+        if (profileDropdownOpen) {
+          setProfileDropdownOpen(false);
+        }
+        if (mobileMenuOpen) {
+          e.preventDefault();
+          handleCloseDrawer();
+        }
         return;
       }
 
-      if (e.key === 'Tab' && drawerRef.current) {
+      if (mobileMenuOpen && e.key === 'Tab' && drawerRef.current) {
         const focusableElements = drawerRef.current.querySelectorAll<HTMLElement>(
           'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
         );
@@ -92,7 +128,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, profileDropdownOpen]);
 
   return (
     <div className="min-h-screen bg-surface flex flex-col font-body-md text-on-surface antialiased">
@@ -105,102 +141,133 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
       </a>
 
       {/* Top Admin Header Bar */}
-      <header className="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant/30 px-3 sm:px-4 lg:px-4 xl:px-6 py-2.5 shadow-xs">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-1.5 sm:gap-2">
+      <header className="sticky top-0 z-40 bg-surface-container-lowest/95 backdrop-blur border-b border-outline-variant/30 px-4 sm:px-6 py-2.5 shadow-xs">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
           {/* Brand & Admin Badge */}
-          <div className="flex items-center gap-2 shrink-0 min-w-0">
+          <div className="flex items-center gap-2.5 shrink-0">
             <Link href="/admin/programs" className="flex items-center group">
               <BrandLogo variant="horizontal" size="sm" adminBadge={true} showTagline={false} />
             </Link>
 
-            <span className="hidden 2xl:inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold tracking-wide">
+            <span className="hidden 2xl:inline-block px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container text-[11px] font-bold tracking-wide shrink-0">
               EVALUATOR WORKFLOW
             </span>
           </div>
 
-          {/* Navigation Links (Desktop) */}
-          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0">
+          {/* Navigation Links (Desktop: visible on xl and above) */}
+          <nav className="hidden xl:flex items-center gap-1.5 shrink-0">
             {navItems.map((item) => {
               const isActive = currentPath.includes(item.id);
+              const Icon = item.icon;
               return (
                 <Link
                   key={item.id}
                   href={item.href}
-                  className={`flex items-center gap-1 xl:gap-1.5 px-1.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-all shrink-0 ${
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all shrink-0 ${
                     isActive
                       ? 'bg-primary-container/20 text-primary border border-primary/20 shadow-xs'
                       : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[16px] xl:text-[18px]">{item.icon}</span>
+                  <Icon className="w-4 h-4 shrink-0" />
                   <span className="whitespace-nowrap">{item.label}</span>
                 </Link>
               );
             })}
           </nav>
 
-          {/* Actions & User Profile */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <Link
-              href="/dashboard"
-              className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-outline-variant/40 hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface text-xs font-medium transition-colors cursor-pointer"
-              title="Return to Student Portal"
-            >
-              <span className="material-symbols-outlined text-[16px]">arrow_back</span>
-              <span className="hidden xl:inline">Student Portal</span>
-            </Link>
+          {/* Right Actions: Admin Profile Dropdown & Mobile Menu Trigger */}
+          <div className="flex items-center gap-2 shrink-0">
+            {/* Admin Profile Dropdown */}
+            <div className="relative" ref={profileDropdownRef}>
+              <button
+                type="button"
+                onClick={() => setProfileDropdownOpen(!profileDropdownOpen)}
+                className="flex items-center gap-2 p-1.5 sm:px-2.5 sm:py-1.5 rounded-xl border border-outline-variant/40 hover:bg-surface-container-low transition-colors cursor-pointer text-left"
+                aria-expanded={profileDropdownOpen}
+                aria-haspopup="menu"
+                aria-label="Admin account menu"
+              >
+                <div
+                  className="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs shrink-0"
+                  title={`${adminName} (${adminRole})`}
+                >
+                  {adminInitials}
+                </div>
+                <div className="hidden sm:flex flex-col text-left max-w-[140px]">
+                  <span className="text-label-sm font-semibold text-on-surface leading-tight truncate">
+                    {adminName}
+                  </span>
+                  <span className="text-[10px] text-on-surface-variant truncate">
+                    {adminRole}
+                  </span>
+                </div>
+                <ChevronDown
+                  className={`w-3.5 h-3.5 text-on-surface-variant transition-transform duration-200 hidden sm:block ${
+                    profileDropdownOpen ? 'rotate-180' : ''
+                  }`}
+                />
+              </button>
 
-            <div className="h-5 w-px bg-outline-variant/30 hidden lg:block" />
+              {/* Profile Dropdown Menu */}
+              {profileDropdownOpen && (
+                <div
+                  role="menu"
+                  className="absolute right-0 mt-2 w-64 rounded-xl bg-surface-container-lowest border border-outline-variant/30 shadow-lg py-2 z-50 divide-y divide-outline-variant/20 animate-in fade-in-50 zoom-in-95 duration-100"
+                >
+                  <div className="px-4 py-2.5">
+                    <p className="text-sm font-bold text-on-surface truncate">{adminName}</p>
+                    <p className="text-xs text-on-surface-variant truncate">
+                      {authUser?.email || 'admin@pathway.edu.np'}
+                    </p>
+                    <span className="inline-block mt-1.5 px-2 py-0.5 rounded text-[10px] font-bold bg-secondary-container text-on-secondary-container">
+                      {adminRole}
+                    </span>
+                  </div>
 
-            <div className="hidden sm:flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-xs" title={`${adminName} (${adminRole})`}>
-                {adminInitials}
-              </div>
-              <div className="hidden 2xl:flex flex-col text-left">
-                <span className="text-label-sm font-semibold text-on-surface leading-tight">
-                  {adminName}
-                </span>
-                <span className="text-[11px] text-on-surface-variant">
-                  {adminRole}
-                </span>
-              </div>
+                  <div className="py-1">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => {
+                        setProfileDropdownOpen(false);
+                        setShowPasswordModal(true);
+                      }}
+                      className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors text-left cursor-pointer"
+                    >
+                      <Key className="w-4 h-4 text-outline" />
+                      <span>Change Password</span>
+                    </button>
+                  </div>
+
+                  <div className="py-1">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      onClick={() => router.post('/logout')}
+                      className="w-full flex items-center gap-2.5 px-4 py-2 text-xs font-medium text-red-600 hover:text-red-700 hover:bg-red-50 transition-colors text-left cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      <span>Log Out</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
 
-            <div className="h-5 w-px bg-outline-variant/30 hidden lg:block" />
-
-            <button
-              onClick={() => setShowPasswordModal(true)}
-              className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low rounded-lg transition-colors border border-outline-variant/30 cursor-pointer"
-              title="Change Password"
-            >
-              <Key className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">Password</span>
-            </button>
-
-            <button
-              onClick={() => router.post('/logout')}
-              className="hidden lg:flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-red-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors border border-red-200/60 cursor-pointer"
-              title="Logout"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              <span className="hidden xl:inline">Logout</span>
-            </button>
-
-            {/* Mobile Hamburger Button */}
+            {/* Mobile Hamburger Button (visible below xl) */}
             <button
               ref={triggerRef}
               type="button"
               id="admin-mobile-menu-trigger"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="xl:hidden p-2 rounded-lg text-on-surface-variant hover:bg-surface-container-low transition-colors cursor-pointer min-h-[40px] min-w-[40px] flex items-center justify-center"
               aria-label={mobileMenuOpen ? 'Close Admin Navigation Menu' : 'Open Admin Navigation Menu'}
               aria-expanded={mobileMenuOpen}
               aria-controls="admin-mobile-drawer"
               aria-haspopup="dialog"
             >
-              <span className="material-symbols-outlined text-[24px]">
-                {mobileMenuOpen ? 'close' : 'menu'}
-              </span>
+              {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
         </div>
@@ -214,7 +281,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
         aria-modal="true"
         aria-label="Admin Navigation Menu"
         tabIndex={-1}
-        className={`fixed inset-y-0 left-0 w-72 sm:w-80 max-w-[85vw] bg-surface-container-lowest border-r border-outline-variant/20 z-50 flex flex-col justify-between transition-transform duration-300 ease-in-out lg:hidden ${
+        className={`fixed inset-y-0 left-0 w-72 sm:w-80 max-w-[85vw] bg-surface-container-lowest border-r border-outline-variant/20 z-50 flex flex-col justify-between transition-transform duration-300 ease-in-out xl:hidden ${
           mobileMenuOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'
         }`}
       >
@@ -232,10 +299,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
               ref={closeButtonRef}
               type="button"
               onClick={handleCloseDrawer}
-              className="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center"
+              className="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-low transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center cursor-pointer"
               aria-label="Close navigation drawer"
             >
-              <span className="material-symbols-outlined text-[22px]">close</span>
+              <X className="w-5 h-5" />
             </button>
           </div>
 
@@ -243,6 +310,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
           <nav className="p-space-sm flex flex-col gap-1 flex-1">
             {navItems.map((item) => {
               const isActive = currentPath.includes(item.id);
+              const Icon = item.icon;
               return (
                 <Link
                   key={item.id}
@@ -254,22 +322,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
                       : 'text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low'
                   }`}
                 >
-                  <span className="material-symbols-outlined text-[20px]">{item.icon}</span>
+                  <Icon className="w-5 h-5 shrink-0" />
                   <span>{item.label}</span>
                 </Link>
               );
             })}
-
-            <div className="my-2 border-t border-outline-variant/20" />
-
-            <Link
-              href="/dashboard"
-              onClick={handleCloseDrawer}
-              className="flex items-center gap-2.5 px-3.5 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-low font-label-md text-label-md font-semibold min-h-[44px]"
-            >
-              <span className="material-symbols-outlined text-[18px]">arrow_back</span>
-              <span>Return to Student Portal</span>
-            </Link>
           </nav>
         </div>
 
@@ -315,7 +372,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
       {/* Backdrop for Admin mobile drawer */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 transition-opacity"
+          className="xl:hidden fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 transition-opacity"
           onClick={handleCloseDrawer}
           aria-hidden="true"
         />
@@ -337,9 +394,13 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
             }`}
           >
             <div className="flex items-center gap-3">
-              <span className="material-symbols-outlined text-[22px]">
-                {flash.success ? 'check_circle' : flash.warning ? 'warning' : 'error'}
-              </span>
+              {flash.success ? (
+                <CheckCircle2 className="w-5 h-5 text-primary shrink-0" />
+              ) : flash.warning ? (
+                <AlertTriangle className="w-5 h-5 text-tertiary shrink-0" />
+              ) : (
+                <AlertCircle className="w-5 h-5 text-error shrink-0" />
+              )}
               <span className="font-label-md text-label-md font-medium">
                 {flash.success || flash.warning || flash.error}
               </span>
@@ -347,9 +408,9 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
             <button
               type="button"
               onClick={() => setFlashDismissed(true)}
-              className="text-on-surface-variant hover:text-on-surface p-1"
+              className="text-on-surface-variant hover:text-on-surface p-1 cursor-pointer"
             >
-              <span className="material-symbols-outlined text-[18px]">close</span>
+              <X className="w-4 h-4" />
             </button>
           </div>
         </div>

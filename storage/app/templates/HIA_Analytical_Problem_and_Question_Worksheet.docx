@@ -1,0 +1,51 @@
+HIMALAYAN INSIGHTS ANALYTICS (HIA)
+Assignment 01: Understanding Analytical Problems and Defining Questions
+Project: Understanding Student Performance and Learning Trends Through Data
+Student Analyst: _______________________ Date: ____________________
+
+================================================================================
+PART 1: ANALYTICAL PROBLEM DEFINITION & CONTEXT
+--------------------------------------------------------------------------------
+1.1 Organizational Problem Brief:
+Educational leaders at Himalayan Model Academy observed wide score variations in +2
+examination outcomes across Grade 11 and 12 cohorts. While some students achieve scores
+above 85%, others struggle near the 50% passing boundary. Administrators need empirical
+clarity on what factors—such as attendance consistency, weekly study hours, homework completion,
+or subject difficulty—strongly relate to performance differences.
+
+1.2 Clarifying Analytical Core Concepts:
+- Research Question: An inquiry about relationships between variables (e.g., 'Does attendance correlate with exam scores?').
+- Variable: A measurable characteristic that takes on different values across individuals (e.g., final score, study hours).
+- Metric: A specific calculated quantitative indicator used to track performance (e.g., average final score, pass rate %).
+- Hypothesis: A testable proposition regarding expected relationships (e.g., 'Students studying >12 hours/week achieve higher mean final scores').
+
+Explain why data analysts must differentiate questions, variables, and metrics before touching data:
+>>> ____________________________________________________________________________
+
+================================================================================
+PART 2: THREE MEASURABLE ANALYTICAL QUESTIONS
+--------------------------------------------------------------------------------
+Formulate three distinct, measurable analytical questions investigable with our 80-student dataset:
+- Question 1 (Central Tendency & Subject Comparison):
+  'How do mean and median final examination scores compare across Mathematics, Science, English,
+   and Social Studies in the Grade 11 and 12 cohorts?'
+- Question 2 (Bivariate Relationship / Correlation):
+  'What is the strength and direction of the linear relationship between weekly independent study hours
+   and final examination scores, and does this relationship differ by subject?'
+- Question 3 (Attendance & Risk Analysis):
+  'What is the probability of a student achieving a passing grade (final score >= 60%) when their
+   attendance rate falls below 80% compared to students with attendance above 90%?'
+
+Your Three Questions:
+>>> Question 1: ________________________________________________________________
+>>> Question 2: ________________________________________________________________
+>>> Question 3: ________________________________________________________________
+
+================================================================================
+PART 3: ANALYSIS PLAN & OBJECTIVES
+--------------------------------------------------------------------------------
+Outline your 4-week analytical workflow:
+- Week 1: Define questions and classify variables (numerical continuous vs discrete, categorical nominal vs ordinal).
+- Week 2: Audit data quality, clean anomalies, and compute foundational ratios and rates.
+- Week 3: Calculate descriptive statistics (mean, median, range, IQR) and construct histograms and scatter plots.
+- Week 4: Apply probability reasoning, calculate Pearson correlation (r), and author evidence-based recommendations.

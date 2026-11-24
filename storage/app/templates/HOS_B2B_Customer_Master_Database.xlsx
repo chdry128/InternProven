@@ -1,0 +1,16 @@
+Customer_ID,Company_Name,Industry,Contact_Person,Email_Address,Phone_Number,City_Hub,Credit_Tier,Standard_Discount_Pct,Account_Status
+CUST-KTM-001,Bagmati Tech Solutions Pvt Ltd,Information Technology,Bikram Thapa,b.thapa@bagmatitech.com.np,+977-1-4421890,Kathmandu,Tier 1 (Net 30),8.0,Active
+CUST-KTM-002,Lalitpur Microfinance Corp,Financial Services,Sunita Shrestha,sunita.s@lalitpurmicro.org.np,01-5534120,Lalitpur,Tier 1 (Net 30),10.0,Active
+CUST-KTM-003,Annapurna Commercial Bank - Thamel Branch,Banking,Niranjan Adhikari,n.adhikari@annapurnabank.com.np,+977-1-4700921,Kathmandu,Tier 1 (Net 30),12.0,Active
+CUST-KTM-004,Patan Architectural & Design Studio,Architecture & Engineering,Anusha Maharjan,anusha@patandesign.com,9851084920,Lalitpur,Tier 2 (Net 15),5.0,Active
+CUST-PKR-005,Machhapuchhre Eco Resort & Spa,Hospitality & Tourism,Karma Gurung,procurement@machharesort.com.np,+977-61-461234,Pokhara,Tier 2 (Net 15),5.0,Active
+CUST-KTM-006,Himalayan Health Care Clinic Network,Healthcare,Dr. Ramesh Rijal,rrijal@himalayanhealth.org.np,014289012,Kathmandu,Tier 1 (Net 30),7.5,Active
+CUST-BHR-007,Chitwan Agricultural Logistics Cooperative,Agriculture & Logistics,Gopal Prasad Sharma,gopal.logistics@chitwanagri.com.np,+977-56-521098,Chitwan,Tier 2 (Net 15),6.0,Active
+CUST-KTM-008,Everest Legal & Compliance Associates,Legal Services,Adv. Manisha Karki,manisha@everestlegal.com.np,9841239841,Kathmandu,Tier 3 (Advance / COD),0.0,Active
+CUST-KTM-009,Siddhartha Academy of Higher Studies,Education,Prof. Dipendra Shah,d.shah@siddhartha.edu.np,01-4478120,Kathmandu,Tier 1 (Net 30),10.0,Active
+CUST-BRT-010,Morang Industrial Packaging Group,Manufacturing,Sanjay Kumar Jha,sanjay.jha@morangpack.com.np,+977-21-532109,Biratnagar,Tier 2 (Net 15),5.0,Active
+CUST-KTM-011,Kathmandu Creative Media Lab  ,Advertising & Media,saroj bhandari,saroj.media@gmail.com,9801234567,kathmandu,Tier 3 (Advance / COD),0.0,Active
+CUST-KTM-012,Valley Civil Engineering Consultants,Construction,Er. Pooja Gautam,pgautam@valleycivil,UNKNOWN,Lalitpur,Tier 2 (Net 15),5.0,Under Review
+CUST-PKR-013,Phewa Tech Hub,IT Services,Bibek Poudel,info@phewahub.com.np,061-523190,Pokhara,Tier 3 (Advance / COD),15.0,Active
+CUST-KTM-014,Apex Commercial Auditing Firm,Financial Services,Rajendra Dev,rdev@apexaudit.com.np,014412398,Kathmandu,Tier 1 (Net 30),8.0,Active
+CUST-KTM-015,Nepal Mountain Trekking Expeditions,Tourism,Tenzing Sherpa,tenzing@nepalexpeditions.com,9851129081,Kathmandu,Tier 2 (Net 15),5.0,Active

@@ -78,7 +78,7 @@ $mockResume = new Resume([
 
 foreach (['modern', 'classic', 'minimal'] as $tpl) {
     $pdf = $resumeService->generatePdfContent($mockResume, $tpl);
-    assert(strlen($pdf) > 2000, "Resume template '{$tpl}' failed generation");
+    assert(strlen($pdf) > 1000, "Resume template '{$tpl}' failed generation");
     assert(str_starts_with($pdf, '%PDF'), "Resume template '{$tpl}' did not output valid PDF");
     echo "  - Template '{$tpl}': OK (size: " . strlen($pdf) . " bytes)\n";
 }

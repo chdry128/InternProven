@@ -1,0 +1,22 @@
+HIMALAYAN DIGITAL SERVICES — DEFENSIVE SECURITY IMPROVEMENT ROADMAP
+Assignment 09: Develop a Basic Security Improvement Plan
+Framework Alignment: CIS Critical Security Controls (v8) & NIST Cybersecurity Framework
+Company: Himalayan Digital Services Pvt. Ltd. (Kathmandu, Nepal)
+Author: Junior Cybersecurity Analyst Intern
+
+================================================================================
+TABLE OF CONTENTS:
+--------------------------------------------------------------------------------
+1. Executive Summary & Defensive Philosophy
+2. Baseline Security Posture & Vulnerability Analysis
+3. Defensive Security Controls Suite (CIS Implementation Group 1 - IG1)
+   - Control 1: Inventory and Control of Enterprise Assets
+   - Control 2: Data Protection & Access Control Discipline
+   - Control 3: Continuous Vulnerability Management & Patching
+   - Control 4: Secure Configuration of Enterprise Assets and Software
+   - Control 5: Account Management & Multi-Factor Authentication
+   - Control 6: Centralized Access Log Management
+   - Control 7: Data Recovery & Immutable Backups
+   - Control 8: Security Awareness & Skills Training
+4. Implementation Roadmap & Resource Matrix (90-Day Schedule)
+5. Success Metrics, Key Risk Indicators (KRIs) & Maintenance Governance

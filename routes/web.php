@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CertificateWorkflowController;
+use App\Http\Controllers\Admin\CurriculumVersioningController;
 use App\Http\Controllers\Admin\PaymentSettingsController;
 use App\Http\Controllers\Admin\PaymentVerificationController;
 use App\Http\Controllers\Admin\ProgramManagementController;
@@ -96,6 +97,7 @@ Route::middleware(['student', 'verified'])->group(function () {
     Route::get('/my-internships', [InternshipController::class, 'myInternships'])->name('internships.my');
 
     // Tasks & Submissions
+    Route::get('/tasks/templates/{filename}', [TaskWorkspaceController::class, 'downloadTemplate'])->name('tasks.template.download');
     Route::get('/tasks/{id?}', [TaskWorkspaceController::class, 'show'])->name('tasks.workspace');
     Route::post('/tasks/{id}/submit', [TaskWorkspaceController::class, 'submit'])->middleware('throttle:10,1')->name('tasks.submit');
     Route::get('/submissions', [SubmissionController::class, 'index'])->name('submissions.index');
@@ -162,6 +164,19 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::post('/programs/{id}/tasks', [ProgramManagementController::class, 'storeTask'])->name('programs.tasks.store');
     Route::patch('/tasks/{taskId}', [ProgramManagementController::class, 'updateTask'])->name('tasks.update');
     Route::delete('/tasks/{taskId}', [ProgramManagementController::class, 'destroyTask'])->name('tasks.destroy');
+
+    // Curriculum Versioning Management
+    Route::get('/programs/{internshipId}/versions', [CurriculumVersioningController::class, 'index'])->name('programs.versions.index');
+    Route::post('/programs/{internshipId}/versions/draft', [CurriculumVersioningController::class, 'createDraft'])->name('programs.versions.draft.create');
+    Route::get('/programs/{internshipId}/versions/{versionId}', [CurriculumVersioningController::class, 'show'])->name('programs.versions.show');
+    Route::patch('/programs/{internshipId}/versions/{versionId}', [CurriculumVersioningController::class, 'updateDraft'])->name('programs.versions.update');
+    Route::post('/programs/{internshipId}/versions/{versionId}/publish', [CurriculumVersioningController::class, 'publish'])->name('programs.versions.publish');
+    Route::post('/programs/{internshipId}/versions/{versionId}/toggle-enrollment', [CurriculumVersioningController::class, 'toggleEnrollment'])->name('programs.versions.toggle-enrollment');
+    Route::post('/programs/{internshipId}/versions/{versionId}/tasks', [CurriculumVersioningController::class, 'addTask'])->name('programs.versions.tasks.add');
+    Route::patch('/programs/{internshipId}/versions/{versionId}/tasks/{taskId}', [CurriculumVersioningController::class, 'updateTask'])->name('programs.versions.tasks.update');
+    Route::delete('/programs/{internshipId}/versions/{versionId}/tasks/{taskId}', [CurriculumVersioningController::class, 'deleteTask'])->name('programs.versions.tasks.delete');
+    Route::post('/programs/{internshipId}/versions/{versionId}/tasks/reorder', [CurriculumVersioningController::class, 'reorderTasks'])->name('programs.versions.tasks.reorder');
+    Route::post('/programs/{internshipId}/versions/diff', [CurriculumVersioningController::class, 'migrationPreview'])->name('programs.versions.diff');
 
     // Submission Review Queue & Interactive Evaluation
     Route::get('/submissions', [SubmissionReviewController::class, 'index'])->name('submissions.index');

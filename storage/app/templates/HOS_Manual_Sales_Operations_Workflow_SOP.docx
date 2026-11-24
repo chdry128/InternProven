@@ -1,0 +1,22 @@
+HIMALAYAN OFFICE SUPPLIES (HOS)
+Standard Operating Procedure (SOP): Inbound B2B Sales & Manual Quotation
+Document Code: HOS-SOP-SALES-01 | Current State Process Analysis
+
+1. PURPOSE & SCOPE
+This document specifies the current manual process executed by sales coordinators to handle customer purchase inquiries received via email, web forms, and WhatsApp.
+
+2. CURRENT MANUAL STEPS
+Step 1: Sales coordinator opens sales@hos.com.np and WhatsApp Business app on desktop.
+Step 2: Coordinator reads message and re-types client details into daily manual Excel log.
+Step 3: Coordinator opens Customer Master Excel sheet, checks if client has Tier 1/2 credit.
+Step 4: Coordinator opens Product Master sheet, manually verifies stock counts for requested SKUs.
+Step 5: Coordinator opens Quotation Word template, copies and pastes SKU descriptions, calculates wholesale prices, and applies client discount percentage.
+Step 6: Coordinator computes 13% VAT, exports document as PDF named QUO-[YYYY]-[number].pdf.
+Step 7: If quotation value exceeds NPR 50,000, coordinator forwards draft to Sales Lead for manual sign-off.
+Step 8: Coordinator composes email reply, attaches PDF quote, sends to client, and updates Excel tracker.
+
+3. INEFFICIENCIES & BOTTLENECKS
+- Average active labor time per quote: 28 minutes.
+- Average customer turnaround latency: 4.2 hours.
+- Human transcription error rate: 8.5% (wrong SKU, miscalculated VAT, incorrect discount).
+- Follow-up deficiency: 40% of quotes have zero follow-up recorded.

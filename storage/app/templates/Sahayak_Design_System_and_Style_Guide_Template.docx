@@ -1,0 +1,29 @@
+HIMALAYAN DIGITAL LABS — SAHAYAK DESIGN SYSTEM & STYLE GUIDE (V1.0)
+
+1. COLOR PALETTE & WCAG 2.1 AA CONTRAST RATIOS:
+- Brand Primary: #4F46E5 (Indigo 600) — Primary CTAs, active tab icons. Contrast on white: 6.8:1 (PASS AA/AAA).
+- Primary Hover/Active: #4338CA (Indigo 700) — Pressed button state.
+- Secondary / Accent: #0EA5E9 (Sky 500) — Information badges, highlighted links.
+- Success: #059669 (Emerald 600) — Verified badges, confirmed status. Contrast: 4.6:1 (PASS AA).
+- Warning / Urgent: #D97706 (Amber 600) — Pending status, slot filling fast alert.
+- Error / Emergency: #DC2626 (Red 600) — Emergency SOS button, validation error text.
+- Neutral Dark (Text): #0F172A (Slate 900) — Primary headings. Contrast: 16.1:1 (PASS AAA).
+- Neutral Body (Text): #334155 (Slate 700) — Paragraph and description copy. Contrast: 8.9:1 (PASS AAA).
+- Neutral Muted (Text): #64748B (Slate 500) — Captions and timestamps. Contrast: 4.6:1 (PASS AA).
+- Neutral Border: #E2E8F0 (Slate 200) — Card outlines and divider lines.
+- Neutral Background: #F8FAFC (Slate 50) — App screen background.
+- Surface White: #FFFFFF — Card surface and modal sheets.
+
+2. TYPOGRAPHY SCALE (Font Family: Inter / Roboto / System Sans-Serif):
+- Display Large: 24px / 32px line-height (SemiBold 600) — Welcome hero text
+- Heading 1: 20px / 28px line-height (SemiBold 600) — Screen titles
+- Heading 2: 16px / 24px line-height (Medium 500) — Card headings, section titles
+- Body Regular: 14px / 20px line-height (Regular 400) — Description copy, reviews
+- Body Medium: 14px / 20px line-height (Medium 500) — Button labels, table cells
+- Caption / Small: 12px / 16px line-height (Regular 400) — Timestamps, badges, helper text
+
+3. COMPONENT STATES CHECKLIST:
+- Buttons: Default, Hover, Pressed/Active, Focused, Disabled, Loading (with spinner).
+- Text Inputs: Default, Hover, Focused (2px Indigo ring), Error (Red border + helper message), Filled.
+- Filter Pills: Inactive (Grey border) vs Selected (Indigo background + white text).
+- Cards: Default elevation, Pressed elevation, Selected border.

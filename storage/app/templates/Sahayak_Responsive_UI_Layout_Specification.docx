@@ -1,0 +1,12 @@
+HIMALAYAN DIGITAL LABS — RESPONSIVE UI LAYOUT SPECIFICATION
+Product: Sahayak | Architecture: Adaptive Mobile-First Multi-Device System
+
+1. BREAKPOINT DEFINITIONS:
+- Mobile Viewport: 320px to 480px (Primary Baseline: 375px) — Single column, bottom navigation bar, full-width touch cards.
+- Tablet Viewport: 768px to 1024px (iPad / Android Tablet) — 2-column cards, sidebar navigation, modal dialogs for booking.
+- Desktop Viewport: 1280px+ (MacBook / Laptop / External Monitor) — Top navigation bar, 3-column card grid, split-screen booking interface.
+
+2. ADAPTIVE BEHAVIOR BY COMPONENT:
+- Search & Filter: Mobile uses bottom-sheet filter drawer; Tablet/Desktop uses sticky left-sidebar filter panel.
+- Booking Checkout: Mobile uses multi-screen wizard; Desktop uses 2-column layout (Form on Left, Live Order Summary on Right).
+- Provider Cards: Mobile stacks metadata vertically; Tablet/Desktop utilizes horizontal card layout with instant 'Quick Book' button.

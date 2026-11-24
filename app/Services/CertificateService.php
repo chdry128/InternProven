@@ -52,6 +52,7 @@ class CertificateService
             'credential_id' => $credentialId,
             'user_id' => $user->id,
             'internship_id' => $internship->id,
+            'curriculum_version_id' => $enrollment->curriculum_version_id,
             'program_title' => $internship->title,
             'discipline' => $internship->discipline,
             'student_name' => $user->name,

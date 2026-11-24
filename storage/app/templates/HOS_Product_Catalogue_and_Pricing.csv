@@ -1,0 +1,26 @@
+SKU,Product Name,Category,Unit Cost (NPR),Wholesale Price (NPR),Retail Price (NPR),MOQ,Stock Quantity,Lead Time (Days),Stock Status
+HOS-PAP-001,Buddha Brand 80GSM A4 Copier Paper (Box of 5 Reams),Paper & Printing,1850,2200,2500,2,450,1,In Stock
+HOS-PAP-002,Everest Premium 75GSM A4 Copier Paper (Box of 5 Reams),Paper & Printing,1650,1950,2250,2,320,1,In Stock
+HOS-PAP-003,Himalayan A3 Technical Draft Paper 100GSM (Pack of 500),Paper & Printing,1200,1500,1800,1,85,2,In Stock
+HOS-PAP-004,Lakeside Thermal Receipt Paper 80mm x 80m (Box of 50 Rolls),Paper & Printing,2400,2900,3400,1,140,1,In Stock
+HOS-PAP-005,Valley Executive Heavy Bond Letterhead Paper (Pack 500),Paper & Printing,950,1250,1500,1,60,2,In Stock
+HOS-WRT-001,Patan Signature 0.7mm Blue Gel Pens (Box of 50),Writing & Stationery,450,650,800,1,550,1,In Stock
+HOS-WRT-002,Patan Signature 0.7mm Black Gel Pens (Box of 50),Writing & Stationery,450,650,800,1,480,1,In Stock
+HOS-WRT-003,Everest Chisel-Tip Dry Erase Markers Assorted (Set of 4),Writing & Stationery,220,320,400,5,210,1,In Stock
+HOS-WRT-004,Bhimsen Heavy Duty 2-Hole Puncher 150 Sheets Capacity,Writing & Stationery,1400,1850,2200,1,45,1,In Stock
+HOS-WRT-005,Manaslu Heavy Duty Metal Desktop Stapler (Capacity 100 Sheets),Writing & Stationery,850,1150,1400,1,75,1,In Stock
+HOS-WRT-006,Kailash Standard Staples 24/6 (Carton of 20 Boxes),Writing & Stationery,300,450,600,2,310,1,In Stock
+HOS-DSK-001,Annapurna Magnetic Dry-Erase Whiteboard 4x3 Feet Aluminum Frame,Desk & Presentation,3200,4100,4900,1,38,2,In Stock
+HOS-DSK-002,Annapurna Mobile Double-Sided Whiteboard 6x4 Feet with Castors,Desk & Presentation,8500,11000,13500,1,12,3,Low Stock
+HOS-DSK-003,Pokhara Mesh Desk Organizer 4-Tier Document Tray,Desk & Presentation,650,900,1150,2,95,1,In Stock
+HOS-TEC-001,Lhotse Compatible HP 85A CE285A Black Toner Cartridge,Technology & Consumables,950,1400,1800,2,180,1,In Stock
+HOS-TEC-002,Lhotse Compatible Canon 328 Black Toner Cartridge,Technology & Consumables,1050,1550,1950,2,130,1,In Stock
+HOS-TEC-003,Lhotse Compatible Brother TN-2365 High-Yield Toner,Technology & Consumables,1150,1700,2150,2,90,1,In Stock
+HOS-TEC-004,Valley Surge Protector Power Strip 6-Socket 3-Meter Cord,Technology & Consumables,750,1050,1350,3,160,1,In Stock
+HOS-TEC-005,Himalayan CAT6 UTP High-Speed Patch Cable 3-Meter (Pack 10),Technology & Consumables,900,1300,1650,1,115,1,In Stock
+HOS-FUR-001,Himalayan Ergonomic High-Back Breathable Mesh Office Chair,Office Furniture,9500,12800,15500,1,24,3,In Stock
+HOS-FUR-002,Sagarmatha Mid-Back Conference Room Task Chair,Office Furniture,5800,7800,9500,2,40,2,In Stock
+HOS-FUR-003,Kathmandu Modular Steel Mobile Pedestal 3-Drawer with Lock,Office Furniture,6200,8400,10200,1,18,3,In Stock
+HOS-PAN-001,Ilam Mountain Organic Black Tea Bags (Commercial Box of 200),Pantry & Hospitality,650,900,1100,2,140,1,In Stock
+HOS-PAN-002,Gulmi Medium Roast Ground Arabica Coffee (1kg Foil Pack),Pantry & Hospitality,1100,1500,1850,1,85,1,In Stock
+HOS-CLN-001,Valley Commercial Multi-Surface Disinfectant 5-Liter Can,Cleaning & Sanitation,750,1050,1300,1,110,1,In Stock

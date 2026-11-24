@@ -1,0 +1,7 @@
+"calculation_topic","formula_expression","input_data_slice","calculated_result","unit_or_interpretation","worked_example_explanation"
+"Total Final Marks Sum","=SUM(final_score)","All 79 valid student records","5684.2","Total aggregate marks","Sum of all student final marks across cohort."
+"Cohort Mean Final Score","=AVERAGE(final_score)","All 79 valid records","71.95","Marks out of 100","Total marks (5684.2) divided by sample size (79)."
+"Overall Passing Rate (%)","=COUNTIF(final_score, "">=60"") / COUNT(final_score)","79 valid records (68 passed)","86.08%","Percentage of cohort","68 students scoring >=60 divided by 79 total students * 100."
+"Attendance to Final Ratio","=attendance_percent / final_score","Record REC-001 (90.2% / 78.4)","1.15","Dimensionless ratio","Compares rate of attendance to achieved score."
+"Score Gain from Midterm","=final_score - midterm_score","Record REC-001 (78.4 - 74.2)","+4.20","Marks difference","Positive change indicates academic improvement over term."
+"Female Representation Fraction","=COUNTIF(gender, ""Female"") / COUNT(gender)","40 females out of 79 records","40/79 (50.63%)","Proportion of total cohort","Simplest fraction representing gender balance."

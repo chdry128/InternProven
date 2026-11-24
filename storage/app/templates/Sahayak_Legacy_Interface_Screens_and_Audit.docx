@@ -1,0 +1,12 @@
+HIMALAYAN DIGITAL LABS — SAHAYAK LEGACY INTERFACE AUDIT
+
+1. AUDIT SUMMARY:
+Evaluated using Nielsen Norman Group's 10 Usability Heuristics.
+Overall Usability Rating: 38/100 (Poor).
+
+2. TOP USABILITY VIOLATIONS:
+- Violation 1 (Visibility of System Status): Hidden pricing and sudden fee additions.
+- Violation 2 (Match Between System & Real World): Cryptic order numbers instead of arrival windows.
+- Violation 3 (Error Prevention): Slot selection allows booking unavailable times.
+- Violation 4 (Aesthetic & Minimalist Design): 16 cluttered identical icons on homepage.
+- Violation 5 (Accessibility): Touch targets < 36px, contrast ratio 2.1:1.

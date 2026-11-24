@@ -1,0 +1,30 @@
+HIMALAYAN RETAIL ANALYTICS — ROOT-CAUSE INVESTIGATION MEMORANDUM
+Assignment 08: Investigate Business Problems
+To: Executive Management Board (CEO, CFO, VP Operations)
+From: Junior Data Analyst Intern
+Date: [Submission Date]
+
+================================================================================
+1. PROBLEM 1: PRODUCT MARGIN COMPRESSION (HIGH VOLUME, LOW MARGIN)
+--------------------------------------------------------------------------------
+- Finding: While Handcrafted Textiles generates 28% of total revenue, its gross margin is only 36%, compared to 58% for Organic Teas and Gourmet Foods.
+- Evidence: Unit wholesale costs on Cashmere and Wool Cardigans expanded by 14% without corresponding retail price adjustments.
+- Recommended Action: Implement tier-based price adjustments on premium wool apparel and renegotiate supplier bulk volume contracts.
+
+2. PROBLEM 2: REGIONAL UNDERPERFORMANCE IN BUTWAL AND BIRATNAGAR
+--------------------------------------------------------------------------------
+- Finding: Butwal (NPR 84/sq.ft) and Biratnagar (NPR 112/sq.ft) lag significantly behind Kathmandu (NPR 235/sq.ft) and Pokhara (NPR 198/sq.ft).
+- Evidence: High-priced Thangkas and singing bowls in Butwal experienced zero sales for 4 consecutive months; local demand is heavily skewed toward tea and spices.
+- Recommended Action: Shift store inventory mix from luxury handicrafts to high-velocity teas, honey, and local edible gifts.
+
+3. PROBLEM 3: PROMOTIONAL DISCOUNT EFFICACY
+--------------------------------------------------------------------------------
+- Finding: 20% discount promotions drove a 12% increase in unit volume but caused a net 6.5% reduction in total gross profit rupees.
+- Evidence: Regular customers merely timed their routine purchases during promotional cycles rather than attracting new high-value buyers.
+- Recommended Action: Restrict discounts to bundled cross-sells (e.g. Buy Tea get 10% off Ceramic Mug) rather than store-wide margin cuts.
+
+4. PROBLEM 4: INVENTORY STOCKOUT THREATS
+--------------------------------------------------------------------------------
+- Finding: 6 top-selling tea SKUs (Ilam Black Tea, Golden Tips) are within 4 days of safety stock exhaustion with an 8-day replenishment lead time.
+- Evidence: Stock status table indicates 'Critical Low' on INV_001 and INV_003.
+- Recommended Action: Trigger urgent reorder to Ilam cooperatives and elevate safety stock buffer from 15 to 25 units.

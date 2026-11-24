@@ -1,0 +1,84 @@
+INTERNPROVEN BUSINESS & MARKET RESEARCH INTERNSHIP
+Assignment 05: Customer Survey Design Specification
+Deliverable Template: Research Questionnaire Architecture
+
+================================================================================
+CLIENT: SwasthaBite Nepal Pvt. Ltd.
+STUDENT RESEARCH ASSOCIATE: [Your Full Name]
+SURVEY TOOL: Google Forms / Microsoft Forms
+================================================================================
+
+1. RESEARCH OBJECTIVES & ETHICAL DISCLOSURE
+--------------------------------------------------------------------------------
+- Research Purpose: Quantify daily lunch habits, hygiene satisfaction, dietary preferences, and willingness to pay among corporate and tech employees in Kathmandu Valley.
+- Ethical Statement: This survey is conducted solely for educational market research by an InternProven student associate. Participation is completely voluntary, anonymous, and no sensitive personal data (such as passwords, bank details, or contact numbers) is collected.
+
+2. SURVEY STRUCTURE & QUESTION DESIGN (12 QUESTIONS)
+--------------------------------------------------------------------------------
+Q1 [Demographics - Single Choice]: What is your primary work or study location?
+   ( ) New Baneshwor / Minbhawan (Corporate & Banking)
+   ( ) Kupondole / Pulchowk / Sanepa (Tech & NGO)
+   ( ) Durbar Marg / Naxal / Lazimpat (Corporate)
+   ( ) Putalisadak / Maitighar (Education & Legal)
+   ( ) Other Kathmandu Valley location
+
+Q2 [Occupation - Single Choice]: What best describes your primary occupation?
+   ( ) IT / Software / Engineering
+   ( ) Banking / Finance / Insurance
+   ( ) Healthcare / Medical
+   ( ) Marketing / Media / Design
+   ( ) Student / Academic
+   ( ) Other corporate profession
+
+Q3 [Current Behavior - Single Choice]: Where do you currently get your workday lunch most often?
+   ( ) Office canteen / cafeteria
+   ( ) Food delivery app (Foodmandu, Bhoj, etc.)
+   ( ) Local tea shop / nearby restaurant
+   ( ) Bring home-cooked lunch from home
+   ( ) Skip lunch or eat packaged snacks
+
+Q4 [Hygiene Rating - Likert Scale 1 to 5]: How satisfied are you with the hygiene and nutritional quality of your current workday lunch?
+   (1 = Extremely Dissatisfied, 3 = Neutral, 5 = Extremely Satisfied)
+
+Q5 [Daily Spend - Numerical / Range]: On average, how much do you spend on workday lunch per day?
+   ( ) Less than NPR 150
+   ( ) NPR 150 - NPR 250
+   ( ) NPR 251 - NPR 350
+   ( ) NPR 351 - NPR 500
+   ( ) Above NPR 500
+
+Q6 [Pain Points - Multi-Select (Max 2)]: What is your biggest frustration with your current workday lunch?
+   [ ] Oily / heavy food causing afternoon lethargy
+   [ ] High cost and expensive delivery surcharges
+   [ ] Unpredictable delivery timing / long wait times
+   [ ] Lack of menu variety (repetitive meals)
+   [ ] Food hygiene and cleanliness concerns
+
+Q7 [Concept Interest - Likert Scale 1 to 5]: How interested would you be in a daily healthy lunch subscription delivering fresh, calorie-counted meals in reusable stainless steel tiffins?
+   (1 = Not Interested at All, 5 = Highly Interested)
+
+Q8 [Willingness to Pay - Single Choice]: What is the MAXIMUM price you would be willing to pay for a freshly cooked, nutritious lunch meal with free office delivery?
+   ( ) Up to NPR 220
+   ( ) Up to NPR 280
+   ( ) Up to NPR 350
+   ( ) Up to NPR 420
+   ( ) Above NPR 450
+
+Q9 [Meal Preference - Single Choice]: Which meal format appeals most to you?
+   ( ) Active Healthy Thali (Brown rice, organic dal, chicken/paneer, seasonal greens)
+   ( ) High-Protein Fitness Bowl (Grilled protein, sprouts, boiled eggs, veggies, quinoa)
+   ( ) Executive Salad & Wrap Box (Microgreens, nuts, whole-wheat wrap, cold-pressed dip)
+
+Q10 [Subscription Preference - Single Choice]: Which subscription model would you prefer?
+   ( ) 22-Day Monthly Pass (Best value, auto-delivered Monday-Friday)
+   ( ) 5-Day Weekly Trial Pass
+   ( ) On-Demand (Order on the days you want by 10:30 AM)
+
+Q11 [Delivery Window - Single Choice]: What is your ideal lunch delivery time?
+   ( ) 11:45 AM - 12:15 PM
+   ( ) 12:15 PM - 12:45 PM
+   ( ) 12:45 PM - 1:15 PM
+   ( ) 1:15 PM - 1:45 PM
+
+Q12 [Open Feedback]: What one feature would make you a loyal SwasthaBite customer?
+   [Open short text field]

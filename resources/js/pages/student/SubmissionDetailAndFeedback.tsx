@@ -84,13 +84,12 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
             Task {sub.taskNumber} — {sub.taskTitle}
           </h1>
           <span
-            className={`inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold tracking-wide ${
-              isApproved
-                ? 'bg-primary-fixed text-primary'
-                : isRevisionRequested
+            className={`inline-flex items-center px-3 py-1 rounded-full font-label-sm text-label-sm font-semibold tracking-wide ${isApproved
+              ? 'bg-primary-fixed text-primary'
+              : isRevisionRequested
                 ? 'bg-tertiary-fixed text-tertiary'
                 : 'bg-surface-container text-on-surface-variant'
-            }`}
+              }`}
           >
             {isApproved ? 'Approved' : isRevisionRequested ? 'Revision requested' : 'Under Review'}
           </span>
@@ -163,17 +162,15 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
           {sub.feedback ? (
             <section className="relative bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/30 p-space-lg flex flex-col gap-space-md overflow-hidden">
               <div
-                className={`absolute left-0 top-0 bottom-0 w-1.5 ${
-                  isApproved ? 'bg-primary' : 'bg-tertiary-container'
-                }`}
+                className={`absolute left-0 top-0 bottom-0 w-1.5 ${isApproved ? 'bg-primary' : 'bg-tertiary-container'
+                  }`}
               />
 
               <div className="flex items-center justify-between pl-1">
                 <div className="flex items-center gap-2 text-on-surface">
                   <span
-                    className={`material-symbols-outlined text-[22px] ${
-                      isApproved ? 'text-primary' : 'text-tertiary'
-                    }`}
+                    className={`material-symbols-outlined text-[22px] ${isApproved ? 'text-primary' : 'text-tertiary'
+                      }`}
                   >
                     rate_review
                   </span>
@@ -239,9 +236,8 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
                       </div>
                       <div className="w-full bg-surface-container rounded-full h-2 overflow-hidden">
                         <div
-                          className={`h-2 rounded-full ${
-                            pct >= 80 ? 'bg-primary-container' : pct >= 60 ? 'bg-tertiary-container' : 'bg-error'
-                          }`}
+                          className={`h-2 rounded-full ${pct >= 80 ? 'bg-primary-container' : pct >= 60 ? 'bg-tertiary-container' : 'bg-error'
+                            }`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -255,9 +251,8 @@ export const SubmissionDetailAndFeedbackPage: React.FC<SubmissionDetailAndFeedba
                     Total Rubric Score
                   </span>
                   <span
-                    className={`font-headline-sm text-headline-sm font-bold ${
-                      isApproved ? 'text-primary' : 'text-tertiary'
-                    }`}
+                    className={`font-headline-sm text-headline-sm font-bold ${isApproved ? 'text-primary' : 'text-tertiary'
+                      }`}
                   >
                     {totalScore} / {maxScore}
                   </span>

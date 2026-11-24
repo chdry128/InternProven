@@ -1,0 +1,53 @@
+HIMALAYAN DIGITAL SERVICES — COMPREHENSIVE CYBERSECURITY ASSESSMENT REPORT
+Assignment 10: Master Cybersecurity Assessment Capstone
+Target: Himalayan Digital Services Pvt. Ltd. (Kathmandu, Nepal)
+Author: Junior Cybersecurity Analyst Intern
+Advisory Team: Pathway Information Security Practice & HDS SecOps
+
+================================================================================
+TABLE OF CONTENTS (15 MANDATORY SECTIONS):
+--------------------------------------------------------------------------------
+1. Executive Summary
+   - High-level synthesis of enterprise risk score, critical exposures, and business protection strategy.
+
+2. Organization Background & Operational Technology Architecture
+   - Detailed profile of Himalayan Digital Services, public VPS server, internal portal, and LAN subnet.
+
+3. Assessment Scope, Authorization & Rules of Engagement (ROE)
+   - Scope boundaries, non-destructive testing agreements, authorized IP targets, and legal compliance.
+
+4. Cybersecurity Asset Inventory & Criticality Classification
+   - Complete inventory of hardware, virtual servers, databases, client records, and sensitivity ratings.
+
+5. Threat Landscape & Qualitative Risk Assessment
+   - 5x5 Likelihood vs. Impact risk matrix, prioritized threat scenarios, and risk scoring.
+
+6. Linux Operating System Security & Hardening Assessment
+   - Audits of user accounts (UID 0), password shadow policies, SSH daemon hardening, and UFW firewall rules.
+
+7. Network Protocol & Traffic Analysis (Wireshark Findings)
+   - Analysis of DNS queries, HTTP plaintext credential exposure, TLS 1.3 handshakes, and port scan probes.
+
+8. Authorized Vulnerability Assessment (OWASP Juice Shop / Lab Findings)
+   - Detailed vulnerability inventory, CVSS severity ratings, proof-of-concept evidence, and false-positive filtering.
+
+9. Web Application Security Analysis (OWASP Top 10 Deep Dive)
+   - Detailed examination of Broken Access Control, SQL Injection, Stored XSS, and Security Misconfigurations.
+
+10. Risk Prioritization Schedule & CVSS Vector Analysis
+    - Categorization into Critical, High, Medium, and Low priorities with business impact justifications.
+
+11. Security Incident Response Simulation (INC-2024-0402)
+    - Full timeline analysis, phishing lure forensics, compromised account containment, and recovery protocol.
+
+12. Recommended Defensive Security Controls (CIS Controls Mapping)
+    - Concrete controls across identity access management, MFA, input validation, and network VLANs.
+
+13. Phased Remediation Roadmap (Immediate, 30-Day, 90-Day)
+    - Prioritized action plan with explicit resource requirements, operational owners, and verification tests.
+
+14. Assessment Assumptions, Methodological Limitations & Safety Disclosures
+    - Disclosures regarding educational lab scope, simulation parameters, and ethical security testing boundaries.
+
+15. References, Standard Frameworks & Supporting Evidence
+    - Citations of NIST SP 800-61r2, CIS Controls v8, OWASP Top 10:2021, and packet capture logs.

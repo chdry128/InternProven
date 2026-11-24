@@ -1,0 +1,44 @@
+HIMALAYAN BIODIVERSITY RESEARCH INITIATIVE (HBRI)
+Assignment 03: Research Ethics, Observation Protocol and Study Design
+Project: Exploring Urban Biodiversity in the Kathmandu Valley
+Author: Junior Research Assistant Intern | HBRI Ecological Education Division
+
+================================================================================
+1. DESK-BASED STUDY DESIGN & SCOPE
+--------------------------------------------------------------------------------
+- Study Area: Kathmandu Valley (Latitude 27.5°N - 27.8°N, Longitude 85.2°E - 85.4°E).
+- Spatial Stratification: Comparative analysis across four habitat types:
+  1. Urban Public Parks (Ratna Park, Sankha Park) - High human foot-traffic, manicured lawns, exotic flora.
+  2. Campus Green Space (TU Kirtipur) - Intermediate disturbance, open canopy, mixed vegetation.
+  3. Riparian Corridors (Bagmati Riverbank) - Waterway corridor, degraded shoreline, aquatic foraging birds.
+  4. Forest Fringes (Godavari Botanical Garden, Shivapuri Foothills) - Dense native canopy, protected conservation areas.
+
+================================================================================
+2. NON-INVASIVE SAMPLING PROTOCOL & STANDARDIZATION
+--------------------------------------------------------------------------------
+- Observation Method: Standardized Fixed-Radius Point Counts and Timed Visual Encounters.
+  * Standard Duration: 30 minutes per sampling event.
+  * Observation Radius: 50-meter radius around centroid coordinates.
+  * Detection Modes: Direct visual confirmation (binoculars 8x42) and verified vocalizations.
+- Ethical Non-Interference Mandate:
+  * Strict no-touch rule: Zero handling, netting, tagging, or trapping of specimens.
+  * Zero habitat disruption: No turning over rocks, breaking branches, or disturbing nests.
+  * Distance maintenance: Observers maintain at least 10 meters distance from wildlife.
+
+================================================================================
+3. SAMPLING BIAS & LIMITATION MITIGATION
+--------------------------------------------------------------------------------
+- Observer Bias: Observations recorded by multiple observers may differ in identification confidence.
+  * Mitigation: Filter dataset by confidence level ('Confirmed' or 'High') prior to statistical summary.
+- Detectability Bias: Conspicuous, noisy species (e.g., Common Myna, House Crow) are more easily recorded
+  than cryptic or nocturnal species (e.g., nocturnal owls, small reptiles).
+  * Mitigation: Explicitly state that counts represent recorded encounters, not absolute census densities.
+- Temporal Bias: Sampling performed during morning hours (07:00 - 10:00 NPT) to align with peak avian activity.
+
+================================================================================
+4. ETHICS, SAFETY & AGE-APPROPRIATE COMPLIANCE STATEMENT
+--------------------------------------------------------------------------------
+This study is strictly desk-based, utilizing pre-recorded educational occurrence data provided by HBRI.
+No field expeditions to hazardous or remote areas, no exposure to pathogens, and no contact with wildlife
+occurred during this investigation. All procedures comply with Nepal's National Parks and Wildlife Conservation Act
+and international ethical standards for non-invasive ecological research.

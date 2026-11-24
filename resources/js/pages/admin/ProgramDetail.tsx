@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useForm, router } from '@inertiajs/react';
+import { GitBranch } from 'lucide-react';
 import { AdminLayout } from '../../layouts/admin-layout';
 
 interface TaskItem {
@@ -209,6 +210,13 @@ export const ProgramDetailPage: React.FC<ProgramDetailProps> = ({ program }) => 
         </div>
 
         <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <Link
+            href={`/admin/programs/${program.id}/versions`}
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-secondary-container/50 hover:bg-secondary-container text-on-secondary-container font-label-md text-label-md font-semibold transition-colors border border-outline-variant/30 text-center cursor-pointer shadow-xs"
+          >
+            <GitBranch className="w-4 h-4 text-primary shrink-0" />
+            <span>Curriculum Versions & Releases</span>
+          </Link>
           <button
             type="button"
             onClick={() => setShowEditProgramModal(true)}

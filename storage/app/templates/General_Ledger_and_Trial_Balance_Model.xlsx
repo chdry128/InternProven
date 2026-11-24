@@ -1,0 +1,7 @@
+account_code,account_title,opening_balance_npr,total_period_debits_npr,total_period_credits_npr,closing_balance_debit_npr,closing_balance_credit_npr,trial_balance_status
+"1010","Cash in Hand",45000.00,248500.00,212400.00,81100.00,0.00,"Balanced"
+"1020","Himalayan Bank Current Account",1250000.00,865000.00,1041000.00,1074000.00,0.00,"Balanced"
+"1030","Accounts Receivable",385000.00,845000.00,729500.00,500500.00,0.00,"Balanced"
+"2010","Accounts Payable",410000.00,684000.00,724000.00,0.00,450000.00,"Balanced"
+"3010","Share Capital",2500000.00,0.00,0.00,0.00,2500000.00,"Balanced"
+"TOTALS","UNADJUSTED TRIAL BALANCE AUDIT",4530000.00,2642500.00,2642500.00,3450000.00,3450000.00,"DEBITS = CREDITS"

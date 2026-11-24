@@ -1,0 +1,9 @@
+budget_line_item,q1_budgeted_npr,q1_actual_npr,variance_amount_npr,variance_percent,variance_flag_status,management_root_cause_notes
+"Sales - Office Supplies",700000.00,745000.00,45000.00,6.43%,"Favorable","Increased exam paper demand from colleges in Jan-Feb"
+"Sales - Electronics Accessories",420000.00,385000.00,-35000.00,-8.33%,"Unfavorable","Supplier shipment delay on 64GB flash drives"
+"Sales - General Products",130000.00,155000.00,25000.00,19.23%,"Favorable","Strong corporate whiteboard & shredder bulk orders"
+"Cost of Goods Sold (COGS)",760000.00,785000.00,-25000.00,-3.29%,"Unfavorable","Carriage & freight surcharge from Birgunj border"
+"Salaries & Benefits",255000.00,255000.00,0.00,0.00%,"On Target","Payroll strictly adhered to staffing headcount"
+"Rent Expense",120000.00,120000.00,0.00,0.00%,"On Target","Putalisadak quarterly lease fixed"
+"Vehicle Fuel & Maintenance",40000.00,52300.00,-12300.00,-30.75%,"Unfavorable","Van 20,000 km servicing & rising diesel fuel rates"
+"Marketing & Advertising",30000.00,24500.00,5500.00,18.33%,"Favorable","Shift to cost-efficient digital social ad channels"

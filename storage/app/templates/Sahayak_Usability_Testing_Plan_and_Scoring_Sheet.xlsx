@@ -1,0 +1,9 @@
+Participant,Task_1_Find_Plumber_Status,Task_1_Time_Sec,Task_2_Compare_Rates_Status,Task_2_Time_Sec,Task_3_Complete_Booking_Status,Task_3_Time_Sec,Total_Errors_Observed,SUS_Score,Key_Participant_Feedback
+"User 1 (Student)","Success","38","Success","45","Success","82","0","85.0","Much cleaner than the old version! The visiting fee was immediately clear."
+"User 2 (Banker)","Success","42","Success","51","Success","95","1","80.0","Liked the 3-step checkout. Filter by ward helped me find someone nearby."
+"User 3 (Teacher)","Success","55","Success","60","Success","110","1","77.5","Fonts are easy to read now. The emergency button is very obvious."
+"User 4 (Homeowner)","Success","48","Success","58","Success","102","0","82.5","Very transparent pricing. Showing NPR 350 upfront avoided confusion."
+"User 5 (Freelancer)","Success","32","Success","39","Success","75","0","90.0","The prototype felt like a real app. Booking took less than 2 minutes."
+"User 6 (Shopkeeper)","Success","62","Success","72","Success","125","2","72.5","Could use a Nepali language toggle in future, but English icons were clear."
+"User 7 (Engineer)","Success","35","Success","44","Success","78","0","87.5","The cancellation terms are visible before booking, which builds trust."
+"User 8 (Doctor)","Success","40","Success","49","Success","89","0","85.0","Great component consistency and clear visual hierarchy on mobile."

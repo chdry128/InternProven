@@ -1,0 +1,33 @@
+HIMALAYAN ROBOTICS LAB (HRL)
+Assignment 07: Obstacle Detection & Reactive Decision Flowchart
+Project: Autonomous Greenhouse Monitoring Robot (AGMR-1)
+
+================================================================================
+1. TIME-OF-FLIGHT MATHEMATICAL DERIVATION
+--------------------------------------------------------------------------------
+Formula:
+Distance (cm) = (Duration (microseconds) * Speed of Sound (cm/us)) / 2
+Speed of sound at 20C = 343 m/s = 0.0343 cm/microsecond.
+Example: Echo duration = 1,000 microseconds.
+Distance = (1,000 * 0.0343) / 2 = 17.15 cm.
+
+================================================================================
+2. AUTONOMOUS STATE MACHINE DECISION FLOW
+--------------------------------------------------------------------------------
+[STATE: CRUISE FORWARD]
+       │
+       ▼
+   Read HC-SR04 Ultrasonic Distance (D)
+       │
+       ├───> If D > 25.0 cm ───> Maintain STATE_FORWARD (PWM 160)
+       │
+       ├───> If 15.0 cm < D <= 25.0 cm ───> Transition to STATE_AVOIDANCE_TURN
+       │                                         │
+       │                                         ├──> Turn Right (PWM 175) for 750ms
+       │                                         └──> Re-evaluate Distance: If Clear, return to FORWARD
+       │
+       └───> If D <= 15.0 cm ───> Transition to STATE_REVERSE (Immediate Emergency Stop!)
+                                                 │
+                                                 ├──> Sound Buzzer Alert & Red LED
+                                                 ├──> Reverse Straight for 600ms
+                                                 └──> Transition to STATE_AVOIDANCE_TURN

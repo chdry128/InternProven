@@ -17,6 +17,7 @@ class Task extends Model
     protected $fillable = [
         'id',
         'internship_id',
+        'curriculum_version_id',
         'task_number',
         'title',
         'short_description',
@@ -48,9 +49,19 @@ class Task extends Model
         return $this->belongsTo(Internship::class, 'internship_id');
     }
 
+    public function curriculumVersion(): BelongsTo
+    {
+        return $this->belongsTo(CurriculumVersion::class, 'curriculum_version_id');
+    }
+
     public function submissions(): HasMany
     {
         return $this->hasMany(Submission::class, 'task_id');
+    }
+
+    public function getPassingScoreAttribute(): int
+    {
+        return (int) ($this->submission_config['passing_score'] ?? 60);
     }
 }
 

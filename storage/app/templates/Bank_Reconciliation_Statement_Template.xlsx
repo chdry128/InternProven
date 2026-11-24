@@ -1,0 +1,10 @@
+reconciliation_item,amount_npr,impact_direction,reconciled_balance_npr,notes_explanation
+"Balance per Cash Book (Unadjusted as of March 31)",1051200.00,"Starting",1051200.00,"Internal cash book balance before adjustments"
+"Add: Bank Credit Interest earned (unrecorded in cash book)",14850.00,"Addition",1066050.00,"Himalayan Bank interest credit on operating balance"
+"Less: Bank service charges and folio fees",-1850.00,"Deduction",1064200.00,"January-March bank transaction charges"
+"Less: Direct loan interest debits",-9200.00,"Deduction",1055000.00,"Quarterly interest debits on working capital loan"
+"Adjusted Cash Book Balance",1055000.00,"Subtotal",1055000.00,"True internal cash position after adjustments"
+"Balance per Himalayan Bank Statement (March 31)",1074000.00,"Bank Side",1074000.00,"Closing balance on bank statement document"
+"Add: Deposits in Transit (Uncredited customer cheques)",45000.00,"Addition",1119000.00,"Customer cheques deposited on March 30 in clearing"
+"Less: Outstanding Cheques (Unpresented supplier cheques)",-64000.00,"Deduction",1055000.00,"Cheque CHQ-48206 to Surya Logistics unpresented"
+"RECONCILED EQUALITY AUDIT",0.00,"Difference",0.00,"ADJUSTED CASH BOOK = ADJUSTED BANK STATEMENT (MATCH)"

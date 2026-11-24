@@ -1,0 +1,22 @@
+HIMALAYAN DIGITAL LABS — SAHAYAK PRODUCT REQUIREMENTS DOCUMENT (PRD)
+Document Version: 2.1 | Status: Ready for Design Sprint | Target: Mobile-First Web & Native Apps
+
+1. PRODUCT SCOPE & USER ROLES:
+- Primary Consumer: Urban residents needing trusted, timely home repair services.
+- Service Provider: Independent verified tradespeople (electricians, plumbers, carpenters).
+- System Admin: Himalayan Digital Labs operations desk managing verification and dispute resolution.
+
+2. FUNCTIONAL REQUIREMENTS MATRIX:
+FR-01: Service Discovery & Location Filtering (Geo-location + manual area selection across Kathmandu, Lalitpur, Bhaktapur).
+FR-02: Structured Search & Sub-category Drilldown (Instant search by keyword or trade category).
+FR-03: Standardized Provider Profiles (Verification badge, hourly/visiting rate, customer rating, completed jobs, availability badge).
+FR-04: Booking Request & Slot Selection (Select date, time slot [Morning/Afternoon/Emergency], issue description, photo upload).
+FR-05: Real-Time Pricing Breakdown (Base visiting fee + estimated labor + tax breakdown before confirmation).
+FR-06: Booking Status Tracker (Pending -> Confirmed -> En Route -> In Progress -> Completed -> Paid).
+FR-07: Ratings, Reviews & Feedback (Post-service 5-star rating with categorical review tags).
+
+3. NON-FUNCTIONAL REQUIREMENTS:
+- Mobile touch targets minimum 48x48 px.
+- Color contrast ratio >= 4.5:1 for normal text, 3:1 for large text (WCAG AA).
+- Page load time under 2.0s over 3G/4G mobile networks.
+- Clear visual feedback for all user actions (loading spinners, toast alerts, empty states).

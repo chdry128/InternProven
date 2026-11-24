@@ -12,25 +12,16 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
   onSelect,
   onContinue,
 }) => {
-  const getDisciplineIcon = (discipline: string) => {
-    switch (discipline) {
-      case 'Technology & Development':
-        return 'code';
-      case 'Cybersecurity':
-        return 'shield';
-      case 'Business & Strategy':
-        return 'business_center';
-      case 'Commerce & Finance':
-        return 'calculate';
-      case 'Marketing & Content':
-        return 'campaign';
-      case 'AI & Data Science':
-        return 'bar_chart';
-      case 'Science':
-        return 'science';
-      default:
-        return 'work';
-    }
+  const getDisciplineIcon = (discipline: string = '') => {
+    const d = (discipline || '').toLowerCase().trim();
+    if (d.includes('tech') || d.includes('dev') || d.includes('code')) return 'code';
+    if (d.includes('cyber') || d.includes('security')) return 'shield';
+    if (d.includes('business') || d.includes('strategy')) return 'business_center';
+    if (d.includes('finance') || d.includes('commerce') || d.includes('account') || d.includes('calculate')) return 'calculate';
+    if (d.includes('market') || d.includes('content') || d.includes('campaign')) return 'campaign';
+    if (d.includes('data') || d.includes('ai') || d.includes('chart')) return 'bar_chart';
+    if (d.includes('science') || d.includes('bio') || d.includes('environment')) return 'science';
+    return 'work';
   };
 
   const isEnrolled = program.status === 'enrolled';
@@ -44,7 +35,7 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
         {/* Top Header: Icon and Status Badge */}
         <div className="flex items-start justify-between mb-4">
           <div
-            className={`w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center ${
+            className={`w-12 h-12 rounded-xl bg-surface-container-low flex items-center justify-center shrink-0 ${
               isJunior
                 ? 'text-emerald-700 bg-emerald-50'
                 : isEnrolled || isInProgress
@@ -52,7 +43,7 @@ export const InternshipCard: React.FC<InternshipCardProps> = ({
                 : 'text-secondary'
             }`}
           >
-            <span className="material-symbols-outlined text-[24px]">
+            <span className="material-symbols-outlined text-[24px] select-none" style={{ textTransform: 'none' }}>
               {getDisciplineIcon(program.discipline)}
             </span>
           </div>

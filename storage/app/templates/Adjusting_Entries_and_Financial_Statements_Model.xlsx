@@ -1,0 +1,11 @@
+statement_section,line_item,notes,q1_2024_npr,benchmark_comparison
+"INCOME STATEMENT","Sales Revenue - Office Supplies","Gross sales of copypaper, registers, and desk files",745000.00,"58% of total revenue"
+"INCOME STATEMENT","Sales Revenue - Electronics Accessories","Gross sales of mice, flash drives, cables, webcams",385000.00,"30% of total revenue"
+"INCOME STATEMENT","Sales Revenue - Business Products","Gross sales of whiteboards, shredders, calculators",155000.00,"12% of total revenue"
+"INCOME STATEMENT","Total Gross Revenue","Total top-line commercial turnover",1285000.00,"100% Top-line"
+"INCOME STATEMENT","Cost of Goods Sold (COGS)","Beginning Inventory + Net Purchases - Ending Inventory",785000.00,"61.1% COGS ratio"
+"INCOME STATEMENT","Gross Profit (NPR)","Total Gross Revenue less COGS",500000.00,"38.9% Gross Margin"
+"INCOME STATEMENT","Operating Expenses (OPEX)","Salaries, Rent, Utilities, Fuel, Marketing, Depreciation",342000.00,"26.6% OPEX ratio"
+"INCOME STATEMENT","Operating Profit (EBIT)","Gross Profit less Operating Expenses",158000.00,"12.3% Operating Margin"
+"INCOME STATEMENT","Net Finance Expense","Bank loan interest charges less interest income",-4350.00,"Net interest cost"
+"INCOME STATEMENT","Net Profit Before Tax (NPR)","Operating Profit less Net Finance Costs",153650.00,"12.0% Net Margin"

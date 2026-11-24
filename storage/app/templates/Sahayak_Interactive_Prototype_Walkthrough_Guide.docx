@@ -1,0 +1,14 @@
+HIMALAYAN DIGITAL LABS — INTERACTIVE PROTOTYPE SPECIFICATION & SHARING GUIDE
+Tool: Figma / Penpot | Mode: Device Frame Preview (iPhone 13/14 or 375x812px)
+
+1. PROTOTYPE INTERACTION REQUIREMENTS:
+- Complete Primary Journey: From Home -> Category Search -> Provider Profile -> Slot Select -> Review -> Order Confirmed.
+- Micro-Interactions: Filter pill toggle (active/inactive state), input focus ring, accordion expand for FAQ/pricing details.
+- Screen Transitions: 'Push' or 'Slide In' from right for forward navigation; 'Slide Out' to left for back navigation; 'Dissolve' for modals.
+- Error Recovery Flow: Simulate selecting an unavailable slot to demonstrate error toast and recovery.
+
+2. REVIEWER ACCESS & SHARING CHECKLIST:
+- In Figma: Click 'Share' button -> Set 'Anyone with the link' to 'Can view'.
+- Ensure 'Restart' (R key) works from the start node.
+- Provide clear start point label: 'Flow 1: Service Discovery & Booking'.
+- If using Penpot or exported HTML/ZIP, verify that index.html opens seamlessly in Chrome or Firefox.

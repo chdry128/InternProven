@@ -1,0 +1,20 @@
+HIMALAYAN DIGITAL LABS — DESIGN-TO-ENGINEERING HANDOFF SPECIFICATION
+Product: Sahayak | Target Stack: React Native / Next.js / Tailwind CSS
+
+1. DESIGN TOKEN MAPPINGS (Tailwind Equivalent):
+- Primary: bg-indigo-600 (#4F46E5), text-indigo-600, border-indigo-600
+- Accent: bg-sky-500 (#0EA5E9)
+- Success: bg-emerald-600 (#059669)
+- Surface: bg-slate-50 (#F8FAFC), bg-white (#FFFFFF)
+- Typography: font-sans (Inter), text-sm (14px), text-base (16px), text-xl (20px)
+- Border Radius: rounded-lg (8px) for buttons, rounded-xl (12px) for cards
+
+2. ASSET EXPORT CHECKLIST:
+- All icons exported as optimized SVGs with fill="currentColor" for dynamic theming.
+- Imagery formatted as WebP with 1x, 2x, 3x density exports.
+- Verification badges and brand marks bundled in standard /assets directory.
+
+3. EDGE CASES & STATE HANDLING DOCUMENTATION:
+- Zero Search Results: Render custom illustrated empty state with 'Reset Filters' CTA.
+- Network Offline / Timeout: Render toast alert with cached offline contact card.
+- Form Validation: Real-time inline error triggers on blur (e.g. invalid phone number format).

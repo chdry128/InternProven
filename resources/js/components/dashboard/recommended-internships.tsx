@@ -12,19 +12,15 @@ export const RecommendedInternships: React.FC<RecommendedInternshipsProps> = ({
   onViewAll,
   onSelectProgram,
 }) => {
-  const getDisciplineIcon = (discipline: string) => {
-    switch (discipline) {
-      case 'Cybersecurity':
-        return 'security';
-      case 'Commerce & Finance':
-        return 'insights';
-      case 'Marketing & Content':
-        return 'campaign';
-      case 'AI & Data Science':
-        return 'database';
-      default:
-        return 'code';
-    }
+  const getDisciplineIcon = (discipline: string = '') => {
+    const d = (discipline || '').toLowerCase().trim();
+    if (d.includes('cyber') || d.includes('security')) return 'security';
+    if (d.includes('finance') || d.includes('commerce') || d.includes('account')) return 'insights';
+    if (d.includes('market') || d.includes('content') || d.includes('campaign')) return 'campaign';
+    if (d.includes('data') || d.includes('ai')) return 'database';
+    if (d.includes('science') || d.includes('bio')) return 'science';
+    if (d.includes('business') || d.includes('strategy')) return 'business_center';
+    return 'code';
   };
 
   return (

@@ -1,0 +1,24 @@
+HIMALAYAN DIGITAL LABS — USER FLOW DIAGRAM SPECIFICATION
+Product: Sahayak | Notation: Standard Flowchart (Rectangles = Screens, Diamonds = Decisions, Ovals = Terminals)
+
+FLOW 1: DISCOVER AND BOOK LOCAL PLUMBER (Happy Path & Fallbacks)
+[Start: User Opens App] 
+  -> [Screen: Home / Explore]
+  -> [Action: Tap 'Plumbing' or Enter Search 'Plumber']
+  -> [Screen: Service Listing / Filter Results]
+  -> <Decision: Are local plumbers available now?>
+       |-- [NO] -> [Screen: Empty State / 'No technicians in your ward' -> Option: Expand Radius / Schedule Later]
+       |-- [YES] -> [Action: Select Provider Profile]
+  -> [Screen: Provider Detail Page (Bio, Ratings, Pricing Table)]
+  -> [Action: Tap 'Book Service']
+  -> [Screen: Schedule & Address Step]
+  -> <Decision: Is user logged in?>
+       |-- [NO] -> [Modal: Quick OTP Phone Verification] -> [Resume Step]
+       |-- [YES] -> [Action: Select Date/Slot & Enter Problem Note]
+  -> [Screen: Order Review & Upfront Fee Breakdown]
+  -> [Action: Tap 'Confirm Booking']
+  -> [Screen: Booking Success & Live Status Tracker]
+[End: Booking Assigned]
+
+FLOW 2: EMERGENCY BREAKDOWN REQUEST (< 45 min urgent response)
+[Start] -> [Action: Tap Red 'Emergency SOS Service' Button on Home] -> [Screen: Select Trade: Electrical / Plumbing / Gas] -> [Auto-Detect GPS Location] -> [Screen: Instant Dispatch Confirmation with NPR 200 Emergency Surcharge Notice] -> [End: Technician Dispatched]

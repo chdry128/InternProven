@@ -25,9 +25,14 @@ class TaskWorkspaceController extends Controller
      */
     public static function checkTaskUnlocked(int $userId, Task $task): bool
     {
-        $priorTasks = Task::where('internship_id', $task->internship_id)
-            ->where('task_number', '<', $task->task_number)
-            ->get();
+        $priorTasksQuery = Task::where('internship_id', $task->internship_id)
+            ->where('task_number', '<', $task->task_number);
+
+        if ($task->curriculum_version_id) {
+            $priorTasksQuery->where('curriculum_version_id', $task->curriculum_version_id);
+        }
+
+        $priorTasks = $priorTasksQuery->get();
 
         if ($priorTasks->isEmpty()) {
             return true;
@@ -47,11 +52,15 @@ class TaskWorkspaceController extends Controller
      * Helper: Resolve the active unlocked task for an enrolled student.
      * Returns null if the internship has no tasks published.
      */
-    public static function getActiveUnlockedTask(int $userId, string $internshipId): ?Task
+    public static function getActiveUnlockedTask(int $userId, string $internshipId, ?string $versionId = null): ?Task
     {
-        $allTasks = Task::where('internship_id', $internshipId)
-            ->orderBy('task_number', 'asc')
-            ->get();
+        $allTasksQuery = Task::where('internship_id', $internshipId);
+
+        if ($versionId) {
+            $allTasksQuery->where('curriculum_version_id', $versionId);
+        }
+
+        $allTasks = $allTasksQuery->orderBy('task_number', 'asc')->get();
 
         if ($allTasks->isEmpty()) {
             return null;
@@ -167,10 +176,23 @@ class TaskWorkspaceController extends Controller
                 ->with('warning', 'You must enroll in this program to access its task workspace.');
         }
 
-        // 4. Query all tasks in target internship
-        $allTasksCollection = Task::where('internship_id', $targetInternship->id)
-            ->orderBy('task_number', 'asc')
-            ->get();
+        // 4. Query tasks in target internship scoped to enrollment curriculum version
+        $targetVersionId = null;
+        if ($enrollment && $enrollment->curriculum_version_id) {
+            $targetVersionId = $enrollment->curriculum_version_id;
+        } elseif ($isAdmin && $request->has('version')) {
+            $targetVersionId = $request->query('version');
+        } else {
+            $currentVer = $targetInternship->currentCurriculumVersion();
+            $targetVersionId = $currentVer?->id;
+        }
+
+        $allTasksQuery = Task::where('internship_id', $targetInternship->id);
+        if ($targetVersionId) {
+            $allTasksQuery->where('curriculum_version_id', $targetVersionId);
+        }
+
+        $allTasksCollection = $allTasksQuery->orderBy('task_number', 'asc')->get();
 
         // SCENARIO B: Empty Internship (0 published tasks) — Render graceful empty state
         if ($allTasksCollection->isEmpty()) {
@@ -199,7 +221,7 @@ class TaskWorkspaceController extends Controller
         if ($id) {
             // Strict sequential lock check: if task is locked, redirect to active unlocked task
             if (! $isAdmin && ! self::checkTaskUnlocked($user->id, $taskModel)) {
-                $activeTask = self::getActiveUnlockedTask($user->id, $targetInternship->id);
+                $activeTask = self::getActiveUnlockedTask($user->id, $targetInternship->id, $targetVersionId);
                 if ($activeTask && $activeTask->id !== $taskModel->id) {
                     return redirect()->route('tasks.workspace', ['id' => $activeTask->id])
                         ->with('warning', "Milestone {$taskModel->task_number} is locked. You must receive mentor approval on previous milestones before accessing this task.");
@@ -208,7 +230,7 @@ class TaskWorkspaceController extends Controller
                     ->with('warning', "Milestone {$taskModel->task_number} is locked.");
             }
         } else {
-            $taskModel = self::getActiveUnlockedTask($user->id, $targetInternship->id) ?? $allTasksCollection->first();
+            $taskModel = self::getActiveUnlockedTask($user->id, $targetInternship->id, $targetVersionId) ?? $allTasksCollection->first();
         }
 
         // 6. Submissions and completion calculations
@@ -290,6 +312,8 @@ class TaskWorkspaceController extends Controller
                 'title' => $targetInternship->title,
                 'discipline' => $targetInternship->discipline,
                 'totalTasks' => $targetInternship->total_tasks,
+                'batchName' => $enrollment?->curriculumVersion?->batch_name ?? 'Batch 01',
+                'batchNumber' => $enrollment?->curriculumVersion?->batch_number ?? 1,
             ],
             'enrolledPrograms' => $enrolledPrograms,
             'programTasks' => $allTasks,
@@ -335,34 +359,86 @@ class TaskWorkspaceController extends Controller
                 ->with('error', 'You must be enrolled in this internship to submit tasks.');
         }
 
+        // 1b. Verify task belongs to student's enrolled curriculum version
+        if ($enrollment->curriculum_version_id && $task->curriculum_version_id && $task->curriculum_version_id !== $enrollment->curriculum_version_id) {
+            return back()->with('error', 'This assignment belongs to a different curriculum version than your active enrollment.');
+        }
+
         // 2. Strict Sequential Milestone Check: Prior milestones must be approved
         if (! self::checkTaskUnlocked($user->id, $task)) {
             return back()->with('error', 'This milestone is locked. Complete and receive approval on preceding milestones first.');
         }
 
-        $payload = $request->input('payload', $request->all());
+        $config = $task->submission_config ?? [];
+        $requiresFile = $config['requires_file'] ?? false;
+        $requiresLink = $config['requires_link'] ?? false;
 
-        // 3. Process deliverable file upload if present with strict security validations
+        $rawPayload = $request->input('payload');
+        $payload = is_array($rawPayload) ? $rawPayload : [];
+
+        // 3. Extract and sanitize inputs
+        $repoUrl = $request->input('repoUrl', $request->input('repo_url', $request->input('externalUrl', $request->input('external_url', $payload['repoUrl'] ?? ($payload['repo_url'] ?? null)))));
+        $liveUrl = $request->input('liveUrl', $request->input('live_url', $payload['liveUrl'] ?? ($payload['live_url'] ?? null)));
+        $notes = $request->input('notes', $request->input('studentNotes', $payload['notes'] ?? ($payload['studentNotes'] ?? '')));
+        $originalityDeclared = $request->boolean('originality_declared')
+            || $request->boolean('originalityDeclared')
+            || $request->input('declaration') === 'true'
+            || $request->boolean('declaration')
+            || !empty($payload['originalityDeclared']);
+
+        // Check required link
+        if ($requiresLink && empty($repoUrl)) {
+            return back()->with('error', 'A project repository or external link is required for this assignment.');
+        }
+
+        // Check required file
+        if ($requiresFile && ! $request->hasFile('file') && empty($payload['filePath']) && empty($payload['fileName'])) {
+            return back()->with('error', 'A deliverable file upload is required for this assignment.');
+        }
+
+        // External URLs validation
+        if ($repoUrl) {
+            if (! filter_var($repoUrl, FILTER_VALIDATE_URL)) {
+                return back()->with('error', 'Please provide a valid URL for your project repository or external link.');
+            }
+            $payload['repoUrl'] = $repoUrl;
+            $payload['githubUrl'] = $repoUrl;
+            $payload['externalUrl'] = $repoUrl;
+        }
+
+        if ($liveUrl) {
+            if (! filter_var($liveUrl, FILTER_VALIDATE_URL)) {
+                return back()->with('error', 'Please provide a valid URL for your live website.');
+            }
+            $payload['liveUrl'] = $liveUrl;
+            $payload['demoUrl'] = $liveUrl;
+        }
+
+        $payload['studentNotes'] = $notes;
+        $payload['notes'] = $notes;
+        $payload['originalityDeclared'] = (bool) $originalityDeclared;
+
+        // 4. Process deliverable file upload if present with strict security validations
         if ($request->hasFile('file')) {
             $file = $request->file('file');
 
-            // 3a. Block dangerous executable and script extensions
-            $blockedExtensions = ['php', 'phtml', 'exe', 'sh', 'bat', 'js', 'html', 'htm', 'py', 'cmd', 'vbs', 'dll'];
+            // 4a. Block dangerous executable and script extensions
+            $blockedExtensions = ['php', 'phtml', 'exe', 'sh', 'bat', 'js', 'html', 'htm', 'py', 'cmd', 'vbs', 'dll', 'cgi', 'pl', 'jar'];
             $extension = strtolower($file->getClientOriginalExtension());
             if (in_array($extension, $blockedExtensions)) {
-                abort(422, 'File extension is blocked.');
+                abort(422, 'File extension is blocked for security.');
             }
 
-            // 3b. Validate file extension and size (max 10MB = 10240KB)
+            // 4b. Validate file extension and size (max 10MB = 10240KB)
             if ($file->getSize() > 10 * 1024 * 1024) {
                 abort(422, 'File size exceeds maximum allowed limit of 10MB.');
             }
 
             $request->validate([
-                'file' => 'required|file|mimes:pdf,doc,docx,xlsx,zip,txt,png,jpg,jpeg|max:10240',
+                'file' => 'required|file|mimes:pdf,doc,docx,xls,xlsx,csv,ppt,pptx,zip,txt,png,jpg,jpeg,sql|max:10240',
             ]);
 
-            // 3c. Content-based MIME inspection (detect spoofed file headers e.g. .exe named .pdf)
+            // 4c. Content-based MIME inspection (detect spoofed file headers)
             if (function_exists('finfo_open')) {
                 $finfo = finfo_open(FILEINFO_MIME_TYPE);
                 $actualMime = finfo_file($finfo, $file->path());
@@ -372,29 +448,42 @@ class TaskWorkspaceController extends Controller
                     'application/pdf',
                     'application/msword',
                     'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    'application/vnd.ms-excel',
                     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'application/vnd.ms-powerpoint',
+                    'application/vnd.openxmlformats-officedocument.presentationml.presentation',
                     'application/zip',
                     'application/x-zip-compressed',
                     'text/plain',
+                    'text/csv',
+                    'text/x-sql',
+                    'application/sql',
                     'image/png',
                     'image/jpeg',
                 ];
 
-                if (!in_array($actualMime, $allowedMimes)) {
+                if (! in_array($actualMime, $allowedMimes)) {
                     abort(422, 'Invalid file content: Spoofed or forbidden MIME type.');
                 }
             }
 
-            // 3d. Store outside web root using randomized hash filename
+            // 4d. Store outside web root using randomized hash filename
             $storedPath = $file->store('deliverables', 'local');
-            $payload = [
-                'fileName' => $file->getClientOriginalName(),
-                'fileSize' => round($file->getSize() / 1024, 1) . ' KB',
-                'filePath' => $storedPath,
-                'mimeType' => $file->getClientMimeType(),
-                'studentNotes' => $request->input('notes', $request->input('studentNotes', '')),
-                'notes' => $request->input('notes', $request->input('studentNotes', '')),
-            ];
+            $payload['fileName'] = $file->getClientOriginalName();
+            $payload['fileSize'] = round($file->getSize() / 1024, 1) . ' KB';
+            $payload['filePath'] = $storedPath;
+            $payload['mimeType'] = $file->getClientMimeType();
+        }
+
+        // 5. Process optional screenshot/supporting image file upload
+        if ($request->hasFile('screenshot')) {
+            $screenshot = $request->file('screenshot');
+            $scExt = strtolower($screenshot->getClientOriginalExtension());
+            if (in_array($scExt, ['png', 'jpg', 'jpeg', 'pdf']) && $screenshot->getSize() <= 10 * 1024 * 1024) {
+                $scPath = $screenshot->store('deliverables', 'local');
+                $payload['screenshotPath'] = $scPath;
+                $payload['screenshotName'] = $screenshot->getClientOriginalName();
+            }
         }
 
         // 4. Transactional state machine with row-level concurrency lock
@@ -485,5 +574,20 @@ class TaskWorkspaceController extends Controller
         }
 
         return back()->with('success', 'Your assignment has been submitted successfully for mentor evaluation!');
+    }
+
+    /**
+     * Download authorized task reference templates and starter files.
+     */
+    public function downloadTemplate(string $filename)
+    {
+        $safeName = basename($filename);
+        $templatePath = storage_path('app/templates/' . $safeName);
+
+        if (! file_exists($templatePath)) {
+            abort(404, 'Template file not found.');
+        }
+
+        return response()->download($templatePath, $safeName);
     }
 }

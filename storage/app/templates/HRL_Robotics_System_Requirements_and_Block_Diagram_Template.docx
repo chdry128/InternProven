@@ -1,0 +1,42 @@
+HIMALAYAN ROBOTICS LAB (HRL)
+Assignment 01: Robotics Project Brief and System Requirements
+Project: Autonomous Greenhouse Monitoring Robot (AGMR-1)
+Author: Junior Robotics & Embedded Systems Engineer
+
+================================================================================
+1. ENGINEERING PROBLEM DEFINITION
+--------------------------------------------------------------------------------
+1.1 Background & Environmental Challenge
+Commercial high-tunnel greenhouses in Nepal require continuous monitoring of ambient temperature, relative humidity, and solar exposure to prevent crop diseases such as powdery mildew and heat stress. Manual walk-through data logging is labor-intensive and sporadic.
+
+1.2 Engineering Objective
+Develop a mobile autonomous wheeled rover capable of navigating greenhouse crop aisles, sampling microclimatic data via digital and analog sensors, detecting dynamic path obstacles at a safe stopping distance (>20 cm), and transmitting structured diagnostic telemetry.
+
+================================================================================
+2. FUNCTIONAL & NON-FUNCTIONAL REQUIREMENTS SPECIFICATION
+--------------------------------------------------------------------------------
+ID      | Category        | Requirement Description                                                      | Verification Method
+REQ-F01 | Locomotion      | Robot shall traverse flat packed-soil aisles using differential 2-wheel drive| Simulation / Test track
+REQ-F02 | Obstacle Detect | Robot shall detect obstacles within 20 cm and execute an evasive turn        | Ultrasonic benchmark
+REQ-F03 | Environmental   | Robot shall sample temperature (C) and humidity (%) at 1.0 Hz cadence        | Sensor serial output
+REQ-F04 | Light Sensing   | Robot shall measure ambient solar light levels using an analog photoresistor | Analog ADC read
+REQ-F05 | Telemetry       | System shall output formatted CSV telemetry over UART serial connection      | Serial capture log
+REQ-NF01| Power / Safety  | System logic shall operate strictly on 5.0V DC regulated power               | Voltage multimeter
+REQ-NF02| Latency         | Obstacle detection response loop latency shall remain under 100 milliseconds | Timing loop benchmark
+REQ-NF03| Weight / Size   | Overall chassis footprint shall not exceed 250 mm width x 250 mm length      | Dimensional audit
+
+================================================================================
+3. SYSTEM BLOCK DIAGRAM
+--------------------------------------------------------------------------------
+[POWER SUBSYSTEM: 7.4V Battery / USB 5V]
+       │
+       ├───> [5V Voltage Regulator (LM7805 / Arduino Internal)]
+       │             │
+       │             ▼
+       │     [MICROCONTROLLER: ATmega328P / Arduino Uno]
+       │             │
+       │             ├───> [SENSORS: DHT22 (Pin 2), LDR (Pin A0), HC-SR04 (Pins 9/10)]
+       │             │
+       │             ├───> [ACTUATORS: L298N Dual Motor Driver (Pins 5,6,7,8,11,12) ──> 2x DC Motors]
+       │             │
+       │             └───> [TELEMETRY / INDICATORS: RGB LED (Pins 3,4), Buzzer (Pin 13), Serial UART]

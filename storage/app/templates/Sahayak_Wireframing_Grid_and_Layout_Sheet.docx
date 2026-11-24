@@ -1,0 +1,13 @@
+HIMALAYAN DIGITAL LABS — WIREFRAMING SPECIFICATION
+
+1. VIEWPORT & GRID:
+- Target: 375x812 mobile viewport.
+- Grid: 4-column layout, 16px margins, 16px gutters, 8pt baseline.
+
+2. REQUIRED 6 SCREENS:
+1. Home / Service Discovery
+2. Category & Search Results
+3. Provider Detail Profile
+4. Booking Slot & Issue Input
+5. Order Review & Price Breakdown
+6. Confirmation & Booking Status Tracker

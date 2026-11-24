@@ -1,0 +1,8 @@
+"waste_category","total_weekly_weight_kg","percentage_of_total_stream","average_per_household_kg","recyclability_compostability","recommended_management_pathway"
+"Organic & Biodegradable","486.2","62.4%","7.60 kg","100% Compostable","Decentralized ward composting / household vermicomposting"
+"Plastics (Film & Rigid)","148.6","19.1%","2.32 kg","High (PET/HDPE) / Low (Multi-layer film)","Source segregation & scrap dealer (kawasadi) collection"
+"Paper & Cardboard","96.4","12.4%","1.51 kg","100% Recyclable","Baled paper recycling at local paper mills"
+"Glass Containers","45.8","5.9%","0.72 kg","Reusable / Recyclable","Deposit-return bottle reuse networks"
+"Metals (Cans & Foil)","28.5","3.7%","0.45 kg","100% Recyclable","High-value scrap recovery via informal recyclers"
+"Sanitary & Hazardous","22.8","2.9%","0.36 kg","Non-Recyclable / Hazardous","Isolated sealed disposal / high-temperature incineration"
+"TOTAL MUNICIPAL STREAM","828.3","100.0%","12.94 kg/week","83.9% Divertible from Landfill","Integrated Community Resource Recovery Center (CRRC)"

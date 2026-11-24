@@ -1,0 +1,18 @@
+HIMALAYAN OFFICE SUPPLIES (HOS)
+Assignment 06: REST API and Webhook Integration Guide
+Author: Junior Workflow Automation Consultant
+
+1. BASE URL & AUTHENTICATION
+Base URL: http://127.0.0.1:8000/api/mock/hos/v1
+Authentication: Bearer Token
+Header: Authorization: Bearer hos_demo_token_sec2026
+
+2. ENDPOINT SPECIFICATIONS
+Endpoint 1: POST /inquiries/ingest
+Receives webhook payload from web forms or email parsers. Validates sender_email, sender_company, and inquiry_text.
+
+Endpoint 2: GET /inventory/check-stock?sku={sku}&quantity={qty}
+Checks inventory master database. Returns in_stock boolean, available stock count, and unit wholesale price.
+
+Endpoint 3: POST /quotes/create-draft
+Accepts customer ID and line items. Applies customer tier discount %, calculates 13% Nepal VAT, and returns structured quote totals.

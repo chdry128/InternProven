@@ -1,0 +1,65 @@
+================================================================================
+HIMALAYAN ORGANIC TEAS — SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+Assignment 01 Deliverable Template | Web Development Internship
+================================================================================
+
+STUDENT SOFTWARE ENGINEER: [Enter Your Name]
+SUPERVISOR: Bikram Shah, Lead Software Architect
+SUBMISSION DATE: [Enter Date]
+VERSION: 1.0 (Draft Specification)
+
+--------------------------------------------------------------------------------
+1. PROJECT PURPOSE & EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+[Provide a 150-250 word summary explaining the Himalayan Organic Teas e-commerce project.
+Describe who the client is, their location in Ilam, Nepal, and why this website is being built.]
+
+--------------------------------------------------------------------------------
+2. TARGET USERS & PERSONAS
+--------------------------------------------------------------------------------
+- Primary Persona: Specialty Tea Connoisseur (International consumer seeking organic, high-altitude loose-leaf teas)
+  * Goals: Discover tea terroir, elevation, tasting notes, and brewing instructions.
+  * Pain Points: Generic supermarket teas, lack of transparency regarding farm origin.
+
+- Secondary Persona: Wholesale Cafe / Hotel Buyer (Domestic and regional hospitality buyer)
+  * Goals: Inquire about bulk ordering, packaging options, and fair-trade organic certification.
+  * Pain Points: Complex inquiry process, outdated wholesale catalog.
+
+--------------------------------------------------------------------------------
+3. FUNCTIONAL REQUIREMENTS (FR)
+--------------------------------------------------------------------------------
+FR-1: Global Navigation
+- The website must feature a responsive navigation header accessible across all viewports.
+- Header must include links to Home, About Our Teas, Catalog, Brewing Guides, and Contact Us.
+- Live Shopping Cart icon must display the current total quantity of selected items.
+
+FR-2: Product Catalog & Filtering
+- Display all 5 artisanal teas in a responsive grid layout.
+- Filter controls must allow users to filter by Tea Type (Black, Green, White, Herbal).
+- Each product card must display: Image, Name, Elevation Badge, Price (USD), and 'Add to Bag' button.
+
+FR-3: Shopping Cart State Management
+- Users must be able to add products to the cart from the catalog.
+- Cart drawer/page must show selected items, unit price, quantity controls (+/-), and subtotal.
+- Cart data must persist across page refreshes using browser LocalStorage.
+
+FR-4: Inquiries & Checkout Workflow
+- Multi-step inquiry form collecting customer name, email, shipping country, and sample notes.
+- Client-side validation must verify all required fields before submission confirmation.
+
+--------------------------------------------------------------------------------
+4. NON-FUNCTIONAL REQUIREMENTS (NFR)
+--------------------------------------------------------------------------------
+NFR-1 (Performance): Initial page load must render in under 2.5 seconds on standard 4G networks.
+NFR-2 (Responsiveness): Mobile layouts must function cleanly down to 360px viewport width without horizontal overflow.
+NFR-3 (Accessibility): Maintain WCAG 2.1 AA compliant color contrast ratios and descriptive alt tags on all imagery.
+NFR-4 (Cross-Browser): Seamless rendering across Google Chrome, Safari, Firefox, and Microsoft Edge.
+
+--------------------------------------------------------------------------------
+5. ACCEPTANCE CRITERIA CHECKLIST
+--------------------------------------------------------------------------------
+[ ] Semantic HTML5 elements used throughout (header, nav, main, section, article, footer)
+[ ] Responsive grid layout adapts gracefully between 1 column (mobile) and 3 columns (desktop)
+[ ] All product prices and subtotals compute accurately with proper currency formatting
+[ ] Git repository initialized with clear, conventional commit messages
+[ ] Deployed and accessible on a public URL (GitHub Pages / Netlify / Vercel)

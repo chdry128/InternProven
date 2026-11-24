@@ -24,9 +24,15 @@ class DashboardController extends Controller
         $selectedProgramSlug = $request->query('program');
 
         // 1. Enrolled programs for this authenticated user
-        $enrollments = Enrollment::with(['internship.tasks' => function ($q) {
-            $q->orderBy('task_number', 'asc');
-        }])
+        $enrollments = Enrollment::with([
+            'internship',
+            'curriculumVersion.tasks' => function ($q) {
+                $q->orderBy('task_number', 'asc');
+            },
+            'internship.tasks' => function ($q) {
+                $q->orderBy('task_number', 'asc');
+            }
+        ])
             ->where('user_id', $user->id)
             ->get();
 
@@ -38,6 +44,11 @@ class DashboardController extends Controller
                 return null;
             }
 
+            // Scoped version tasks: use enrollment's curriculum version tasks if assigned
+            $tasks = ($enrollment->curriculumVersion && $enrollment->curriculumVersion->tasks->isNotEmpty())
+                ? $enrollment->curriculumVersion->tasks
+                : $program->tasks;
+
             $subs = $userSubmissions->where('internship_id', $program->id);
             $approvedTaskIds = $subs->where('status', 'approved')->pluck('task_id')->toArray();
             $revisionSub = $subs->where('status', 'revision_requested')->first();
@@ -48,23 +59,23 @@ class DashboardController extends Controller
             $nextNote = 'Continue program';
 
             if ($revisionSub) {
-                $revTask = $program->tasks->firstWhere('id', $revisionSub->task_id);
+                $revTask = $tasks->firstWhere('id', $revisionSub->task_id);
                 $nextTaskId = $revTask?->id;
                 $nextTaskTitle = $revTask ? "Task {$revTask->task_number} — {$revTask->title}" : 'Task revision required';
                 $nextNote = $revTask ? "Action required: Revise Task {$revTask->task_number}" : 'Action required: Task revision';
             } elseif ($underReviewSub) {
-                $revTask = $program->tasks->firstWhere('id', $underReviewSub->task_id);
+                $revTask = $tasks->firstWhere('id', $underReviewSub->task_id);
                 $nextTaskId = $revTask?->id;
                 $nextTaskTitle = $revTask ? "Task {$revTask->task_number} — {$revTask->title}" : 'Deliverable under review';
                 $nextNote = $revTask ? "Task {$revTask->task_number} under review" : 'Deliverable under review';
             } else {
-                $nextTask = $program->tasks->whereNotIn('id', $approvedTaskIds)->first();
+                $nextTask = $tasks->whereNotIn('id', $approvedTaskIds)->first();
                 if ($nextTask) {
                     $nextTaskId = $nextTask->id;
                     $nextTaskTitle = "Task {$nextTask->task_number} — {$nextTask->title}";
                     $nextNote = "Next: Task {$nextTask->task_number} — {$nextTask->title}";
                 } else {
-                    $isZeroTasks = $program->tasks->isEmpty();
+                    $isZeroTasks = $tasks->isEmpty();
                     $nextTaskTitle = $isZeroTasks ? 'Curriculum in preparation' : 'All tasks completed';
                     $nextNote = $isZeroTasks ? 'Curriculum in preparation' : 'All tasks completed';
                 }
@@ -80,7 +91,9 @@ class DashboardController extends Controller
                 'title' => $program->title,
                 'discipline' => $program->discipline,
                 'level' => $program->level,
-                'totalTasks' => $program->tasks->count() > 0 ? $program->tasks->count() : $program->total_tasks,
+                'batchName' => $enrollment->curriculumVersion?->batch_name ?? 'Batch 01',
+                'batchNumber' => $enrollment->curriculumVersion?->batch_number ?? 1,
+                'totalTasks' => $tasks->count() > 0 ? $tasks->count() : $program->total_tasks,
                 'completedTasks' => (int) $enrollment->completed_tasks,
                 'estimatedDuration' => $program->estimated_duration,
                 'weeklyEffort' => $program->weekly_effort,

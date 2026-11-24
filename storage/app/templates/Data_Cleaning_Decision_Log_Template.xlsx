@@ -1,0 +1,6 @@
+Step ID,Target Table,Affected Field,Issue Description,Action Taken,Rationale & Methodology,Tools Used,Verification Query / Check
+CL-01,sales_transactions,order_id,6 exact duplicate rows,Removed duplicate records,Prevent double-counting revenue and order volume,Excel / Pandas drop_duplicates(),SELECT order_id COUNT(*) HAVING COUNT > 1
+CL-02,sales_transactions,order_date,Mixed date formats (DD/MM/YYYY vs YYYY-MM-DD),Standardized to YYYY-MM-DD,Ensure chronological sorting and date functions work accurately,Pandas pd.to_datetime() / Excel DATEVALUE,WHERE order_date NOT REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}$'
+CL-03,sales_transactions,customer_id,18 missing customer IDs,Assigned 'CUST_GUEST' to blanks,Avoid dropping anonymous physical retail transactions,Excel IF(ISBLANK) / Pandas fillna(),SELECT COUNT(*) WHERE customer_id IS NULL
+CL-04,sales_transactions,product_category,Inconsistent uppercase/lowercase text,Standardized to proper title case,Ensure GROUP BY aggregates all tea and textile items cleanly,PROPER() / str.title(),SELECT DISTINCT product_category
+CL-05,sales_transactions,payment_method,15 blank payment fields & casing,Standardized taxonomy & imputed 'Cash' on in-store blanks,Maintain accurate payment channel analytics,Lookup & replace / Pandas map(),SELECT DISTINCT payment_method

@@ -1,0 +1,121 @@
+{
+    "$schema": "http:\/\/json-schema.org\/draft-07\/schema#",
+    "title": "HOS_Inquiry_Extraction_Schema",
+    "type": "object",
+    "required": [
+        "inquiry_ref",
+        "customer",
+        "intent",
+        "urgency",
+        "line_items",
+        "confidence_score",
+        "requires_human_approval",
+        "security_flags"
+    ],
+    "properties": {
+        "inquiry_ref": {
+            "type": "string",
+            "example": "INQ-2026-001"
+        },
+        "customer": {
+            "type": "object",
+            "required": [
+                "company_name",
+                "email"
+            ],
+            "properties": {
+                "company_name": {
+                    "type": "string"
+                },
+                "contact_person": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "email": {
+                    "type": "string",
+                    "format": "email"
+                },
+                "phone": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "city": {
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                }
+            }
+        },
+        "intent": {
+            "type": "string",
+            "enum": [
+                "Quotation_Request",
+                "Stock_Inquiry",
+                "Order_Confirmation",
+                "General_Support",
+                "Invalid_Ambiguous"
+            ]
+        },
+        "urgency": {
+            "type": "string",
+            "enum": [
+                "Low",
+                "Normal",
+                "Urgent"
+            ]
+        },
+        "line_items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "product_name_raw",
+                    "quantity"
+                ],
+                "properties": {
+                    "product_name_raw": {
+                        "type": "string"
+                    },
+                    "matched_sku": {
+                        "type": [
+                            "string",
+                            "null"
+                        ]
+                    },
+                    "quantity": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "unit": {
+                        "type": "string",
+                        "example": "boxes"
+                    }
+                }
+            }
+        },
+        "confidence_score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+        },
+        "requires_human_approval": {
+            "type": "boolean"
+        },
+        "security_flags": {
+            "type": "object",
+            "properties": {
+                "prompt_injection_detected": {
+                    "type": "boolean"
+                },
+                "unsolicited_spam": {
+                    "type": "boolean"
+                }
+            }
+        }
+    }
+}

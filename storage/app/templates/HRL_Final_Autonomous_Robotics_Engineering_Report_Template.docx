@@ -1,0 +1,27 @@
+HIMALAYAN ROBOTICS LAB (HRL)
+Assignment 10: Final Autonomous Robotics Project and Engineering Documentation
+Project: Autonomous Greenhouse Monitoring Robot (AGMR-1)
+Author: Junior Robotics & Embedded Systems Engineer
+
+================================================================================
+EXECUTIVE ENGINEERING SUMMARY
+--------------------------------------------------------------------------------
+[Synthesize the 8-week engineering development: problem context, system requirements, microcontroller selection, sensor interfacing, motor driver circuit, autonomous obstacle avoidance logic, simulation test verification, telemetry data analysis, and future physical prototype recommendations.]
+
+================================================================================
+TABLE OF CONTENTS
+--------------------------------------------------------------------------------
+1. Introduction & Engineering Problem Definition
+2. Functional & Non-Functional System Requirements Specification
+3. Electronics Schematic, Power Budget & Circuit Topologies
+4. Embedded Microcontroller Firmware Architecture (Arduino C++)
+5. Sensor Subsystems: Calibration, ADC Conversion & Environmental Readings
+6. Locomotion & Actuation: Dual H-Bridge Control & PWM Speed Modulation
+7. Mobile Chassis Architecture & Greenhouse Navigation Path
+8. Obstacle Detection Echolocation & Autonomous Reactive State Machine
+9. Telemetry Protocol, Mission Data Logging & Dashboard Interpretation
+10. Integration Testing Matrix, Bug Diagnostics & Failure Mode Analysis
+11. Engineering Safety Evaluation & Low-Voltage Compliance
+12. Future Physical Prototype Roadmap & Personal Engineering Reflection
+
+[Complete Sections 1 through 12 following assignment rubric and supervisor feedback.]

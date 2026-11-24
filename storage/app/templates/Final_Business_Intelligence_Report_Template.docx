@@ -1,0 +1,47 @@
+HIMALAYAN RETAIL ANALYTICS — FINAL BUSINESS INTELLIGENCE PROJECT
+Assignment 10: Master End-to-End Analytics Consulting Report
+Client: Himalayan Retail Analytics Pvt. Ltd. (Nepal)
+Author: Junior Data Analyst Intern
+Advisory Practice: Pathway Data & Business Intelligence Practice
+
+================================================================================
+TABLE OF CONTENTS (13 MANDATORY SECTIONS):
+--------------------------------------------------------------------------------
+1. Executive Summary
+   - Consolidated 1-page synthesis of financial performance, operational findings, and executive actions.
+
+2. Business Problem & Strategic Objectives
+   - Company background, retail branch network across Nepal, and leadership visibility challenges.
+
+3. Dataset Architecture & Data Dictionary
+   - Technical descriptions of sales_transactions, products, customers, stores, and inventory tables.
+
+4. Data Quality Audit & Hygiene Findings
+   - Documentation of identified duplicates, missing customer keys, date format anomalies, and casing errors.
+
+5. Data Cleaning & Transformation Methodology
+   - Detailed cleaning decision log, Python/Excel deduplication, and standardization protocols.
+
+6. Relational Schema Architecture & SQL Analysis
+   - Multi-table DDL schema, primary/foreign key integrity, and key business analytical queries.
+
+7. Exploratory Data Analysis & Descriptive Statistics
+   - Statistical distributions of order values, quantities, margins, and 4+ descriptive analytical visualizations.
+
+8. Retail KPI Suite & Business Performance Analysis
+   - Calculations and interpretations of Gross Revenue, Gross Margin %, AOV, Sales/Sq.Ft, and Return Rates.
+
+9. Interactive Business Intelligence Dashboard
+   - Power BI / Looker Studio architecture, visual layout, interactive slicers, and user guidance.
+
+10. Deep-Dive Business Problem Investigations
+    - Root-cause findings regarding textile margin compression, regional store gaps, discount elasticity, and inventory stockouts.
+
+11. Actionable Strategic Recommendations & 90-Day Roadmap
+    - Phased implementation plan for merchandising mix adjustments, pricing defenses, and replenishment buffers.
+
+12. Analytical Limitations, Assumptions & Risks
+    - Methodological limitations, walk-in customer data gaps, and economic assumptions.
+
+13. References & Supporting Resources
+    - Citations of industry benchmarks, technical documentation, SQL scripts, and analytical workbooks.

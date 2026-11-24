@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from '@inertiajs/react';
 import { AdminLayout } from '../../layouts/admin-layout';
+import { MessageSquare, Phone, MapPin, Terminal } from 'lucide-react';
 
 interface StudentDirectoryItem {
   id: number;
@@ -8,6 +9,15 @@ interface StudentDirectoryItem {
   email: string;
   institution: string;
   degree: string;
+  currentYear?: string;
+  phone?: string;
+  whatsapp?: string;
+  country?: string;
+  stateProvince?: string;
+  city?: string;
+  whatsappConsent?: boolean;
+  whatsappConsentAt?: string;
+  github?: string;
   avatar: string | null;
   enrolledCount: number;
   pendingCount: number;
@@ -86,6 +96,15 @@ interface ReviewQueueProps {
     email: string;
     institution: string;
     degree: string;
+    currentYear?: string;
+    phone?: string;
+    whatsapp?: string;
+    country?: string;
+    stateProvince?: string;
+    city?: string;
+    whatsappConsent?: boolean;
+    whatsappConsentAt?: string;
+    github?: string;
     avatar?: string | null;
     totalPrograms?: number;
     totalApprovedTasks?: number;
@@ -402,18 +421,62 @@ export const ReviewQueuePage: React.FC<ReviewQueueProps> = ({
         </div>
 
         {/* Student Profile Card Header */}
-        <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
+        <div className="bg-surface-container-lowest rounded-2xl border border-outline-variant/30 p-6 shadow-xs flex flex-col md:flex-row md:items-start justify-between gap-6">
+          <div className="flex items-start gap-4">
             <div className="w-16 h-16 rounded-2xl bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-headline-md shadow-xs shrink-0">
               {student.name.slice(0, 2).toUpperCase()}
             </div>
-            <div className="flex flex-col">
-              <h1 className="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
-                {student.name}
-              </h1>
+            <div className="flex flex-col gap-1.5">
+              <div className="flex items-center gap-2 flex-wrap">
+                <h1 className="font-headline-lg text-headline-lg font-bold text-on-surface tracking-tight">
+                  {student.name}
+                </h1>
+                {student.currentYear && (
+                  <span className="text-[12px] px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-semibold">
+                    {student.currentYear}
+                  </span>
+                )}
+                {student.whatsappConsent ? (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 text-[11px] font-semibold border border-emerald-500/20">
+                    <MessageSquare className="w-3 h-3 shrink-0 text-emerald-600" />
+                    <span>WhatsApp Marketing Opt-in ({student.whatsappConsentAt || 'Active'})</span>
+                  </span>
+                ) : (
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[11px] font-medium">
+                    <MessageSquare className="w-3 h-3 shrink-0 text-outline" />
+                    <span>No WhatsApp Promo Consent</span>
+                  </span>
+                )}
+              </div>
               <p className="font-body-md text-body-md text-on-surface-variant">
                 {student.email} · {student.institution} · {student.degree}
               </p>
+              <div className="flex items-center gap-3 text-body-sm text-on-surface-variant flex-wrap pt-0.5">
+                {(student.city || student.country) && (
+                  <span className="flex items-center gap-1">
+                    <MapPin className="w-3.5 h-3.5 text-outline shrink-0" />
+                    <span>{[student.city, student.stateProvince, student.country].filter(Boolean).join(', ')}</span>
+                  </span>
+                )}
+                {student.phone && (
+                  <span className="flex items-center gap-1">
+                    <Phone className="w-3.5 h-3.5 text-outline shrink-0" />
+                    <span>{student.phone}</span>
+                  </span>
+                )}
+                {student.whatsapp && (
+                  <span className="flex items-center gap-1 text-emerald-700">
+                    <MessageSquare className="w-3.5 h-3.5 shrink-0" />
+                    <span>WA: {student.whatsapp}</span>
+                  </span>
+                )}
+                {student.github && (
+                  <span className="flex items-center gap-1 font-mono text-[12px]">
+                    <Terminal className="w-3.5 h-3.5 text-outline shrink-0" />
+                    <span>{student.github}</span>
+                  </span>
+                )}
+              </div>
             </div>
           </div>
 
@@ -723,7 +786,10 @@ export const ReviewQueuePage: React.FC<ReviewQueueProps> = ({
       !searchQuery ||
       s.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
       s.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      s.institution.toLowerCase().includes(searchQuery.toLowerCase());
+      s.institution.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      (s.city && s.city.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      (s.country && s.country.toLowerCase().includes(searchQuery.toLowerCase())) ||
+      (s.phone && s.phone.includes(searchQuery));
 
     return matchesTab && matchesSearch;
   });
@@ -824,20 +890,57 @@ export const ReviewQueuePage: React.FC<ReviewQueueProps> = ({
                 filteredStudents.map((s) => (
                   <tr key={s.id} className="hover:bg-surface-container-low/50 transition-colors">
                     <td className="py-4 px-4">
-                      <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-md shrink-0">
+                      <div className="flex items-start gap-3">
+                        <div className="w-10 h-10 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-bold text-label-md shrink-0 mt-0.5">
                           {s.name.slice(0, 2).toUpperCase()}
                         </div>
-                        <div className="flex flex-col">
-                          <Link
-                            href={`/admin/submissions?student=${s.id}`}
-                            className="font-semibold text-on-surface hover:text-primary transition-colors text-body-md"
-                          >
-                            {s.name}
-                          </Link>
+                        <div className="flex flex-col gap-1">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <Link
+                              href={`/admin/submissions?student=${s.id}`}
+                              className="font-semibold text-on-surface hover:text-primary transition-colors text-body-md"
+                            >
+                              {s.name}
+                            </Link>
+                            {s.currentYear && (
+                              <span className="text-[11px] px-2 py-0.5 rounded bg-surface-container text-on-surface-variant font-medium">
+                                {s.currentYear}
+                              </span>
+                            )}
+                            {s.whatsappConsent ? (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-800 text-[10px] font-semibold border border-emerald-500/20">
+                                <MessageSquare className="w-2.5 h-2.5 text-emerald-600 shrink-0" />
+                                <span>WhatsApp Opt-in</span>
+                              </span>
+                            ) : (
+                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant text-[10px] font-medium">
+                                <span>No promo consent</span>
+                              </span>
+                            )}
+                          </div>
                           <span className="text-[12px] text-on-surface-variant">
-                            {s.email} · {s.institution}
+                            {s.email} · {s.institution} · {s.degree}
                           </span>
+                          <div className="flex items-center gap-3 text-[11px] text-on-surface-variant flex-wrap">
+                            {(s.city || s.country) && (
+                              <span className="flex items-center gap-1">
+                                <MapPin className="w-3 h-3 text-outline shrink-0" />
+                                <span>{[s.city, s.country].filter(Boolean).join(', ')}</span>
+                              </span>
+                            )}
+                            {s.phone && (
+                              <span className="flex items-center gap-1">
+                                <Phone className="w-3 h-3 text-outline shrink-0" />
+                                <span>{s.phone}</span>
+                              </span>
+                            )}
+                            {s.whatsapp && s.whatsapp !== s.phone && (
+                              <span className="flex items-center gap-1 text-emerald-700">
+                                <MessageSquare className="w-3 h-3 shrink-0" />
+                                <span>WA: {s.whatsapp}</span>
+                              </span>
+                            )}
+                          </div>
                         </div>
                       </div>
                     </td>

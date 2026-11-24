@@ -1,0 +1,8 @@
+ratio_category,ratio_name,formula_calculation,q1_2024_result,target_benchmark,interpretation_assessment
+"Liquidity","Current Ratio","Current Assets / Current Liabilities",2.85,"1.50 - 2.50","Healthy current buffer; strong ability to cover short-term debts"
+"Liquidity","Quick Ratio (Acid-Test)","(Cash + Bank + Marketable Sec + Receivables) / Current Liabilities",1.65,"> 1.00","Solid acid-test liquidity without relying on inventory liquidations"
+"Profitability","Gross Profit Margin","Gross Profit / Gross Revenue * 100",38.91%,"35% - 42%","Healthy wholesale/retail margin despite paper price volatility"
+"Profitability","Net Profit Margin","Net Profit / Gross Revenue * 100",11.96%,"8% - 12%","Target exceeded; operating expense control in Q1 yielded solid returns"
+"Efficiency","Inventory Turnover Ratio","COGS / Average Merchandise Inventory",0.92,"0.80 - 1.20 per Qtr","Inventory turns once every ~98 days; moderate holding velocity"
+"Efficiency","Days Sales Outstanding (DSO)","(Average Accounts Receivable / Credit Sales) * 90 days",44.5,"30 - 45 days","Within 45-day credit cycle, but institutional collections require tighter tracking"
+"Leverage","Debt to Equity Ratio","Total Liabilities / Total Equity",0.34,"< 0.60","Low financial risk; enterprise is predominantly equity-financed"

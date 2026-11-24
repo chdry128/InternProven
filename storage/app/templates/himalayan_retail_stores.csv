@@ -1,0 +1,7 @@
+store_id,store_name,city,province,store_type,square_footage,opening_date,store_manager
+"STR_01","Kathmandu Flagship Store","New Baneshwor","Bagmati","Flagship Showroom",4200,"2022-03-15","Sunil Shrestha"
+"STR_02","Pulchowk Commercial Outlet","Lalitpur","Bagmati","High-Street Store",2800,"2022-09-01","Pooja Thapa"
+"STR_03","Lakeside Tourist Boutique","Pokhara","Gandaki","Tourist Boutique",2200,"2023-01-20","Bikash Gurung"
+"STR_04","Biratnagar Main Road Branch","Biratnagar","Koshi","Regional Outlet",2500,"2023-06-10","Deepak Mandal"
+"STR_05","Butwal Traffic Chowk Branch","Butwal","Lumbini","Regional Outlet",2100,"2023-11-05","Anil Pandey"
+"STR_06","Central E-Commerce Portal","Kathmandu (Online)","Bagmati","Digital Channel",0,"2022-01-10","Rohan Karki"

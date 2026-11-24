@@ -18,6 +18,7 @@ class Certificate extends Model
         'credential_id',
         'user_id',
         'internship_id',
+        'curriculum_version_id',
         'program_title',
         'discipline',
         'student_name',
@@ -46,6 +47,11 @@ class Certificate extends Model
     public function internship(): BelongsTo
     {
         return $this->belongsTo(Internship::class, 'internship_id');
+    }
+
+    public function curriculumVersion(): BelongsTo
+    {
+        return $this->belongsTo(CurriculumVersion::class, 'curriculum_version_id');
     }
 
     /**

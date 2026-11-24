@@ -1,0 +1,23 @@
+HIMALAYAN ROBOTICS LAB (HRL)
+Assignment 03: Microcontroller Programming Fundamentals Guide
+Project: Autonomous Greenhouse Monitoring Robot (AGMR-1)
+
+================================================================================
+1. ARDUINO C++ ARCHITECTURE
+--------------------------------------------------------------------------------
+1.1 setup() vs loop()
+- setup(): Runs exactly once when the microcontroller boots or is reset. Used to initialize serial communication, set pinMode() for I/O pins, and configure hardware registers.
+- loop(): Executes repeatedly in an infinite loop while the board has power. Contains the core robotic logic, sensor sampling routines, state machine handlers, and motor actuator commands.
+
+1.2 Non-Blocking Timing with millis()
+- Using delay() stops the entire microcontroller CPU, preventing it from reading ultrasonic sensors or emergency stop buttons!
+- Professional embedded engineers use millis() timer offsets (polling current time against previous timestamps) to execute concurrent tasks without blocking the main CPU loop.
+
+================================================================================
+2. WOKWI SIMULATOR SETUP INSTRUCTIONS
+--------------------------------------------------------------------------------
+1. Navigate to https://wokwi.com
+2. Select 'Arduino Uno' from the starter templates.
+3. In diagram.json, add an LED with 220 ohm resistor connected to Pin 3, a Pushbutton connected between Pin 4 and GND, and a Piezo Buzzer connected to Pin 13.
+4. Paste the HRL starter code into sketch.ino.
+5. Click 'Play' (Start Simulation) and open the Serial Monitor (bottom right) to observe serial diagnostic telemetry.

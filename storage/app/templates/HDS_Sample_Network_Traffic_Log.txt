@@ -1,0 +1,43 @@
+================================================================================
+HIMALAYAN DIGITAL SERVICES — PACKET CAPTURE TRANSCRIPT & LOG
+Interface: eth0 (Internal Office LAN 192.168.10.0/24) | Filter: host 192.168.10.105
+================================================================================
+
+PACKET #1 [Time: 08:00:00.100 UTC]
+Protocol: DNS (Domain Name System Query)
+Source: 192.168.10.105:54321 -> Destination: 192.168.10.1:53 (Gateway DNS Resolver)
+Summary: Standard query 0x1234 A portal.internal.hds
+Notes: Workstation resolving internal portal domain prior to HTTP web session.
+
+PACKET #2 [Time: 08:00:00.120 UTC]
+Protocol: TCP (Transmission Control Protocol)
+Source: 192.168.10.105:49152 -> Destination: 192.168.10.15:80 (Internal Web Portal)
+Flags: [SYN] Seq=0, Win=64240, Len=0, MSS=1460
+Notes: TCP three-way handshake initiation from staff PC to internal web portal port 80.
+
+PACKET #3 [Time: 08:00:00.150 UTC]
+Protocol: HTTP (Hypertext Transfer Protocol - CLEARTEXT)
+Source: 192.168.10.105:49152 -> Destination: 192.168.10.15:80 (Internal Web Portal)
+Flags: [PSH, ACK] Seq=1, Ack=1, Len=240
+Payload:
+  POST /login.php HTTP/1.1
+  Host: portal.internal.hds
+  User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64)
+  Content-Type: application/x-www-form-urlencoded
+  Content-Length: 42
+
+  username=sita.adhikari&password=Summer2024!
+CRITICAL SECURITY FINDING: Employee credentials transmitted in cleartext over unencrypted HTTP. Any user on the 192.168.10.0/24 subnet or rogue Wi-Fi access point can intercept this password via basic packet sniffing.
+
+PACKET #4 [Time: 08:00:00.200 UTC]
+Protocol: TLSv1.3 (Transport Layer Security - ENCRYPTED)
+Source: 192.168.10.105:49154 -> Destination: 103.112.44.18:443 (Public Cloud Web Server)
+Flags: [PSH, ACK] Seq=1, Ack=1
+Summary: Client Hello (SNI: himalayandigital.com.np, Cipher Suites: TLS_AES_128_GCM_SHA256)
+Notes: Normal secure communication utilizing end-to-end TLS encryption; payload unreadable to sniffers.
+
+PACKET #5 [Time: 08:00:00.250 UTC]
+Protocol: TCP (Suspicious Port Scan Probe)
+Source: 192.168.10.50:58124 (Dev Staging VM) -> Destination: 192.168.10.105:445 (SMB)
+Flags: [SYN] Seq=0, Win=1024, Len=0
+ANOMALY FINDING: Internal developer staging machine (192.168.10.50) is conducting automated TCP SYN port probes against office workstations. Potential infected host or unauthorized reconnaissance.

@@ -200,56 +200,66 @@ runTest("Public offer letter verification endpoint returns 200 for token", funct
 echo "\n--- SECTION 4: PROGRESS CALCULATION & BUSINESS LOGIC ---\n";
 
 runTest("Enrollment progress calculation decrements on needs_revision", function () {
-    $user = User::where('role', 'student')->first();
-    $internship = Internship::with('tasks')->first();
-    assert($user !== null && $internship !== null, 'User and Internship required');
+    DB::beginTransaction();
+    try {
+        $user = User::where('role', 'student')->first() ?? User::create([
+            'name' => 'Test Student',
+            'email' => 'temp_student_' . Str::random(8) . '@example.com',
+            'password' => bcrypt('secret123'),
+            'role' => 'student',
+        ]);
+        $internship = Internship::with('tasks')->first();
+        assert($user !== null && $internship !== null, 'User and Internship required');
 
-    $enrollment = Enrollment::firstOrCreate(
-        ['user_id' => $user->id, 'internship_id' => $internship->id],
-        ['status' => 'enrolled', 'progress_percentage' => 0, 'completed_tasks_count' => 0]
-    );
+        $enrollment = Enrollment::firstOrCreate(
+            ['user_id' => $user->id, 'internship_id' => $internship->id],
+            ['status' => 'enrolled', 'progress_percent' => 0, 'completed_tasks' => 0]
+        );
 
-    $tasks = $internship->tasks;
-    if ($tasks->count() >= 2) {
-        $task1 = $tasks[0];
-        $task2 = $tasks[1];
+        $tasks = $internship->tasks;
+        if ($tasks->count() >= 2) {
+            $task1 = $tasks[0];
+            $task2 = $tasks[1];
 
-        // Ensure task 1 is approved
-        $sub1 = Submission::where('user_id', $user->id)->where('task_id', $task1->id)->first();
-        if ($sub1) {
-            $sub1->update(['status' => 'approved', 'submitted_at' => now()]);
-        } else {
-            Submission::create([
-                'id' => 'sub_t1_' . Str::random(8),
-                'user_id' => $user->id,
-                'task_id' => $task1->id,
-                'internship_id' => $internship->id,
-                'submission_type' => 'file',
-                'status' => 'approved',
-                'submitted_at' => now(),
-            ]);
+            // Ensure task 1 is approved
+            $sub1 = Submission::where('user_id', $user->id)->where('task_id', $task1->id)->first();
+            if ($sub1) {
+                $sub1->update(['status' => 'approved', 'submitted_at' => now()]);
+            } else {
+                Submission::create([
+                    'id' => 'sub_t1_' . Str::random(8),
+                    'user_id' => $user->id,
+                    'task_id' => $task1->id,
+                    'internship_id' => $internship->id,
+                    'submission_type' => 'file',
+                    'status' => 'approved',
+                    'submitted_at' => now(),
+                ]);
+            }
+
+            // Ensure task 2 is revision_requested
+            $sub2 = Submission::where('user_id', $user->id)->where('task_id', $task2->id)->first();
+            if ($sub2) {
+                $sub2->update(['status' => 'revision_requested', 'submitted_at' => now()]);
+            } else {
+                Submission::create([
+                    'id' => 'sub_t2_' . Str::random(8),
+                    'user_id' => $user->id,
+                    'task_id' => $task2->id,
+                    'internship_id' => $internship->id,
+                    'submission_type' => 'file',
+                    'status' => 'revision_requested',
+                    'submitted_at' => now(),
+                ]);
+            }
+
+            $enr = Enrollment::recalculateProgress($user->id, $internship->id);
+            assert($enr->completed_tasks === 1, 'Only approved tasks should count as completed, got: ' . $enr->completed_tasks);
+            $expectedPercent = round((1 / $tasks->count()) * 100);
+            assert((int) $enr->progress_percentage === (int) $expectedPercent, "Expected {$expectedPercent}%, got: {$enr->progress_percentage}%");
         }
-
-        // Ensure task 2 is revision_requested
-        $sub2 = Submission::where('user_id', $user->id)->where('task_id', $task2->id)->first();
-        if ($sub2) {
-            $sub2->update(['status' => 'revision_requested', 'submitted_at' => now()]);
-        } else {
-            Submission::create([
-                'id' => 'sub_t2_' . Str::random(8),
-                'user_id' => $user->id,
-                'task_id' => $task2->id,
-                'internship_id' => $internship->id,
-                'submission_type' => 'file',
-                'status' => 'revision_requested',
-                'submitted_at' => now(),
-            ]);
-        }
-
-        $enr = Enrollment::recalculateProgress($user->id, $internship->id);
-        assert($enr->completed_tasks_count === 1, 'Only approved tasks should count as completed, got: ' . $enr->completed_tasks_count);
-        $expectedPercent = round((1 / $tasks->count()) * 100);
-        assert((int) $enr->progress_percentage === (int) $expectedPercent, "Expected {$expectedPercent}%, got: {$enr->progress_percentage}%");
+    } finally {
+        DB::rollBack();
     }
 });
 

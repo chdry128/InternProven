@@ -1,0 +1,39 @@
+HIMALAYAN INSIGHTS ANALYTICS (HIA)
+STUDENT PERFORMANCE PATTERNS & LEARNING TRENDS: APPLIED DATA ANALYTICS
+Author: Junior Mathematics & Data Analytics Assistant | Secondary School (+2 Science) Practice
+Supervisor: Er. Ritesh Sharma | Himalayan Insights Analytics (Kathmandu, Nepal)
+
+================================================================================
+PANEL 1: THE ANALYTICAL PROBLEM & QUESTIONS
+--------------------------------------------------------------------------------
+- Academic performance variation across +2 subjects presents actionable intervention opportunities.
+- Questions: How do score distributions differ across subjects? Does independent study correlate
+  with achievement? What attendance threshold signals academic distress?
+- Dataset: 79 verified student records across Mathematics, Science, English, and Social Studies.
+
+================================================================================
+PANEL 2: DESCRIPTIVE STATISTICS & VISUAL DISTRIBUTIONS
+--------------------------------------------------------------------------------
+- Cohort Mean: 71.95 marks | Median: 72.6 marks | Standard Deviation: 11.4 marks.
+- Subject Comparison:
+  * Mathematics: Mean 68.4 marks (Lowest) | Highest Spread (IQR 20.3 marks).
+  * Science: Mean 71.2 marks | IQR 18.5 marks.
+  * English: Mean 75.6 marks (Highest) | Lowest Spread (IQR 14.2 marks).
+  * Social Studies: Mean 72.8 marks | IQR 14.5 marks.
+
+================================================================================
+PANEL 3: CORRELATION & PROBABILITY FINDINGS
+--------------------------------------------------------------------------------
+- Study Hours vs Final Score: Strong positive correlation (r = 0.742, r^2 = 55.1%).
+- Attendance vs Final Score: Moderate-to-strong positive correlation (r = 0.628).
+- Risk Finding: 72.7% of failing students (<60 marks) exhibited attendance below 80%.
+- Pass Probability: P(Final >= 60) = 86.1%; P(Final >= 80 | Study >= 12 hrs) = 85.7%.
+- Caution: Correlation does not prove causation; motivation and prior knowledge confound results.
+
+================================================================================
+PANEL 4: EVIDENCE-BASED RECOMMENDATIONS & IMPACT
+--------------------------------------------------------------------------------
+- Recommendation 1: Launch Mathematics peer-tutoring clinics (target: raise math mean to 73.0).
+- Recommendation 2: Deploy early-warning attendance alerts when rolling attendance falls <82%.
+- Recommendation 3: Reform homework feedback to emphasize structured walkthroughs.
+- Institutional Impact: Projected 50% reduction in course failure rates over one academic year.

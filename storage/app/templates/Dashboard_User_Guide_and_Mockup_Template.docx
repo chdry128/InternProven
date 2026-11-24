@@ -1,0 +1,31 @@
+HIMALAYAN RETAIL ANALYTICS — INTERACTIVE DASHBOARD USER GUIDE
+Assignment 07: Build an Interactive Business Dashboard
+Junior Data Analyst Intern: [Your Full Name]
+BI Platform: Power BI Desktop / Looker Studio / Excel
+
+================================================================================
+1. DASHBOARD ARCHITECTURE & LAYOUT
+--------------------------------------------------------------------------------
+- Viewport / Screen Ratio: 16:9 widescreen executive layout
+- Color Palette: Deep Blue (#1e40af), Mountain Green (#0f766e), Accent Amber (#d97706), Neutral Slate (#64748b)
+- Top Navigation Bar: Executive KPI cards (Total Revenue, Gross Profit, Total Orders, AOV, Gross Margin %)
+
+2. CORE VISUALIZATION COMPONENTS
+--------------------------------------------------------------------------------
+1. Visual 1 (Top Left): 12-Month Sales & Profit Trend (Dual-axis Line / Column Chart)
+2. Visual 2 (Top Right): Category Revenue & Margin Matrix (Clustered Bar Chart)
+3. Visual 3 (Bottom Left): Regional Store Sales Productivity (Horizontal Bar Chart / Map)
+4. Visual 4 (Bottom Right): Payment Method & Customer Tier Breakdown (Donut Chart)
+
+3. INTERACTIVE SLICERS & FILTERS
+--------------------------------------------------------------------------------
+- Date Range Slider: Filter by quarters (Q1, Q2, Q3, Q4) or custom month ranges
+- Store Location Dropdown: Single or multi-select physical stores (Kathmandu, Pokhara, etc.)
+- Product Category Slicer: Filter by Organic Teas, Textiles, Wellness, Handicrafts, Foods
+- Order Status Filter: Default to 'Completed' with toggle for 'Returned/Cancelled'
+
+4. USER INSTRUCTIONS FOR EXECUTIVES
+--------------------------------------------------------------------------------
+- Cross-Filtering: Clicking on any category (e.g. 'Handcrafted Textiles') automatically cross-filters all store and monthly trend visuals.
+- Tooltips: Hovering over data points displays exact NPR revenue, unit volume, and gross margin percentage.
+- Reset Filters: Use the 'Reset All Slicers' button in the top right to restore the default enterprise view.

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useForm } from '@inertiajs/react';
+import { Plus, Search, GitBranch, BookOpen, X } from 'lucide-react';
 import { AdminLayout } from '../../layouts/admin-layout';
 
 interface ProgramItem {
@@ -100,7 +101,7 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
           onClick={() => setShowCreateModal(true)}
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-primary text-on-primary font-label-md text-label-md font-semibold hover:bg-primary/90 transition-all shadow-sm cursor-pointer self-start sm:self-auto"
         >
-          <span className="material-symbols-outlined text-[20px]">add</span>
+          <Plus className="w-4 h-4" />
           <span>Create Program</span>
         </button>
       </div>
@@ -147,9 +148,7 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
 
         {/* Search Input */}
         <div className="relative min-w-[240px]">
-          <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">
-            search
-          </span>
+          <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-outline" />
           <input
             type="text"
             placeholder="Search programs..."
@@ -215,13 +214,23 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
                       {program.completedCount}
                     </td>
                     <td className="py-3.5 px-4 text-right">
-                      <Link
-                        href={`/admin/programs/${program.id}`}
-                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm font-semibold transition-colors"
-                      >
-                        <span className="material-symbols-outlined text-[16px]">menu_book</span>
-                        <span>Manage</span>
-                      </Link>
+                      <div className="inline-flex items-center gap-1.5 justify-end">
+                        <Link
+                          href={`/admin/programs/${program.id}/versions`}
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface-container-high hover:bg-secondary-container hover:text-on-secondary-container text-on-surface-variant font-label-sm text-label-sm font-semibold transition-colors shrink-0"
+                          title="Manage Curriculum Versions & Batches"
+                        >
+                          <GitBranch className="w-3.5 h-3.5 text-primary shrink-0" />
+                          <span>Versions</span>
+                        </Link>
+                        <Link
+                          href={`/admin/programs/${program.id}`}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-container hover:bg-primary hover:text-on-primary text-on-surface font-label-sm text-label-sm font-semibold transition-colors shrink-0"
+                        >
+                          <BookOpen className="w-3.5 h-3.5 shrink-0" />
+                          <span>Manage</span>
+                        </Link>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -247,9 +256,9 @@ export const ProgramsListPage: React.FC<ProgramsListProps> = ({
               <button
                 type="button"
                 onClick={() => setShowCreateModal(false)}
-                className="text-on-surface-variant hover:text-on-surface p-1"
+                className="text-on-surface-variant hover:text-on-surface p-1 cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[20px]">close</span>
+                <X className="w-5 h-5" />
               </button>
             </div>
 

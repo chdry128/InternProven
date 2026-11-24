@@ -616,14 +616,19 @@ export const ReviewDetailPage: React.FC<ReviewDetailProps> = ({ submission }) =>
 
             {/* Revision Instructions conditional box */}
             {decision === 'revision_requested' && (
-              <div className="flex flex-col gap-1.5 p-3.5 bg-tertiary-fixed/20 rounded-xl border border-tertiary/30">
-                <label className="block text-label-sm font-bold text-on-tertiary-fixed">
-                  Specific Revision Instructions for Student *
-                </label>
+              <div className="flex flex-col gap-2 p-3.5 bg-tertiary-fixed/20 rounded-xl border border-tertiary/30">
+                <div className="flex flex-col">
+                  <label className="block text-label-sm font-bold text-on-tertiary-fixed">
+                    Specific Revision Instructions for Student *
+                  </label>
+                  <span className="text-[12px] text-on-surface-variant">
+                    Please detail: (1) What is wrong, (2) Which criterion needs improvement, and (3) What the student should change.
+                  </span>
+                </div>
                 <textarea
                   required
-                  rows={2}
-                  placeholder="Outline the specific improvements required before passing..."
+                  rows={4}
+                  placeholder={"1. What is wrong: \n2. Criterion needing improvement: \n3. What the student should change: "}
                   value={data.revision_instructions}
                   onChange={(e) => setData('revision_instructions', e.target.value)}
                   className="w-full px-3 py-2 rounded-lg bg-surface-container-lowest border border-outline-variant/40 text-on-surface text-body-sm focus:border-primary focus:outline-none"

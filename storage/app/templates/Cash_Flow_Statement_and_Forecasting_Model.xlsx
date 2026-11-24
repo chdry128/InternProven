@@ -1,0 +1,10 @@
+cash_flow_category,activity_line_item,q1_2024_actual_npr,month_1_forecast_npr,month_2_forecast_npr,month_3_forecast_npr
+"Operating Activities","Collections from B2B and Cash Customers",1180000.00,420000.00,440000.00,460000.00
+"Operating Activities","Payments to Merchandise Suppliers",-720000.00,-260000.00,-270000.00,-280000.00
+"Operating Activities","Operating Expenses (Salaries, Rent, Utilities, Fuel)",-310000.00,-115000.00,-115000.00,-120000.00
+"Operating Activities","Net Cash Flow from Operations",150000.00,45000.00,55000.00,60000.00
+"Investing Activities","Acquisition of New Office Equipment (Laptop)",-95000.00,0.00,-25000.00,0.00
+"Financing Activities","Working Capital Loan Repayments & Net Financing",-31000.00,-10000.00,-10000.00,-10000.00
+"Net Cash Flow","Net Increase / (Decrease) in Cash and Bank",24000.00,35000.00,20000.00,50000.00
+"Cash Position","Beginning Cash & Bank Position",1295000.00,1319000.00,1354000.00,1374000.00
+"Cash Position","Closing Projected Cash & Bank Balance",1319000.00,1354000.00,1374000.00,1424000.00

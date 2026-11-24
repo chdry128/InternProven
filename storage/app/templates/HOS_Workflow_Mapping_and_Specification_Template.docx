@@ -1,0 +1,32 @@
+HIMALAYAN OFFICE SUPPLIES (HOS)
+Assignment 02: Workflow Mapping and Requirements Specification Template
+Author: Junior Workflow Automation Consultant
+
+1. PROCESS BOUNDARIES
+- Starting Trigger: Inbound customer message webhook (Email, Web Form, WhatsApp API)
+- Ending Event: Customer receives verified quote PDF + internal telemetry logged in spreadsheet
+- Process Owner: Sales & Operations Department
+
+2. CURRENT-STATE (AS-IS) MANUAL SWIMLANE WORKFLOW
+[Customer] -> Submits inquiry -> [Sales Coordinator] -> Reads message (20-40 min delay)
+-> Checks Excel inventory (10 min) -> Prepares Word quote draft (15 min) -> Computes VAT & discount
+-> [Senior Manager] -> Manual review if > NPR 50,000 (1-3 hours delay) -> [Coordinator] -> Dispatches PDF
+
+3. PROPOSED FUTURE-STATE (TO-BE) AUTOMATED ARCHITECTURE
+[Inquiry Webhook] -> [Payload Validator & Sanitizer Node]
+                  -> [AI Structured Extraction Node (LLM JSON output)]
+                  -> [Inventory & Credit Tier Verification Node (Mock API)]
+                  -> [Business Logic Router]:
+                       ├── Value <= NPR 50,000 -> Auto-Generate Quote PDF -> Dispatch to Client
+                       └── Value > NPR 50,000  -> Human Approval Gateway (1-Click Manager Alert)
+                                                    ├── Approved -> Dispatch to Client
+                                                    └── Rejected -> Notify Coordinator for Revision
+                  -> [Telemetry & Dashboard Logging Node]
+
+4. FUNCTIONAL & NON-FUNCTIONAL REQUIREMENTS MATRIX
+ID      | Type          | Description                                              | Acceptance Metric
+FR-01   | Functional    | Parse raw inquiry text into standardized JSON structure   | >= 90% extraction precision
+FR-02   | Functional    | Validate stock and compute tier discounts + 13% VAT      | 100% calculation accuracy
+FR-03   | Functional    | Route high-value quotes (> NPR 50k) to human manager     | Zero automated bypass of >50k
+NFR-01  | Non-Functional| End-to-end turnaround latency from webhook receipt       | <= 90 seconds (auto path)
+NFR-02  | Non-Functional| Security & credential safety                             | Zero hardcoded API keys

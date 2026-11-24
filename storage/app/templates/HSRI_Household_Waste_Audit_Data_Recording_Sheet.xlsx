@@ -1,0 +1,6 @@
+"audit_entry_no","survey_date","household_id","cluster_id","household_size","organic_kg","plastic_kg","paper_kg","glass_kg","metal_kg","sanitary_kg","total_kg","segregation_verified","disposal_route"
+"1","2026-04-05","H-001","Cluster A","4","7.2","1.8","1.2","0.6","0.4","0.3","11.5","Yes (2 Bins)","Municipal Truck"
+"2","2026-04-05","H-002","Cluster A","5","9.4","2.5","1.6","0.8","0.5","0.4","15.2","No (Mixed Bag)","Municipal Truck"
+"3","2026-04-05","H-003","Cluster A","3","5.1","1.4","0.9","0.4","0.3","0.2","8.3","Yes (2 Bins + Compost)","Municipal Truck"
+"4","2026-04-06","H-016","Cluster B","4","6.8","2.0","1.4","0.6","0.4","0.3","11.5","Yes (Separated Plastics)","Municipal Truck"
+"5","2026-04-07","H-031","Cluster C","4","8.1","1.6","1.2","0.5","0.3","0.3","12.0","Yes (Composting Bin)","Municipal Truck"

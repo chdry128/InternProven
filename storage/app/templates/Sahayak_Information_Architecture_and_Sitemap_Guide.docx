@@ -1,0 +1,20 @@
+HIMALAYAN DIGITAL LABS — INFORMATION ARCHITECTURE & SITEMAP SPECIFICATION
+Product: Sahayak | Taxonomy Structure: 4-Level Hierarchical Tree
+
+1. GLOBAL NAVIGATION ARCHITECTURE (Bottom Nav Bar - Mobile):
+- Tab 1: Explore (Home, Search, Popular Categories, Urgent Services, Trending Trades)
+- Tab 2: Bookings (Active Jobs, Scheduled Appointments, Past Service History, Invoices)
+- Tab 3: Messages (Chat with Technician, Automated Status Alerts, Support Desk)
+- Tab 4: Account (User Profile, Saved Addresses, Payment Methods, Help & Safety)
+
+2. SERVICE CATEGORY TAXONOMY:
+Category 1: Electrical Services (Emergency Wiring, Switch & Socket, Lighting, Inverter/UPS)
+Category 2: Plumbing & Water (Pipe Leakage, Tap & Shower Fitting, Water Tank Cleaning, Drainage)
+Category 3: Appliance Repair (Refrigerator, Washing Machine, Geyser/Water Heater, Microwave)
+Category 4: Home Cleaning & Sanitation (Deep Cleaning, Sofa/Carpet Shampoo, Kitchen Degreasing, Pest Control)
+Category 5: Carpentry & Painting (Door/Lock Repair, Furniture Assembly, Wall Painting Consultation)
+
+3. DRILL-DOWN CARD SORTING PRINCIPLES:
+- Maximum 3 clicks from homepage to booking initiation.
+- Global persistent search bar on all top-level views.
+- Contextual breadcrumbs on desktop/tablet views.

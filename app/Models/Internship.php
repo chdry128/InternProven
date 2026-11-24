@@ -82,6 +82,14 @@ class Internship extends Model
     }
 
     /**
+     * Program overview accessor (fallback to description if overview column is empty).
+     */
+    public function getOverviewAttribute(): string
+    {
+        return !empty($this->attributes['overview']) ? $this->attributes['overview'] : ($this->attributes['description'] ?? '');
+    }
+
+    /**
      * Cache invalidation hooks on model lifecycle.
      */
     protected static function booted(): void
@@ -98,6 +106,61 @@ class Internship extends Model
 
         static::saved($clearCache);
         static::deleted($clearCache);
+    }
+
+    /**
+     * Associated curriculum versions.
+     */
+    public function curriculumVersions(): HasMany
+    {
+        return $this->hasMany(CurriculumVersion::class, 'internship_id')->orderBy('created_at', 'desc');
+    }
+
+    /**
+     * Get the active published curriculum version for new enrollments.
+     */
+    public function currentCurriculumVersion(): ?CurriculumVersion
+    {
+        return $this->curriculumVersions()
+            ->where('status', 'published')
+            ->where('is_current', true)
+            ->first()
+            ?? $this->curriculumVersions()
+                ->where('status', 'published')
+                ->latest('published_at')
+                ->first();
+    }
+
+    /**
+     * Get the latest curriculum version (including draft).
+     */
+    public function latestCurriculumVersion(): ?CurriculumVersion
+    {
+        return $this->curriculumVersions()->latest('created_at')->first();
+    }
+
+    /**
+     * Get the batch currently open for new student enrollments.
+     */
+    public function openBatch(): ?CurriculumVersion
+    {
+        return $this->curriculumVersions()
+            ->where('status', 'published')
+            ->where('enrollment_status', 'open')
+            ->where('is_current', true)
+            ->first()
+            ?? $this->curriculumVersions()
+                ->where('status', 'published')
+                ->where('enrollment_status', 'open')
+                ->first();
+    }
+
+    /**
+     * All batches (curriculum versions) ordered by batch number.
+     */
+    public function batches(): HasMany
+    {
+        return $this->curriculumVersions()->orderBy('batch_number', 'desc');
     }
 
     /**

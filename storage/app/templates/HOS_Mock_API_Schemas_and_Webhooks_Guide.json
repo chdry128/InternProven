@@ -1,0 +1,85 @@
+{
+    "api_title": "Himalayan Office Supplies (HOS) Mock Integration API",
+    "base_url": "http:\/\/127.0.0.1:8000\/api\/mock\/hos\/v1",
+    "authentication": "Bearer token header (Authorization: Bearer hos_demo_token_sec2026)",
+    "endpoints": [
+        {
+            "endpoint": "\/inquiries\/ingest",
+            "method": "POST",
+            "description": "Receives parsed inquiry JSON and assigns unique inquiry tracking reference.",
+            "request_headers": {
+                "Content-Type": "application\/json",
+                "Authorization": "Bearer hos_demo_token_sec2026"
+            },
+            "sample_request": {
+                "channel": "Web_Form",
+                "sender_email": "b.thapa@bagmatitech.com.np",
+                "sender_company": "Bagmati Tech Solutions Pvt Ltd",
+                "raw_text": "We need 15 boxes A4 paper and 4 packs gel pens."
+            },
+            "sample_response_200": {
+                "status": "success",
+                "code": 200,
+                "inquiry_id": "INQ-2026-099",
+                "received_at": "2026-11-23T14:30:00Z",
+                "workflow_action": "routed_to_parser"
+            },
+            "sample_response_422": {
+                "status": "error",
+                "code": 422,
+                "message": "Missing required field: sender_email"
+            }
+        },
+        {
+            "endpoint": "\/inventory\/check-stock",
+            "method": "GET",
+            "query_parameters": {
+                "sku": "HOS-PAP-001",
+                "quantity": 15
+            },
+            "sample_response_200": {
+                "sku": "HOS-PAP-001",
+                "product_name": "Buddha Brand 80GSM A4 Copier Paper",
+                "requested_qty": 15,
+                "in_stock": true,
+                "current_stock_level": 450,
+                "unit_wholesale_price_npr": 2200,
+                "line_subtotal_npr": 33000
+            },
+            "sample_response_404": {
+                "error": "SKU_NOT_FOUND",
+                "message": "Product SKU HOS-PAP-999 not recognized in catalogue"
+            }
+        },
+        {
+            "endpoint": "\/quotes\/create-draft",
+            "method": "POST",
+            "description": "Generates draft quotation in the database and computes tier discounts + VAT.",
+            "sample_request": {
+                "customer_id": "CUST-KTM-001",
+                "inquiry_id": "INQ-2026-001",
+                "line_items": [
+                    {
+                        "sku": "HOS-PAP-001",
+                        "qty": 15
+                    },
+                    {
+                        "sku": "HOS-WRT-001",
+                        "qty": 4
+                    }
+                ]
+            },
+            "sample_response_200": {
+                "quote_id": "QUO-2026-105",
+                "subtotal_npr": 35600,
+                "discount_applied_pct": 8,
+                "discount_amount_npr": 2848,
+                "taxable_npr": 32752,
+                "vat_13_pct_npr": 4257.76,
+                "grand_total_npr": 37009.76,
+                "approval_state": "auto_approved",
+                "draft_pdf_url": "http:\/\/127.0.0.1:8000\/storage\/quotes\/QUO-2026-105.pdf"
+            }
+        }
+    ]
+}

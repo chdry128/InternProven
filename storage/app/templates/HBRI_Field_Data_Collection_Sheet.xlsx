@@ -1,0 +1,6 @@
+"entry_no","survey_date","time_npt","location_name","zone_category","weather_conditions","species_common","scientific_name","individual_count","life_stage_behavior","detection_type"
+"1","2026-04-05","07:30","Ratna Park","Urban Park","Clear, 18°C, calm wind","House Sparrow","Passer domesticus","14","Adult / foraging on turf","Visual"
+"2","2026-04-05","07:45","Ratna Park","Urban Park","Clear, 18°C, calm wind","Common Myna","Acridotheres tristis","8","Adult / perched on fencing","Visual & Call"
+"3","2026-04-09","08:15","Godavari Botanical Garden","Forest Fringe","Partly cloudy, 15°C","Oriental Magpie-Robin","Copsychus saularis","3","Adult / singing from branch","Audio-Visual"
+"4","2026-04-10","08:00","Shivapuri Foothills","Forest Fringe","Sunny, 16°C","Great Barbet","Psilopogon virens","2","Adult / canopy foraging","Vocalization"
+"5","2026-04-11","07:15","Bagmati Riverbank","Riparian Corridor","Hazy, 17°C","White-throated Kingfisher","Halcyon smyrnensis","1","Adult / perched scanning water","Visual"

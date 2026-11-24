@@ -1,0 +1,20 @@
+HIMALAYAN DIGITAL SERVICES — EXECUTIVE CYBERSECURITY BRIEFING
+Assignment 10: Executive Boardroom Presentation Deck (.pptx / .pdf)
+Presenter: Junior Cybersecurity Analyst Intern
+Audience: Managing Director Prakash Neupane & Technology Leadership
+
+================================================================================
+SLIDE OUTLINE:
+--------------------------------------------------------------------------------
+SLIDE 1: Title Slide — Comprehensive Cybersecurity Assessment & Defensive Roadmap
+SLIDE 2: Executive Summary & Enterprise Risk Posture (Overall Risk Score: Moderate-High)
+SLIDE 3: Critical Asset Footprint (Public Web VPS, Internal Portal, Client MySQL Database)
+SLIDE 4: Top Identified Security Vulnerabilities (Plaintext HTTP, SQLi, Missing MFA)
+SLIDE 5: Network Traffic Analysis Findings (Wireshark Credential Interception Demonstration)
+SLIDE 6: Linux System Hardening Audit (SSH Root Login, Disabled UFW Firewall Findings)
+SLIDE 7: Web Application Security Review (OWASP Top 10 Vulnerabilities & Proof of Concepts)
+SLIDE 8: Incident Response Simulation Case Study (INC-2024-0402 Phishing & Account Takeover)
+SLIDE 9: Defensive Controls Framework Alignment (CIS Implementation Group 1 Safeguards)
+SLIDE 10: Phased Remediation Roadmap (Day 1-7 Quick Wins vs. 30-Day & 90-Day Structural Upgrades)
+SLIDE 11: Business Impact & ROI (Cost of Prevention vs. Catastrophic Data Breach Loss)
+SLIDE 12: Appendix & Legal Disclosures (Ethical Testing Boundaries & Educational Simulation Scope)

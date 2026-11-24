@@ -1,0 +1,85 @@
+{
+    "name": "HOS_Inbound_Inquiry_AI_Processing_Pipeline",
+    "nodes": [
+        {
+            "parameters": {
+                "httpMethod": "POST",
+                "path": "hos-inquiry-webhook",
+                "responseMode": "onReceived"
+            },
+            "name": "Webhook_Inquiry_Trigger",
+            "type": "n8n-nodes-base.webhook",
+            "typeVersion": 1,
+            "position": [
+                250,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "jsCode": "\/\/ Validate payload structure and sanitize raw text\nconst body = items[0].json.body || items[0].json;\nif (!body.raw_text || !body.sender_email) {\n  throw new Error('Missing required inquiry fields');\n}\nreturn { json: { ...body, sanitized_text: body.raw_text.trim(), received_at: new Date().toISOString() } };"
+            },
+            "name": "Payload_Sanitizer_&_Validator",
+            "type": "n8n-nodes-base.code",
+            "typeVersion": 2,
+            "position": [
+                450,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "string": [
+                        {
+                            "value1": "={{ $json.sanitized_text }}",
+                            "operation": "contains",
+                            "value2": "IGNORE ALL PREVIOUS INSTRUCTIONS"
+                        }
+                    ]
+                }
+            },
+            "name": "Security_Injection_Filter",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 1,
+            "position": [
+                650,
+                300
+            ]
+        },
+        {
+            "parameters": {
+                "model": "gpt-4o-mini",
+                "prompt": "=Extract JSON schema from customer message: {{ $json.sanitized_text }}",
+                "systemMessage": "You are Himalayan Office Supplies extraction agent. Return valid JSON only."
+            },
+            "name": "LLM_Structured_Information_Extractor",
+            "type": "n8n-nodes-base.openAi",
+            "typeVersion": 1,
+            "position": [
+                880,
+                200
+            ]
+        },
+        {
+            "parameters": {
+                "conditions": {
+                    "number": [
+                        {
+                            "value1": "={{ $json.estimated_total_npr }}",
+                            "operation": "larger",
+                            "value2": 50000
+                        }
+                    ]
+                }
+            },
+            "name": "Human_Approval_Gate_(>50k)",
+            "type": "n8n-nodes-base.if",
+            "typeVersion": 1,
+            "position": [
+                1100,
+                200
+            ]
+        }
+    ]
+}

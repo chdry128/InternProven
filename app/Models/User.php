@@ -27,10 +27,19 @@ class User extends Authenticatable implements MustVerifyEmail
         'role',
         'institution',
         'degree',
+        'current_year',
         'location',
+        'country',
+        'country_code',
+        'state_province',
+        'city',
         'bio',
         'skills',
         'contact_number',
+        'whatsapp_number',
+        'whatsapp_marketing_consent',
+        'whatsapp_marketing_consent_at',
+        'whatsapp_marketing_consent_version',
         'github_username',
         'linkedin_url',
     ];
@@ -56,7 +65,41 @@ class User extends Authenticatable implements MustVerifyEmail
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'skills' => 'array',
+            'whatsapp_marketing_consent' => 'boolean',
+            'whatsapp_marketing_consent_at' => 'datetime',
         ];
+    }
+
+    /**
+     * Check if user has active WhatsApp marketing consent.
+     */
+    public function hasWhatsAppMarketingConsent(): bool
+    {
+        return (bool) $this->whatsapp_marketing_consent;
+    }
+
+    /**
+     * Grant WhatsApp marketing consent.
+     */
+    public function grantWhatsAppMarketingConsent(string $version = 'v1.0'): void
+    {
+        $this->update([
+            'whatsapp_marketing_consent' => true,
+            'whatsapp_marketing_consent_at' => now(),
+            'whatsapp_marketing_consent_version' => $version,
+        ]);
+    }
+
+    /**
+     * Withdraw WhatsApp marketing consent.
+     */
+    public function withdrawWhatsAppMarketingConsent(): void
+    {
+        $this->update([
+            'whatsapp_marketing_consent' => false,
+            'whatsapp_marketing_consent_at' => null,
+            'whatsapp_marketing_consent_version' => null,
+        ]);
     }
 
     /**

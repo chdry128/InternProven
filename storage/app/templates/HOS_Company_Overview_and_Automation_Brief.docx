@@ -1,0 +1,20 @@
+HIMALAYAN OFFICE SUPPLIES (HOS)
+AI-Assisted Sales and Operations Workflow Automation Project Brief
+Kathmandu, Nepal | Lead Architect: Er. Pradeep Sharma
+
+1. EXECUTIVE BACKGROUND
+Himalayan Office Supplies (HOS) is an office equipment and stationery distributor based in Putalisadak, Kathmandu. HOS serves 180+ B2B corporate clients across banking, IT, hospitality, and education.
+
+2. OPERATIONAL PROBLEM STATEMENT
+- 120-150 weekly inquiries processed manually via email and WhatsApp.
+- 4.2 hours average turnaround time per price quote.
+- 8.5% data entry and transcription error rate across spreadsheets.
+- 40% of generated quotes receive no systematic follow-up.
+
+3. AUTOMATION ROADMAP
+1. Inbound Ingestion (Webhooks / Form triggers)
+2. AI Structured Extraction (LLM JSON parsing)
+3. Inventory & Pricing Validation (Mock REST APIs)
+4. Quotation Assembly (Automated PDF / spreadsheet generation)
+5. Human-in-the-Loop Approval Gate (Quotes > NPR 50,000)
+6. Automated Notification & Operational Telemetry Logging

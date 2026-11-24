@@ -3,10 +3,12 @@
 namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
+use App\Models\CurriculumVersion;
 use App\Models\Enrollment;
 use App\Models\Internship;
 use App\Models\Payment;
 use App\Models\Submission;
+use App\Models\Task;
 use App\Services\PaymentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -152,8 +154,16 @@ class InternshipController extends Controller
             }
         }
 
+        // Resolve curriculum version tasks: use enrollment's version if enrolled, otherwise current published version
+        $enrollment = $user ? Enrollment::where('user_id', $user->id)->where('internship_id', $programModel->id)->first() : null;
+        $targetVersionId = $enrollment?->curriculum_version_id ?? $programModel->currentCurriculumVersion()?->id;
+
+        $versionTasks = $targetVersionId
+            ? Task::where('curriculum_version_id', $targetVersionId)->orderBy('task_number', 'asc')->get()
+            : $programModel->tasks;
+
         // State 1 & 2: Public Task Titles & Briefs (NO rubrics, instructions, or starter templates exposed)
-        $taskTitles = $programModel->tasks->map(function ($task) {
+        $taskTitles = $versionTasks->map(function ($task) {
             $briefDesc = $task->short_description ?? Str::limit(strip_tags($task->instructions ?? ''), 150);
             return [
                 'id' => $task->id,
@@ -222,9 +232,9 @@ class InternshipController extends Controller
                 }
 
                 // Dynamic task timeline with unlocked/submission status (in-memory evaluation avoids N+1 queries)
-                $tasks = $programModel->tasks->map(function ($task) use ($programModel, $userSubmissions, $approvedTaskIds) {
+                $tasks = $versionTasks->map(function ($task) use ($versionTasks, $userSubmissions, $approvedTaskIds) {
                     $sub = $userSubmissions->get($task->id);
-                    $priorTasks = $programModel->tasks->where('task_number', '<', $task->task_number);
+                    $priorTasks = $versionTasks->where('task_number', '<', $task->task_number);
                     $isUnlocked = $priorTasks->isEmpty() || $priorTasks->every(fn ($pt) => in_array($pt->id, $approvedTaskIds));
 
                     if (! $isUnlocked) {
@@ -308,7 +318,7 @@ class InternshipController extends Controller
             'currency' => $programModel->currency ?? 'NPR',
             'isFree' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,
             'is_free' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,
-            'totalTasks' => $programModel->tasks->count() > 0 ? $programModel->tasks->count() : $programModel->total_tasks,
+            'totalTasks' => $versionTasks->count() > 0 ? $versionTasks->count() : $programModel->total_tasks,
             'completedTasks' => $enrollment?->completed_tasks ?? 0,
             'estimatedDuration' => $programModel->estimated_duration,
             'weeklyEffort' => $programModel->weekly_effort,
@@ -437,15 +447,22 @@ class InternshipController extends Controller
                 ->with('info', "You are already enrolled in {$internship->title}.");
         }
 
+        // Validate that an open batch exists for enrollment
+        $openBatch = $internship->openBatch();
+        if (! $openBatch) {
+            return back()->with('error', "Enrollment is currently closed for {$internship->title}. Please check back for the upcoming batch.");
+        }
+
         // 2. Free internship: instant enrollment
         if ($internship->isFree()) {
-            $enrollment = DB::transaction(function () use ($user, $internship) {
+            $enrollment = DB::transaction(function () use ($user, $internship, $openBatch) {
                 return Enrollment::firstOrCreate(
                     [
                         'user_id' => $user->id,
                         'internship_id' => $internship->id,
                     ],
                     [
+                        'curriculum_version_id' => $openBatch->id,
                         'status' => 'in_progress',
                         'progress_percent' => 0.0,
                         'completed_tasks' => 0,

@@ -1,0 +1,5 @@
+entry_no,date,account_code,account_title,source_reference,debit_npr,credit_npr,journal_narration
+1,"2024-01-02","2020","Accrued Salaries & Allowances","CHQ-48201",80000.00,0.00,"Being settlement of December 2023 accrued staff salaries via cheque"
+1,"2024-01-02","1020","Himalayan Bank Current Account","CHQ-48201",0.00,80000.00,"(Cheque CHQ-48201 cleared through Himalayan Bank)"
+2,"2024-01-05","1030","Accounts Receivable (Trade Debtors)","INV-2024-001",72000.00,0.00,"Being credit sale of 150 reams paper & registers to Apex International"
+2,"2024-01-05","4010","Sales Revenue - Office Supplies","INV-2024-001",0.00,72000.00,"(Credit term: Net 30 days credit)"

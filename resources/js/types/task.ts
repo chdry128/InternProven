@@ -54,13 +54,31 @@ export interface CybersecurityReportSubmissionConfig {
   evidenceChecklist: string[];
 }
 
+export interface UniversalSubmissionConfig {
+  type?: string;
+  stage?: string;
+  team?: string;
+  requires_file?: boolean;
+  requires_link?: boolean;
+  optional_file?: boolean;
+  optional_link?: boolean;
+  accepted_file_types?: string[];
+  accepted_link_types?: string[];
+  passing_score?: number;
+  portfolio_eligible?: boolean;
+  learning_resources?: Array<{ title: string; url: string; type: string }>;
+  downloadable_templates?: Array<{ filename: string; title: string; size: string }>;
+  [key: string]: any;
+}
+
 export type TaskSubmissionConfig =
   | CodeSubmissionConfig
   | GithubUrlSubmissionConfig
   | FileUploadSubmissionConfig
   | WrittenAnswerSubmissionConfig
   | SpreadsheetSubmissionConfig
-  | CybersecurityReportSubmissionConfig;
+  | CybersecurityReportSubmissionConfig
+  | UniversalSubmissionConfig;
 
 export interface TaskDeliverable {
   id: string;

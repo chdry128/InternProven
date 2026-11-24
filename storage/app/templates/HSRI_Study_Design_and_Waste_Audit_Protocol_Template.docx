@@ -1,0 +1,45 @@
+HIMALAYAN SUSTAINABILITY RESEARCH INITIATIVE (HSRI)
+Assignment 03: Environmental Research Ethics and Study Design
+Project: Understanding Household Waste Management and Sustainability in an Urban Nepali Community
+Author: Junior Environmental Research Assistant Intern | HSRI Sustainability Practice
+
+================================================================================
+1. DESK-BASED STUDY DESIGN & SCOPE
+--------------------------------------------------------------------------------
+- Study Objective: Quantify weekly household waste generation across six streams and evaluate segregation rates.
+- Target Population: 65 simulated urban households across four residential clusters:
+  * Cluster A: Dense residential core, multi-story apartments, mixed commercial activity.
+  * Cluster B: Middle-income suburban residential ward, standalone family houses.
+  * Cluster C: Traditional neighborhood cluster with active community temple garden.
+  * Cluster D: Rapidly expanding fringe settlement with mixed rental occupancy.
+- Sampling Window: Standard 7-day monitoring period (Survey Week 2026-W14).
+
+================================================================================
+2. NON-INVASIVE HOUSEHOLD WASTE AUDIT PROTOCOL
+--------------------------------------------------------------------------------
+- Non-Invasive Audit Method:
+  * Households are provided standard color-coded bags (Green for Organics, Blue for Recyclables, Red for Sanitary).
+  * Weekly weights are recorded prior to collection using calibrated digital spring balances (accuracy ±0.05 kg).
+  * Visual inspection confirms category purity without manual sorting of dirty materials.
+- Ethical Non-Interference Mandate:
+  * Full Anonymity: Household IDs (H-001 to H-065) ensure zero personally identifiable data is recorded.
+  * Informed Consent: Simulated consent ensures households participate voluntarily in educational audits.
+  * No Shame Policy: Segregation status is recorded neutrally without punitive judgment.
+
+================================================================================
+3. SAMPLING BIAS & LIMITATION MITIGATION
+--------------------------------------------------------------------------------
+- Observer / Hawthorne Effect: Households being monitored may temporarily segregate more diligently than normal.
+  * Mitigation: Conduct multi-week baseline audits and cross-check waste weights against typical family size.
+- Self-Reporting Bias: Verbal survey responses often overstate environmental friendliness.
+  * Mitigation: Rely on measured physical weights (kg) rather than unverified verbal claims.
+- Seasonal Variance: Post-monsoon or festival seasons (e.g. Dashain/Tihar) generate atypical packaging and food waste.
+  * Mitigation: Explicitly document that Week 14 represents standard spring generation.
+
+================================================================================
+4. ETHICS, SAFETY & AGE-APPROPRIATE COMPLIANCE STATEMENT
+--------------------------------------------------------------------------------
+This study is 100% desk-based for secondary school (+2 Science) students.
+No students are permitted to enter waste dumpsites, landfills, or hazardous recycling facilities.
+No students will handle medical, chemical, or sanitary wastes. All dataset values are pre-recorded
+and simulated for educational inquiry under the ethical supervision of Er. Sneha Bhattarai.
