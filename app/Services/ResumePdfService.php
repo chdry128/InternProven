@@ -6,6 +6,7 @@ use App\Models\Resume;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ResumePdfService
@@ -74,13 +75,9 @@ class ResumePdfService
                 ->setPaper('a4', 'portrait')
                 ->setOption([
                     'isHtml5ParserEnabled' => true,
-                    'isRemoteEnabled' => false,  // Security: no external resources
-                    'defaultFont' => 'sans-serif',
-                    'dpi' => 150,
-                    'margin_top' => 0,
-                    'margin_bottom' => 0,
-                    'margin_left' => 0,
-                    'margin_right' => 0,
+                    'isRemoteEnabled' => false,  // Security: no external resources (photos use embedded data URIs)
+                    'defaultFont' => 'Helvetica',
+                    'dpi' => 96,
                     'isPhpEnabled' => false,
                     'encoding' => 'UTF-8',
                 ]);
@@ -148,9 +145,12 @@ class ResumePdfService
             && !$hasProjects 
             && !$hasCertifications;
 
+        $photoDataUri = $this->resolvePhotoDataUri($personalInfo);
+
         return [
             'resume' => $resume,
             'personal_info' => $personalInfo,
+            'photo_data_uri' => $photoDataUri,
             'full_name' => $personalInfo['full_name'] ?? 'Unnamed',
             'email' => $personalInfo['email'] ?? null,
             'phone' => $personalInfo['phone'] ?? null,
@@ -174,6 +174,44 @@ class ResumePdfService
             'is_empty' => $isEmpty,
             'generated_at' => now()->toDateTimeString(),
         ];
+    }
+
+    /**
+     * Resolve stored private passport photo to an embedded base64 Data URI for DomPDF.
+     */
+    private function resolvePhotoDataUri(array $personalInfo): ?string
+    {
+        $photoPath = $personalInfo['photo_path'] ?? null;
+        if (!is_string($photoPath) || trim($photoPath) === '' || !Storage::disk('local')->exists($photoPath)) {
+            return null;
+        }
+
+        try {
+            $bytes = Storage::disk('local')->get($photoPath);
+            if ($bytes === '' || $bytes === null) {
+                return null;
+            }
+
+            $mime = '';
+            if (function_exists('finfo_open')) {
+                $finfo = finfo_open(FILEINFO_MIME_TYPE);
+                $mime = (string) finfo_buffer($finfo, $bytes);
+                finfo_close($finfo);
+            }
+            if (!in_array($mime, ['image/png', 'image/jpeg'], true)) {
+                $mime = str_ends_with(strtolower($photoPath), '.png') ? 'image/png' : 'image/jpeg';
+            }
+
+            // DomPDF CPDF backend requires GD imagecreatefrompng() for PNG images,
+            // whereas JPEG embedding works natively without GD.
+            if ($mime === 'image/png' && !function_exists('imagecreatefrompng')) {
+                return null;
+            }
+
+            return 'data:' . $mime . ';base64,' . base64_encode($bytes);
+        } catch (\Throwable) {
+            return null;
+        }
     }
 
     /**

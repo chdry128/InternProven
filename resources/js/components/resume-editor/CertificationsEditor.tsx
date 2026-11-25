@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { CertificationEntry } from '../../types/resume';
-import { generateEntryId } from '../../types/resume';
+import { generateEntryId, normalizeOptionalUrl } from '../../types/resume';
 import { Plus, Trash2, ArrowUp, ArrowDown, Award, ShieldCheck, Link2, Calendar } from 'lucide-react';
 
 interface CertificationsEditorProps {
@@ -204,11 +204,18 @@ export const CertificationsEditor: React.FC<CertificationsEditorProps> = ({
                     <span>Verification Link</span>
                   </label>
                   <input
-                    type="url"
+                    type="text"
+                    inputMode="url"
                     value={entry.url || ''}
                     maxLength={255}
                     onChange={(e) => handleUpdate(entry.id, { url: e.target.value })}
-                    placeholder="https://internproven.in/verify/IP-2026-WEB-12345"
+                    onBlur={() => {
+                      const normalized = normalizeOptionalUrl(entry.url);
+                      if (normalized !== (entry.url || '')) {
+                        handleUpdate(entry.id, { url: normalized });
+                      }
+                    }}
+                    placeholder="https://internproven.in/verify/IP-2026-WEB-12345 (optional)"
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#187A63] focus:border-[#187A63]"
                   />
                 </div>

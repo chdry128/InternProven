@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import type { ProjectEntry } from '../../types/resume';
-import { generateEntryId } from '../../types/resume';
+import { generateEntryId, normalizeOptionalUrl } from '../../types/resume';
 import { Plus, Trash2, ArrowUp, ArrowDown, FolderGit2, Link2, Calendar, FileText, Tag, X } from 'lucide-react';
 
 interface ProjectsEditorProps {
@@ -177,11 +177,18 @@ export const ProjectsEditor: React.FC<ProjectsEditorProps> = ({ entries, onChang
                     <span>Project / Repo URL</span>
                   </label>
                   <input
-                    type="url"
+                    type="text"
+                    inputMode="url"
                     value={entry.url || ''}
                     maxLength={255}
                     onChange={(e) => handleUpdate(entry.id, { url: e.target.value })}
-                    placeholder="https://github.com/user/project"
+                    onBlur={() => {
+                      const normalized = normalizeOptionalUrl(entry.url);
+                      if (normalized !== (entry.url || '')) {
+                        handleUpdate(entry.id, { url: normalized });
+                      }
+                    }}
+                    placeholder="https://github.com/user/project (optional)"
                     className="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-hidden focus:ring-2 focus:ring-[#187A63] focus:border-[#187A63]"
                   />
                 </div>

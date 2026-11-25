@@ -20,6 +20,7 @@ import {
   X,
 } from 'lucide-react';
 import type { Resume, ResumeTemplate, AutoFillPreview, PersonalInfo, EducationEntry, ExperienceEntry, SkillEntry, ProjectEntry, CertificationEntry } from '../../types/resume';
+import { normalizeOptionalUrl } from '../../types/resume';
 import { SaveStatusIndicator, SaveStatus } from '../../components/resume-editor/SaveStatusIndicator';
 import { trackEvent } from '../../lib/analytics';
 import { TemplatePicker } from '../../components/resume-editor/TemplatePicker';
@@ -84,16 +85,72 @@ export default function ResumeEditorPage({
     return match ? decodeURIComponent(match[2]) : '';
   };
 
+  // Sanitize a section payload before sending to backend validation
+  const sanitizeSectionForSave = (sectionName: string, sectionData: any): any => {
+    if (sectionName === 'personal_info' && sectionData && typeof sectionData === 'object') {
+      const pi = { ...sectionData };
+      delete pi.photo_url;
+      delete pi.photo_path;
+      for (const field of ['website', 'linkedin', 'github'] as const) {
+        if (pi[field] !== undefined && pi[field] !== null) {
+          const normalized = normalizeOptionalUrl(String(pi[field]));
+          pi[field] = normalized || null;
+        }
+      }
+      return pi;
+    }
+
+    if (sectionName === 'projects' && Array.isArray(sectionData)) {
+      return sectionData
+        .filter((p: ProjectEntry) => Boolean(p.title?.trim()))
+        .map((p: ProjectEntry, idx: number) => ({
+          ...p,
+          url: normalizeOptionalUrl(p.url) || null,
+          order: idx,
+        }));
+    }
+
+    if (sectionName === 'certifications' && Array.isArray(sectionData)) {
+      return sectionData
+        .filter((c: CertificationEntry) => Boolean(c.name?.trim()) && Boolean(c.issuer?.trim()))
+        .map((c: CertificationEntry, idx: number) => ({
+          ...c,
+          url: normalizeOptionalUrl(c.url) || null,
+          order: idx,
+        }));
+    }
+
+    if (sectionName === 'education' && Array.isArray(sectionData)) {
+      return sectionData
+        .filter((e: EducationEntry) => Boolean(e.institution?.trim()) && Boolean(e.degree?.trim()))
+        .map((e: EducationEntry, idx: number) => ({ ...e, order: idx }));
+    }
+
+    if (sectionName === 'experience' && Array.isArray(sectionData)) {
+      return sectionData
+        .filter((e: ExperienceEntry) => Boolean(e.company?.trim()) && Boolean(e.position?.trim()))
+        .map((e: ExperienceEntry, idx: number) => ({ ...e, order: idx }));
+    }
+
+    if (sectionName === 'skills' && Array.isArray(sectionData)) {
+      return sectionData
+        .filter((s: SkillEntry) => Boolean(s.name?.trim()))
+        .map((s: SkillEntry, idx: number) => ({ ...s, order: idx }));
+    }
+
+    return sectionData;
+  };
+
   // Perform PATCH request with batched queued sections
-  const processSaveQueue = useCallback(async (forceSave = false) => {
-    if (saveQueueRef.current.length === 0) return;
+  const processSaveQueue = useCallback(async (forceSave = false): Promise<boolean> => {
+    if (saveQueueRef.current.length === 0) return true;
 
     setSaveStatus('saving');
     setSaveErrorMessage('');
 
     const itemsToSave = [...saveQueueRef.current];
     const mergedPayload = itemsToSave.reduce((acc, item) => {
-      acc[item.section] = item.data;
+      acc[item.section] = sanitizeSectionForSave(item.section, item.data);
       return acc;
     }, {} as Record<string, any>);
 
@@ -118,18 +175,34 @@ export default function ResumeEditorPage({
         setShowConcurrentEditModal(true);
         setSaveStatus('error');
         setSaveErrorMessage('Modified in another tab');
-        return;
+        return false;
       }
 
       if (!res.ok) {
         const errorJson = await res.json().catch(() => ({}));
-        const msg = errorJson.message || Object.values(errorJson.errors || {})[0] || 'Save failed';
+        const firstFieldErr = Object.values(errorJson.errors || {}).flat()[0];
+        const msg = firstFieldErr || errorJson.message || 'Save failed';
         throw new Error(String(msg));
       }
 
       const json = await res.json();
       if (json.resume) {
-        setResume(json.resume);
+        setResume((prev) => ({
+          ...json.resume,
+          // Keep any still-in-progress local blank draft cards that haven't filled required fields yet
+          education: prev.education && prev.education.length > (json.resume.education?.length ?? 0)
+            ? [...(json.resume.education || []), ...prev.education.filter((e) => !e.institution?.trim() || !e.degree?.trim())]
+            : json.resume.education,
+          experience: prev.experience && prev.experience.length > (json.resume.experience?.length ?? 0)
+            ? [...(json.resume.experience || []), ...prev.experience.filter((e) => !e.company?.trim() || !e.position?.trim())]
+            : json.resume.experience,
+          projects: prev.projects && prev.projects.length > (json.resume.projects?.length ?? 0)
+            ? [...(json.resume.projects || []), ...prev.projects.filter((p) => !p.title?.trim())]
+            : json.resume.projects,
+          certifications: prev.certifications && prev.certifications.length > (json.resume.certifications?.length ?? 0)
+            ? [...(json.resume.certifications || []), ...prev.certifications.filter((c) => !c.name?.trim() || !c.issuer?.trim())]
+            : json.resume.certifications,
+        }));
         if (json.updated_at) {
           resumeUpdatedAtRef.current = json.updated_at;
         }
@@ -142,6 +215,7 @@ export default function ResumeEditorPage({
       setTimeout(() => {
         setSaveStatus((prev) => (prev === 'saved' ? 'idle' : prev));
       }, 3000);
+      return true;
     } catch (err: any) {
       setSaveStatus('error');
       setSaveErrorMessage(err.message || 'Auto-save failed');
@@ -151,6 +225,7 @@ export default function ResumeEditorPage({
       retryTimerRef.current = setTimeout(() => {
         processSaveQueue();
       }, 5000);
+      return false;
     }
   }, [initialResume.id]);
 
@@ -246,15 +321,82 @@ export default function ResumeEditorPage({
     });
   };
 
-  // PDF Export Handlers
-  const handleDownloadPdf = () => {
+  // Passport Photo upload & delete handlers
+  const handleUploadPhoto = async (file: File) => {
+    const formData = new FormData();
+    formData.append('photo', file);
+
+    const res = await fetch(`/resume/${initialResume.id}/photo`, {
+      method: 'POST',
+      headers: {
+        Accept: 'application/json',
+        'X-XSRF-TOKEN': getXsrfToken(),
+      },
+      body: formData,
+    });
+
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const firstErr = Object.values(json.errors || {}).flat()[0];
+      throw new Error(String(firstErr || json.message || 'Failed to upload photo.'));
+    }
+
+    if (json.resume) {
+      setResume(json.resume);
+    }
+    if (json.updated_at) {
+      resumeUpdatedAtRef.current = json.updated_at;
+    }
+  };
+
+  const handleDeletePhoto = async () => {
+    const res = await fetch(`/resume/${initialResume.id}/photo`, {
+      method: 'DELETE',
+      headers: {
+        Accept: 'application/json',
+        'X-XSRF-TOKEN': getXsrfToken(),
+      },
+    });
+
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(String(json.message || 'Failed to remove photo.'));
+    }
+
+    if (json.resume) {
+      setResume(json.resume);
+    }
+    if (json.updated_at) {
+      resumeUpdatedAtRef.current = json.updated_at;
+    }
+  };
+
+  // PDF Export Handlers (flush queued saves first so downloaded PDF always matches editor state)
+  const handleOpenDownloadModal = async () => {
+    if (saveQueueRef.current.length > 0) {
+      if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+      await processSaveQueue();
+    }
+    setDownloadTemplate(resume.template);
+    setShowDownloadModal(true);
+  };
+
+  const handleDownloadPdf = async () => {
+    if (saveQueueRef.current.length > 0) {
+      if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+      await processSaveQueue();
+    }
     trackEvent('resume_downloaded', { template: downloadTemplate });
     const url = `/resume/${resume.id}/download?template=${downloadTemplate}`;
     window.location.href = url;
     setShowDownloadModal(false);
   };
 
-  const handlePreviewPdfInTab = () => {
+  const handlePreviewPdfInTab = async () => {
+    if (saveQueueRef.current.length > 0) {
+      if (saveTimeoutRef.current) clearTimeout(saveTimeoutRef.current);
+      await processSaveQueue();
+    }
     const url = `/resume/${resume.id}/download?template=${downloadTemplate}&inline=1`;
     window.open(url, '_blank');
   };
@@ -307,10 +449,7 @@ export default function ResumeEditorPage({
             {/* Download PDF CTA */}
             <button
               type="button"
-              onClick={() => {
-                setDownloadTemplate(resume.template);
-                setShowDownloadModal(true);
-              }}
+              onClick={handleOpenDownloadModal}
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#187A63] hover:bg-[#13614F] text-white text-xs sm:text-sm font-bold shadow-xs hover:shadow-sm transition-all cursor-pointer min-h-[44px]"
             >
               <Download className="w-4 h-4" />
@@ -427,6 +566,8 @@ export default function ResumeEditorPage({
                   <PersonalInfoEditor
                     personalInfo={resume.personal_info}
                     onChange={(updated: PersonalInfo) => scheduleAutosave('personal_info', updated)}
+                    onUploadPhoto={handleUploadPhoto}
+                    onDeletePhoto={handleDeletePhoto}
                   />
                 </div>
               )}
@@ -640,10 +781,7 @@ export default function ResumeEditorPage({
             <LivePreview
               resume={resume}
               template={resume.template}
-              onDownload={() => {
-                setDownloadTemplate(resume.template);
-                setShowDownloadModal(true);
-              }}
+              onDownload={handleOpenDownloadModal}
             />
           </div>
         </div>

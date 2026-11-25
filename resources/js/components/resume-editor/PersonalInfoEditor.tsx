@@ -1,15 +1,20 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { PersonalInfo } from '../../types/resume';
-import { User, Mail, Phone, MapPin, Globe, Linkedin, Github, Type } from 'lucide-react';
+import { normalizeOptionalUrl } from '../../types/resume';
+import { User, Mail, Phone, MapPin, Globe, Linkedin, Github, Type, Camera, Trash2, Upload } from 'lucide-react';
 
 interface PersonalInfoEditorProps {
   personalInfo: PersonalInfo | null;
   onChange: (updated: PersonalInfo) => void;
+  onUploadPhoto?: (file: File) => Promise<void>;
+  onDeletePhoto?: () => Promise<void>;
 }
 
 export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
   personalInfo,
   onChange,
+  onUploadPhoto,
+  onDeletePhoto,
 }) => {
   const current: PersonalInfo = personalInfo || {
     full_name: '',
@@ -20,9 +25,13 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
     linkedin: '',
     github: '',
     summary_headline: '',
+    photo_url: null,
   };
 
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [photoUploading, setPhotoUploading] = useState(false);
+  const [photoError, setPhotoError] = useState<string | null>(null);
+  const photoInputRef = useRef<HTMLInputElement | null>(null);
 
   const validateField = (field: keyof PersonalInfo, value: string): string => {
     if (field === 'full_name' && !value.trim()) {
@@ -34,8 +43,9 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
       if (!emailRegex.test(value.trim())) return 'Please enter a valid email address.';
     }
     if ((field === 'website' || field === 'linkedin' || field === 'github') && value.trim()) {
+      const normalized = normalizeOptionalUrl(value);
       try {
-        const url = new URL(value.trim());
+        const url = new URL(normalized);
         if (!['http:', 'https:'].includes(url.protocol)) {
           return 'URL must start with http:// or https://';
         }
@@ -56,8 +66,123 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
     onChange(next);
   };
 
+  const handleUrlBlur = (field: 'website' | 'linkedin' | 'github') => {
+    const raw = (current[field] || '') as string;
+    const normalized = normalizeOptionalUrl(raw);
+    if (normalized !== raw) {
+      handleFieldChange(field, normalized);
+    }
+  };
+
+  const handlePhotoSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !onUploadPhoto) return;
+
+    setPhotoError(null);
+    if (!['image/png', 'image/jpeg', 'image/jpg'].includes(file.type)) {
+      setPhotoError('Please choose a PNG or JPG image.');
+      return;
+    }
+    if (file.size > 3 * 1024 * 1024) {
+      setPhotoError('Photo size must be under 3 MB.');
+      return;
+    }
+
+    setPhotoUploading(true);
+    try {
+      await onUploadPhoto(file);
+    } catch (err: any) {
+      setPhotoError(err?.message || 'Failed to upload passport photo.');
+    } finally {
+      setPhotoUploading(false);
+      if (photoInputRef.current) {
+        photoInputRef.current.value = '';
+      }
+    }
+  };
+
+  const handleRemovePhoto = async () => {
+    if (!onDeletePhoto) return;
+    setPhotoError(null);
+    setPhotoUploading(true);
+    try {
+      await onDeletePhoto();
+    } catch (err: any) {
+      setPhotoError(err?.message || 'Failed to remove passport photo.');
+    } finally {
+      setPhotoUploading(false);
+    }
+  };
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
+      {/* Passport Size Photo Upload Card */}
+      {onUploadPhoto && (
+        <div className="p-4 rounded-2xl border border-slate-200 bg-slate-50/70 flex flex-col sm:flex-row items-center gap-4">
+          <div className="w-[82px] h-[106px] shrink-0 rounded-xl border border-slate-300 bg-white overflow-hidden flex items-center justify-center shadow-2xs">
+            {current.photo_url ? (
+              <img
+                src={current.photo_url}
+                alt="Resume passport photo"
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="text-center px-2 text-slate-400">
+                <Camera className="w-6 h-6 mx-auto mb-1" />
+                <span className="text-[10px] font-semibold block leading-tight">3.5 x 4.5 cm</span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex-1 text-center sm:text-left space-y-2">
+            <div>
+              <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#142B4A]">
+                Passport-Size Photo (Optional)
+              </h3>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Add a clean portrait headshot (PNG/JPG, up to 3MB). Automatically cropped to passport proportions for PDF export.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <input
+                ref={photoInputRef}
+                id="pi-passport-photo"
+                type="file"
+                accept="image/png,image/jpeg,image/jpg"
+                onChange={handlePhotoSelect}
+                className="sr-only"
+              />
+              <button
+                type="button"
+                disabled={photoUploading}
+                onClick={() => photoInputRef.current?.click()}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-[#187A63] text-slate-800 text-xs font-semibold shadow-2xs transition-colors cursor-pointer disabled:opacity-50"
+              >
+                <Upload className="w-3.5 h-3.5 text-[#187A63]" />
+                <span>{photoUploading ? 'Uploading...' : current.photo_url ? 'Change Photo' : 'Upload Photo'}</span>
+              </button>
+
+              {current.photo_url && onDeletePhoto && (
+                <button
+                  type="button"
+                  disabled={photoUploading}
+                  onClick={handleRemovePhoto}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-rose-600 hover:bg-rose-50 border border-transparent hover:border-rose-200 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                  <span>Remove</span>
+                </button>
+              )}
+            </div>
+
+            {photoError && (
+              <p className="text-xs text-rose-600 font-medium">{photoError}</p>
+            )}
+          </div>
+        </div>
+      )}
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Full Name */}
         <div>
@@ -164,10 +289,12 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
           </label>
           <input
             id="pi-website"
-            type="url"
+            type="text"
+            inputMode="url"
             value={current.website || ''}
             maxLength={255}
             onChange={(e) => handleFieldChange('website', e.target.value)}
+            onBlur={() => handleUrlBlur('website')}
             placeholder="https://bikram.dev"
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-[#187A63] ${
               errors.website
@@ -191,10 +318,12 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
           </label>
           <input
             id="pi-linkedin"
-            type="url"
+            type="text"
+            inputMode="url"
             value={current.linkedin || ''}
             maxLength={255}
             onChange={(e) => handleFieldChange('linkedin', e.target.value)}
+            onBlur={() => handleUrlBlur('linkedin')}
             placeholder="https://linkedin.com/in/username"
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-[#187A63] ${
               errors.linkedin
@@ -218,10 +347,12 @@ export const PersonalInfoEditor: React.FC<PersonalInfoEditorProps> = ({
           </label>
           <input
             id="pi-github"
-            type="url"
+            type="text"
+            inputMode="url"
             value={current.github || ''}
             maxLength={255}
             onChange={(e) => handleFieldChange('github', e.target.value)}
+            onBlur={() => handleUrlBlur('github')}
             placeholder="https://github.com/username"
             className={`w-full px-3.5 py-2.5 rounded-xl border text-sm transition-all focus:outline-hidden focus:ring-2 focus:ring-[#187A63] ${
               errors.github

@@ -19,8 +19,14 @@ class ResumeAutoFillService
     public function autoFill(Resume $resume): Resume
     {
         $user = $resume->user;
+        $existingPhotoPath = is_array($resume->personal_info) ? ($resume->personal_info['photo_path'] ?? null) : null;
 
-        $resume->personal_info = $this->getPersonalInfo($user);
+        $personalInfo = $this->getPersonalInfo($user);
+        if ($existingPhotoPath) {
+            $personalInfo['photo_path'] = $existingPhotoPath;
+        }
+
+        $resume->personal_info = $personalInfo;
         $resume->summary = $this->generateSummary($user);
         $resume->education = $this->getEducation($user);
         $resume->experience = $this->getExperience($user);
@@ -283,7 +289,13 @@ class ResumeAutoFillService
                 $description = Str::limit(strip_tags($task->instructions), 300);
             }
 
-            $url = $payload['githubUrl'] ?? $payload['demoUrl'] ?? $payload['repo_url'] ?? null;
+            $rawUrl = $payload['githubUrl'] ?? $payload['demoUrl'] ?? $payload['repo_url'] ?? null;
+            $url = is_string($rawUrl) ? trim($rawUrl) : null;
+            if ($url === '') {
+                $url = null;
+            } elseif ($url && !preg_match('/^[a-z][a-z0-9+.-]*:/i', $url) && preg_match('/^[^\s\/]+\.[^\s]+$/i', $url)) {
+                $url = 'https://' . ltrim($url, '/');
+            }
 
             return [
                 'id' => Resume::generateEntryId(),

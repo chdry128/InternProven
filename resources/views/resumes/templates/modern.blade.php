@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
@@ -8,223 +7,258 @@
     <style>
         @page {
             size: a4 portrait;
-            margin: 14mm 16mm 14mm 16mm;
+            margin: 38pt 44pt 38pt 44pt;
         }
-
-        * {
+        body, h1, h2, h3, p, ul, ol, li, div, table, tr, td {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         body {
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            font-family: Helvetica, Arial, sans-serif;
             font-size: 9.5pt;
-            line-height: 1.45;
+            line-height: 1.48;
             color: #1E293B;
             background: #FFFFFF;
         }
 
         /* Modern Executive Header */
         .header-container {
-            border-bottom: 2px solid #142B4A;
-            padding-bottom: 12px;
-            margin-bottom: 14px;
+            border-bottom: 2pt solid #142B4A;
+            padding-bottom: 10pt;
+            margin-bottom: 13pt;
         }
-
+        .header-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .header-accent-cell {
+            border-left: 3.5pt solid #142B4A;
+            padding-left: 11pt;
+            vertical-align: middle;
+        }
+        .header-photo-cell {
+            width: 78pt;
+            vertical-align: middle;
+            text-align: right;
+            padding-left: 10pt;
+        }
+        .passport-photo-frame {
+            display: inline-block;
+            border: 1pt solid #CBD5E1;
+            padding: 2pt;
+            border-radius: 3pt;
+            background: #F8FAFC;
+        }
+        .passport-photo {
+            width: 68pt;
+            max-height: 88pt;
+            height: auto;
+            display: block;
+        }
         .header-name {
-            font-size: 22pt;
-            font-weight: 800;
+            font-size: 21pt;
+            font-weight: bold;
             color: #142B4A;
-            letter-spacing: -0.5px;
-            margin-bottom: 2px;
+            letter-spacing: -0.3pt;
+            line-height: 1.15;
+            margin-bottom: 2.5pt;
         }
-
         .header-headline {
-            font-size: 11pt;
-            font-weight: 600;
+            font-size: 10.5pt;
+            font-weight: bold;
             color: #187A63;
-            margin-bottom: 6px;
+            margin-bottom: 5pt;
         }
-
         .contact-bar {
             font-size: 8.5pt;
-            color: #64748B;
-            line-height: 1.4;
+            color: #475569;
+            line-height: 1.45;
         }
-
         .contact-item {
             display: inline-block;
-            margin-right: 12px;
+            margin-right: 10pt;
         }
-
         .contact-item strong {
-            color: #334155;
+            color: #142B4A;
+        }
+        .contact-link {
+            color: #187A63;
+            text-decoration: none;
         }
 
         /* Section Styling */
+        .section-block {
+            margin-top: 12pt;
+        }
         .section-title {
-            font-size: 10.5pt;
-            font-weight: 700;
+            font-size: 10pt;
+            font-weight: bold;
             color: #142B4A;
             text-transform: uppercase;
-            letter-spacing: 0.8px;
-            border-bottom: 1.5px solid #187A63;
-            padding-bottom: 3px;
-            margin-top: 14px;
-            margin-bottom: 8px;
+            letter-spacing: 0.8pt;
+            border-bottom: 1.25pt solid #187A63;
+            padding-bottom: 2.5pt;
+            margin-bottom: 7pt;
             page-break-after: avoid;
         }
 
         /* Summary */
         .summary-text {
-            font-size: 9pt;
+            font-size: 9.25pt;
             line-height: 1.55;
             color: #334155;
-            margin-bottom: 6px;
-            text-align: justify;
+            text-align: left;
         }
 
         /* Entries */
         .entry {
-            margin-bottom: 10px;
+            margin-bottom: 9pt;
             page-break-inside: avoid;
         }
-
         .entry-header-table {
             width: 100%;
-            margin-bottom: 2px;
+            border-collapse: collapse;
+            margin-bottom: 1.5pt;
         }
-
         .entry-title {
             font-size: 10pt;
-            font-weight: 700;
+            font-weight: bold;
             color: #0F172A;
             text-align: left;
+            vertical-align: baseline;
         }
-
         .entry-dates {
             font-size: 8.5pt;
-            font-weight: 600;
+            font-weight: bold;
             color: #64748B;
             text-align: right;
             white-space: nowrap;
+            vertical-align: baseline;
+            padding-left: 8pt;
         }
-
         .entry-subtitle {
             font-size: 9pt;
-            font-weight: 600;
+            font-weight: bold;
             color: #187A63;
-            margin-bottom: 3px;
+            margin-bottom: 2.5pt;
         }
-
         .entry-description {
-            font-size: 8.5pt;
+            font-size: 8.75pt;
             color: #334155;
             line-height: 1.45;
             white-space: pre-line;
         }
 
-        /* Skills */
-        .skills-group {
-            margin-bottom: 4px;
+        /* Skills Table */
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .skills-row td {
+            padding-bottom: 3pt;
+            vertical-align: top;
             font-size: 9pt;
-            line-height: 1.5;
-            page-break-inside: avoid;
+            line-height: 1.45;
         }
-
         .skills-category {
-            font-weight: 700;
+            width: 130pt;
+            font-weight: bold;
             color: #142B4A;
-            display: inline-block;
-            min-width: 150px;
+            padding-right: 8pt;
         }
-
         .skills-list {
             color: #334155;
         }
 
         /* Projects */
         .project-tech {
-            font-size: 8pt;
-            font-weight: 600;
+            font-size: 8.25pt;
+            font-weight: bold;
             color: #187A63;
-            margin-top: 2px;
+            margin-bottom: 2pt;
         }
-
-        .project-url {
+        .entry-link {
             color: #187A63;
-            text-decoration: none;
-            font-size: 8pt;
+            text-decoration: underline;
+            font-size: 8.25pt;
+            margin-top: 2pt;
+            display: inline-block;
         }
 
         /* Certifications */
         .cert-name {
-            font-weight: 700;
+            font-weight: bold;
             color: #0F172A;
             font-size: 9.5pt;
+            text-align: left;
+            vertical-align: baseline;
         }
-
         .cert-badge {
             display: inline-block;
             background-color: #ECFDF5;
             color: #187A63;
-            border: 0.5px solid #A7F3D0;
-            font-size: 7.5pt;
-            font-weight: 700;
-            padding: 1px 5px;
-            border-radius: 3px;
-            margin-left: 5px;
+            border: 0.5pt solid #A7F3D0;
+            font-size: 7pt;
+            font-weight: bold;
+            padding: 1pt 4pt;
+            border-radius: 2pt;
+            margin-left: 5pt;
             text-transform: uppercase;
         }
-
         .cert-meta {
             font-size: 8.5pt;
             color: #64748B;
-            margin-top: 1px;
+            margin-top: 1.5pt;
         }
     </style>
 </head>
-
 <body>
     <!-- Header -->
     <div class="header-container">
-        <h1 class="header-name">{{ $full_name }}</h1>
-        @if(!empty($headline))
-            <div class="header-headline">{{ $headline }}</div>
-        @endif
-        <div class="contact-bar">
-            @if(!empty($email))<span class="contact-item"><strong>Email:</strong> {{ $email }}</span>@endif
-            @if(!empty($phone))<span class="contact-item"><strong>Phone:</strong> {{ $phone }}</span>@endif
-            @if(!empty($location))<span class="contact-item"><strong>Location:</strong> {{ $location }}</span>@endif
-            @if(!empty($website))<span class="contact-item"><strong>Web:</strong>
-            {{ preg_replace('#^https?://#', '', $website) }}</span>@endif
-            @if(!empty($linkedin))<span class="contact-item"><strong>LinkedIn:</strong>
-            {{ preg_replace('#^https?://#', '', $linkedin) }}</span>@endif
-            @if(!empty($github))<span class="contact-item"><strong>GitHub:</strong>
-            {{ preg_replace('#^https?://#', '', $github) }}</span>@endif
-        </div>
+        <table class="header-table" cellpadding="0" cellspacing="0">
+            <tr>
+                <td class="header-accent-cell">
+                    <h1 class="header-name">{{ $full_name }}</h1>
+                    @if(!empty($headline))
+                        <div class="header-headline">{{ $headline }}</div>
+                    @endif
+                    <div class="contact-bar">
+                        @if(!empty($email))<span class="contact-item"><strong>Email:</strong> {{ $email }}</span>@endif
+                        @if(!empty($phone))<span class="contact-item"><strong>Phone:</strong> {{ $phone }}</span>@endif
+                        @if(!empty($location))<span class="contact-item"><strong>Location:</strong> {{ $location }}</span>@endif
+                        @if(!empty($website))<span class="contact-item"><strong>Web:</strong> <a href="{{ $website }}" class="contact-link">{{ preg_replace('#^https?://#', '', $website) }}</a></span>@endif
+                        @if(!empty($linkedin))<span class="contact-item"><strong>LinkedIn:</strong> <a href="{{ $linkedin }}" class="contact-link">{{ preg_replace('#^https?://(www\.)?#', '', $linkedin) }}</a></span>@endif
+                        @if(!empty($github))<span class="contact-item"><strong>GitHub:</strong> <a href="{{ $github }}" class="contact-link">{{ preg_replace('#^https?://(www\.)?#', '', $github) }}</a></span>@endif
+                    </div>
+                </td>
+                @if(!empty($photo_data_uri))
+                    <td class="header-photo-cell">
+                        <div class="passport-photo-frame">
+                            <img src="{{ $photo_data_uri }}" alt="{{ $full_name }}" class="passport-photo" />
+                        </div>
+                    </td>
+                @endif
+            </tr>
+        </table>
     </div>
 
     @if(($is_empty ?? false) || (!$has_summary && !$has_experience && !$has_education && !$has_skills && !$has_projects && !$has_certifications))
-        <div style="margin-top: 40px; text-align: center; color: #64748B;">
-            <p style="font-size: 11pt; margin-bottom: 6px;">This resume does not have any content yet.</p>
-            <p style="font-size: 9pt;">Add your credentials, experience, and education in the InternProven Resume Editor.
-            </p>
+        <div style="margin-top: 36pt; text-align: center; color: #64748B;">
+            <p style="font-size: 11pt; margin-bottom: 5pt;">This resume does not have any content yet.</p>
+            <p style="font-size: 9pt;">Add your credentials, experience, and education in the InternProven Resume Editor.</p>
         </div>
     @endif
 
-    <!-- Professional Summary -->
     @if(!empty($summary))
-        <section>
+        <div class="section-block">
             <h2 class="section-title">Professional Summary</h2>
             <div class="summary-text">{{ $summary }}</div>
-        </section>
+        </div>
     @endif
 
-    <!-- Work Experience -->
     @if($has_experience)
-        <section>
+        <div class="section-block">
             <h2 class="section-title">Work &amp; Internship Experience</h2>
             @foreach($experience as $exp)
                 <div class="entry">
@@ -234,25 +268,26 @@
                             <td class="entry-dates">
                                 {{ $exp['start_date'] ?? '' }}
                                 @if(!empty($exp['current']) && $exp['current'])
-                                    — Present
+                                    @if(!empty($exp['start_date'])) &mdash; @endif Present
                                 @elseif(!empty($exp['end_date']))
-                                    — {{ $exp['end_date'] }}
+                                    @if(!empty($exp['start_date'])) &mdash; @endif {{ $exp['end_date'] }}
                                 @endif
                             </td>
                         </tr>
                     </table>
-                    <div class="entry-subtitle">{{ $exp['company'] ?? '' }}</div>
+                    @if(!empty($exp['company']))
+                        <div class="entry-subtitle">{{ $exp['company'] }}</div>
+                    @endif
                     @if(!empty($exp['description']))
                         <div class="entry-description">{{ $exp['description'] }}</div>
                     @endif
                 </div>
             @endforeach
-        </section>
+        </div>
     @endif
 
-    <!-- Key Projects -->
     @if($has_projects)
-        <section>
+        <div class="section-block">
             <h2 class="section-title">Key Projects</h2>
             @foreach($projects as $project)
                 <div class="entry">
@@ -271,30 +306,29 @@
                         <div class="entry-description">{{ $project['description'] }}</div>
                     @endif
                     @if(!empty($project['url']))
-                        <div style="margin-top: 2px;"><a href="{{ $project['url'] }}" class="project-url">{{ $project['url'] }}</a>
-                        </div>
+                        <div><a href="{{ $project['url'] }}" class="entry-link">{{ preg_replace('#^https?://#', '', $project['url']) }}</a></div>
                     @endif
                 </div>
             @endforeach
-        </section>
+        </div>
     @endif
 
-    <!-- Skills & Competencies -->
     @if($has_skills)
-        <section>
+        <div class="section-block">
             <h2 class="section-title">Skills &amp; Competencies</h2>
-            @foreach($skills as $category => $categorySkills)
-                <div class="skills-group">
-                    <span class="skills-category">{{ $category }}:</span>
-                    <span class="skills-list">{{ collect($categorySkills)->pluck('name')->implode(', ') }}</span>
-                </div>
-            @endforeach
-        </section>
+            <table class="skills-table" cellpadding="0" cellspacing="0">
+                @foreach($skills as $category => $categorySkills)
+                    <tr class="skills-row">
+                        <td class="skills-category">{{ $category }}:</td>
+                        <td class="skills-list">{{ collect($categorySkills)->pluck('name')->implode(', ') }}</td>
+                    </tr>
+                @endforeach
+            </table>
+        </div>
     @endif
 
-    <!-- Education -->
     @if($has_education)
-        <section>
+        <div class="section-block">
             <h2 class="section-title">Education</h2>
             @foreach($education as $edu)
                 <div class="entry">
@@ -305,7 +339,7 @@
                                 <td class="entry-dates">
                                     {{ $edu['start_date'] ?? '' }}
                                     @if(!empty($edu['end_date']))
-                                        — {{ $edu['end_date'] }}
+                                        @if(!empty($edu['start_date'])) &mdash; @endif {{ $edu['end_date'] }}
                                     @endif
                                 </td>
                             @endif
@@ -319,12 +353,11 @@
                     @endif
                 </div>
             @endforeach
-        </section>
+        </div>
     @endif
 
-    <!-- Certifications & Credentials -->
     @if($has_certifications)
-        <section>
+        <div class="section-block">
             <h2 class="section-title">Certifications &amp; Credentials</h2>
             @foreach($certifications as $cert)
                 <div class="entry">
@@ -332,7 +365,7 @@
                         <tr>
                             <td class="cert-name">
                                 {{ $cert['name'] ?? '' }}
-                                @if(!empty($cert['credential_id']))
+                                @if(!empty($cert['credential_id']) || !empty($cert['url']))
                                     <span class="cert-badge">Verified</span>
                                 @endif
                             </td>
@@ -347,10 +380,12 @@
                             &bull; Credential ID: {{ $cert['credential_id'] }}
                         @endif
                     </div>
+                    @if(!empty($cert['url']))
+                        <div><a href="{{ $cert['url'] }}" class="entry-link">{{ preg_replace('#^https?://#', '', $cert['url']) }}</a></div>
+                    @endif
                 </div>
             @endforeach
-        </section>
+        </div>
     @endif
 </body>
-
 </html>

@@ -177,6 +177,9 @@ Route::middleware(['student', 'enrolled'])->prefix('resume')->name('resume.')->g
     Route::patch('/{resume}', [ResumeController::class, 'update'])->name('update');
     Route::delete('/{resume}', [ResumeController::class, 'destroy'])->name('destroy');
     Route::post('/{resume}/auto-fill', [ResumeController::class, 'autoFill'])->name('auto-fill');
+    Route::post('/{resume}/photo', [ResumeController::class, 'uploadPhoto'])->name('photo.upload');
+    Route::delete('/{resume}/photo', [ResumeController::class, 'deletePhoto'])->name('photo.delete');
+    Route::get('/{resume}/photo', [ResumeController::class, 'showPhoto'])->name('photo.show');
     Route::get('/{resume}/download', [ResumeController::class, 'download'])->name('download');
 });
 

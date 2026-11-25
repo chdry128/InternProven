@@ -9,6 +9,25 @@ export interface PersonalInfo {
   linkedin?: string;
   github?: string;
   summary_headline?: string;
+  photo_url?: string | null;
+}
+
+/**
+ * Normalize optional user-entered URLs on blur / save:
+ * trims whitespace, leaves empty strings empty, auto-prepends https:// to
+ * scheme-less domains (e.g. github.com/user), and leaves explicit schemes intact.
+ */
+export function normalizeOptionalUrl(raw?: string | null): string {
+  if (!raw) return '';
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (/^[a-z][a-z0-9+.-]*:/i.test(trimmed)) {
+    return trimmed;
+  }
+  if (/^[^\s/]+\.[^\s]+$/i.test(trimmed)) {
+    return `https://${trimmed.replace(/^\/+/, '')}`;
+  }
+  return trimmed;
 }
 
 export interface EducationEntry {
