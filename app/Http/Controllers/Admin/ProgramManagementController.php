@@ -8,6 +8,8 @@ use App\Models\Enrollment;
 use App\Models\Internship;
 use App\Models\Submission;
 use App\Models\Task;
+use App\Services\IndexNowService;
+use App\Support\CanonicalUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -270,6 +272,7 @@ class ProgramManagementController extends Controller
         \Illuminate\Support\Facades\Cache::forget('featured_internships');
         \Illuminate\Support\Facades\Cache::forget('homepage_catalog_all');
         \Illuminate\Support\Facades\Cache::forget('internship_categories');
+        \Illuminate\Support\Facades\Cache::forget('seo.sitemap.xml');
         if ($program->discipline) {
             \Illuminate\Support\Facades\Cache::forget("homepage_catalog_{$program->discipline}");
         }
@@ -280,6 +283,13 @@ class ProgramManagementController extends Controller
             'currency' => $program->currency,
             'academic_tier' => $program->academic_tier,
         ]);
+
+        if (app()->environment('production') && ($program->status ?? 'published') === 'published' && $program->slug) {
+            app(IndexNowService::class)->submitUrls([
+                CanonicalUrl::forPath('/programs'),
+                CanonicalUrl::forPath('/internships/' . $program->slug),
+            ]);
+        }
 
         return redirect()->back()->with('success', "Program '{$program->title}' updated successfully.");
     }

@@ -84,19 +84,19 @@ export const PublicContentLayout: React.FC<PublicContentLayoutProps> = ({
       {(seo || breadcrumbSchema) && (
         <Head>
           {seo && <title>{seo.title}</title>}
-          {seo && <meta name="description" content={seo.description} />}
-          {seo?.canonical && <link rel="canonical" href={seo.canonical} />}
-          {seo && <meta property="og:title" content={seo.ogTitle || seo.title} />}
-          {seo && <meta property="og:description" content={seo.ogDescription || seo.description} />}
-          {seo && <meta property="og:type" content={seo.ogType || 'website'} />}
-          {seo?.ogUrl && <meta property="og:url" content={seo.ogUrl} />}
-          {seo?.ogImage && <meta property="og:image" content={seo.ogImage} />}
-          {seo && <meta name="twitter:card" content={seo.twitterCard || 'summary_large_image'} />}
-          {seo && <meta name="twitter:title" content={seo.twitterTitle || seo.ogTitle || seo.title} />}
-          {seo && <meta name="twitter:description" content={seo.twitterDescription || seo.ogDescription || seo.description} />}
-          {seo?.twitterImage && <meta name="twitter:image" content={seo.twitterImage} />}
+          {seo && <meta head-key="description" name="description" content={seo.description} />}
+          {seo?.canonical && <link head-key="canonical" rel="canonical" href={seo.canonical} />}
+          {seo && <meta head-key="og:title" property="og:title" content={seo.ogTitle || seo.title} />}
+          {seo && <meta head-key="og:description" property="og:description" content={seo.ogDescription || seo.description} />}
+          {seo && <meta head-key="og:type" property="og:type" content={seo.ogType || 'website'} />}
+          {seo?.ogUrl && <meta head-key="og:url" property="og:url" content={seo.ogUrl} />}
+          {seo?.ogImage && <meta head-key="og:image" property="og:image" content={seo.ogImage} />}
+          {seo && <meta head-key="twitter:card" name="twitter:card" content={seo.twitterCard || 'summary_large_image'} />}
+          {seo && <meta head-key="twitter:title" name="twitter:title" content={seo.twitterTitle || seo.ogTitle || seo.title} />}
+          {seo && <meta head-key="twitter:description" name="twitter:description" content={seo.twitterDescription || seo.ogDescription || seo.description} />}
+          {seo?.twitterImage && <meta head-key="twitter:image" name="twitter:image" content={seo.twitterImage} />}
           {breadcrumbSchema && (
-            <script type="application/ld+json">
+            <script head-key="ld-json-breadcrumb" type="application/ld+json">
               {JSON.stringify(breadcrumbSchema)}
             </script>
           )}

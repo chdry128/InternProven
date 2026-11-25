@@ -1,6 +1,6 @@
 import React, { useState, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-import { createInertiaApp } from '@inertiajs/react';
+import { createInertiaApp, router } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { StudentLayout } from './layouts/student-layout';
 import { AdminLayout } from './layouts/admin-layout';
@@ -351,10 +351,34 @@ const StandaloneShowcaseApp: React.FC = () => {
   );
 };
 
+// Remove initial non-Inertia SSR canonical once Inertia's managed canonical tag is mounted
+const cleanupDuplicateCanonical = (): boolean => {
+  const managed = document.head.querySelector('link[rel="canonical"][inertia="canonical"]');
+  if (!managed) return false;
+  document.head
+    .querySelectorAll('link[rel="canonical"]:not([inertia])')
+    .forEach((node) => node.parentNode?.removeChild(node));
+  return true;
+};
+
+const syncHeadCanonical = () => {
+  if (typeof document === 'undefined') return;
+  if (cleanupDuplicateCanonical()) return;
+  const observer = new MutationObserver(() => {
+    if (cleanupDuplicateCanonical()) {
+      observer.disconnect();
+    }
+  });
+  observer.observe(document.head, { childList: true });
+  window.setTimeout(() => observer.disconnect(), 2000);
+};
+
 // Check mounting environment
 const appElement = document.getElementById('app');
 
 if (appElement?.hasAttribute('data-page')) {
+  router.on('navigate', syncHeadCanonical);
+
   // 1. Initialized by Laravel Inertia with code-splitting and Suspense
   createInertiaApp({
     title: (title) => {
@@ -392,6 +416,7 @@ if (appElement?.hasAttribute('data-page')) {
           <App {...props} />
         </Suspense>
       );
+      syncHeadCanonical();
     },
     progress: {
       color: '#187A63',

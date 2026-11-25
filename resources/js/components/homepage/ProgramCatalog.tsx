@@ -116,12 +116,17 @@ export const ProgramCatalog: React.FC<ProgramCatalogProps> = ({
 
             {/* Debounced Search Input */}
             <div className="relative w-full lg:w-72 shrink-0">
+              <label htmlFor="homepage-program-search" className="sr-only">
+                Search internship programs
+              </label>
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
+                id="homepage-program-search"
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by title or topic..."
+                aria-label="Search internship programs by title or topic"
                 className="w-full pl-9 pr-8 py-2 text-sm rounded-xl bg-slate-50 border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-[#187A63] focus:ring-1 focus:ring-[#187A63] focus:outline-none transition-all"
               />
               {searchQuery && (

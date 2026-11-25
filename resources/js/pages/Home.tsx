@@ -104,35 +104,25 @@ export default function HomePage({
     seo?.description ||
     'InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios.';
 
+  const canonicalUrl =
+    seo?.canonical ||
+    (typeof window !== 'undefined' ? `${window.location.origin}/` : 'https://internproven.in/');
+
   return (
     <PublicLayout>
       <Head>
         <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.origin : 'https://internproven.in')} />
-        <meta property="og:title" content={seo?.ogTitle || pageTitle} />
-        <meta property="og:description" content={seo?.ogDescription || pageDescription} />
-        <meta property="og:type" content={seo?.ogType || 'website'} />
-        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : 'https://internproven.in')} />
-        <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
-        <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
-        <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || pageTitle} />
-        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || pageDescription} />
-        <meta name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'EducationalOrganization',
-              name: 'InternProven',
-              url: seo?.canonical || (typeof window !== 'undefined' ? window.location.origin : 'https://internproven.in'),
-              logo: seo?.ogImage || 'https://internproven.in/og-image.png',
-              description: pageDescription,
-              sameAs: ['https://github.com', 'https://linkedin.com'],
-            }),
-          }}
-        />
+        <meta head-key="description" name="description" content={pageDescription} />
+        <link head-key="canonical" rel="canonical" href={canonicalUrl} />
+        <meta head-key="og:title" property="og:title" content={seo?.ogTitle || pageTitle} />
+        <meta head-key="og:description" property="og:description" content={seo?.ogDescription || pageDescription} />
+        <meta head-key="og:type" property="og:type" content={seo?.ogType || 'website'} />
+        <meta head-key="og:url" property="og:url" content={seo?.ogUrl || canonicalUrl} />
+        <meta head-key="og:image" property="og:image" content={seo?.ogImage || 'https://internproven.in/og-image.png'} />
+        <meta head-key="twitter:card" name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
+        <meta head-key="twitter:title" name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || pageTitle} />
+        <meta head-key="twitter:description" name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || pageDescription} />
+        <meta head-key="twitter:image" name="twitter:image" content={seo?.twitterImage || seo?.ogImage || 'https://internproven.in/og-image.png'} />
       </Head>
 
       <div className="w-full flex flex-col bg-white">

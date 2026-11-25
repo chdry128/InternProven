@@ -40,8 +40,12 @@ export const CertificateVerification: React.FC = () => {
           <form onSubmit={handleSubmit} className="mt-8 max-w-xl mx-auto space-y-3">
             <div className="flex flex-col sm:flex-row items-stretch gap-2.5">
               <div className="relative flex-1">
+                <label htmlFor="homepage-certificate-id" className="sr-only">
+                  Certificate ID
+                </label>
                 <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
+                  id="homepage-certificate-id"
                   type="text"
                   value={credentialId}
                   onChange={(e) => {
@@ -49,6 +53,7 @@ export const CertificateVerification: React.FC = () => {
                     if (error) setError(null);
                   }}
                   placeholder="e.g. PW-2026-BIZ-89421 or PW-2026-WEB-0123"
+                  aria-label="Enter certificate ID to verify"
                   className="w-full pl-11 pr-4 py-3.5 text-sm sm:text-base rounded-xl bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-[#187A63] focus:ring-2 focus:ring-[#187A63]/20 focus:outline-none transition-all shadow-2xs"
                 />
               </div>

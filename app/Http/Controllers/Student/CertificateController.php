@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Student;
 use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use App\Models\Enrollment;
+use App\Support\CanonicalUrl;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -230,19 +231,22 @@ class CertificateController extends Controller
     private function getSeoMetadata(string $title): array
     {
         $desc = 'Verify the authenticity of an InternProven internship certificate. Public verification, no account required.';
+        $canonicalUrl = CanonicalUrl::normalize(url()->current(), '/verify');
+        $ogImageUrl = CanonicalUrl::forPath('/og-image.png');
+
         return [
             'title' => $title . ' — InternProven Certificate Verification',
             'description' => $desc,
-            'canonical' => url()->current(),
+            'canonical' => $canonicalUrl,
             'ogTitle' => $title,
             'ogDescription' => $desc,
             'ogType' => 'website',
-            'ogUrl' => url()->current(),
-            'ogImage' => url('/og-image.png'),
+            'ogUrl' => $canonicalUrl,
+            'ogImage' => $ogImageUrl,
             'twitterCard' => 'summary_large_image',
             'twitterTitle' => $title,
             'twitterDescription' => $desc,
-            'twitterImage' => url('/og-image.png'),
+            'twitterImage' => $ogImageUrl,
         ];
     }
 }

@@ -108,12 +108,17 @@ export const Programs: React.FC<ProgramsProps> = ({ programs = [], seo }) => {
           <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
             {/* Search Input */}
             <div className="md:col-span-5 relative">
+              <label htmlFor="programs-catalog-search" className="sr-only">
+                Search programs, skills, or projects
+              </label>
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
+                id="programs-catalog-search"
                 type="text"
                 placeholder="Search programs, skills, or projects..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search programs, skills, or projects"
                 className="w-full pl-10 pr-4 py-2.5 text-sm rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-[#187A63]/30 focus:border-[#187A63] bg-slate-50/50"
               />
             </div>

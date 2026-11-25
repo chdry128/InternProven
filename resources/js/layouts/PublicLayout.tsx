@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { Head, Link } from '@inertiajs/react';
+import { Link } from '@inertiajs/react';
 import { BrandLogo } from '../components/branding/BrandLogo';
 import { Footer } from '../components/homepage/Footer';
 import {
@@ -90,42 +90,8 @@ export default function PublicLayout({ children }: PublicLayoutProps) {
     { label: 'Help', href: '/help', icon: HelpCircle },
   ];
 
-  const globalSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': 'https://internproven.in/#organization',
-        'name': 'InternProven',
-        'url': 'https://internproven.in',
-        'logo': 'https://internproven.in/og-image.png',
-        'description': 'Independent practical learning and virtual internship platform for students in Nepal and India.',
-        'email': 'support@internproven.in',
-      },
-      {
-        '@type': 'WebSite',
-        '@id': 'https://internproven.in/#website',
-        'url': 'https://internproven.in',
-        'name': 'InternProven',
-        'publisher': {
-          '@id': 'https://internproven.in/#organization',
-        },
-        'potentialAction': {
-          '@type': 'SearchAction',
-          'target': 'https://internproven.in/programs?q={search_term_string}',
-          'query-input': 'required name=search_term_string',
-        },
-      },
-    ],
-  };
-
   return (
     <div className="min-h-screen flex flex-col bg-[#F8F9FA] text-slate-800 antialiased font-sans selection:bg-[#187A63] selection:text-white">
-      <Head>
-        <script type="application/ld+json">
-          {JSON.stringify(globalSchema)}
-        </script>
-      </Head>
       {/* WCAG 2.2 Skip to Content link */}
       <a
         href="#main"

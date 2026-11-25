@@ -49,6 +49,10 @@ Route::middleware('public')->group(function () {
     Route::get('/sitemap.xml', [\App\Http\Controllers\Public\SeoController::class, 'sitemap'])->name('sitemap');
     Route::get('/robots.txt', [\App\Http\Controllers\Public\SeoController::class, 'robots'])->name('robots');
 
+    if ($indexNowKey = trim((string) config('seo.indexnow.key', ''))) {
+        Route::get('/' . $indexNowKey . '.txt', [\App\Http\Controllers\Public\SeoController::class, 'indexNowKey'])->name('indexnow.key');
+    }
+
     // Public Brand, Pedagogical, and Legal Pages
     Route::get('/about', [\App\Http\Controllers\Public\PublicPageController::class, 'about'])->name('about');
     Route::get('/mission', [\App\Http\Controllers\Public\PublicPageController::class, 'mission'])->name('mission');

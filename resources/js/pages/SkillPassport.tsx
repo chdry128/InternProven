@@ -68,23 +68,25 @@ export default function SkillPassportPage({ passport, seo }: SkillPassportPagePr
       <Head>
         <title>{seo?.title || `${passport.display_name} — InternProven Skill Passport`}</title>
         <meta
+          head-key="description"
           name="description"
           content={
             seo?.description ||
             `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`
           }
         />
-        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/student/${passport.slug}`)} />
-        <meta property="og:title" content={seo?.ogTitle || `${passport.display_name} — Skill Passport`} />
-        <meta property="og:description" content={seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`} />
-        <meta property="og:type" content={seo?.ogType || 'profile'} />
-        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/student/${passport.slug}`)} />
-        <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
-        <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
-        <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || `${passport.display_name} — Skill Passport`} />
-        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`} />
-        <meta name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
+        <link head-key="canonical" rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/student/${passport.slug}`)} />
+        <meta head-key="og:title" property="og:title" content={seo?.ogTitle || `${passport.display_name} — Skill Passport`} />
+        <meta head-key="og:description" property="og:description" content={seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`} />
+        <meta head-key="og:type" property="og:type" content={seo?.ogType || 'profile'} />
+        <meta head-key="og:url" property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/student/${passport.slug}`)} />
+        <meta head-key="og:image" property="og:image" content={seo?.ogImage || '/og-image.png'} />
+        <meta head-key="twitter:card" name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
+        <meta head-key="twitter:title" name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || `${passport.display_name} — Skill Passport`} />
+        <meta head-key="twitter:description" name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || `View verified skills, portfolio projects, and earned certificates for ${passport.display_name} on InternProven.`} />
+        <meta head-key="twitter:image" name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
         <script
+          head-key="ld-json"
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdPerson) }}
         />

@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Public;
 use App\Http\Controllers\Controller;
 use App\Models\Internship;
 use App\Services\ProgramContentService;
+use App\Support\CanonicalUrl;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -16,11 +17,7 @@ class PublicPageController extends Controller
      */
     private function getCanonicalUrl(string $path): string
     {
-        $baseUrl = rtrim((string) config('app.url', 'https://internproven.in'), '/');
-        if (empty($baseUrl) || str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1')) {
-            $baseUrl = 'https://internproven.in';
-        }
-        return $baseUrl . '/' . ltrim($path, '/');
+        return CanonicalUrl::forPath($path);
     }
 
     /**

@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Internship;
+use App\Support\CanonicalUrl;
 
 class ProgramContentService
 {
@@ -422,7 +423,8 @@ class ProgramContentService
     public static function generateCourseSchema(Internship $internship): array
     {
         $enriched = self::enrich($internship);
-        $url = url('/internships/' . $internship->slug);
+        $url = CanonicalUrl::forPath('/internships/' . $internship->slug);
+        $homeUrl = CanonicalUrl::forPath('/');
 
         return [
             '@context' => 'https://schema.org',
@@ -433,8 +435,8 @@ class ProgramContentService
             'provider' => [
                 '@type' => 'Organization',
                 'name' => 'InternProven',
-                'sameAs' => url('/'),
-                'logo' => url('/favicon.ico'),
+                'sameAs' => $homeUrl,
+                'logo' => CanonicalUrl::forPath('/og-image.png'),
             ],
             'educationalCredentialAwarded' => 'InternProven Certificate of Completion',
             'hasCourseInstance' => [

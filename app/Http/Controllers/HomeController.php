@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Internship;
 use App\Services\SkillPassportService;
+use App\Support\CanonicalUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -59,6 +60,9 @@ class HomeController extends Controller
         // 4. Featured student passports for homepage social proof (each passport data is cached in SkillPassportService)
         $featuredPassports = $this->skillPassportService->getFeaturedPassports(3);
 
+        $canonicalHomeUrl = CanonicalUrl::forPath('/');
+        $ogImageUrl = CanonicalUrl::forPath('/og-image.png');
+
         return Inertia::render('Home', [
             'featuredInternships' => $featuredInternships,
             'allInternships' => $allInternships,
@@ -68,16 +72,16 @@ class HomeController extends Controller
             'seo' => [
                 'title' => 'InternProven — Real Experience. Verified Skills.',
                 'description' => 'InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios.',
-                'canonical' => url('/'),
+                'canonical' => $canonicalHomeUrl,
                 'ogTitle' => 'InternProven — Real Experience. Verified Skills.',
                 'ogDescription' => 'InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios.',
                 'ogType' => 'website',
-                'ogUrl' => url('/'),
-                'ogImage' => url('/og-image.png'),
+                'ogUrl' => $canonicalHomeUrl,
+                'ogImage' => $ogImageUrl,
                 'twitterCard' => 'summary_large_image',
                 'twitterTitle' => 'InternProven — Real Experience. Verified Skills.',
                 'twitterDescription' => 'InternProven helps students gain practical internship experience, complete real-world projects, earn verified certificates and build professional portfolios.',
-                'twitterImage' => url('/og-image.png'),
+                'twitterImage' => $ogImageUrl,
             ],
         ]);
     }

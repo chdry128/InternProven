@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Certificate;
 use App\Models\Internship;
 use App\Models\SkillPassportSetting;
+use App\Support\CanonicalUrl;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Cache;
 
@@ -16,14 +17,23 @@ class SeoController extends Controller
      */
     private function getCanonicalBaseUrl(): string
     {
-        $appUrl = rtrim((string) config('app.url', 'https://internproven.in'), '/');
+        return CanonicalUrl::base();
+    }
 
-        // On production, always enforce canonical domain
-        if (app()->environment('production') || empty($appUrl) || str_contains($appUrl, 'localhost') || str_contains($appUrl, '127.0.0.1')) {
-            return 'https://internproven.in';
+    /**
+     * Serve IndexNow verification key file if requested via Laravel routing.
+     */
+    public function indexNowKey(): Response
+    {
+        $key = trim((string) config('seo.indexnow.key', ''));
+        if ($key === '') {
+            abort(404);
         }
 
-        return $appUrl;
+        return response($key . "\n", 200, [
+            'Content-Type' => 'text/plain; charset=utf-8',
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
     }
 
     /**
@@ -34,6 +44,13 @@ class SeoController extends Controller
         $sitemapUrl = $this->getCanonicalBaseUrl() . '/sitemap.xml';
 
         $content = implode("\n", [
+            '# Search & AI Search / Citability Crawlers',
+            'User-agent: Googlebot',
+            'User-agent: Bingbot',
+            'User-agent: Applebot',
+            'User-agent: OAI-SearchBot',
+            'User-agent: Claude-SearchBot',
+            'User-agent: PerplexityBot',
             'User-agent: *',
             'Allow: /',
             'Allow: /programs',

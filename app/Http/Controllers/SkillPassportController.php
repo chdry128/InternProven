@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\SkillPassportService;
+use App\Support\CanonicalUrl;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -47,7 +48,8 @@ class SkillPassportController extends Controller
         ];
 
         // 4. Build SEO metadata
-        $passportUrl = route('skill_passport.public', $slug);
+        $passportUrl = CanonicalUrl::forPath('/student/' . $slug);
+        $ogImageUrl = CanonicalUrl::forPath('/og-image.png');
         $seoDesc = Str::limit(strip_tags($bio), 160);
         $seo = [
             'title' => $displayName . ' — InternProven Skill Passport',
@@ -57,11 +59,11 @@ class SkillPassportController extends Controller
             'ogDescription' => $seoDesc,
             'ogType' => 'profile',
             'ogUrl' => $passportUrl,
-            'ogImage' => url('/og-image.png'),
+            'ogImage' => $ogImageUrl,
             'twitterCard' => 'summary_large_image',
             'twitterTitle' => $displayName . ' — Skill Passport',
             'twitterDescription' => $seoDesc,
-            'twitterImage' => url('/og-image.png'),
+            'twitterImage' => $ogImageUrl,
         ];
 
         return Inertia::render('SkillPassport', [

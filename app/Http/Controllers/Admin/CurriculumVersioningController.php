@@ -282,6 +282,14 @@ class CurriculumVersioningController extends Controller
 
         try {
             $this->versioningService->publishVersion($version, $request->user());
+            \Illuminate\Support\Facades\Cache::forget('seo.sitemap.xml');
+
+            if (app()->environment('production') && ($program->status ?? 'published') === 'published' && $program->slug) {
+                app(\App\Services\IndexNowService::class)->submitUrl(
+                    \App\Support\CanonicalUrl::forPath('/internships/' . $program->slug)
+                );
+            }
+
             return redirect()->route('admin.programs.versions.index', $program->id)
                 ->with('success', "Curriculum version {$version->version_number} has been published successfully. New enrollments will receive this version, while historical enrollments remain protected on their original versions.");
         } catch (\Illuminate\Validation\ValidationException $e) {

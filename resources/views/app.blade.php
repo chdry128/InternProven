@@ -14,18 +14,13 @@
       $isPrivateArea = request()->is('admin*', 'dashboard*', 'my-internships*', 'tasks*', 'submissions*', 'notifications*', 'profile*', 'skill-passport/editor*', 'resume*', 'payments*', 'offer-letters*', 'verify-offer*')
           || preg_match('#^/(admin|dashboard|my-internships|tasks|submissions|notifications|profile|skill-passport/editor|resume|payments|offer-letters|verify-offer)#i', $pageUrl);
       
-      $canonicalBase = rtrim(config('app.url', 'https://internproven.in'), '/');
-      if (app()->environment('production') || str_contains($canonicalBase, 'localhost') || str_contains($canonicalBase, '127.0.0.1') || empty($canonicalBase)) {
-          $canonicalBase = 'https://internproven.in';
-      }
+      $canonicalBase = \App\Support\CanonicalUrl::base();
       $currentPath = trim(request()->path(), '/');
       $rawCanonical = $seo['canonical'] ?? '';
       if (!empty($rawCanonical)) {
-          $rawCanonical = strtok($rawCanonical, '?');
-          $canonicalUrl = preg_replace('#^https?://(localhost|127\.0\.0\.1)(:\d+)?#i', $canonicalBase, $rawCanonical);
-          $canonicalUrl = preg_replace('#^https?://(www\.)?internproven\.in#i', 'https://internproven.in', $canonicalUrl);
+          $canonicalUrl = \App\Support\CanonicalUrl::normalize($rawCanonical);
       } else {
-          $canonicalUrl = empty($currentPath) ? $canonicalBase . '/' : $canonicalBase . '/' . $currentPath;
+          $canonicalUrl = \App\Support\CanonicalUrl::forPath($currentPath);
       }
 
       if ($canonicalUrl === $canonicalBase) {
@@ -272,6 +267,11 @@
               'publisher' => [
                 '@id' => $canonicalBase . '/#organization',
               ],
+              'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => $canonicalBase . '/programs?q={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+              ],
             ],
             [
               '@type' => 'EducationalOrganization',
@@ -279,6 +279,47 @@
               'name' => 'InternProven',
               'url' => $canonicalBase . '/',
               'description' => 'Real Experience. Verified Skills. Practical Virtual Internships.',
+              'logo' => $canonicalBase . '/og-image.png',
+              'sameAs' => [
+                'https://www.linkedin.com/company/internproven',
+                'https://github.com/chdry128',
+              ],
+              'contactPoint' => [
+                '@type' => 'ContactPoint',
+                'contactType' => 'customer support',
+                'email' => 'support@internproven.in',
+                'availableLanguage' => ['English', 'Nepali'],
+              ],
+            ],
+          ],
+        ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+      @else
+        <script type="application/ld+json">
+        {!! json_encode([
+          $schemaContext => 'https://schema.org',
+          '@graph' => [
+            [
+              '@type' => 'WebSite',
+              '@id' => $canonicalBase . '/#website',
+              'url' => $canonicalBase . '/',
+              'name' => 'InternProven',
+              'description' => 'Real Experience. Verified Skills. Task-Based Virtual Internships.',
+              'publisher' => [
+                '@id' => $canonicalBase . '/#organization',
+              ],
+              'potentialAction' => [
+                '@type' => 'SearchAction',
+                'target' => $canonicalBase . '/programs?q={search_term_string}',
+                'query-input' => 'required name=search_term_string',
+              ],
+            ],
+            [
+              '@type' => 'EducationalOrganization',
+              '@id' => $canonicalBase . '/#organization',
+              'name' => 'InternProven',
+              'url' => $canonicalBase . '/',
+              'description' => 'Independent practical learning and virtual internship platform for students in Nepal and India.',
               'logo' => $canonicalBase . '/og-image.png',
               'sameAs' => [
                 'https://www.linkedin.com/company/internproven',

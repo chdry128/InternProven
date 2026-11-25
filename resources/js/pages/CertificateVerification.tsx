@@ -165,30 +165,33 @@ export default function CertificateVerification({
       <Head>
         <title>{seo?.title || 'Certificate Verification — InternProven'}</title>
         <meta
+          head-key="description"
           name="description"
           content={
             seo?.description ||
             'Verify the authenticity of an official InternProven internship certificate.'
           }
         />
-        <link rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/verify/${credentialId}`)} />
-        <meta property="og:title" content={seo?.ogTitle || 'Certificate Verification — InternProven'} />
+        <link head-key="canonical" rel="canonical" href={seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/verify/${credentialId}`)} />
+        <meta head-key="og:title" property="og:title" content={seo?.ogTitle || 'Certificate Verification — InternProven'} />
         <meta
+          head-key="og:description"
           property="og:description"
           content={
             seo?.ogDescription ||
             'Verify the authenticity of an official InternProven internship certificate.'
           }
         />
-        <meta property="og:type" content={seo?.ogType || 'website'} />
-        <meta property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/verify/${credentialId}`)} />
-        <meta property="og:image" content={seo?.ogImage || '/og-image.png'} />
-        <meta name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
-        <meta name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || seo?.title || 'Certificate Verification — InternProven'} />
-        <meta name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || 'Verify the authenticity of an official InternProven internship certificate.'} />
-        <meta name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
+        <meta head-key="og:type" property="og:type" content={seo?.ogType || 'website'} />
+        <meta head-key="og:url" property="og:url" content={seo?.ogUrl || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/verify/${credentialId}`)} />
+        <meta head-key="og:image" property="og:image" content={seo?.ogImage || '/og-image.png'} />
+        <meta head-key="twitter:card" name="twitter:card" content={seo?.twitterCard || 'summary_large_image'} />
+        <meta head-key="twitter:title" name="twitter:title" content={seo?.twitterTitle || seo?.ogTitle || seo?.title || 'Certificate Verification — InternProven'} />
+        <meta head-key="twitter:description" name="twitter:description" content={seo?.twitterDescription || seo?.ogDescription || seo?.description || 'Verify the authenticity of an official InternProven internship certificate.'} />
+        <meta head-key="twitter:image" name="twitter:image" content={seo?.twitterImage || seo?.ogImage || '/og-image.png'} />
         {structuredData && (
           <script
+            head-key="ld-json"
             type="application/ld+json"
             dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
           />
@@ -249,7 +252,11 @@ export default function CertificateVerification({
               <div className="mt-8 w-full max-w-md">
                 <form onSubmit={handleLookupSubmit} className="space-y-3">
                   <div className="flex flex-col sm:flex-row gap-2">
+                    <label htmlFor="verify-prompt-credential-id" className="sr-only">
+                      Certificate Credential ID
+                    </label>
                     <input
+                      id="verify-prompt-credential-id"
                       ref={lookupInputRef}
                       type="text"
                       value={lookupId}
@@ -258,6 +265,7 @@ export default function CertificateVerification({
                         if (lookupError) setLookupError('');
                       }}
                       placeholder="e.g. IP-2026-BIZ-89421"
+                      aria-label="Enter certificate credential ID to verify"
                       className="flex-1 px-4 py-3 rounded-xl border border-slate-300 font-mono text-sm uppercase placeholder:normal-case placeholder:font-sans focus:border-[#187A63] focus:ring-2 focus:ring-[#187A63]/20 focus:outline-none"
                     />
                     <button
@@ -342,14 +350,16 @@ export default function CertificateVerification({
                     </div>
 
                     <div className="w-full mt-5 pt-4 border-t border-slate-200/60 flex flex-col gap-2">
-                      <div className="text-[11px] font-semibold text-slate-500 text-left">
+                      <label htmlFor="verify-direct-url" className="text-[11px] font-semibold text-slate-500 text-left">
                         Direct Verification Link:
-                      </div>
+                      </label>
                       <div className="flex items-center gap-2">
                         <input
+                          id="verify-direct-url"
                           type="text"
                           readOnly
                           value={effectiveVerificationUrl}
+                          aria-label="Direct certificate verification link"
                           className="text-xs bg-white border border-slate-200 rounded-lg px-2.5 py-2 text-slate-600 flex-1 truncate select-all focus:outline-hidden"
                         />
                         <button
