@@ -42,6 +42,7 @@ Route::get('/', [HomeController::class, 'index'])->middleware('public')->name('h
 Route::middleware('public')->group(function () {
     Route::get('/verify/{credentialId?}', [CertificateController::class, 'verify'])->middleware('throttle:certificate_verification')->name('certificates.verify');
     Route::get('/verify-offer/{token}', [\App\Http\Controllers\Public\OfferLetterVerificationController::class, 'verify'])->middleware('throttle:60,1')->name('offer-letters.verify');
+    Route::get('/storage/payment-qr/{version?}', [\App\Http\Controllers\Admin\PaymentSettingsController::class, 'qrImage'])->where('version', '[A-Za-z0-9_-]+')->name('payments.qr');
     Route::get('/programs', [\App\Http\Controllers\Public\PublicPageController::class, 'programs'])->name('programs.index');
     Route::get('/internships/{slug}/syllabus', [InternshipController::class, 'downloadSyllabus'])->name('internships.syllabus');
     Route::get('/internships/{slug}', [InternshipController::class, 'show'])->name('internships.show');

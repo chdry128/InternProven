@@ -51,7 +51,12 @@ class PaymentSetting extends Model
     }
 
     /**
-     * Public URL accessor for the static QR image.
+     * Public URL accessor for the active central payment QR image.
+     *
+     * Uses an extensionless Laravel-routed path under /storage/ with a
+     * content/timestamp version segment so Nginx static-extension rules,
+     * missing/broken symlinks, APP_URL mismatches, and stale CDN caches
+     * never prevent students from seeing newly uploaded QR codes.
      */
     public function getQrImageUrlAttribute(): ?string
     {
@@ -63,7 +68,10 @@ class PaymentSetting extends Model
             return $this->qr_image_path;
         }
 
-        return Storage::disk('public')->url($this->qr_image_path);
+        $timestamp = $this->updated_at?->timestamp ?? time();
+        $version = $timestamp . '-' . substr(md5($this->qr_image_path), 0, 8);
+
+        return '/storage/payment-qr/' . $version;
     }
 }
 

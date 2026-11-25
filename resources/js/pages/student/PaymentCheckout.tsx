@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Head, useForm, Link } from '@inertiajs/react';
 import { StudentLayout } from '../../layouts/student-layout';
 
@@ -39,7 +39,12 @@ interface Props {
 
 export default function PaymentCheckout({ payment, internship, settings }: Props) {
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [qrLoadFailed, setQrLoadFailed] = useState<boolean>(false);
   const paymentRef = payment.paymentReference || payment.reference || payment.payment_reference || '';
+
+  useEffect(() => {
+    setQrLoadFailed(false);
+  }, [settings.qrImageUrl]);
 
   const { data, setData, post, processing, errors } = useForm<{
     transaction_id: string;
@@ -252,16 +257,20 @@ export default function PaymentCheckout({ payment, internship, settings }: Props
               <div className="flex flex-col sm:flex-row items-center gap-6">
                 {/* QR Code Container */}
                 <div className="shrink-0 bg-slate-50 p-4 rounded-xl border border-slate-200 text-center shadow-xs">
-                  {settings.qrImageUrl ? (
+                  {settings.qrImageUrl && !qrLoadFailed ? (
                     <img
+                      key={settings.qrImageUrl}
                       src={settings.qrImageUrl}
                       alt="Scan to Pay QR Code"
+                      onError={() => setQrLoadFailed(true)}
                       className="w-48 h-48 object-contain rounded-lg mx-auto bg-white p-2 border border-slate-200"
                     />
                   ) : (
                     <div className="w-48 h-48 bg-slate-100 rounded-lg flex flex-col items-center justify-center text-slate-400 p-4 border border-dashed border-slate-300">
                       <span className="material-symbols-outlined text-[48px]">qr_code_2</span>
-                      <span className="text-xs font-medium mt-1">Official Payment QR</span>
+                      <span className="text-xs font-medium mt-1">
+                        {qrLoadFailed ? 'Use Merchant Account Details →' : 'Official Payment QR'}
+                      </span>
                     </div>
                   )}
                   <span className="inline-block mt-2 text-[11px] font-semibold text-slate-500">

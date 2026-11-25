@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Head, useForm, Link } from '@inertiajs/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Head, useForm, usePage, Link } from '@inertiajs/react';
 import { AdminLayout } from '../../layouts/admin-layout';
 
 interface Props {
@@ -17,7 +17,14 @@ interface Props {
 }
 
 export default function PaymentSettings({ settings }: Props) {
+  const { flash } = usePage<{ flash?: { success?: string; error?: string } }>().props;
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [imageLoadFailed, setImageLoadFailed] = useState<boolean>(false);
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    setImageLoadFailed(false);
+  }, [settings.qrImageUrl]);
 
   const { data, setData, post, processing, errors } = useForm<{
     merchant_name: string;
@@ -50,6 +57,13 @@ export default function PaymentSettings({ settings }: Props) {
     post('/admin/settings/payments', {
       forceFormData: true,
       preserveScroll: true,
+      onSuccess: () => {
+        setPreviewUrl(null);
+        setData('qr_image', null);
+        if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+        }
+      },
     });
   };
 
@@ -78,6 +92,20 @@ export default function PaymentSettings({ settings }: Props) {
           </Link>
         </div>
 
+        {/* Flash & Validation Notices */}
+        {flash?.success && (
+          <div className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-2xs">
+            <span className="material-symbols-outlined text-emerald-600 text-[20px]">check_circle</span>
+            <span>{flash.success}</span>
+          </div>
+        )}
+        {(flash?.error || Object.keys(errors).length > 0) && (
+          <div className="p-4 rounded-xl bg-red-50 border border-red-200 text-red-900 text-xs sm:text-sm font-medium flex items-center gap-2.5 shadow-2xs">
+            <span className="material-symbols-outlined text-red-600 text-[20px]">error</span>
+            <span>{flash?.error || Object.values(errors)[0]}</span>
+          </div>
+        )}
+
         <form onSubmit={handleSubmit} className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Left Column: QR Code Image & Preview */}
           <div className="lg:col-span-5 space-y-6">
@@ -97,14 +125,16 @@ export default function PaymentSettings({ settings }: Props) {
                       className="w-52 h-52 object-contain rounded-xl mx-auto bg-white p-3 border border-emerald-500 shadow-sm"
                     />
                     <span className="inline-block text-xs font-semibold text-emerald-700">
-                      New image selected for upload
+                      New image selected — click Save Payment Settings to publish
                     </span>
                   </div>
-                ) : settings.qrImageUrl ? (
+                ) : settings.qrImageUrl && !imageLoadFailed ? (
                   <div className="space-y-2">
                     <img
+                      key={settings.qrImageUrl}
                       src={settings.qrImageUrl}
                       alt="Current QR Code"
+                      onError={() => setImageLoadFailed(true)}
                       className="w-52 h-52 object-contain rounded-xl mx-auto bg-white p-3 border border-slate-200 shadow-sm"
                     />
                     <span className="inline-block text-xs text-slate-500">
@@ -112,9 +142,11 @@ export default function PaymentSettings({ settings }: Props) {
                     </span>
                   </div>
                 ) : (
-                  <div className="w-52 h-52 bg-slate-100 rounded-xl flex flex-col items-center justify-center text-slate-400 mx-auto border-2 border-dashed border-slate-300">
+                  <div className="w-52 h-52 bg-slate-100 rounded-xl flex flex-col items-center justify-center text-slate-400 mx-auto border-2 border-dashed border-slate-300 px-3">
                     <span className="material-symbols-outlined text-[54px]">qr_code</span>
-                    <span className="text-xs font-medium mt-1">No QR Code Uploaded</span>
+                    <span className="text-xs font-medium mt-1">
+                      {imageLoadFailed ? 'QR Image File Missing — Upload Again' : 'No QR Code Uploaded'}
+                    </span>
                   </div>
                 )}
               </div>
@@ -125,6 +157,7 @@ export default function PaymentSettings({ settings }: Props) {
                   Upload / Replace QR Image
                 </label>
                 <input
+                  ref={fileInputRef}
                   type="file"
                   accept="image/png,image/jpeg,image/jpg,image/webp"
                   onChange={handleFileChange}
