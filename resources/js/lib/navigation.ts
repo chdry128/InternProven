@@ -20,6 +20,10 @@ export const routeMap: Record<string, string> = {
   payment_history: '/payments',
   payment_checkout: '/payments/checkout',
   notifications: '/notifications',
+  support: '/support',
+  support_index: '/support',
+  support_create: '/support/create',
+  support_show: '/support',
   my_profile: '/profile',
   sign_in: '/login',
   registration: '/register',
@@ -88,6 +92,21 @@ export const getBreadcrumbsForPath = (path: string) => {
       ];
     case 'notifications':
       return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Notifications' }];
+    case 'support':
+    case 'support_index':
+      return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'Support & Helpdesk' }];
+    case 'support_create':
+      return [
+        { label: 'Student Portal', path: 'dashboard' },
+        { label: 'Support & Helpdesk', path: 'support' },
+        { label: 'New Ticket' },
+      ];
+    case 'support_show':
+      return [
+        { label: 'Student Portal', path: 'dashboard' },
+        { label: 'Support & Helpdesk', path: 'support' },
+        { label: 'Ticket Conversation' },
+      ];
     case 'my_profile':
       return [{ label: 'Student Portal', path: 'dashboard' }, { label: 'My Profile' }];
     case 'sign_in':

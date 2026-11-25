@@ -226,4 +226,20 @@ class User extends Authenticatable implements MustVerifyEmail
         }
         return route('skill_passport.public', $this->skillPassportSetting->public_slug);
     }
+
+    /**
+     * Support tickets initiated by this user.
+     */
+    public function supportTickets(): HasMany
+    {
+        return $this->hasMany(SupportTicket::class);
+    }
+
+    /**
+     * Support messages posted by this user.
+     */
+    public function supportMessages(): HasMany
+    {
+        return $this->hasMany(SupportMessage::class, 'sender_id');
+    }
 }

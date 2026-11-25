@@ -8,6 +8,7 @@ export const BRAND = {
   tagline: 'Real Experience. Verified Skills.',
   domain: 'https://internproven.in',
   supportEmail: 'support@internproven.in',
+  contactEmail: 'contact@internproven.in',
 
   colors: {
     navy: '#142B4A',

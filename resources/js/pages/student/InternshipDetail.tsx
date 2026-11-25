@@ -78,6 +78,7 @@ export interface InternshipDetailPageProps {
     twitterDescription?: string;
     twitterImage?: string;
   };
+  schemaJson?: any;
   onNavigate?: (path: string, slug?: string) => void;
 }
 
@@ -94,6 +95,7 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
   isFree: propIsFree,
   studentPayment,
   seo,
+  schemaJson: propSchemaJson,
 }) => {
   const [downloadNotice, setDownloadNotice] = useState<string | null>(null);
   const [enrolling, setEnrolling] = useState<boolean>(false);
@@ -195,16 +197,26 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
   }
 
   // SEO & Course Structured Data
-  const jsonLdData = {
+  const jsonLdData = propSchemaJson || program.schemaJson || {
     '@context': 'https://schema.org',
     '@type': 'Course',
     name: program.title,
-    description: program.short_description || program.description,
+    description: program.tagline || program.short_description || program.description,
+    url: seo?.canonical || (typeof window !== 'undefined' ? window.location.href : `https://internproven.in/internships/${program.slug}`),
     provider: {
-      '@type': 'EducationalOrganization',
+      '@type': 'Organization',
       name: 'InternProven',
-      url: typeof window !== 'undefined' ? window.location.origin : 'https://internproven.in',
+      sameAs: 'https://internproven.in',
+      logo: 'https://internproven.in/favicon.ico',
     },
+    educationalCredentialAwarded: 'InternProven Certificate of Completion',
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Online',
+      courseWorkload: program.weeklyEffort || '6–8 hours per week',
+    },
+    inLanguage: 'en',
+    isAccessibleForFree: isFree,
   };
 
   const pageContent = (
@@ -241,10 +253,10 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
         </Link>
         <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
         <Link
-          href="/#catalog"
+          href="/programs"
           className="hover:text-[#187A63] transition-colors font-medium text-slate-600"
         >
-          {program.discipline}
+          Programs
         </Link>
         <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
         <span className="font-semibold text-slate-900 truncate max-w-[150px] sm:max-w-md">
@@ -489,6 +501,46 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
             </section>
           )}
 
+          {/* Section: Weekly Curriculum Structure */}
+          {program.weeklyBreakdown && program.weeklyBreakdown.length > 0 && (
+            <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-4">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#187A63] flex items-center justify-center">
+                  <Clock className="w-5 h-5 stroke-[2.5]" />
+                </div>
+                <div>
+                  <h2 className="text-lg sm:text-xl font-bold text-[#142B4A] tracking-tight">
+                    Weekly Curriculum &amp; Learning Schedule
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Structured multi-week progression balancing theory review, hands-on tasks, and capstone delivery.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
+                {program.weeklyBreakdown.map((item: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-bold text-[#187A63] uppercase tracking-wider">
+                        {item.week}
+                      </span>
+                      <span className="font-medium text-slate-600 bg-white px-2 py-0.5 rounded border border-slate-200/60">
+                        {item.focus}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-700 leading-relaxed font-normal">
+                      {item.tasks}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           {/* Section: Milestone Tasks */}
           <section className="bg-white rounded-2xl border border-slate-200/90 p-6 sm:p-7 shadow-xs space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-2 border-b border-slate-100">
@@ -717,9 +769,19 @@ export const InternshipDetailPage: React.FC<InternshipDetailPageProps> = ({
               <span>How Evaluation &amp; Certification Work</span>
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-              Every deliverable is evaluated against our 5-criteria rubric by technical supervisors.
-              If improvements are required, you receive concrete reviewer feedback and can resubmit.
+              Every deliverable is evaluated against our 100-point rubric with a 60-point passing score.
+              If improvements are required, you receive concrete reviewer feedback and can resubmit with unlimited constructive revisions.
               On completing all {program.totalTasks} tasks, your cryptographically signed verifiable certificate is issued with a public verification URL.
+            </p>
+          </section>
+
+          {/* Card: Independent Practical Learning Notice */}
+          <section className="bg-amber-50/70 rounded-2xl border border-amber-200/80 p-5 space-y-1.5 text-xs text-amber-900 leading-relaxed">
+            <h4 className="font-bold text-amber-950 flex items-center gap-1.5">
+              <span>Notice on Independent Practical Learning</span>
+            </h4>
+            <p>
+              InternProven provides independent, simulated practical experience designed to develop workplace competency. Programs are educational simulations and do not confer accredited academic university degrees, college credits, or job guarantees.
             </p>
           </section>
         </div>

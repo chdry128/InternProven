@@ -12,6 +12,7 @@ return [
     'tagline' => 'Real Experience. Verified Skills.',
     'domain' => env('APP_URL', 'https://internproven.in'),
     'support_email' => 'support@internproven.in',
+    'contact_email' => 'contact@internproven.in',
 
     'issuer' => [
         'name' => 'InternProven',

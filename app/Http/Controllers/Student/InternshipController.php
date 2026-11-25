@@ -10,6 +10,7 @@ use App\Models\Payment;
 use App\Models\Submission;
 use App\Models\Task;
 use App\Services\PaymentService;
+use App\Services\ProgramContentService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -162,6 +163,10 @@ class InternshipController extends Controller
             ? Task::where('curriculum_version_id', $targetVersionId)->orderBy('task_number', 'asc')->get()
             : $programModel->tasks;
 
+        if ($versionTasks->isEmpty()) {
+            $versionTasks = $programModel->tasks()->orderBy('task_number', 'asc')->get();
+        }
+
         // State 1 & 2: Public Task Titles & Briefs (NO rubrics, instructions, or starter templates exposed)
         $taskTitles = $versionTasks->map(function ($task) {
             $briefDesc = $task->short_description ?? Str::limit(strip_tags($task->instructions ?? ''), 150);
@@ -298,18 +303,40 @@ class InternshipController extends Controller
             ->latest()
             ->first() : null;
 
+        $enriched = ProgramContentService::enrich($programModel);
+        $schemaJson = ProgramContentService::generateCourseSchema($programModel);
+
+        $baseUrl = rtrim((string) config('app.url', 'https://internproven.in'), '/');
+        if (empty($baseUrl) || str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1')) {
+            $baseUrl = 'https://internproven.in';
+        }
+        $canonical = $baseUrl . '/internships/' . $programModel->slug;
+
         $program = [
             'id' => $programModel->id,
             'slug' => $programModel->slug,
             'title' => $programModel->title,
             'discipline' => $programModel->discipline,
             'level' => $programModel->level,
-            'academicTier' => $programModel->academic_tier ?? 'bachelor',
-            'academic_tier' => $programModel->academic_tier ?? 'bachelor',
-            'targetAudience' => $programModel->target_audience,
-            'target_audience' => $programModel->target_audience,
-            'finalProjectTitle' => $programModel->final_project_title,
-            'final_project_title' => $programModel->final_project_title,
+            'academicTier' => $programModel->academic_tier ?? ($enriched['academicTier'] ?? 'bachelor'),
+            'academic_tier' => $programModel->academic_tier ?? ($enriched['academicTier'] ?? 'bachelor'),
+            'academicTierLabel' => $enriched['academicTierLabel'] ?? 'Bachelor / Career Track',
+            'targetAudience' => $enriched['targetAudience'] ?? $programModel->target_audience,
+            'target_audience' => $enriched['targetAudience'] ?? $programModel->target_audience,
+            'finalProjectTitle' => $enriched['finalProjectTitle'] ?? $programModel->final_project_title,
+            'final_project_title' => $enriched['finalProjectTitle'] ?? $programModel->final_project_title,
+            'tagline' => $enriched['tagline'] ?? $programModel->short_description,
+            'simulatedScenario' => $enriched['simulatedScenario'] ?? '',
+            'simulated_scenario' => $enriched['simulatedScenario'] ?? '',
+            'practicalSkills' => $enriched['practicalSkills'] ?? ($programModel->learning_outcomes ?? []),
+            'practical_skills' => $enriched['practicalSkills'] ?? ($programModel->learning_outcomes ?? []),
+            'weeklyBreakdown' => $enriched['weeklyBreakdown'] ?? [],
+            'weekly_breakdown' => $enriched['weeklyBreakdown'] ?? [],
+            'assessmentMethod' => $enriched['assessmentMethod'] ?? '100-point rubric, 60 passing score',
+            'assessment_method' => $enriched['assessmentMethod'] ?? '100-point rubric, 60 passing score',
+            'passingScore' => $enriched['passingScore'] ?? 60,
+            'credential' => $enriched['credential'] ?? 'Platform Completion Certificate & Verified Skill Passport',
+            'accreditationDisclaimer' => $enriched['accreditationDisclaimer'] ?? '',
             'curriculumConnections' => $programModel->curriculum_connections,
             'curriculum_connections' => $programModel->curriculum_connections,
             'programStatus' => $programModel->status ?? 'published',
@@ -320,43 +347,43 @@ class InternshipController extends Controller
             'is_free' => (float) ($programModel->enrollment_fee ?? 0.00) <= 0.00,
             'totalTasks' => $versionTasks->count() > 0 ? $versionTasks->count() : $programModel->total_tasks,
             'completedTasks' => $enrollment?->completed_tasks ?? 0,
-            'estimatedDuration' => $programModel->estimated_duration,
-            'weeklyEffort' => $programModel->weekly_effort,
+            'estimatedDuration' => $programModel->estimated_duration ?: ($programModel->duration_weeks ? "{$programModel->duration_weeks} weeks" : '6-8 weeks'),
+            'weeklyEffort' => $programModel->weekly_effort ?: '6–8 hours per week',
             'status' => $enrollment?->status ?? 'available',
             'progressPercent' => (float) ($enrollment?->progress_percent ?? 0),
             'featured' => (bool) ($programModel->is_featured ?? $programModel->featured),
             'is_featured' => (bool) ($programModel->is_featured ?? $programModel->featured),
-            'short_description' => $programModel->short_description,
-            'shortDescription' => $programModel->short_description,
+            'short_description' => $enriched['tagline'] ?: ($programModel->short_description ?: Str::limit(strip_tags($programModel->description), 160)),
+            'shortDescription' => $enriched['tagline'] ?: ($programModel->short_description ?: Str::limit(strip_tags($programModel->description), 160)),
             'recommended' => (bool) $programModel->recommended,
             'nextTaskTitle' => $programModel->next_task_title,
             'nextTaskId' => $nextTaskId,
-            'description' => $programModel->description,
-            'learningOutcomes' => $programModel->learning_outcomes ?? [],
-            'prerequisites' => $programModel->prerequisites ?? [],
+            'description' => $enriched['overview'] ?: $programModel->description,
+            'learningOutcomes' => !empty($enriched['practicalSkills']) ? $enriched['practicalSkills'] : ($programModel->learning_outcomes ?? []),
+            'prerequisites' => $programModel->prerequisites && count($programModel->prerequisites) > 0 ? $programModel->prerequisites : [$enriched['prerequisitesSummary'] ?? 'Basic computer knowledge and commitment to weekly milestones'],
             'instructor' => [
                 'name' => $programModel->instructor_name,
                 'title' => $programModel->instructor_title,
                 'organization' => $programModel->instructor_organization,
             ],
+            'schemaJson' => $schemaJson,
         ];
 
         // SEO metadata (dynamic per internship)
-        $seoDesc = $programModel->short_description ?? Str::limit(strip_tags($programModel->description), 160);
-        $seoUrl = route('internships.show', $programModel->slug);
+        $seoDesc = $program['short_description'];
         $seo = [
-            'title' => $programModel->title . ' — InternProven Internship',
+            'title' => $programModel->title . ' — Practical Internship | InternProven',
             'description' => $seoDesc,
-            'canonical' => $seoUrl,
-            'ogTitle' => $programModel->title,
+            'canonical' => $canonical,
+            'ogTitle' => $programModel->title . ' — InternProven',
             'ogDescription' => $seoDesc,
-            'ogType' => 'article',
-            'ogUrl' => $seoUrl,
-            'ogImage' => url('/og-image.png'),
+            'ogType' => 'website',
+            'ogUrl' => $canonical,
+            'ogImage' => $baseUrl . '/og-image.png',
             'twitterCard' => 'summary_large_image',
-            'twitterTitle' => $programModel->title,
+            'twitterTitle' => $programModel->title . ' — InternProven',
             'twitterDescription' => $seoDesc,
-            'twitterImage' => url('/og-image.png'),
+            'twitterImage' => $baseUrl . '/og-image.png',
         ];
 
         return Inertia::render('student/InternshipDetail', [
@@ -387,6 +414,7 @@ class InternshipController extends Controller
                 'adminNote' => $studentPayment->admin_note,
             ] : null,
             'seo' => $seo,
+            'schemaJson' => $schemaJson,
         ]);
     }
 

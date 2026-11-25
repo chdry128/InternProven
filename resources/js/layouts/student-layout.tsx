@@ -61,6 +61,7 @@ export const StudentLayout: React.FC<StudentLayoutProps> = ({
     { id: 'payments', label: 'My Payments', icon: 'receipt_long' },
     { id: 'skill_passport', label: 'Skill Passport', icon: 'badge' },
     { id: 'resume', label: 'Resume Builder', icon: 'description' },
+    { id: 'support', label: 'Support & Helpdesk', icon: 'support_agent' },
     { id: 'my_profile', label: 'My Profile', icon: 'person' },
   ];
 

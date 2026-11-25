@@ -47,6 +47,8 @@ class HandleInertiaRequests extends Middleware
                 'name' => config('branding.name', 'InternProven'),
                 'tagline' => config('branding.tagline', 'Real Experience. Verified Skills.'),
                 'domain' => config('branding.domain', 'https://internproven.in'),
+                'support_email' => config('branding.support_email', 'support@internproven.in'),
+                'contact_email' => config('branding.contact_email', 'contact@internproven.in'),
             ],
             'flash' => [
                 'message' => fn () => $request->session()->get('message'),

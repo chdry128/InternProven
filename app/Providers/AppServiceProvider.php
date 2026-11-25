@@ -6,10 +6,12 @@ use App\Models\Certificate;
 use App\Models\Notification;
 use App\Models\Resume;
 use App\Models\Submission;
+use App\Models\SupportTicket;
 use App\Policies\CertificatePolicy;
 use App\Policies\NotificationPolicy;
 use App\Policies\ResumePolicy;
 use App\Policies\SubmissionPolicy;
+use App\Policies\SupportTicketPolicy;
 use App\Services\SkillPassportService;
 use App\Services\ResumeAutoFillService;
 use App\Services\ResumePdfService;
@@ -58,6 +60,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::policy(Submission::class, SubmissionPolicy::class);
         Gate::policy(Notification::class, NotificationPolicy::class);
         Gate::policy(Certificate::class, CertificatePolicy::class);
+        Gate::policy(SupportTicket::class, SupportTicketPolicy::class);
 
         RateLimiter::for('certificate_verification', function (Request $request) {
             return Limit::perMinute(120)->by($request->ip());

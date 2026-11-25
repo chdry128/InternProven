@@ -15,6 +15,7 @@ import {
   CheckCircle2,
   AlertTriangle,
   AlertCircle,
+  LifeBuoy,
 } from 'lucide-react';
 import { BrandLogo } from '../components/branding/BrandLogo';
 
@@ -54,6 +55,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children, currentPath 
     { id: 'payments', label: 'Payments', href: '/admin/payments', icon: CreditCard },
     { id: 'certificates', label: 'Certificates', href: '/admin/certificates', icon: Award },
     { id: 'offer-letters', label: 'Offer Letters', href: '/admin/offer-letters', icon: FileText },
+    { id: 'support', label: 'Support Inbox', href: '/admin/support', icon: LifeBuoy },
     { id: 'settings', label: 'Settings', href: '/admin/settings/payments', icon: Settings },
   ];
 

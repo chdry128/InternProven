@@ -39,7 +39,7 @@ export interface CertificateData {
 }
 
 export interface CertificateVerificationProps {
-  status: 'valid' | 'not_found' | 'invalid_format' | 'revoked';
+  status: 'valid' | 'not_found' | 'invalid_format' | 'revoked' | 'prompt';
   credentialId: string;
   certificate?: CertificateData;
   verificationUrl?: string;
@@ -226,6 +226,58 @@ export default function CertificateVerification({
               Verify another certificate <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
+
+          {/* Outcome 0: PROMPT / LOOKUP MODE */}
+          {status === 'prompt' && (
+            <div className="bg-white rounded-3xl shadow-sm border border-slate-200/90 p-8 sm:p-12 text-center flex flex-col items-center">
+              <div className="w-16 h-16 rounded-2xl bg-emerald-50 text-[#187A63] flex items-center justify-center mb-5 border border-emerald-200/60 shadow-xs">
+                <ShieldCheck className="w-8 h-8" />
+              </div>
+
+              <span className="text-xs font-bold tracking-wider uppercase text-[#187A63] bg-emerald-100/60 px-3 py-1 rounded-full mb-3">
+                Official Credential Registry
+              </span>
+
+              <h1 className="text-2xl sm:text-3xl font-extrabold text-[#142B4A] tracking-tight">
+                Verify an InternProven Certificate
+              </h1>
+
+              <p className="text-sm sm:text-base text-slate-600 max-w-xl mt-3 leading-relaxed">
+                Enter any InternProven Credential ID to immediately inspect its authentic registry entry, verified milestones, completion date, and evaluator sign-off.
+              </p>
+
+              <div className="mt-8 w-full max-w-md">
+                <form onSubmit={handleLookupSubmit} className="space-y-3">
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <input
+                      ref={lookupInputRef}
+                      type="text"
+                      value={lookupId}
+                      onChange={(e) => {
+                        setLookupId(e.target.value);
+                        if (lookupError) setLookupError('');
+                      }}
+                      placeholder="e.g. IP-2026-BIZ-89421"
+                      className="flex-1 px-4 py-3 rounded-xl border border-slate-300 font-mono text-sm uppercase placeholder:normal-case placeholder:font-sans focus:border-[#187A63] focus:ring-2 focus:ring-[#187A63]/20 focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      className="px-6 py-3 bg-[#187A63] hover:bg-[#13614F] text-white rounded-xl font-bold text-sm shadow-xs transition-colors shrink-0 cursor-pointer"
+                    >
+                      Verify Now
+                    </button>
+                  </div>
+                  {lookupError && (
+                    <p className="text-xs text-rose-600 font-semibold">{lookupError}</p>
+                  )}
+                </form>
+              </div>
+
+              <p className="text-xs text-slate-400 mt-6">
+                Public service · No account or login required · Immutable records
+              </p>
+            </div>
+          )}
 
           {/* Outcome 1: VALID CERTIFICATE */}
           {status === 'valid' && certificate && (

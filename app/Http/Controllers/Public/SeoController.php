@@ -36,15 +36,28 @@ class SeoController extends Controller
         $content = implode("\n", [
             'User-agent: *',
             'Allow: /',
+            'Allow: /programs',
+            'Allow: /about',
+            'Allow: /mission',
+            'Allow: /how-it-works',
+            'Allow: /learning-approach',
+            'Allow: /help',
+            'Allow: /terms',
+            'Allow: /privacy',
+            'Allow: /refund-policy',
+            'Allow: /student-guidelines',
+            'Allow: /account-deletion',
             'Allow: /internships/',
             'Allow: /student/',
-            'Allow: /verify/',
+            'Allow: /verify',
             'Allow: /build/',
             '',
-            '# Authenticated Student & Admin Workspaces',
+            '# Authenticated Student, Admin Workspaces & Private Support',
             'Disallow: /admin/',
             'Disallow: /dashboard',
             'Disallow: /my-internships',
+            'Disallow: /support',
+            'Disallow: /support/',
             'Disallow: /tasks/',
             'Disallow: /submissions/',
             'Disallow: /notifications',
@@ -121,6 +134,31 @@ class SeoController extends Controller
             'changefreq' => 'daily',
             'priority' => '1.0',
         ];
+
+        // 1b. Core Brand, Process, and Educational Pages
+        $brandPages = [
+            ['path' => '/programs', 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['path' => '/about', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['path' => '/mission', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['path' => '/how-it-works', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['path' => '/learning-approach', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['path' => '/help', 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['path' => '/verify', 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['path' => '/terms', 'priority' => '0.5', 'changefreq' => 'monthly'],
+            ['path' => '/privacy', 'priority' => '0.5', 'changefreq' => 'monthly'],
+            ['path' => '/refund-policy', 'priority' => '0.5', 'changefreq' => 'monthly'],
+            ['path' => '/student-guidelines', 'priority' => '0.5', 'changefreq' => 'monthly'],
+            ['path' => '/account-deletion', 'priority' => '0.4', 'changefreq' => 'monthly'],
+        ];
+
+        foreach ($brandPages as $page) {
+            $urls[] = [
+                'loc' => $baseUrl . $page['path'],
+                'lastmod' => $homepageLastmod,
+                'changefreq' => $page['changefreq'],
+                'priority' => $page['priority'],
+            ];
+        }
 
         // 2. Published Internship Programs and Syllabi
         $internships = Internship::where('status', 'published')

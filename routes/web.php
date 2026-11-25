@@ -40,13 +40,28 @@ Route::get('/', [HomeController::class, 'index'])->middleware('public')->name('h
 
 // Public Verifiable Credential & Internship Syllabus Endpoints (Read-Only)
 Route::middleware('public')->group(function () {
-    Route::get('/verify/{credentialId}', [CertificateController::class, 'verify'])->middleware('throttle:certificate_verification')->name('certificates.verify');
+    Route::get('/verify/{credentialId?}', [CertificateController::class, 'verify'])->middleware('throttle:certificate_verification')->name('certificates.verify');
     Route::get('/verify-offer/{token}', [\App\Http\Controllers\Public\OfferLetterVerificationController::class, 'verify'])->middleware('throttle:60,1')->name('offer-letters.verify');
+    Route::get('/programs', [\App\Http\Controllers\Public\PublicPageController::class, 'programs'])->name('programs.index');
     Route::get('/internships/{slug}/syllabus', [InternshipController::class, 'downloadSyllabus'])->name('internships.syllabus');
     Route::get('/internships/{slug}', [InternshipController::class, 'show'])->name('internships.show');
     Route::get('/student/{slug}', [SkillPassportController::class, 'show'])->name('skill_passport.public');
     Route::get('/sitemap.xml', [\App\Http\Controllers\Public\SeoController::class, 'sitemap'])->name('sitemap');
     Route::get('/robots.txt', [\App\Http\Controllers\Public\SeoController::class, 'robots'])->name('robots');
+
+    // Public Brand, Pedagogical, and Legal Pages
+    Route::get('/about', [\App\Http\Controllers\Public\PublicPageController::class, 'about'])->name('about');
+    Route::get('/mission', [\App\Http\Controllers\Public\PublicPageController::class, 'mission'])->name('mission');
+    Route::get('/how-it-works', [\App\Http\Controllers\Public\PublicPageController::class, 'howItWorks'])->name('how-it-works');
+    Route::get('/learning-approach', [\App\Http\Controllers\Public\PublicPageController::class, 'learningApproach'])->name('learning-approach');
+    Route::get('/help', [\App\Http\Controllers\Public\PublicPageController::class, 'help'])->name('help');
+    Route::get('/contact', [\App\Http\Controllers\Public\PublicPageController::class, 'help'])->name('contact');
+    Route::get('/terms', [\App\Http\Controllers\Public\PublicPageController::class, 'terms'])->name('terms');
+    Route::get('/privacy', [\App\Http\Controllers\Public\PublicPageController::class, 'privacy'])->name('privacy');
+    Route::get('/refund-policy', [\App\Http\Controllers\Public\PublicPageController::class, 'refundPolicy'])->name('refund-policy');
+    Route::get('/student-guidelines', [\App\Http\Controllers\Public\PublicPageController::class, 'studentGuidelines'])->name('student-guidelines');
+    Route::get('/account-deletion', [\App\Http\Controllers\Public\PublicPageController::class, 'accountDeletion'])->name('account-deletion');
+    Route::get('/data-deletion', [\App\Http\Controllers\Public\PublicPageController::class, 'accountDeletion'])->name('data-deletion');
 });
 
 // Guest Authentication routes
@@ -136,6 +151,13 @@ Route::middleware(['student', 'verified'])->group(function () {
         }
         return Inertia\Inertia::render('student/ResumeLocked');
     })->name('resume.locked');
+
+    // Student Support Tickets
+    Route::get('/support', [\App\Http\Controllers\Student\SupportTicketController::class, 'index'])->name('student.support.index');
+    Route::get('/support/create', [\App\Http\Controllers\Student\SupportTicketController::class, 'create'])->name('student.support.create');
+    Route::post('/support', [\App\Http\Controllers\Student\SupportTicketController::class, 'store'])->middleware('throttle:10,1')->name('student.support.store');
+    Route::get('/support/{id}', [\App\Http\Controllers\Student\SupportTicketController::class, 'show'])->name('student.support.show');
+    Route::post('/support/{id}/reply', [\App\Http\Controllers\Student\SupportTicketController::class, 'reply'])->middleware('throttle:20,1')->name('student.support.reply');
 });
 
 // Resume Builder — requires student role + active enrollment
@@ -209,4 +231,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     // Offer Letter Institutional & Signatory Settings
     Route::get('/settings/offer-letters', [\App\Http\Controllers\Admin\OfferLetterSettingsController::class, 'index'])->name('settings.offer-letters');
     Route::post('/settings/offer-letters', [\App\Http\Controllers\Admin\OfferLetterSettingsController::class, 'update'])->name('settings.offer-letters.update');
+
+    // Support Ticket Inbox & Resolution Desk
+    Route::get('/support', [\App\Http\Controllers\Admin\AdminSupportTicketController::class, 'index'])->name('support.index');
+    Route::get('/support/{id}', [\App\Http\Controllers\Admin\AdminSupportTicketController::class, 'show'])->name('support.show');
+    Route::post('/support/{id}/reply', [\App\Http\Controllers\Admin\AdminSupportTicketController::class, 'reply'])->name('support.reply');
+    Route::patch('/support/{id}/status', [\App\Http\Controllers\Admin\AdminSupportTicketController::class, 'updateStatus'])->name('support.status.update');
 });

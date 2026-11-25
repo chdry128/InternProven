@@ -8,7 +8,6 @@ import { HowItWorks } from '../components/homepage/HowItWorks';
 import { ProgramCatalog } from '../components/homepage/ProgramCatalog';
 import { SampleSkillPassport } from '../components/homepage/SampleSkillPassport';
 import { CertificateVerification } from '../components/homepage/CertificateVerification';
-import { Footer } from '../components/homepage/Footer';
 import type { PublicInternship } from '../types/internship';
 import type { PublicSkillPassport } from '../types/skill-passport';
 
@@ -166,9 +165,6 @@ export default function HomePage({
 
         {/* Section 7: Certificate Verification */}
         <CertificateVerification />
-
-        {/* Section 8: Comprehensive Footer */}
-        <Footer onScrollTo={scrollToSection} />
       </div>
     </PublicLayout>
   );

@@ -110,8 +110,16 @@ class CertificateController extends Controller
     /**
      * Public verification endpoint for a certificate credential ID (Accessible by anyone).
      */
-    public function verify(string $credentialId): Response
+    public function verify(?string $credentialId = null): Response
     {
+        if (empty($credentialId)) {
+            return Inertia::render('CertificateVerification', [
+                'status' => 'prompt',
+                'credentialId' => '',
+                'seo' => $this->getSeoMetadata('Verify Certificate Authenticity'),
+            ]);
+        }
+
         // 1. Validate ID format (e.g. PW-2026-BIZ-89421, IP-2026-B8F2A1C9, etc.)
         $idPattern = '/^(PW|IP)-\d{4}-([A-Z0-9]{3,4}-\d{4,6}|[A-Z0-9]{8})$/i';
 

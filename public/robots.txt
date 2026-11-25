@@ -1,14 +1,27 @@
 User-agent: *
 Allow: /
+Allow: /programs
+Allow: /about
+Allow: /mission
+Allow: /how-it-works
+Allow: /learning-approach
+Allow: /help
+Allow: /terms
+Allow: /privacy
+Allow: /refund-policy
+Allow: /student-guidelines
+Allow: /account-deletion
 Allow: /internships/
 Allow: /student/
-Allow: /verify/
+Allow: /verify
 Allow: /build/
 
-# Authenticated Student & Admin Workspaces
+# Authenticated Student, Admin Workspaces & Private Support
 Disallow: /admin/
 Disallow: /dashboard
 Disallow: /my-internships
+Disallow: /support
+Disallow: /support/
 Disallow: /tasks/
 Disallow: /submissions/
 Disallow: /notifications
