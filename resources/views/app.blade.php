@@ -91,6 +91,23 @@
         @php
           $prog = $pageProps['program'] ?? $pageProps['internship'];
           $courseUrl = $canonicalBase . '/internships/' . ($prog['slug'] ?? '');
+          // Map level field to schema.org educationalLevel values
+          $levelRaw = $prog['level'] ?? ($prog['academic_tier'] ?? '');
+          $educationalLevel = match(strtolower((string)$levelRaw)) {
+            'beginner', 'junior' => 'Beginner',
+            'intermediate' => 'Intermediate',
+            'advanced' => 'Advanced',
+            default => 'Undergraduate',
+          };
+          // Map estimated_duration to ISO 8601 duration (default 4 weeks)
+          $durationRaw = $prog['estimated_duration'] ?? ($prog['estimatedDuration'] ?? '');
+          $timeRequired = 'P4W'; // default 4 weeks
+          if (!empty($durationRaw)) {
+            preg_match('/(\d+)\s*week/i', (string)$durationRaw, $wm);
+            preg_match('/(\d+)\s*month/i', (string)$durationRaw, $mm);
+            if (!empty($wm[1])) { $timeRequired = 'P' . $wm[1] . 'W'; }
+            elseif (!empty($mm[1])) { $timeRequired = 'P' . $mm[1] . 'M'; }
+          }
         @endphp
         <script type="application/ld+json">
         {!! json_encode([
@@ -102,6 +119,14 @@
               'name' => $prog['title'] ?? 'Internship',
               'description' => $prog['short_description'] ?? ($prog['description'] ?? ''),
               'url' => $courseUrl,
+              'educationalLevel' => $educationalLevel,
+              'timeRequired' => $timeRequired,
+              'occupationalCredentialAwarded' => 'Certificate of Completion',
+              'hasCourseInstance' => [
+                '@type' => 'CourseInstance',
+                'courseMode' => 'online',
+                'courseWorkload' => 'PT6H',
+              ],
               'provider' => [
                 '@type' => 'EducationalOrganization',
                 'name' => 'InternProven',
@@ -135,6 +160,53 @@
                   'position' => 3,
                   'name' => $prog['title'] ?? 'Program',
                   'item' => $courseUrl,
+                ],
+              ],
+            ],
+          ],
+        ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
+        </script>
+      @elseif ($currentPageComponent === 'public/Programs' && !empty($pageProps['programs']))
+        @php
+          $programList = $pageProps['programs'];
+          $itemListElements = [];
+          foreach ($programList as $idx => $p) {
+            $itemListElements[] = [
+              '@type' => 'ListItem',
+              'position' => $idx + 1,
+              'name' => $p['title'] ?? ('Internship Program ' . ($idx + 1)),
+              'url' => $canonicalBase . '/internships/' . ($p['slug'] ?? ''),
+            ];
+          }
+        @endphp
+        <script type="application/ld+json">
+        {!! json_encode([
+          $schemaContext => 'https://schema.org',
+          '@graph' => [
+            [
+              '@type' => 'ItemList',
+              '@id' => $canonicalBase . '/programs#list',
+              'name' => 'InternProven Internship Programs',
+              'description' => 'All published virtual internship programs offered by InternProven — structured, task-based, and industry-aligned.',
+              'url' => $canonicalBase . '/programs',
+              'numberOfItems' => count($itemListElements),
+              'itemListElement' => $itemListElements,
+            ],
+            [
+              '@type' => 'BreadcrumbList',
+              '@id' => $canonicalBase . '/programs#breadcrumb',
+              'itemListElement' => [
+                [
+                  '@type' => 'ListItem',
+                  'position' => 1,
+                  'name' => 'Home',
+                  'item' => $canonicalBase,
+                ],
+                [
+                  '@type' => 'ListItem',
+                  'position' => 2,
+                  'name' => 'Programs',
+                  'item' => $canonicalBase . '/programs',
                 ],
               ],
             ],
@@ -208,6 +280,16 @@
               'url' => $canonicalBase . '/',
               'description' => 'Real Experience. Verified Skills. Practical Virtual Internships.',
               'logo' => $canonicalBase . '/og-image.png',
+              'sameAs' => [
+                'https://www.linkedin.com/company/internproven',
+                'https://github.com/chdry128',
+              ],
+              'contactPoint' => [
+                '@type' => 'ContactPoint',
+                'contactType' => 'customer support',
+                'email' => 'support@internproven.in',
+                'availableLanguage' => ['English', 'Nepali'],
+              ],
             ],
           ],
         ], JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT) !!}
