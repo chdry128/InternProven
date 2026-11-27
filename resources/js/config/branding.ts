@@ -29,12 +29,15 @@ export const BRAND = {
   },
 
   assets: {
-    logoSvg: '/resources/images/branding/internproven-logo.svg',
-    logoWhiteSvg: '/resources/images/branding/internproven-logo-white.svg',
-    iconSvg: '/resources/images/branding/internproven-icon.svg',
-    monochromeSvg: '/resources/images/branding/internproven-monochrome.svg',
-    faviconSvg: '/favicon.svg',
-    faviconIco: '/favicon.ico',
+    logoSvg: '/images/branding/brand-mark.png',
+    logoWhiteSvg: '/images/branding/brand-mark-white.png',
+    iconSvg: '/images/branding/brand-mark.png',
+    monochromeSvg: '/images/branding/brand-mark.png',
+    markPng: '/images/branding/brand-mark.png',
+    markWhitePng: '/images/branding/brand-mark-white.png',
+    icon256Png: '/images/branding/brand-icon-256.png',
+    faviconSvg: '/favicon.svg?v=3',
+    faviconIco: '/favicon.ico?v=3',
     ogImage: '/og-image.png',
   },
 

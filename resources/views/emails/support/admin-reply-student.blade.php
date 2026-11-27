@@ -85,8 +85,17 @@
 <body>
     <div class="container">
         <div class="header">
-            <h1 class="brand-name">InternProven Support</h1>
-            <span class="badge">Support Agent Reply</span>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                    <td style="vertical-align: middle; padding-right: 12px;">
+                        <img src="{{ rtrim(config('app.url', 'https://internproven.in'), '/') }}/images/branding/brand-mark-white.png" alt="InternProven" width="40" height="40" style="display: block; width: 40px; height: 40px; border: 0;" />
+                    </td>
+                    <td style="vertical-align: middle;">
+                        <h1 class="brand-name"><span style="color:#FFFFFF;">Intern</span><span style="color:#2ED3B7;">Proven</span> Support</h1>
+                        <span class="badge">Support Agent Reply</span>
+                    </td>
+                </tr>
+            </table>
         </div>
         <div class="content">
             <div class="greeting">Hello {{ $student->name }},</div>

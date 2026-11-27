@@ -43,6 +43,7 @@ Route::middleware('public')->group(function () {
     Route::get('/verify/{credentialId?}', [CertificateController::class, 'verify'])->middleware('throttle:certificate_verification')->name('certificates.verify');
     Route::get('/verify-offer/{token}', [\App\Http\Controllers\Public\OfferLetterVerificationController::class, 'verify'])->middleware('throttle:60,1')->name('offer-letters.verify');
     Route::get('/storage/payment-qr/{version?}', [\App\Http\Controllers\Admin\PaymentSettingsController::class, 'qrImage'])->where('version', '[A-Za-z0-9_-]+')->name('payments.qr');
+    Route::get('/storage/certificate-signature/{version?}', [\App\Http\Controllers\Admin\CertificateWorkflowController::class, 'signatureImage'])->where('version', '[A-Za-z0-9_-]+')->name('certificates.signature');
     Route::get('/programs', [\App\Http\Controllers\Public\PublicPageController::class, 'programs'])->name('programs.index');
     Route::get('/internships/{slug}/syllabus', [InternshipController::class, 'downloadSyllabus'])->name('internships.syllabus');
     Route::get('/internships/{slug}', [InternshipController::class, 'show'])->name('internships.show');
@@ -214,9 +215,13 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'admin'])->group(fun
     Route::get('/submissions/{id}/download', [SubmissionReviewController::class, 'download'])->name('submissions.download');
     Route::post('/submissions/{id}/evaluate', [SubmissionReviewController::class, 'evaluate'])->name('submissions.evaluate');
 
-    // Certificate Management
+    // Certificate Management & Global Design Settings
     Route::get('/certificates', [CertificateWorkflowController::class, 'index'])->name('certificates.index');
     Route::post('/certificates/issue', [CertificateWorkflowController::class, 'issue'])->name('certificates.issue');
+    Route::post('/certificates/settings', [CertificateWorkflowController::class, 'updateSettings'])->name('certificates.settings.update');
+    Route::delete('/certificates/settings/signature', [CertificateWorkflowController::class, 'deleteSignature'])->name('certificates.signature.delete');
+    Route::get('/certificates/sample-preview', [CertificateWorkflowController::class, 'samplePdf'])->name('certificates.sample-pdf');
+    Route::get('/certificates/{id}/download', [CertificateWorkflowController::class, 'download'])->name('certificates.download');
     Route::delete('/certificates/{id}', [CertificateWorkflowController::class, 'destroy'])->name('certificates.destroy');
 
     // Payment Verification Queue & Inspection

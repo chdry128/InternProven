@@ -49,3 +49,6 @@ scratch/
 Thumbs.db
 /public/storage
 /public/screenshots/
+/storage/fonts/*.afm.json
+/storage/fonts/*.ufm
+/storage/fonts/installed-fonts.json

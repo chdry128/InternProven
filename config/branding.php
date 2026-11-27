@@ -35,10 +35,13 @@ return [
     ],
 
     'assets' => [
-        'logo' => '/resources/images/branding/internproven-logo.svg',
-        'logo_white' => '/resources/images/branding/internproven-logo-white.svg',
-        'icon' => '/resources/images/branding/internproven-icon.svg',
-        'monochrome' => '/resources/images/branding/internproven-monochrome.svg',
+        'logo' => '/images/branding/brand-mark.png',
+        'logo_white' => '/images/branding/brand-mark-white.png',
+        'icon' => '/images/branding/brand-mark.png',
+        'monochrome' => '/images/branding/brand-mark.png',
+        'mark_png' => '/images/branding/brand-mark.png',
+        'mark_white_png' => '/images/branding/brand-mark-white.png',
+        'icon_256_png' => '/images/branding/brand-icon-256.png',
         'favicon_svg' => '/favicon.svg',
         'favicon_ico' => '/favicon.ico',
         'og_image' => '/og-image.png',

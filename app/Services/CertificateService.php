@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Certificate;
+use App\Models\CertificateSetting;
 use App\Models\Enrollment;
 use App\Models\Notification;
 use App\Models\User;
@@ -47,6 +48,14 @@ class CertificateService
             $hours = $weeks * 10;
         }
 
+        $settings = CertificateSetting::current();
+        $instructorName = ($settings->use_global_signatory && !empty($settings->signatory_name))
+            ? $settings->signatory_name
+            : ($internship->instructor_name ?: $settings->signatory_name ?: 'Authorized Signatory');
+        $instructorTitle = ($settings->use_global_signatory && !empty($settings->signatory_designation))
+            ? $settings->signatory_designation
+            : ($internship->instructor_title ?: $settings->signatory_designation ?: 'Founder & CEO, InternProven');
+
         $certificate = Certificate::create([
             'id' => $certId,
             'credential_id' => $credentialId,
@@ -59,8 +68,8 @@ class CertificateService
             'issued_date' => now()->toDateString(),
             'total_hours_completed' => $hours,
             'skills_demonstrated' => array_slice($skills, 0, 4),
-            'instructor_name' => $internship->instructor_name ?: 'Academic Board',
-            'instructor_title' => $internship->instructor_title ?: 'Program Director',
+            'instructor_name' => $instructorName,
+            'instructor_title' => $instructorTitle,
             'verification_url' => url("/verify/{$credentialId}"),
         ]);
 

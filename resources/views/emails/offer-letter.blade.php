@@ -38,7 +38,7 @@
         .brand-tagline {
             font-size: 11px;
             font-weight: 600;
-            color: #38BDF8;
+            color: #7CE8D3;
             text-transform: uppercase;
             letter-spacing: 1.2px;
             margin-top: 4px;
@@ -139,8 +139,17 @@
     <div class="container">
         <!-- Brand Header -->
         <div class="header">
-            <div class="brand-name">InternProven</div>
-            <div class="brand-tagline">Real Experience. Verified Skills.</div>
+            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                    <td style="vertical-align: middle; padding-right: 12px;">
+                        <img src="{{ rtrim(config('app.url', 'https://internproven.in'), '/') }}/images/branding/brand-mark-white.png" alt="InternProven" width="44" height="44" style="display: block; width: 44px; height: 44px; border: 0;" />
+                    </td>
+                    <td style="vertical-align: middle;">
+                        <div class="brand-name"><span style="color:#FFFFFF;">Intern</span><span style="color:#2ED3B7;">Proven</span></div>
+                        <div class="brand-tagline">Real Experience. Verified Skills.</div>
+                    </td>
+                </tr>
+            </table>
         </div>
 
         <!-- Body Content -->

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Student;
 
 use App\Http\Controllers\Controller;
 use App\Models\Certificate;
+use App\Models\CertificateSetting;
 use App\Models\Enrollment;
 use App\Support\CanonicalUrl;
 use Illuminate\Http\Request;
@@ -19,21 +20,24 @@ class CertificateController extends Controller
     {
         $user = $request->user();
 
+        $certSettings = CertificateSetting::current();
+
         $certificates = Certificate::with('internship')
             ->where('user_id', $user->id)
             ->get()
-            ->map(function ($cert) use ($user) {
+            ->map(function ($cert) use ($user, $certSettings) {
+                $useGlobal = (bool) ($certSettings->use_global_signatory ?? true);
                 return [
                     'id' => $cert->id,
                     'credentialId' => $cert->credential_id,
                     'studentName' => $cert->student_name ?? $user->name,
                     'programTitle' => $cert->program_title,
                     'discipline' => $cert->discipline,
-                    'issuedDate' => $cert->issued_date?->format('M d, Y') ?? 'Recently',
+                    'issuedDate' => $cert->issued_date?->format('M j, Y') ?? 'Recently',
                     'totalHours' => $cert->total_hours_completed,
                     'skills' => $cert->skills_demonstrated ?? [],
-                    'instructorName' => $cert->instructor_name,
-                    'instructorTitle' => $cert->instructor_title,
+                    'instructorName' => $useGlobal ? $certSettings->signatory_name : ($cert->instructor_name ?: $certSettings->signatory_name),
+                    'instructorTitle' => $useGlobal ? $certSettings->signatory_designation : ($cert->instructor_title ?: $certSettings->signatory_designation),
                     'verificationUrl' => $cert->verification_url,
                 ];
             });
@@ -58,6 +62,7 @@ class CertificateController extends Controller
             'certificates' => $certificates,
             'enrollments' => $enrollments,
             'studentName' => $user->name,
+            'certificateSettings' => $certSettings->toClientArray(),
         ]);
     }
 
@@ -163,10 +168,13 @@ class CertificateController extends Controller
         }
 
         // 4. Valid certificate
+        $certSettings = CertificateSetting::current();
+
         return Inertia::render('CertificateVerification', [
             'status' => 'valid',
             'credentialId' => $credentialId,
-            'certificate' => $this->formatCertificateData($certificate),
+            'certificate' => $this->formatCertificateData($certificate, $certSettings),
+            'certificateSettings' => $certSettings->toClientArray(),
             'verificationUrl' => route('certificates.verify', $credentialId),
             'verificationDate' => now()->toIso8601String(),
             'seo' => $this->getSeoMetadata(
@@ -178,12 +186,14 @@ class CertificateController extends Controller
     /**
      * Format certificate record safely for public verification display (zero private data leakage).
      */
-    private function formatCertificateData(Certificate $certificate): array
+    private function formatCertificateData(Certificate $certificate, ?CertificateSetting $certSettings = null): array
     {
+        $certSettings = $certSettings ?: CertificateSetting::current();
+        $useGlobal = (bool) ($certSettings->use_global_signatory ?? true);
         $studentName = $certificate->student_name ?: $certificate->user?->name ?: 'Student';
         $programName = $certificate->program_title ?: $certificate->internship?->title ?: 'Internship Program';
         $programCategory = $certificate->discipline ?: $certificate->internship?->category ?: 'Professional Internship';
-        $issuedDate = $certificate->issued_date ? $certificate->issued_date->format('F j, Y') : now()->format('F j, Y');
+        $issuedDate = $certificate->issued_date ? $certificate->issued_date->format('M j, Y') : now()->format('M j, Y');
 
         return [
             'credential_id' => $certificate->credential_id,
@@ -193,11 +203,11 @@ class CertificateController extends Controller
             'issue_date' => $issuedDate,
             'completion_status' => 'Completed',
             'skills_verified' => $this->extractSkillsVerified($certificate),
-            'instructor_name' => $certificate->instructor_name ?: 'Academic Director',
-            'instructor_title' => $certificate->instructor_title ?: 'Program Lead',
+            'instructor_name' => $useGlobal ? $certSettings->signatory_name : ($certificate->instructor_name ?: $certSettings->signatory_name),
+            'instructor_title' => $useGlobal ? $certSettings->signatory_designation : ($certificate->instructor_title ?: $certSettings->signatory_designation),
             'total_hours' => $certificate->total_hours_completed ?: 40,
             'issuer' => [
-                'name' => 'InternProven',
+                'name' => $certSettings->issuer_name ?: 'InternProven',
                 'description' => 'Real Experience. Verified Skills.',
                 'website' => url('/'),
             ],

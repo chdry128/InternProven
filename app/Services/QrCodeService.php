@@ -34,6 +34,66 @@ class QrCodeService
     }
 
     /**
+     * Generate a crisp pixel-exact PNG data URI using GD (best compatibility with DomPDF <img> boxes),
+     * falling back to SVG data URI if the GD extension is unavailable.
+     */
+    public static function pngDataUri(string $text, int $size = 320, string $fgColor = '#142B4A', string $bgColor = '#FFFFFF'): string
+    {
+        if (!function_exists('imagecreatetruecolor') || !function_exists('imagepng')) {
+            return self::svgDataUri($text, $size, $fgColor, $bgColor);
+        }
+
+        $matrix = self::encode($text);
+        $count = count($matrix);
+        $quietZone = 3;
+        $totalModules = $count + ($quietZone * 2);
+        $modulePx = max(4, (int) floor($size / $totalModules));
+        $imgSize = $totalModules * $modulePx;
+
+        $img = imagecreatetruecolor($imgSize, $imgSize);
+        [$bgR, $bgG, $bgB] = self::hexToRgb($bgColor, [255, 255, 255]);
+        [$fgR, $fgG, $fgB] = self::hexToRgb($fgColor, [15, 37, 62]);
+
+        $bg = imagecolorallocate($img, $bgR, $bgG, $bgB);
+        $fg = imagecolorallocate($img, $fgR, $fgG, $fgB);
+        imagefilledrectangle($img, 0, 0, $imgSize - 1, $imgSize - 1, $bg);
+
+        for ($r = 0; $r < $count; $r++) {
+            for ($c = 0; $c < $count; $c++) {
+                if ($matrix[$r][$c]) {
+                    $x1 = ($c + $quietZone) * $modulePx;
+                    $y1 = ($r + $quietZone) * $modulePx;
+                    imagefilledrectangle($img, $x1, $y1, $x1 + $modulePx - 1, $y1 + $modulePx - 1, $fg);
+                }
+            }
+        }
+
+        ob_start();
+        imagepng($img);
+        $pngBytes = ob_get_clean();
+        imagedestroy($img);
+
+        return 'data:image/png;base64,' . base64_encode($pngBytes ?: '');
+    }
+
+    /**
+     * Parse a #RRGGBB hex string to [R, G, B].
+     */
+    private static function hexToRgb(string $hex, array $fallback): array
+    {
+        $clean = ltrim(trim($hex), '#');
+        if (strlen($clean) === 6 && ctype_xdigit($clean)) {
+            return [
+                hexdec(substr($clean, 0, 2)),
+                hexdec(substr($clean, 2, 2)),
+                hexdec(substr($clean, 4, 2)),
+            ];
+        }
+
+        return $fallback;
+    }
+
+    /**
      * Generate standalone SVG XML markup.
      */
     public static function svg(string $text, int $size = 200, string $fgColor = '#142B4A', string $bgColor = '#FFFFFF'): string

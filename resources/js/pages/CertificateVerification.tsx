@@ -1,6 +1,8 @@
 import React, { useState, useRef } from 'react';
 import { Head, Link, router } from '@inertiajs/react';
 import PublicLayout from '../layouts/PublicLayout';
+import CertificatePreviewCard from '../components/certificates/CertificatePreviewCard';
+import type { CertificateSettingsData } from '../types/certificate';
 import { QRCodeSVG } from 'qrcode.react';
 import {
   ShieldCheck,
@@ -42,6 +44,7 @@ export interface CertificateVerificationProps {
   status: 'valid' | 'not_found' | 'invalid_format' | 'revoked' | 'prompt';
   credentialId: string;
   certificate?: CertificateData;
+  certificateSettings?: CertificateSettingsData;
   verificationUrl?: string;
   verificationDate?: string;
   seo?: {
@@ -64,6 +67,7 @@ export default function CertificateVerification({
   status = 'valid',
   credentialId,
   certificate,
+  certificateSettings,
   verificationUrl,
   verificationDate,
   seo,
@@ -313,6 +317,21 @@ export default function CertificateVerification({
 
               {/* Main Content Area */}
               <div className="p-6 sm:p-10 flex flex-col gap-8">
+                {/* Official Certificate Visual Preview */}
+                <div className="rounded-2xl overflow-hidden border border-slate-200/90 shadow-md">
+                  <CertificatePreviewCard
+                    studentName={certificate.student_name}
+                    programTitle={certificate.program_name}
+                    totalHours={certificate.total_hours || 40}
+                    issuedDate={certificate.issue_date}
+                    credentialId={certificate.credential_id}
+                    verificationUrl={effectiveVerificationUrl}
+                    signatoryName={certificate.instructor_name}
+                    signatoryDesignation={certificate.instructor_title}
+                    settings={certificateSettings}
+                  />
+                </div>
+
                 {/* Certificate Title & Summary */}
                 <div className="border-b border-slate-100 pb-6">
                   <span className="text-xs font-bold uppercase tracking-wider text-[#187A63]">

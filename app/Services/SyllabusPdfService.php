@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Internship;
+use App\Support\BrandAsset;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class SyllabusPdfService
@@ -23,6 +24,7 @@ class SyllabusPdfService
             'internship' => $internship,
             'tasks' => $internship->tasks,
             'generatedAt' => now()->format('F j, Y'),
+            'logoDataUri' => BrandAsset::markDataUri(),
         ]);
 
         $pdf->setPaper('a4', 'portrait');

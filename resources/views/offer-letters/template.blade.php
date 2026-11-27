@@ -45,6 +45,26 @@
             text-align: right;
         }
 
+        .brand-lockup-table {
+            border-collapse: collapse;
+        }
+
+        .brand-icon-td {
+            width: 30pt;
+            vertical-align: middle;
+            padding-right: 7pt;
+        }
+
+        .brand-icon {
+            width: 28pt;
+            height: 28pt;
+            display: block;
+        }
+
+        .brand-text-td {
+            vertical-align: middle;
+        }
+
         .brand-logo {
             font-size: 18pt;
             font-weight: 800;
@@ -358,11 +378,22 @@
     <table class="header-table" cellpadding="0" cellspacing="0">
         <tr>
             <td class="brand-td">
-                <div class="brand-logo">
-                    InternProven
-                    <span class="brand-badge">VERIFIED</span>
-                </div>
-                <div class="brand-tagline">Real Experience. Verified Skills.</div>
+                <table class="brand-lockup-table" cellpadding="0" cellspacing="0">
+                    <tr>
+                        @if(!empty($logoDataUri))
+                        <td class="brand-icon-td">
+                            <img class="brand-icon" src="{{ $logoDataUri }}" alt="InternProven" />
+                        </td>
+                        @endif
+                        <td class="brand-text-td">
+                            <div class="brand-logo">
+                                <span style="color:#0E1E38;">Intern</span><span style="color:#007651;">Proven</span>
+                                <span class="brand-badge">VERIFIED</span>
+                            </div>
+                            <div class="brand-tagline">Real Experience. Verified Skills.</div>
+                        </td>
+                    </tr>
+                </table>
             </td>
             <td class="meta-td">
                 <div class="header-meta">

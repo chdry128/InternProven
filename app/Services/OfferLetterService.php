@@ -7,6 +7,7 @@ use App\Models\Enrollment;
 use App\Models\OfferLetter;
 use App\Models\OfferLetterSetting;
 use App\Models\User;
+use App\Support\BrandAsset;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
@@ -123,6 +124,7 @@ class OfferLetterService
     {
         $pdf = Pdf::loadView('offer-letters.template', [
             'offerLetter' => $offerLetter,
+            'logoDataUri' => BrandAsset::markDataUri(),
         ]);
 
         $pdf->setPaper('a4', 'portrait');

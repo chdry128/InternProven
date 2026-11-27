@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import CertificatePreviewCard from '../../components/certificates/CertificatePreviewCard';
+import type { CertificateSettingsData } from '../../types/certificate';
 
 export interface CertificateItem {
   id: string;
@@ -28,6 +30,7 @@ export interface CertificatesPageProps {
   certificates?: CertificateItem[];
   enrollments?: EnrollmentRecord[];
   studentName?: string;
+  certificateSettings?: CertificateSettingsData;
   verificationMode?: boolean;
   verifiedCertificate?: {
     isValid: boolean;
@@ -49,6 +52,7 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
   certificates = [],
   enrollments = [],
   studentName = 'Student',
+  certificateSettings,
   verificationMode = false,
   verifiedCertificate,
 }) => {
@@ -169,64 +173,18 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
           {activeCert ? (
             <>
               {/* Certificate Canvas Container */}
-              <div className="relative bg-surface-container-lowest rounded-xl shadow-md border border-outline-variant/30 p-space-xl overflow-hidden text-center flex flex-col items-center justify-between min-h-[510px]">
-                {/* Academic Motif Background Overlay */}
-                <div className="absolute inset-0 pointer-events-none opacity-40 bg-[radial-gradient(#1b6b50_1px,transparent_1px)] [background-size:20px_20px]" />
-
-                {/* Inner Certificate Accent Frame */}
-                <div className="absolute inset-4 rounded-lg pointer-events-none border border-outline-variant/40 bg-surface-container-low/20" />
-
-                {/* Crest Emblem */}
-                <div className="relative z-10 pt-2 flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-full bg-primary-container/10 flex items-center justify-center text-primary mb-3">
-                    <span className="material-symbols-outlined text-[28px]">verified_user</span>
-                  </div>
-                  <span className="font-label-sm text-label-sm tracking-widest uppercase text-on-surface-variant font-semibold">
-                    InternProven · Student Portal
-                  </span>
-                  <h2 className="font-headline-lg text-headline-lg text-on-surface mt-1 tracking-tight font-extrabold">
-                    Certificate of Completion
-                  </h2>
-                  <div className="w-16 h-1 bg-primary rounded-full mt-3" />
-                </div>
-
-                {/* Recipient Information */}
-                <div className="relative z-10 my-8 flex flex-col items-center max-w-lg">
-                  <p className="font-label-md text-label-md text-outline uppercase tracking-wider mb-2 font-medium">
-                    Proudly presented to
-                  </p>
-                  <p className="font-headline-lg text-headline-lg text-on-surface font-extrabold tracking-tight">
-                    {activeCert.studentName}
-                  </p>
-                  <div className="h-0.5 w-32 bg-surface-container-highest my-3" />
-                  <p className="font-body-md text-body-md text-on-surface-variant">
-                    for successfully completing all practical coursework & milestones in
-                  </p>
-                  <p className="font-headline-sm text-headline-sm text-primary font-bold mt-1">
-                    {activeCert.programTitle}
-                  </p>
-                </div>
-
-                {/* Certificate Signatures & Trust Identifiers */}
-                <div className="relative z-10 w-full pt-4">
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-4 px-space-md py-space-sm bg-surface-container-low rounded-lg border border-outline-variant/20">
-                    <div className="text-left">
-                      <p className="font-label-sm text-label-sm text-on-surface font-semibold">
-                        Issued: {activeCert.issuedDate}
-                      </p>
-                      <p className="font-body-sm text-body-sm text-on-surface-variant font-mono">
-                        Credential ID: {activeCert.credentialId}
-                      </p>
-                    </div>
-                    <div className="flex items-center gap-2 text-primary font-label-sm text-label-sm bg-surface-container-lowest px-2.5 py-1 rounded-full shadow-sm border border-outline-variant/20">
-                      <span className="material-symbols-outlined text-[16px]">task_alt</span>
-                      <span className="font-semibold">100% Practical Milestones Verified</span>
-                    </div>
-                  </div>
-                  <p className="font-label-sm text-label-sm text-outline mt-3">
-                    Official credential verified by InternProven Academic Partner Network.
-                  </p>
-                </div>
+              <div className="rounded-xl overflow-hidden shadow-lg border border-outline-variant/30 bg-[#FCF9F2]">
+                <CertificatePreviewCard
+                  studentName={activeCert.studentName}
+                  programTitle={activeCert.programTitle}
+                  totalHours={activeCert.totalHours}
+                  issuedDate={activeCert.issuedDate}
+                  credentialId={activeCert.credentialId}
+                  verificationUrl={activeCert.verificationUrl}
+                  signatoryName={activeCert.instructorName}
+                  signatoryDesignation={activeCert.instructorTitle}
+                  settings={certificateSettings}
+                />
               </div>
 
               {/* Action Panel Under Certificate */}
@@ -272,26 +230,38 @@ export const CertificatesPage: React.FC<CertificatesPageProps> = ({
               </div>
             </>
           ) : (
-            /* Empty State: No earned certificates yet */
-            <div className="bg-surface-container-lowest rounded-2xl p-8 sm:p-12 text-center border border-outline-variant/30 flex flex-col items-center justify-center min-h-[460px] gap-4">
-              <div className="w-16 h-16 rounded-2xl bg-surface-container-low flex items-center justify-center text-outline">
-                <span className="material-symbols-outlined text-[36px]">military_tech</span>
+            /* Empty State: No earned certificates yet + Sample Certificate Preview */
+            <div className="flex flex-col gap-space-md">
+              <div className="rounded-xl overflow-hidden shadow-md border border-outline-variant/30 bg-[#FCF9F2]">
+                <CertificatePreviewCard
+                  studentName={studentName || 'Student Recipient'}
+                  programTitle={enrollments[0]?.internshipTitle || 'Web Development'}
+                  totalHours={60}
+                  issuedDate="Upon Completion"
+                  credentialId="IP-2026-PREVIEW"
+                  verificationUrl="https://internproven.in/verify"
+                  settings={certificateSettings}
+                  isSamplePreview
+                />
               </div>
-              <div className="max-w-md">
-                <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">
-                  No Certificates Issued Yet
-                </h3>
-                <p className="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
-                  Welcome, <strong className="text-on-surface">{studentName}</strong>! Complete all milestone tasks in an enrolled internship program to earn your verifiable credential.
-                </p>
+
+              <div className="bg-surface-container-lowest rounded-2xl p-6 text-center border border-outline-variant/30 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div className="text-left">
+                  <h3 className="font-headline-sm text-headline-sm text-on-surface font-bold">
+                    No Certificates Issued Yet
+                  </h3>
+                  <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 leading-relaxed">
+                    Welcome, <strong className="text-on-surface">{studentName}</strong>! Complete all milestone tasks in an enrolled internship program to unlock and download your verified certificate above.
+                  </p>
+                </div>
+                <a
+                  href="/my-internships"
+                  className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-semibold hover:bg-primary-hover transition-colors shadow-sm"
+                >
+                  <span>Continue Enrolled Tasks</span>
+                  <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </a>
               </div>
-              <a
-                href="/my-internships"
-                className="mt-2 inline-flex items-center gap-2 px-5 py-2.5 bg-primary text-on-primary rounded-xl font-label-md text-label-md font-semibold hover:bg-primary-hover transition-colors shadow-sm"
-              >
-                <span>Continue Enrolled Tasks</span>
-                <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-              </a>
             </div>
           )}
         </div>
