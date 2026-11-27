@@ -88,7 +88,7 @@ class CertificateSetting extends Model
         return [
             'id' => $this->id,
             'issuerName' => $this->issuer_name ?: 'InternProven',
-            'taglineText' => $this->tagline_text ?: 'Learn · Build · Grow',
+            'taglineText' => $this->tagline_text ?: 'Real Experience. Verified Skills.',
             'mottoText' => $this->motto_text ?: 'Your Skills. Our Commitment.',
             'footerMotto' => $this->footer_motto ?: 'LEARN • BUILD • GROW',
             'signatoryName' => $this->signatory_name ?: 'Authorized Signatory',

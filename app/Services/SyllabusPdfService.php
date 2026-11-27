@@ -28,7 +28,7 @@ class SyllabusPdfService
         ]);
 
         $pdf->setPaper('a4', 'portrait');
-        $pdf->setOptions([
+        $pdf->setOption([
             'isHtml5ParserEnabled' => true,
             'isRemoteEnabled' => true,
             'defaultFont' => 'Helvetica',

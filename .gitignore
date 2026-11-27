@@ -51,4 +51,7 @@ Thumbs.db
 /public/screenshots/
 /storage/fonts/*.afm.json
 /storage/fonts/*.ufm
+/storage/fonts/*.ufm.json
 /storage/fonts/installed-fonts.json
+/storage/fonts/playfair_display_*
+/storage/fonts/plus_jakarta_sans_*

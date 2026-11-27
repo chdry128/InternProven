@@ -86,16 +86,21 @@ class CertificatePdfService
             'fontPaths' => self::fontPaths(),
         ]);
 
+        $fontsDir = storage_path('fonts');
+
         $pdf->setPaper('a4', 'landscape');
-        $pdf->setOptions([
+        $pdf->setOption([
             'isHtml5ParserEnabled' => true,
             'isRemoteEnabled' => false,
             'defaultFont' => 'Plus Jakarta Sans',
             'dpi' => 150,
-            'chroot' => [
+            'fontDir' => $fontsDir,
+            'fontCache' => $fontsDir,
+            'tempDir' => sys_get_temp_dir(),
+            'chroot' => array_values(array_filter([
                 realpath(base_path()),
-                realpath(storage_path('fonts')),
-            ],
+                realpath($fontsDir),
+            ])),
         ]);
 
         return $pdf->output();
