@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Practical Assignments">
+  <rect x="2" y="2" width="76" height="76" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="10" y="10" width="60" height="60" rx="14" fill="#F1F5F9" />
+  <!-- Terminal / Deliverable Frame -->
+  <rect x="20" y="22" width="40" height="36" rx="6" fill="#102A56" />
+  <line x1="20" y1="31" x2="60" y2="31" stroke="#1E447A" stroke-width="1.5" />
+  <circle cx="26" cy="26.5" r="1.6" fill="#D6A84F" />
+  <circle cx="31.5" cy="26.5" r="1.6" fill="#079B78" />
+  <path d="M29 41 L25 45 L29 49 M44 41 L48 45 L44 49 M38.5 39 L34.5 51" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="56" cy="54" r="7" fill="#079B78" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M53.5 54 L55.5 56 L59 52" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

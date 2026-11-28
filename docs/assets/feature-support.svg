@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Student Support Desk">
+  <rect x="2" y="2" width="76" height="76" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="10" y="10" width="60" height="60" rx="14" fill="#F1F5F9" />
+  <!-- Conversation & Resolution Bubble -->
+  <path d="M21 25 C21 21.7 23.7 19 27 19 H53 C56.3 19 59 21.7 59 25 V43 C59 46.3 56.3 49 53 49 H34 L24 57 V49 H27 C23.7 49 21 46.3 21 43 Z" fill="#102A56" />
+  <line x1="29" y1="30" x2="49" y2="30" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="29" y1="38" x2="43" y2="38" stroke="#22C7A0" stroke-width="2.2" stroke-linecap="round" />
+  <circle cx="55" cy="49" r="8" fill="#079B78" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M52 49 L54 51 L58 47" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

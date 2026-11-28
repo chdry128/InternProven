@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80" role="img" aria-label="Verifiable Certificates">
+  <rect x="2" y="2" width="76" height="76" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="10" y="10" width="60" height="60" rx="14" fill="#F1F5F9" />
+  <!-- Certificate Frame + Gold Seal -->
+  <rect x="19" y="23" width="42" height="30" rx="5" fill="#102A56" />
+  <line x1="25" y1="31" x2="43" y2="31" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+  <line x1="25" y1="37" x2="39" y2="37" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+  <circle cx="51" cy="43" r="9" fill="#079B78" stroke="#D6A84F" stroke-width="2" />
+  <path d="M48 51 L46 60 L51 57 L56 60 L54 51" fill="#D6A84F" />
+  <path d="M47.5 43 L50 45.5 L54.5 41" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

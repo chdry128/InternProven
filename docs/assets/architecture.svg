@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 500" width="1160" height="500" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">InternProven Technical System Architecture</title>
+  <desc id="arch-desc">Monolithic Laravel 12, Inertia.js, React 18 TypeScript, MySQL, DomPDF, and private local storage architecture diagram.</desc>
+
+  <!-- Background Frame -->
+  <rect x="0" y="0" width="1160" height="500" rx="20" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+  <rect x="0" y="0" width="1160" height="60" rx="20" fill="#102A56" />
+  <rect x="0" y="38" width="1160" height="22" fill="#102A56" />
+  <text x="28" y="38" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="800" fill="#FFFFFF">
+    InternProven System Architecture (Laravel 12 + Inertia.js + React 18 + MySQL)
+  </text>
+  <rect x="972" y="16" width="160" height="28" rx="14" fill="#079B78" />
+  <text x="1052" y="34" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">
+    VERIFIED ARCHITECTURE
+  </text>
+
+  <!-- Tier 1: Presentation & Edge -->
+  <g transform="translate(24, 82)">
+    <rect x="0" y="0" width="1112" height="92" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="18" y="22" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#079B78">1. CLIENT &amp; HTTP EDGE LAYER</text>
+
+    <rect x="18" y="34" width="335" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="32" y="54" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#102A56">React 18 + TypeScript + Tailwind UI</text>
+    <text x="32" y="70" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">Public pages, Student Workspace, Admin Console</text>
+
+    <rect x="373" y="34" width="335" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="387" y="54" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#102A56">Inertia.js v2 Bridge + Vite 5</text>
+    <text x="387" y="70" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">Server-driven SPA routing, shared auth &amp; flash props</text>
+
+    <rect x="728" y="34" width="366" height="46" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="742" y="54" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#102A56">Security &amp; SEO Middleware Pipeline</text>
+    <text x="742" y="70" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">CanonicalHost, SecurityHeaders (CSP/HSTS), Role/Verified</text>
+  </g>
+
+  <!-- Connector Arrow 1->2 -->
+  <path d="M 580 176 L 580 198" stroke="#079B78" stroke-width="2" />
+  <polygon points="575,196 585,196 580,203" fill="#079B78" />
+
+  <!-- Tier 2: Laravel Backend & Domain Services -->
+  <g transform="translate(24, 206)">
+    <rect x="0" y="0" width="1112" height="128" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="18" y="22" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#102A56">2. LARAVEL 12 CONTROLLERS, POLICIES &amp; DOMAIN SERVICES</text>
+
+    <!-- Controllers -->
+    <rect x="18" y="34" width="262" height="80" rx="8" fill="#102A56" />
+    <text x="32" y="54" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Role-Isolated Controllers</text>
+    <text x="32" y="72" font-family="system-ui, sans-serif" font-size="10.5" fill="#CBD5E1">Public · Auth · Student · Admin</text>
+    <text x="32" y="88" font-family="system-ui, sans-serif" font-size="10.5" fill="#22C7A0">Gates: Resume, Certificate, Submission,</text>
+    <text x="32" y="102" font-family="system-ui, sans-serif" font-size="10.5" fill="#22C7A0">Notification &amp; SupportTicket Policies</text>
+
+    <!-- Core Workflows -->
+    <rect x="296" y="34" width="268" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="310" y="54" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#102A56">Learning &amp; Versioning Engine</text>
+    <text x="310" y="72" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">CurriculumVersioningService</text>
+    <text x="310" y="88" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">PaymentService · SkillPassportService</text>
+    <text x="310" y="104" font-family="system-ui, sans-serif" font-size="10.5" fill="#079B78">Sequential milestone gating + audit logs</text>
+
+    <!-- Document & Image Engine -->
+    <rect x="580" y="34" width="268" height="80" rx="8" fill="#FFFFFF" stroke="#079B78" stroke-width="1.2" />
+    <text x="594" y="54" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#102A56">PDF, QR &amp; Imaging Pipeline</text>
+    <text x="594" y="72" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">CertificatePdfService · OfferLetterService</text>
+    <text x="594" y="88" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">SyllabusPdfService · ResumePdfService</text>
+    <text x="594" y="104" font-family="system-ui, sans-serif" font-size="10.5" fill="#079B78">QrCodeService (ISO 18004) · Signature GD</text>
+
+    <!-- Mail, Queues & SEO -->
+    <rect x="864" y="34" width="230" height="80" rx="8" fill="#FFFFFF" stroke="#CBD5E1" />
+    <text x="878" y="54" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#102A56">Async Mail &amp; Indexing</text>
+    <text x="878" y="72" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">SendOfferLetterJob (DB Queue)</text>
+    <text x="878" y="88" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">Resend SDK / Laravel Mailables</text>
+    <text x="878" y="104" font-family="system-ui, sans-serif" font-size="10.5" fill="#64748B">IndexNowService + Dynamic Sitemap</text>
+  </g>
+
+  <!-- Connector Arrows 2->3 -->
+  <path d="M 320 336 L 320 358" stroke="#102A56" stroke-width="2" />
+  <polygon points="315,356 325,356 320,363" fill="#102A56" />
+  <path d="M 850 336 L 850 358" stroke="#079B78" stroke-width="2" />
+  <polygon points="845,356 855,356 850,363" fill="#079B78" />
+
+  <!-- Tier 3: Persistence & Private Storage Vault -->
+  <g transform="translate(24, 366)">
+    <!-- MySQL -->
+    <rect x="0" y="0" width="548" height="110" rx="12" fill="#102A56" />
+    <text x="20" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#D6A84F">3A. RELATIONAL DATA STORE (MYSQL)</text>
+    <text x="20" y="48" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">18 Core Eloquent Models · 29 Migrations</text>
+    <text x="20" y="70" font-family="system-ui, sans-serif" font-size="11" fill="#CBD5E1">users · internships · curriculum_versions · tasks · enrollments · submissions</text>
+    <text x="20" y="88" font-family="system-ui, sans-serif" font-size="11" fill="#22C7A0">certificates · offer_letters · payments · resumes · support_tickets · audit_logs · jobs</text>
+
+    <!-- Local Private Vault + Fonts -->
+    <rect x="564" y="0" width="548" height="110" rx="12" fill="#F1F5F9" stroke="#079B78" stroke-width="1.4" />
+    <text x="584" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1" fill="#079B78">3B. PRIVATE STORAGE VAULT &amp; ASSETS</text>
+    <text x="584" y="48" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#102A56">Non-Web-Root Storage (IDOR-Guarded Streaming)</text>
+    <text x="584" y="70" font-family="system-ui, sans-serif" font-size="11" fill="#64748B">storage/app/private/: deliverables · offer-letters · payment_screenshots · resume_photos</text>
+    <text x="584" y="88" font-family="system-ui, sans-serif" font-size="11" fill="#102A56">certificate-assets · storage/fonts/ (Playfair Display &amp; Plus Jakarta Sans TTFs)</text>
+  </g>
+</svg>
