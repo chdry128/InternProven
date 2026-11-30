@@ -1,5 +1,6 @@
 declare global {
   interface Window {
+    dataLayer?: any[];
     plausible?: (eventName: string, options?: { props?: Record<string, any> }) => void;
     gtag?: (...args: any[]) => void;
   }
@@ -31,6 +32,27 @@ export function trackEvent(event: AnalyticsEvent, props?: Record<string, any>): 
       }
     }
   } catch (err) {
+    // Non-blocking error handling for privacy extensions or dev mode
+  }
+}
+
+/**
+ * Dispatch an SPA navigation page view to Google Analytics / Google Tag.
+ */
+export function trackPageView(url?: string): void {
+  try {
+    if (typeof window === 'undefined') return;
+    const pagePath = url || `${window.location.pathname}${window.location.search}`;
+    window.setTimeout(() => {
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'page_view', {
+          page_path: pagePath,
+          page_location: window.location.href,
+          page_title: document.title,
+        });
+      }
+    }, 60);
+  } catch {
     // Non-blocking error handling for privacy extensions or dev mode
   }
 }

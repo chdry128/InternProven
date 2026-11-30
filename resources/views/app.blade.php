@@ -75,8 +75,22 @@
     <meta name="twitter:description" content="{{ $seo['twitterDescription'] ?? $seo['ogDescription'] ?? $metaDesc }}" />
     <meta name="twitter:image" content="{{ $seo['twitterImage'] ?? $ogImage }}" />
 
-    <!-- Plausible Analytics (Production Only) -->
+    @php
+      $googleTagId = trim((string) config('seo.google_tag_id', ''));
+      $cspNonce = request()->attributes->get('csp_nonce');
+      $nonceAttr = $cspNonce ? ' nonce="' . e($cspNonce) . '"' : '';
+    @endphp
+
+    <!-- Analytics & Google Tag (Production Only) -->
     @env('production')
+    @if ($googleTagId !== '')
+    <script async src="https://www.googletagmanager.com/gtm.js?id={{ $googleTagId }}"{!! $nonceAttr !!}></script>
+    <script{!! $nonceAttr !!}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+    @endif
     <script defer data-domain="{{ parse_url(config('app.url'), PHP_URL_HOST) ?: 'internproven.in' }}" src="https://plausible.io/js/script.js"></script>
     @endenv
 

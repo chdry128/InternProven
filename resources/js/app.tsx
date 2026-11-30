@@ -4,6 +4,7 @@ import { createInertiaApp, router } from '@inertiajs/react';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { StudentLayout } from './layouts/student-layout';
 import { AdminLayout } from './layouts/admin-layout';
+import { trackPageView } from './lib/analytics';
 
 // Page Loader with accessible centered spinner (non-intrusive)
 export const PageLoader: React.FC = () => (
@@ -377,7 +378,15 @@ const syncHeadCanonical = () => {
 const appElement = document.getElementById('app');
 
 if (appElement?.hasAttribute('data-page')) {
-  router.on('navigate', syncHeadCanonical);
+  let isInitialInertiaPage = true;
+  router.on('navigate', (event: any) => {
+    syncHeadCanonical();
+    if (isInitialInertiaPage) {
+      isInitialInertiaPage = false;
+      return;
+    }
+    trackPageView(event?.detail?.page?.url);
+  });
 
   // 1. Initialized by Laravel Inertia with code-splitting and Suspense
   createInertiaApp({
